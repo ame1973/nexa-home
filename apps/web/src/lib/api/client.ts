@@ -58,6 +58,7 @@ export const queryClient = new QueryClient({
   },
 });
 let csrfToken = "";
+let peerEnded = false;
 const sessionSignal = "nexa.session-ended";
 let sessionChannel: BroadcastChannel | null = null;
 try {
@@ -112,7 +113,8 @@ function expireSession(refreshBootstrap: boolean, notify = true) {
     void queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
 }
 function expireFromOtherTab() {
-  if (hasSessionContext()) expireSession(true, false);
+  peerEnded = true;
+  expireSession(true, false);
 }
 sessionChannel?.addEventListener("message", (event) => {
   if (event.data === "ended") expireFromOtherTab();
@@ -201,6 +203,7 @@ export const api = {
     const result = await take(
       client.POST("/api/v1/auth/login", { body: { username, password } }),
     );
+    peerEnded = false;
     clearPrivateCollections();
     csrfToken = result.csrfToken;
     const me = await api.me();
@@ -272,6 +275,7 @@ export const api = {
       );
       if (signal?.aborted)
         throw new DOMException("Request aborted", "AbortError");
+      peerEnded = false;
       const allowed = new Set(data.categories.map((category) => category.id));
       if (data.services.some((service) => service.isFavorite))
         allowed.add("favorites");
@@ -288,8 +292,10 @@ export const api = {
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
         clearPublicCollections();
-        if (!hasSessionContext()) announceSessionEnd();
-        expireSession(false);
+        const notify = !peerEnded;
+        peerEnded = false;
+        if (notify && !hasSessionContext()) announceSessionEnd();
+        expireSession(false, notify);
         return null;
       }
       throw error;

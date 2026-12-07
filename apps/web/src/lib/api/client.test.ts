@@ -1,4 +1,4 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { http, HttpResponse } from "msw";
 import { MutationObserver } from "@tanstack/react-query";
 import { api, ApiError, queryClient, type ServiceInput } from "./client";
@@ -343,6 +343,50 @@ it("cancels late bootstrap results before they can repopulate private data after
   await late;
   expect(queryClient.getQueryData(["bootstrap"])).toBeNull();
 });
+it("cancels a pending private bootstrap on a peer logout before identity is initialized", async () => {
+  sessionStorage.setItem(
+    "nexa.privateCollapsedCollections",
+    JSON.stringify([fixtureId(1)]),
+  );
+  let release!: (value: typeof bootstrap) => void;
+  let signal!: AbortSignal;
+  const pending = new Promise<typeof bootstrap>((resolve) => {
+    release = resolve;
+  });
+  const late = queryClient
+    .fetchQuery({
+      queryKey: ["bootstrap"],
+      queryFn(context) {
+        signal = context.signal;
+        return pending;
+      },
+    })
+    .catch(() => undefined);
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  expect(signal.aborted).toBe(true);
+  expect(sessionStorage.getItem("nexa.privateCollapsedCollections")).toBeNull();
+  release({
+    ...bootstrap,
+    settings: { ...bootstrap.settings, accessMode: "private" },
+  });
+  await late;
+  expect(queryClient.getQueryData(["bootstrap"])).toBeNull();
+});
+
+it("does not rebroadcast an anonymous bootstrap failure caused by a peer logout", async () => {
+  const set = vi.spyOn(Storage.prototype, "setItem");
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  server.use(http.get(apiURL("/public/bootstrap"), () => denied()));
+  expect(await api.bootstrap()).toBeNull();
+  expect(set.mock.calls.some(([key]) => key === "nexa.session-ended")).toBe(
+    false,
+  );
+});
+
 it("cancels late health results when a private session expires", async () => {
   let release!: (
     value: { serviceId: string; status: "up"; checkedAt: string }[],
