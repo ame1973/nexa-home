@@ -69,6 +69,8 @@ export const ko: Record<MessageKey, string> = {
   favorites: "즐겨찾기",
   other: "기타",
   searchPlaceholder: "서비스, 분류 또는 태그 검색…",
+  searchKeyboardHint:
+    "Enter로 첫 번째 결과를 열거나 위아래 방향키로 결과를 이동하세요. Esc를 누르면 검색으로 돌아갑니다.",
   searchResults: "검색 결과 {count}개",
   noResults: "일치하는 서비스가 없습니다",
   noResultsHint: "다른 이름, 설명, 분류 또는 태그로 검색하세요.",

@@ -70,6 +70,8 @@ export const ptBR: Record<MessageKey, string> = {
   favorites: "Favoritos",
   other: "Outros",
   searchPlaceholder: "Buscar serviço, categoria ou etiqueta…",
+  searchKeyboardHint:
+    "Pressione Enter para abrir o primeiro resultado ou use as setas para cima e para baixo para navegar. Esc retorna à busca.",
   searchResults: "Resultados: {count}",
   noResults: "Nenhum serviço correspondente",
   noResultsHint: "Tente outro nome, descrição, categoria ou etiqueta.",

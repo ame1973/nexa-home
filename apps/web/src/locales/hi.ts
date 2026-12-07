@@ -69,6 +69,8 @@ export const hi: Record<MessageKey, string> = {
   favorites: "पसंदीदा",
   other: "अन्य",
   searchPlaceholder: "सेवा, श्रेणी या टैग खोजें…",
+  searchKeyboardHint:
+    "पहला परिणाम खोलने के लिए Enter दबाएँ या परिणामों के बीच जाने के लिए ऊपर और नीचे तीर दबाएँ। Esc खोज पर लौटाता है।",
   searchResults: "परिणाम: {count}",
   noResults: "कोई मिलती-जुलती सेवा नहीं",
   noResultsHint: "कोई और नाम, विवरण, श्रेणी या टैग आज़माएँ।",

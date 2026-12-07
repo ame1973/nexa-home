@@ -142,6 +142,37 @@ it("filters local text with safe highlights and supports search shortcuts and Es
   expect(document.querySelector("script")).toBeNull();
   expect(requests).toBe(1);
 });
+it("navigates matching links with arrow keys and opens the first result only on an intentional Enter", async () => {
+  const click = vi
+    .spyOn(HTMLAnchorElement.prototype, "click")
+    .mockImplementation(() => {});
+  const { user } = renderRoutes(routes);
+  const search = await screen.findByRole("searchbox");
+  await user.type(search, "self-hosted");
+  await screen.findByText("5 results");
+  fireEvent.keyDown(search, { key: "Enter", isComposing: true });
+  expect(click).not.toHaveBeenCalled();
+  await user.keyboard("{ArrowDown}");
+  const first = screen.getByRole("link", { name: /Jellyfin/ });
+  const second = screen.getByRole("link", { name: /Immich/ });
+  expect(first).toHaveFocus();
+  await user.keyboard("{ArrowDown}");
+  expect(second).toHaveFocus();
+  await user.keyboard("{ArrowUp}");
+  expect(first).toHaveFocus();
+  await user.keyboard("{Escape}");
+  expect(search).toHaveFocus();
+  expect(search).toHaveValue("self-hosted");
+  await user.keyboard("{Enter}");
+  expect(click).toHaveBeenCalledOnce();
+  expect(click.mock.instances[0]).toBe(first);
+  await user.clear(search);
+  await user.type(search, "no such service");
+  await screen.findByText("No matching services");
+  await user.keyboard("{Enter}");
+  expect(click).toHaveBeenCalledOnce();
+});
+
 it("persists collapsed collections without hiding search results", async () => {
   const first = renderRoutes(routes);
   const media = await screen.findByRole("button", { name: "Media" });

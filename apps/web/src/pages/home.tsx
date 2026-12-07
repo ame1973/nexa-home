@@ -83,6 +83,13 @@ export function HomePage() {
   };
   const deferred = useDeferredValue(query);
   const input = useRef<HTMLInputElement>(null);
+  const resultSection = useRef<HTMLElement>(null);
+  const resultLinks = () =>
+    Array.from(
+      resultSection.current?.querySelectorAll<HTMLAnchorElement>(
+        "a.service-link[href]",
+      ) ?? [],
+    );
   const index = useMemo(
     () => (bootstrap.data ? searchIndex(bootstrap.data) : []),
     [bootstrap.data],
@@ -232,13 +239,30 @@ export function HomePage() {
               type="search"
               dir="auto"
               aria-label={t("search")}
+              aria-describedby="search-keyboard-hint"
               value={query}
               placeholder={t("searchPlaceholder")}
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={(event) => {
+                if (event.nativeEvent.isComposing) return;
                 if (event.key === "Escape") {
                   event.preventDefault();
                   setQuery("");
+                } else if (
+                  query.trim() &&
+                  deferred === query &&
+                  !event.ctrlKey &&
+                  !event.metaKey &&
+                  !event.altKey &&
+                  !event.shiftKey &&
+                  (event.key === "ArrowDown" || event.key === "Enter")
+                ) {
+                  const first = resultLinks()[0];
+                  if (first) {
+                    event.preventDefault();
+                    if (event.key === "Enter") first.click();
+                    else first.focus();
+                  }
                 }
               }}
             />
@@ -270,6 +294,9 @@ export function HomePage() {
               ? t("searchResults", { count: results.length })
               : t("totalServices", { count: data.services.length })}
           </p>
+          <p id="search-keyboard-hint" className="search-keyboard-hint">
+            {t("searchKeyboardHint")}
+          </p>
         </div>
       </section>
       {hasAlternatives &&
@@ -297,8 +324,39 @@ export function HomePage() {
         <div className="home-collections">
           {active ? (
             <section
+              ref={resultSection}
               className="collection collection-results"
               aria-label={t("searchResults", { count: results.length })}
+              onKeyDown={(event) => {
+                if (
+                  event.nativeEvent.isComposing ||
+                  event.ctrlKey ||
+                  event.metaKey ||
+                  event.altKey ||
+                  event.shiftKey
+                )
+                  return;
+                const links = resultLinks();
+                const position = links.indexOf(
+                  event.target as HTMLAnchorElement,
+                );
+                if (position < 0) return;
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  input.current?.focus();
+                } else if (
+                  event.key === "ArrowUp" ||
+                  event.key === "ArrowDown"
+                ) {
+                  event.preventDefault();
+                  if (event.key === "ArrowUp" && position === 0)
+                    input.current?.focus();
+                  else
+                    links[
+                      position + (event.key === "ArrowUp" ? -1 : 1)
+                    ]?.focus();
+                }
+              }}
             >
               <h2 className="sr-only">{t("search")}</h2>
               {grid(results)}

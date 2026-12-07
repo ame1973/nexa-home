@@ -69,6 +69,8 @@ export const ja: Record<MessageKey, string> = {
   favorites: "お気に入り",
   other: "その他",
   searchPlaceholder: "サービス、カテゴリ、タグを検索…",
+  searchKeyboardHint:
+    "Enter で最初の結果を開き、上下の矢印キーで結果を移動できます。Esc で検索欄に戻ります。",
   searchResults: "{count} 件の結果",
   noResults: "一致するサービスがありません",
   noResultsHint: "別の名前、説明、カテゴリ、タグを試してください。",

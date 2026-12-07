@@ -70,6 +70,8 @@ export const ru: Record<MessageKey, string> = {
   favorites: "Избранное",
   other: "Другое",
   searchPlaceholder: "Найти сервис, категорию или метку…",
+  searchKeyboardHint:
+    "Нажмите Enter, чтобы открыть первый результат, или используйте стрелки вверх и вниз для перехода между результатами. Esc возвращает к поиску.",
   searchResults: "Найдено: {count}",
   noResults: "Подходящих сервисов нет",
   noResultsHint: "Попробуйте другое название, описание, категорию или метку.",

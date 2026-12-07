@@ -68,6 +68,8 @@ export const en = {
   favorites: "Favorites",
   other: "Other",
   searchPlaceholder: "Find a service, category or tag…",
+  searchKeyboardHint:
+    "Press Enter to open the first result, or use the up and down arrows to move between results. Escape returns to search.",
   searchResults: "{count} results",
   noResults: "No matching services",
   noResultsHint: "Try another name, description, category or tag.",

@@ -70,6 +70,8 @@ export const es: Record<MessageKey, string> = {
   favorites: "Favoritos",
   other: "Otros",
   searchPlaceholder: "Buscar un servicio, categoría o etiqueta…",
+  searchKeyboardHint:
+    "Pulsa Enter para abrir el primer resultado o usa las flechas arriba y abajo para desplazarte. Esc vuelve a la búsqueda.",
   searchResults: "Resultados: {count}",
   noResults: "No hay servicios coincidentes",
   noResultsHint: "Prueba otro nombre, descripción, categoría o etiqueta.",

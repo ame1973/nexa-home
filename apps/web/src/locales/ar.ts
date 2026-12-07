@@ -70,6 +70,8 @@ export const ar: Record<MessageKey, string> = {
   favorites: "المفضلة",
   other: "أخرى",
   searchPlaceholder: "البحث عن خدمة أو تصنيف أو وسم…",
+  searchKeyboardHint:
+    "اضغط Enter لفتح النتيجة الأولى، أو استخدم سهمي الأعلى والأسفل للتنقل بين النتائج. يعيدك Esc إلى البحث.",
   searchResults: "عدد النتائج: {count}",
   noResults: "لا توجد خدمات مطابقة",
   noResultsHint: "يُرجى تجربة اسم أو وصف أو تصنيف أو وسم آخر.",

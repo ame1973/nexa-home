@@ -66,6 +66,8 @@ export const zhHant: Record<MessageKey, string> = {
   favorites: "收藏",
   other: "其他",
   searchPlaceholder: "搜尋服務、分類或標籤…",
+  searchKeyboardHint:
+    "按 Enter 開啟第一個結果，或使用上下方向鍵切換結果；按 Esc 返回搜尋欄。",
   searchResults: "找到 {count} 個結果",
   noResults: "找不到符合的服務",
   noResultsHint: "試試其他名稱、描述、分類或標籤。",
