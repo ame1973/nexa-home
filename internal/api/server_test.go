@@ -107,8 +107,12 @@ func (h *harness) request(method, path string, input any, expected int) *httptes
 			matchedPath = op.Path
 			break
 		}
-		if strings.HasSuffix(op.Path, "/{id}") && strings.HasPrefix(definitionPath, strings.TrimSuffix(op.Path, "{id}")) {
-			matchedPath = op.Path
+		prefix, suffix, hasID := strings.Cut(op.Path, "{id}")
+		if hasID && strings.HasPrefix(definitionPath, prefix) && strings.HasSuffix(definitionPath, suffix) {
+			id := strings.TrimSuffix(strings.TrimPrefix(definitionPath, prefix), suffix)
+			if id != "" && !strings.Contains(id, "/") {
+				matchedPath = op.Path
+			}
 		}
 	}
 	if matchedPath != "" {

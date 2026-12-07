@@ -245,6 +245,12 @@ func TestHealthMonitorTimeoutAndTLSVerification(t *testing.T) {
 	tlsService := h.service(input)
 	waitHealth(t, h, tlsService.ID, "down")
 	waitHealth(t, h, slowService.ID, "down")
+	for _, test := range []struct{ id, reason string }{{tlsService.ID, "tls"}, {slowService.ID, "timeout"}} {
+		result := waitDiagnostic(t, h, test.id, "down")
+		if result.Reason == nil || *result.Reason != test.reason || result.HTTPStatus != nil {
+			t.Fatalf("incorrect sanitized diagnostic for %s", test.reason)
+		}
+	}
 }
 
 func TestHealthMonitorAcceptsTrustedTLS(t *testing.T) {

@@ -116,6 +116,11 @@ type HealthStatus struct {
 	Status    string  `json:"status"`
 	CheckedAt *string `json:"checkedAt"`
 }
+type HealthDiagnostic struct {
+	HealthStatus
+	Reason     *string `json:"reason"`
+	HTTPStatus *int    `json:"httpStatus"`
+}
 
 type Bootstrap struct {
 	Settings   Settings       `json:"settings"`

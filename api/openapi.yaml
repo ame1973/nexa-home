@@ -994,6 +994,35 @@ paths:
           type: string
       - *id007
       operationId: deleteApiV1AdminServicesById
+  /api/v1/admin/services/{id}/health:
+    get:
+      tags:
+      - services
+      summary: Latest sanitized diagnostic for one service, including hidden services
+      responses:
+        '200':
+          description: Disabled, unknown, or latest check result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthDiagnostic'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      parameters:
+      - *id007
+      operationId: getApiV1AdminServicesByIdHealth
   /api/v1/admin/services/reorder:
     put:
       tags:
@@ -1616,6 +1645,34 @@ components:
           oneOf:
           - type: string
             format: date-time
+          - type: 'null'
+    HealthDiagnostic:
+      type: object
+      description: Administrator-only latest result. Stale results retain their timestamp but have unknown status and no reason or HTTP code. Target URLs, raw errors and response bodies are not included.
+      additionalProperties: false
+      required: [serviceId, status, checkedAt, reason, httpStatus]
+      properties:
+        serviceId:
+          $ref: '#/components/schemas/UUID'
+        status:
+          type: string
+          enum: [disabled, unknown, up, down]
+        checkedAt:
+          oneOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        reason:
+          description: TLS denotes certificate verification errors; other TLS failures may be classified as network errors.
+          oneOf:
+          - type: string
+            enum: [http, timeout, dns, tls, network]
+          - type: 'null'
+        httpStatus:
+          oneOf:
+          - type: integer
+            minimum: 100
+            maximum: 999
           - type: 'null'
     HealthCheck:
       type: object

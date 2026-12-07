@@ -2632,6 +2632,112 @@
         "operationId": "deleteApiV1AdminServicesById"
       }
     },
+    "/api/v1/admin/services/{id}/health": {
+      "get": {
+        "tags": [
+          "services"
+        ],
+        "summary": "Latest sanitized diagnostic for one service, including hidden services",
+        "responses": {
+          "200": {
+            "description": "Disabled, unknown, or latest check result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthDiagnostic"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "operationId": "getApiV1AdminServicesByIdHealth"
+      }
+    },
     "/api/v1/admin/services/reorder": {
       "put": {
         "tags": [
@@ -4206,6 +4312,73 @@
               {
                 "type": "string",
                 "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "HealthDiagnostic": {
+        "type": "object",
+        "description": "Administrator-only latest result. Stale results retain their timestamp but have unknown status and no reason or HTTP code. Target URLs, raw errors and response bodies are not included.",
+        "additionalProperties": false,
+        "required": [
+          "serviceId",
+          "status",
+          "checkedAt",
+          "reason",
+          "httpStatus"
+        ],
+        "properties": {
+          "serviceId": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "disabled",
+              "unknown",
+              "up",
+              "down"
+            ]
+          },
+          "checkedAt": {
+            "oneOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "description": "TLS denotes certificate verification errors; other TLS failures may be classified as network errors.",
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "http",
+                  "timeout",
+                  "dns",
+                  "tls",
+                  "network"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "httpStatus": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 999
               },
               {
                 "type": "null"

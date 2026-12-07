@@ -2,8 +2,10 @@ package api
 
 import (
 	"context"
+	"crypto/tls"
 	"database/sql"
 	"errors"
+	"net"
 	"net/http"
 	"sync"
 	"time"
@@ -18,10 +20,12 @@ const (
 )
 
 type monitoredService struct {
-	config    HealthCheck
-	cancel    context.CancelFunc
-	status    string
-	checkedAt time.Time
+	config     HealthCheck
+	cancel     context.CancelFunc
+	status     string
+	checkedAt  time.Time
+	reason     string
+	httpStatus int
 }
 
 type healthMonitor struct {
@@ -128,6 +132,22 @@ func (m *healthMonitor) replace(services []Service) {
 	}
 }
 
+func healthFailureReason(err error) string {
+	var networkError net.Error
+	if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &networkError) && networkError.Timeout()) {
+		return "timeout"
+	}
+	var dnsError *net.DNSError
+	if errors.As(err, &dnsError) {
+		return "dns"
+	}
+	var certificateError *tls.CertificateVerificationError
+	if errors.As(err, &certificateError) {
+		return "tls"
+	}
+	return "network"
+}
+
 func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredService) {
 	defer m.workers.Done()
 	for {
@@ -136,17 +156,22 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 			return
 		case m.slots <- struct{}{}:
 		}
-		status := "down"
+		status, reason, httpStatus := "down", "network", 0
 		request, err := http.NewRequestWithContext(ctx, http.MethodGet, entry.config.URL, nil)
 		if err == nil {
 			request.Header.Set("User-Agent", "Nexa-Home-Health-Check")
-			response, err := m.client.Do(request)
-			if err == nil {
+			response, requestErr := m.client.Do(request)
+			if requestErr == nil {
+				httpStatus, reason = response.StatusCode, "http"
 				if response.StatusCode >= 200 && response.StatusCode < 300 {
-					status = "up"
+					status, reason = "up", ""
 				}
 				response.Body.Close()
+			} else {
+				reason = healthFailureReason(requestErr)
 			}
+		} else {
+			reason = healthFailureReason(err)
 		}
 		<-m.slots
 		if ctx.Err() != nil {
@@ -154,7 +179,7 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 		}
 		m.mu.Lock()
 		if m.services[id] == entry {
-			entry.status, entry.checkedAt = status, time.Now()
+			entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, time.Now(), reason, httpStatus
 		}
 		m.mu.Unlock()
 
@@ -169,25 +194,60 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 }
 
 func (m *healthMonitor) status(id string, check HealthCheck) HealthStatus {
+	status, _, _ := m.snapshot(id, check)
+	return status
+}
+
+func (m *healthMonitor) diagnostic(id string, check HealthCheck) HealthDiagnostic {
+	status, reason, httpStatus := m.snapshot(id, check)
+	result := HealthDiagnostic{HealthStatus: status}
+	if reason != "" {
+		result.Reason = &reason
+	}
+	if httpStatus != 0 {
+		result.HTTPStatus = &httpStatus
+	}
+	return result
+}
+
+func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, string, int) {
 	result := HealthStatus{ServiceID: id, Status: "unknown"}
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	entry := m.services[id]
 	if entry == nil || entry.config != check || entry.checkedAt.IsZero() {
-		return result
+		return result, "", 0
 	}
 	stamp := db.Timestamp(entry.checkedAt)
 	result.CheckedAt = &stamp
 	if time.Since(entry.checkedAt) <= max(2*time.Duration(check.IntervalSeconds)*time.Second, 2*time.Minute) {
 		result.Status = entry.status
+		return result, entry.reason, entry.httpStatus
 	}
-	return result
+	return result, "", 0
 }
 
 func (m *healthMonitor) close() {
 	m.cancel()
 	m.workers.Wait()
 	m.transport.CloseIdleConnections()
+}
+
+func (s *Server) adminServiceHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
+	id := r.PathValue("id")
+	var url sql.NullString
+	var interval sql.NullInt64
+	err := s.database.QueryRowContext(r.Context(), `SELECT h.url,h.interval_seconds FROM services s LEFT JOIN service_health_checks h ON h.service_id=s.id WHERE s.id=?`, id).Scan(&url, &interval)
+	if err != nil {
+		return err
+	}
+	if !url.Valid && !interval.Valid {
+		return jsonResponse(w, http.StatusOK, HealthDiagnostic{HealthStatus: HealthStatus{ServiceID: id, Status: "disabled"}})
+	}
+	if !url.Valid || !interval.Valid {
+		return errors.New("stored health check configuration is incomplete")
+	}
+	return jsonResponse(w, http.StatusOK, s.health.diagnostic(id, HealthCheck{URL: url.String, IntervalSeconds: int(interval.Int64)}))
 }
 
 func (s *Server) publicHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
