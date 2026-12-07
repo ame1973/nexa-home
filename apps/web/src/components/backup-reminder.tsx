@@ -80,7 +80,7 @@ export function BackupReminder({
       )}
       <p className="mt-2">{t("backupReminderHint")}</p>
       {link && (
-        <Button className="mt-3" variant="outline" asChild>
+        <Button className="mt-3" asChild>
           <Link to="/admin/backup">{t("backupReminderAction")}</Link>
         </Button>
       )}
