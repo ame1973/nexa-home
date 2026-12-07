@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, seed } from "./fixtures";
+import { layoutAndTargets } from "./accessibility";
 import { fixtureId } from "../apps/web/src/test/fixtures";
 import type { Service } from "../apps/web/src/lib/api/client";
 
@@ -11,7 +12,10 @@ test("batch visibility changes require confirmation and affect only selected ser
   await page.goto(`${app.url}/admin?view=services`);
   await page.getByRole("checkbox", { name: "Select Synology Photos" }).check();
   await page.getByRole("checkbox", { name: "Select Jellyfin" }).check();
-  await page.setViewportSize({ width: 390, height: 844 });
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await layoutAndTargets(page);
+  }
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();

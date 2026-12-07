@@ -332,7 +332,10 @@ mark { background: color-mix(in srgb, var(--accent) 20%, transparent); color: in
   .form-section { padding: 20px 16px; }
   .auth-shell { padding: 28px 16px 64px; }
   .auth-card { padding: 24px 20px; }
-  .table-name a { max-width: 15ch; }
+  .service-table { table-layout: fixed; }
+  .service-table :is(th, td):first-child { width: 60px; }
+  .service-table :is(th, td):last-child { width: 148px; }
+  .table-name a, .mobile-meta { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
