@@ -59,6 +59,7 @@ test("category and tag editors handle collisions hidden groups and safe deletion
     .getByRole("alertdialog")
     .getByRole("button", { name: "Delete", exact: true })
     .click();
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Edit: Work", exact: true }),
   ).toHaveCount(0);
@@ -69,10 +70,15 @@ test("category and tag editors handle collisions hidden groups and safe deletion
   await expect(page.getByRole("alertdialog")).toContainText(
     "They may become public",
   );
+  await expect(page.locator(`#edit-${fixtureId(1)}`)).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: "Edit: Media", exact: true }),
+  ).toHaveCount(0);
   await page
     .getByRole("alertdialog")
     .getByRole("button", { name: "Delete", exact: true })
     .click();
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Edit: Media", exact: true }),
   ).toHaveCount(0);
@@ -203,7 +209,12 @@ test("settings retain revision conflicts and password rotation revokes another r
     const accessibility = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
-    expect(accessibility.violations.map((item) => item.id)).toEqual([]);
+    expect(
+      accessibility.violations.map(({ id, nodes }) => ({
+        id,
+        targets: nodes.map((node) => node.target),
+      })),
+    ).toEqual([]);
   } finally {
     await other.close();
   }
