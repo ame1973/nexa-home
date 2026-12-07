@@ -232,15 +232,17 @@ Stop the process with SIGTERM or Ctrl+C. It drains HTTP work, closes pending imp
 
 ### Configuration
 
-| Variable                   | Default        | Meaning                                                                                 |
-| -------------------------- | -------------- | --------------------------------------------------------------------------------------- |
-| `NEXA_LISTEN`              | `0.0.0.0:8080` | HTTP listen address, including a port from 1 to 65535                                   |
-| `NEXA_DATA_DIR`            | `/data`        | Absolute path to private, persistent local storage                                      |
-| `NEXA_PUBLIC_ORIGIN`       | unset          | Exact browser origin, such as `https://home.example.com`; required with trusted proxies |
-| `NEXA_TRUSTED_PROXY_CIDRS` | empty          | Comma-separated proxy peer networks; trust only your actual reverse proxy               |
-| `NEXA_ALLOW_HTTP_COOKIE`   | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
-| `NEXA_LOG_LEVEL`           | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
-| `TZ`                       | host setting   | Does not change log timestamps; logs are always UTC                                     |
+| Variable                       | Default        | Meaning                                                                                 |
+| ------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP listen address, including a port from 1 to 65535                                   |
+| `NEXA_DATA_DIR`                | `/data`        | Absolute path to private, persistent local storage                                      |
+| `NEXA_PUBLIC_ORIGIN`           | unset          | Exact browser origin, such as `https://home.example.com`; required with trusted proxies |
+| `NEXA_TRUSTED_PROXY_CIDRS`     | empty          | Comma-separated proxy peer networks; trust only your actual reverse proxy               |
+| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
+| `NEXA_NOTIFICATION_WEBHOOK`    | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
+| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
+| `NEXA_LOG_LEVEL`               | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
+| `TZ`                           | host setting   | Does not change log timestamps; logs are always UTC                                     |
 
 Use the public origin without an application path or query. Proxy deployments must publish the application at the origin root. Forwarded host/protocol headers do not change the application's trusted origin. Client IP forwarding is honored only through the configured trusted proxy suffix; trusting every address is rejected. There is no permissive CORS configuration.
 

@@ -232,15 +232,17 @@ NEXA_ALLOW_HTTP_COOKIE=true \
 
 ### 配置
 
-| 变量                       | 默认值         | 说明                                                                       |
-| -------------------------- | -------------- | -------------------------------------------------------------------------- |
-| `NEXA_LISTEN`              | `0.0.0.0:8080` | HTTP 监听地址，必须包含 1 至 65535 的端口                                  |
-| `NEXA_DATA_DIR`            | `/data`        | 私有、持久性本地存储空间的绝对路径                                         |
-| `NEXA_PUBLIC_ORIGIN`       | 未设置         | 精确的浏览器 Origin，例如 `https://home.example.com`；配置可信代理时为必填 |
-| `NEXA_TRUSTED_PROXY_CIDRS` | 空白           | 以逗号分隔的代理端网段；仅信任实际的反向代理                               |
-| `NEXA_ALLOW_HTTP_COOKIE`   | `false`        | 仅供明确隔离的 HTTP 使用场景允许非安全 Cookie                              |
-| `NEXA_LOG_LEVEL`           | `info`         | `debug`、`info`、`warn` 或 `error`                                         |
-| `TZ`                       | 主机设置       | 不影响日志时间戳；日志始终使用 UTC                                         |
+| 变量                           | 默认值         | 说明                                                                       |
+| ------------------------------ | -------------- | -------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP 监听地址，必须包含 1 至 65535 的端口                                  |
+| `NEXA_DATA_DIR`                | `/data`        | 私有、持久性本地存储空间的绝对路径                                         |
+| `NEXA_PUBLIC_ORIGIN`           | 未设置         | 精确的浏览器 Origin，例如 `https://home.example.com`；配置可信代理时为必填 |
+| `NEXA_TRUSTED_PROXY_CIDRS`     | 空白           | 以逗号分隔的代理端网段；仅信任实际的反向代理                               |
+| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | 仅供明确隔离的 HTTP 使用场景允许非安全 Cookie                              |
+| `NEXA_NOTIFICATION_WEBHOOK`    | 空白           | 可选的可信 HTTPS Webhook；地址可能包含机密                                 |
+| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | 仅在隔离的可信网络允许 HTTP Webhook                                        |
+| `NEXA_LOG_LEVEL`               | `info`         | `debug`、`info`、`warn` 或 `error`                                         |
+| `TZ`                           | 主机设置       | 不影响日志时间戳；日志始终使用 UTC                                         |
 
 公开 Origin 不可包含应用程序路径或查询字符串。代理部署必须将应用程序发布在 Origin 根路径。转发的主机／协议标头不会改变应用程序信任的 Origin。只有经过配置的可信代理链尾段，才可提供转发的客户端 IP；信任所有地址的配置会被拒绝。程序不提供宽松的 CORS 配置。
 

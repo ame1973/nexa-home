@@ -232,15 +232,17 @@ NEXA_ALLOW_HTTP_COOKIE=true \
 
 ### 設定
 
-| 變數                       | 預設值         | 說明                                                                         |
-| -------------------------- | -------------- | ---------------------------------------------------------------------------- |
-| `NEXA_LISTEN`              | `0.0.0.0:8080` | HTTP 接聽位址，必須包含 1 至 65535 的連接埠                                  |
-| `NEXA_DATA_DIR`            | `/data`        | 私有、持久性本機儲存空間的絕對路徑                                           |
-| `NEXA_PUBLIC_ORIGIN`       | 未設定         | 精確的瀏覽器 Origin，例如 `https://home.example.com`；設定可信任代理時為必填 |
-| `NEXA_TRUSTED_PROXY_CIDRS` | 空白           | 以逗號分隔的代理端網段；僅信任實際的反向代理                                 |
-| `NEXA_ALLOW_HTTP_COOKIE`   | `false`        | 僅供明確隔離的 HTTP 使用情境允許非安全 Cookie                                |
-| `NEXA_LOG_LEVEL`           | `info`         | `debug`、`info`、`warn` 或 `error`                                           |
-| `TZ`                       | 主機設定       | 不影響日誌時間戳記；日誌一律使用 UTC                                         |
+| 變數                           | 預設值         | 說明                                                                         |
+| ------------------------------ | -------------- | ---------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP 接聽位址，必須包含 1 至 65535 的連接埠                                  |
+| `NEXA_DATA_DIR`                | `/data`        | 私有、持久性本機儲存空間的絕對路徑                                           |
+| `NEXA_PUBLIC_ORIGIN`           | 未設定         | 精確的瀏覽器 Origin，例如 `https://home.example.com`；設定可信任代理時為必填 |
+| `NEXA_TRUSTED_PROXY_CIDRS`     | 空白           | 以逗號分隔的代理端網段；僅信任實際的反向代理                                 |
+| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | 僅供明確隔離的 HTTP 使用情境允許非安全 Cookie                                |
+| `NEXA_NOTIFICATION_WEBHOOK`    | 空白           | 可選的可信任 HTTPS Webhook；網址可能包含機密                                 |
+| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | 僅在隔離的可信任網路允許 HTTP Webhook                                        |
+| `NEXA_LOG_LEVEL`               | `info`         | `debug`、`info`、`warn` 或 `error`                                           |
+| `TZ`                           | 主機設定       | 不影響日誌時間戳記；日誌一律使用 UTC                                         |
 
 公開 Origin 不可包含應用程式路徑或查詢字串。代理部署必須將應用程式發布在 Origin 根路徑。轉送的主機／通訊協定標頭不會改變應用程式信任的 Origin。只有經設定的可信任代理鏈尾段，才可提供轉送的用戶端 IP；信任所有位址的設定會被拒絕。程式不提供寬鬆的 CORS 設定。
 
