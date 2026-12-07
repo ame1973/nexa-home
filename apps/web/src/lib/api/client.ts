@@ -58,7 +58,7 @@ export const queryClient = new QueryClient({
   },
 });
 let csrfToken = "";
-let peerEnded = false;
+let authGeneration = 0;
 const sessionSignal = "nexa.session-ended";
 let sessionChannel: BroadcastChannel | null = null;
 try {
@@ -89,7 +89,12 @@ function hasSessionContext() {
     hasAlternativeLinks(bootstrap)
   );
 }
-function expireSession(refreshBootstrap: boolean, notify = true) {
+function expireSession(
+  refreshBootstrap: boolean,
+  notify = true,
+  peerRefresh = false,
+) {
+  const generation = ++authGeneration;
   clearPrivateCollections();
   const active = hasSessionContext();
   if (active) {
@@ -97,24 +102,44 @@ function expireSession(refreshBootstrap: boolean, notify = true) {
     if (notify) announceSessionEnd();
   }
   csrfToken = "";
-  void queryClient.cancelQueries({
+  const cancelled = queryClient.cancelQueries({
     predicate: (query) =>
       query.queryKey[0] === "me" ||
       query.queryKey[0] === "admin" ||
       query.queryKey[0] === "health" ||
-      (refreshBootstrap && query.queryKey[0] === "bootstrap"),
+      (refreshBootstrap &&
+        (query.queryKey[0] === "bootstrap" ||
+          query.queryKey[0] === "peer-bootstrap")),
   });
   queryClient.setQueryData(["me"], null);
   queryClient.removeQueries({ queryKey: ["admin"] });
   queryClient.removeQueries({ queryKey: ["health"] });
   queryClient.getMutationCache().clear();
   queryClient.setQueryData(["bootstrap"], null);
-  if (refreshBootstrap)
+  if (refreshBootstrap && peerRefresh) {
+    const key = ["peer-bootstrap", generation] as const;
+    void cancelled
+      .then(() => {
+        if (authGeneration !== generation) return;
+        return queryClient
+          .fetchQuery({
+            queryKey: key,
+            queryFn: ({ signal }) => api.bootstrap(signal, false),
+            retry: false,
+          })
+          .then((data) => {
+            if (authGeneration === generation)
+              queryClient.setQueryData(["bootstrap"], data);
+          })
+          .finally(() => queryClient.removeQueries({ queryKey: key }));
+      })
+      .catch(() => {});
+  } else if (refreshBootstrap) {
     void queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+  }
 }
 function expireFromOtherTab() {
-  peerEnded = true;
-  expireSession(true, false);
+  expireSession(true, false, true);
 }
 sessionChannel?.addEventListener("message", (event) => {
   if (event.data === "ended") expireFromOtherTab();
@@ -181,6 +206,7 @@ async function take<T>(
 }
 
 export async function clearSession() {
+  authGeneration++;
   if (hasSessionContext()) announceSessionEnd();
   clearPrivateCollections();
   csrfToken = "";
@@ -203,7 +229,7 @@ export const api = {
     const result = await take(
       client.POST("/api/v1/auth/login", { body: { username, password } }),
     );
-    peerEnded = false;
+    authGeneration++;
     clearPrivateCollections();
     csrfToken = result.csrfToken;
     const me = await api.me();
@@ -268,14 +294,17 @@ export const api = {
     }
     await clearSession();
   },
-  async bootstrap(signal?: AbortSignal): Promise<Bootstrap | null> {
+  async bootstrap(
+    signal?: AbortSignal,
+    notify = true,
+  ): Promise<Bootstrap | null> {
+    const generation = authGeneration;
     try {
       const data = await take(
         client.GET("/api/v1/public/bootstrap", { signal }),
       );
-      if (signal?.aborted)
+      if (signal?.aborted || generation !== authGeneration)
         throw new DOMException("Request aborted", "AbortError");
-      peerEnded = false;
       const allowed = new Set(data.categories.map((category) => category.id));
       if (data.services.some((service) => service.isFavorite))
         allowed.add("favorites");
@@ -288,12 +317,10 @@ export const api = {
       );
       return data;
     } catch (error) {
-      if (signal?.aborted)
+      if (signal?.aborted || generation !== authGeneration)
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
         clearPublicCollections();
-        const notify = !peerEnded;
-        peerEnded = false;
         if (notify && !hasSessionContext()) announceSessionEnd();
         expireSession(false, notify);
         return null;

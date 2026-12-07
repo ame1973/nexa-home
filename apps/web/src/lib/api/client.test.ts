@@ -362,6 +362,13 @@ it("cancels a pending private bootstrap on a peer logout before identity is init
       },
     })
     .catch(() => undefined);
+  let peerCalls = 0;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () => {
+      peerCalls++;
+      return denied();
+    }),
+  );
   window.dispatchEvent(
     new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
   );
@@ -372,19 +379,67 @@ it("cancels a pending private bootstrap on a peer logout before identity is init
     settings: { ...bootstrap.settings, accessMode: "private" },
   });
   await late;
+  await vi.waitFor(() => expect(peerCalls).toBe(1));
+  await vi.waitFor(() =>
+    expect(queryClient.isFetching({ queryKey: ["peer-bootstrap"] })).toBe(0),
+  );
   expect(queryClient.getQueryData(["bootstrap"])).toBeNull();
 });
 
-it("does not rebroadcast an anonymous bootstrap failure caused by a peer logout", async () => {
+it("suppresses only the peer-triggered refresh, not later unrelated failures", async () => {
   const set = vi.spyOn(Storage.prototype, "setItem");
+  let calls = 0;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () => {
+      calls++;
+      return denied();
+    }),
+  );
   window.dispatchEvent(
     new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
   );
-  server.use(http.get(apiURL("/public/bootstrap"), () => denied()));
-  expect(await api.bootstrap()).toBeNull();
+  await vi.waitFor(() => expect(calls).toBe(1));
+  await vi.waitFor(() =>
+    expect(queryClient.isFetching({ queryKey: ["peer-bootstrap"] })).toBe(0),
+  );
   expect(set.mock.calls.some(([key]) => key === "nexa.session-ended")).toBe(
     false,
   );
+  expect(await api.bootstrap()).toBeNull();
+  expect(set.mock.calls.some(([key]) => key === "nexa.session-ended")).toBe(
+    true,
+  );
+});
+
+it("does not let an old peer refresh revoke a newly authenticated session", async () => {
+  let release!: () => void;
+  let started = false;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.get(apiURL("/public/bootstrap"), async () => {
+      started = true;
+      await pending;
+      return denied();
+    }),
+    http.post(apiURL("/auth/login"), () =>
+      HttpResponse.json({ csrfToken: csrf }),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      HttpResponse.json({ username: "admin", csrfToken: csrf }),
+    ),
+  );
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  await vi.waitFor(() => expect(started).toBe(true));
+  await api.login("admin", "a strong test password");
+  release();
+  await vi.waitFor(() =>
+    expect(queryClient.isFetching({ queryKey: ["peer-bootstrap"] })).toBe(0),
+  );
+  expect(queryClient.getQueryData(["me"])).toMatchObject({ username: "admin" });
 });
 
 it("cancels late health results when a private session expires", async () => {
