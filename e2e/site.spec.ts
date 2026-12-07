@@ -81,9 +81,16 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     expect(await page.locator("pre code").innerText()).toBe(
       "cp .env.example .env\ndocker compose up --detach --wait\ndocker compose exec -T nexa-home /nexa-home healthcheck",
     );
-    for (const width of [320, 390, 768, 1440]) {
+    for (const width of [320, 390, 768, 930, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await layoutAndTargets(page);
+      if (locale.startsWith("zh-") && [320, 390, 930, 1440].includes(width)) {
+        const heading = await page.locator(".hero h1").evaluate((node) => ({
+          height: node.getBoundingClientRect().height,
+          lineHeight: Number.parseFloat(getComputedStyle(node).lineHeight),
+        }));
+        expect(heading.height).toBeLessThanOrEqual(heading.lineHeight * 2 + 1);
+      }
       if (width === 320) {
         await page.locator("summary").click();
         await expect(
@@ -92,6 +99,11 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
         await layoutAndTargets(page);
         await page.locator("summary").click();
       }
+      if (width === 930 && locale === "zh-Hant")
+        await page.screenshot({
+          path: testInfo.outputPath("landing-zh-Hant-930.png"),
+          fullPage: true,
+        });
       if (width === 390 || width === 1440) {
         await accessibility(page);
         if (locale === "en" || locale === "ja")

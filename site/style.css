@@ -188,6 +188,10 @@ a {
   letter-spacing: -0.02em;
   line-height: 1.22;
 }
+:lang(zh-Hant) .hero h1,
+:lang(zh-Hans) .hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.25rem);
+}
 .hero-copy > p {
   max-width: 33rem;
   margin: 28px 0 0;
