@@ -3503,6 +3503,19 @@ export interface operations {
                         summary: {
                             [key: string]: number;
                         };
+                        /** @description Authenticated preview of the validated payload. Current access mode is captured at validation time; validation does not contact health targets. */
+                        preview: {
+                            /** @enum {string} */
+                            currentAccessMode: "public" | "private";
+                            /** @enum {string} */
+                            restoreAccessMode: "public" | "private";
+                            /** @description All enabled health checks, including hidden services, with their validated target URLs. */
+                            healthChecks: {
+                                serviceId: components["schemas"]["UUID"];
+                                serviceName: string;
+                                url: string;
+                            }[];
+                        };
                         importToken: string;
                     };
                 };

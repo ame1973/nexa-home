@@ -45,6 +45,16 @@ type Backup struct {
 	Assets     []BackupAsset     `json:"assets"`
 	Background *BackupBackground `json:"background"`
 }
+type backupHealthTarget struct {
+	ServiceID   string `json:"serviceId"`
+	ServiceName string `json:"serviceName"`
+	URL         string `json:"url"`
+}
+type backupPreview struct {
+	CurrentAccessMode string               `json:"currentAccessMode"`
+	RestoreAccessMode string               `json:"restoreAccessMode"`
+	HealthChecks      []backupHealthTarget `json:"healthChecks"`
+}
 type stagedImport struct {
 	backup      Backup
 	images      map[string]assets.Image
@@ -233,6 +243,18 @@ func (s *Server) validateBackup(w http.ResponseWriter, r *http.Request, session 
 	if size > MaxBackupBytes {
 		return invalid("assets", "Canonical configuration exceeds the 16 MiB restore budget")
 	}
+	preview := backupPreview{
+		CurrentAccessMode: current.AccessMode,
+		RestoreAccessMode: value.Settings.AccessMode,
+		HealthChecks:      make([]backupHealthTarget, 0),
+	}
+	for _, service := range value.Services {
+		if service.HealthCheck != nil {
+			preview.HealthChecks = append(preview.HealthChecks, backupHealthTarget{
+				ServiceID: service.ID, ServiceName: service.Name, URL: service.HealthCheck.URL,
+			})
+		}
+	}
 	s.importMu.Lock()
 	for key, previous := range s.imports {
 		if previous.sessionHash == session.IDHash || !time.Now().Before(previous.expires) {
@@ -260,8 +282,9 @@ func (s *Server) validateBackup(w http.ResponseWriter, r *http.Request, session 
 	return jsonResponse(w, 200, struct {
 		Valid       bool           `json:"valid"`
 		Summary     map[string]int `json:"summary"`
+		Preview     backupPreview  `json:"preview"`
 		ImportToken string         `json:"importToken"`
-	}{true, map[string]int{"categories": len(value.Categories), "services": len(value.Services), "tags": len(value.Tags), "assets": len(value.Assets), "settingsChanged": changed}, token})
+	}{true, map[string]int{"categories": len(value.Categories), "services": len(value.Services), "tags": len(value.Tags), "assets": len(value.Assets), "settingsChanged": changed}, preview, token})
 }
 
 func (s *Server) takeImport(token, sessionHash string) (*stagedImport, error) {

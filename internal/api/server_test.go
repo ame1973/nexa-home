@@ -61,6 +61,12 @@ func newHarnessFrontend(t *testing.T, frontend http.Handler) *harness {
 	return &harness{t: t, server: server, database: database, setupToken: token, logs: logs}
 }
 
+func sensitiveTestResponse(path string) bool {
+	return strings.HasPrefix(path, "/api/v1/auth/") ||
+		strings.HasPrefix(path, "/api/v1/setup") ||
+		strings.HasPrefix(path, "/api/v1/admin/backup/")
+}
+
 func (h *harness) request(method, path string, input any, expected int) *httptest.ResponseRecorder {
 	h.t.Helper()
 	var body []byte
@@ -83,6 +89,9 @@ func (h *harness) request(method, path string, input any, expected int) *httptes
 	w := httptest.NewRecorder()
 	h.server.ServeHTTP(w, r)
 	if w.Code != expected {
+		if sensitiveTestResponse(path) {
+			h.t.Fatalf("%s %s: want %d, got %d; sensitive response redacted", method, path, expected, w.Code)
+		}
 		h.t.Fatalf("%s %s: want %d, got %d: %s", method, path, expected, w.Code, w.Body.String())
 	}
 	definitionPath := path
@@ -104,6 +113,9 @@ func (h *harness) request(method, path string, input any, expected int) *httptes
 	}
 	if matchedPath != "" {
 		if err := h.server.contract.ValidateResponse(method, matchedPath, w.Code, w.Body.Bytes()); err != nil {
+			if sensitiveTestResponse(path) {
+				h.t.Fatalf("contract drift for %s; sensitive response redacted", matchedPath)
+			}
 			h.t.Fatalf("contract drift: %v; %s", err, w.Body.String())
 		}
 	}
@@ -137,6 +149,20 @@ func (h *harness) login() {
 	h.csrf = readResponse[map[string]string](h.t, w)["csrfToken"]
 }
 func adminHarness(t *testing.T) *harness { h := newHarness(t); h.initialize(); h.login(); return h }
+
+func TestSensitiveTestResponsesAreNotShownInDiagnostics(t *testing.T) {
+	for _, path := range []string{
+		"/api/v1/auth/login", "/api/v1/auth/me", "/api/v1/setup",
+		"/api/v1/setup/status", "/api/v1/admin/backup/validate", "/api/v1/admin/backup/export",
+	} {
+		if !sensitiveTestResponse(path) {
+			t.Fatalf("sensitive response is not redacted: %s", path)
+		}
+	}
+	if sensitiveTestResponse("/api/v1/admin/services") {
+		t.Fatal("unrelated response diagnostics were unexpectedly redacted")
+	}
+}
 
 func TestHTTPAuthAndCSRF(t *testing.T) {
 	h := newHarness(t)

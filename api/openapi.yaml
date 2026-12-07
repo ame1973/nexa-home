@@ -1380,6 +1380,7 @@ paths:
                 required:
                 - valid
                 - summary
+                - preview
                 - importToken
                 properties:
                   valid:
@@ -1388,6 +1389,37 @@ paths:
                     type: object
                     additionalProperties:
                       type: integer
+                  preview:
+                    type: object
+                    description: Authenticated preview of the validated payload. Current access mode is captured at validation time; validation does not contact health targets.
+                    additionalProperties: false
+                    required: [currentAccessMode, restoreAccessMode, healthChecks]
+                    properties:
+                      currentAccessMode:
+                        type: string
+                        enum: [public, private]
+                      restoreAccessMode:
+                        type: string
+                        enum: [public, private]
+                      healthChecks:
+                        type: array
+                        maxItems: 5000
+                        description: All enabled health checks, including hidden services, with their validated target URLs.
+                        items:
+                          type: object
+                          additionalProperties: false
+                          required: [serviceId, serviceName, url]
+                          properties:
+                            serviceId:
+                              $ref: '#/components/schemas/UUID'
+                            serviceName:
+                              type: string
+                              minLength: 1
+                              maxLength: 80
+                            url:
+                              type: string
+                              minLength: 8
+                              maxLength: 2048
                   importToken:
                     type: string
         '400': *id001
