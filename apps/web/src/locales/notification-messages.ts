@@ -6,7 +6,7 @@ export const notificationEn = {
   notificationConfigure:
     "Set NEXA_NOTIFICATION_WEBHOOK in the server environment and restart. HTTPS is required unless HTTP is explicitly allowed on a trusted network.",
   notificationPrivacy:
-    "The receiver gets the name and ID of monitored services, including hidden services. It does not receive health URLs or credentials.",
+    "The receiver gets the name and ID of monitored services, including hidden services. Health URLs and browser credentials are not sent. A token in the webhook URL reaches the receiver and may appear in its access logs.",
   notificationDelivery:
     "Delivery is best-effort: there are no retries, and queued events and status are lost on restart. A successful response does not guarantee downstream delivery.",
   notificationPending: "Pending: {count}",
@@ -30,7 +30,7 @@ export const notificationZhHant: NotificationMessages = {
   notificationConfigure:
     "在伺服器環境中設定 NEXA_NOTIFICATION_WEBHOOK 並重新啟動。除非在可信網路明確允許 HTTP，否則必須使用 HTTPS。",
   notificationPrivacy:
-    "接收端會取得受監控服務的名稱與 ID，包括隱藏服務；不會取得健康檢查網址或憑證。",
+    "接收端會取得受監控服務的名稱與 ID，包括隱藏服務；不會收到健康檢查網址或瀏覽器憑證。Webhook 網址中的權杖會傳給接收端，並可能出現在其存取日誌中。",
   notificationDelivery:
     "通知採盡力傳送，不會重試；佇列與狀態會在重新啟動時清除。接收端成功回應也不保證後續送達。",
   notificationPending: "待傳送：{count}",
@@ -52,7 +52,7 @@ export const notificationZhHans: NotificationMessages = {
   notificationConfigure:
     "在服务器环境中设置 NEXA_NOTIFICATION_WEBHOOK 并重启。除非在可信网络明确允许 HTTP，否则必须使用 HTTPS。",
   notificationPrivacy:
-    "接收端会获得受监控服务的名称和 ID，包括隐藏服务；不会获得健康检查地址或凭据。",
+    "接收端会获得受监控服务的名称和 ID，包括隐藏服务；不会收到健康检查地址或浏览器凭据。Webhook 地址中的令牌会传给接收端，且可能出现在其访问日志中。",
   notificationDelivery:
     "通知尽力发送，不会重试；队列和状态会在重启时清除。接收端成功响应也不保证后续送达。",
   notificationPending: "待发送：{count}",
@@ -74,7 +74,7 @@ export const notificationJa: NotificationMessages = {
   notificationConfigure:
     "サーバー環境で NEXA_NOTIFICATION_WEBHOOK を設定し、再起動してください。信頼できるネットワークで明示的に HTTP を許可した場合を除き、HTTPS が必要です。",
   notificationPrivacy:
-    "受信先には非表示サービスを含む監視対象の名前と ID が送られます。ヘルスチェック URL や認証情報は送られません。",
+    "受信先には非表示サービスを含む監視対象の名前と ID が送られます。ヘルスチェック URL やブラウザーの認証情報は送られません。Webhook URL のトークンは受信先に送信され、アクセスログに記録される場合があります。",
   notificationDelivery:
     "送信はベストエフォートで、再試行はありません。再起動時にキューと状態は消去されます。受信先の成功応答はその後の配信を保証しません。",
   notificationPending: "送信待ち：{count}",
@@ -98,7 +98,7 @@ export const notificationKo: NotificationMessages = {
   notificationConfigure:
     "서버 환경에 NEXA_NOTIFICATION_WEBHOOK을 설정하고 다시 시작하세요. 신뢰할 수 있는 네트워크에서 HTTP를 명시적으로 허용한 경우가 아니면 HTTPS가 필요합니다.",
   notificationPrivacy:
-    "수신자는 숨겨진 서비스를 포함한 모니터링 서비스의 이름과 ID를 받습니다. 상태 확인 URL이나 인증 정보는 받지 않습니다.",
+    "수신자는 숨겨진 서비스를 포함한 모니터링 서비스의 이름과 ID를 받습니다. 상태 확인 URL이나 브라우저 인증 정보는 전송되지 않습니다. Webhook URL의 토큰은 수신자에게 전달되며 접근 로그에 남을 수 있습니다.",
   notificationDelivery:
     "전송은 최선형이며 재시도하지 않습니다. 재시작하면 대기열과 상태가 지워집니다. 수신자의 성공 응답이 이후 전달을 보장하지는 않습니다.",
   notificationPending: "대기 중: {count}",
@@ -122,7 +122,7 @@ export const notificationEs: NotificationMessages = {
   notificationConfigure:
     "Configura NEXA_NOTIFICATION_WEBHOOK en el entorno del servidor y reinicia. Se requiere HTTPS salvo que HTTP se permita explícitamente en una red de confianza.",
   notificationPrivacy:
-    "El receptor recibe el nombre y el ID de los servicios supervisados, incluidos los ocultos. No recibe URL de comprobación ni credenciales.",
+    "El receptor recibe el nombre y el ID de los servicios supervisados, incluidos los ocultos. No se envían las URL de comprobación ni las credenciales del navegador. Un token en la URL del webhook llega al receptor y puede aparecer en sus registros de acceso.",
   notificationDelivery:
     "La entrega es de mejor esfuerzo, sin reintentos; la cola y el estado se pierden al reiniciar. Una respuesta correcta no garantiza la entrega posterior.",
   notificationPending: "Pendientes: {count}",
@@ -145,7 +145,7 @@ export const notificationFr: NotificationMessages = {
   notificationConfigure:
     "Définissez NEXA_NOTIFICATION_WEBHOOK dans l’environnement du serveur et redémarrez. HTTPS est requis, sauf autorisation explicite de HTTP sur un réseau de confiance.",
   notificationPrivacy:
-    "Le destinataire reçoit le nom et l’ID des services surveillés, y compris masqués. Il ne reçoit ni URL de santé ni identifiants.",
+    "Le destinataire reçoit le nom et l’ID des services surveillés, y compris masqués. Les URL de santé et les identifiants du navigateur ne sont pas envoyés. Un jeton dans l’URL du webhook est transmis au destinataire et peut figurer dans ses journaux d’accès.",
   notificationDelivery:
     "L’envoi est sans garantie et sans nouvelle tentative ; la file et l’état sont perdus au redémarrage. Une réponse réussie ne garantit pas la distribution ultérieure.",
   notificationPending: "En attente : {count}",
@@ -168,7 +168,7 @@ export const notificationDe: NotificationMessages = {
   notificationConfigure:
     "Setze NEXA_NOTIFICATION_WEBHOOK in der Serverumgebung und starte neu. HTTPS ist erforderlich, außer HTTP wurde in einem vertrauenswürdigen Netz ausdrücklich erlaubt.",
   notificationPrivacy:
-    "Der Empfänger erhält Namen und ID überwachter Dienste, auch versteckter Dienste. Prüf-URLs und Zugangsdaten werden nicht gesendet.",
+    "Der Empfänger erhält Namen und ID überwachter Dienste, auch versteckter Dienste. Prüf-URLs und Browser-Zugangsdaten werden nicht gesendet. Ein Token in der Webhook-URL gelangt zum Empfänger und kann in dessen Zugriffsprotokollen stehen.",
   notificationDelivery:
     "Die Zustellung erfolgt ohne Garantie und Wiederholung; Warteschlange und Status gehen beim Neustart verloren. Eine erfolgreiche Antwort garantiert keine weitere Zustellung.",
   notificationPending: "Ausstehend: {count}",
@@ -191,7 +191,7 @@ export const notificationPtBR: NotificationMessages = {
   notificationConfigure:
     "Defina NEXA_NOTIFICATION_WEBHOOK no ambiente do servidor e reinicie. HTTPS é obrigatório, a menos que HTTP seja explicitamente permitido em uma rede confiável.",
   notificationPrivacy:
-    "O destinatário recebe o nome e o ID dos serviços monitorados, inclusive os ocultos. URLs de verificação e credenciais não são enviados.",
+    "O destinatário recebe o nome e o ID dos serviços monitorados, inclusive os ocultos. URLs de verificação e credenciais do navegador não são enviados. Um token na URL do webhook chega ao destinatário e pode aparecer nos registros de acesso.",
   notificationDelivery:
     "A entrega é de melhor esforço, sem novas tentativas; a fila e o estado são perdidos ao reiniciar. Uma resposta bem-sucedida não garante a entrega posterior.",
   notificationPending: "Pendentes: {count}",
@@ -214,7 +214,7 @@ export const notificationRu: NotificationMessages = {
   notificationConfigure:
     "Задайте NEXA_NOTIFICATION_WEBHOOK в окружении сервера и перезапустите его. Требуется HTTPS, если HTTP явно не разрешён в доверенной сети.",
   notificationPrivacy:
-    "Получатель узнает имена и ID отслеживаемых служб, включая скрытые. URL проверок и учётные данные не отправляются.",
+    "Получатель узнает имена и ID отслеживаемых служб, включая скрытые. URL проверок и учётные данные браузера не отправляются. Токен в URL webhook передаётся получателю и может попасть в журналы доступа.",
   notificationDelivery:
     "Доставка не гарантируется и не повторяется; очередь и состояние теряются при перезапуске. Успешный ответ не гарантирует дальнейшую доставку.",
   notificationPending: "Ожидают: {count}",
@@ -238,7 +238,7 @@ export const notificationAr: NotificationMessages = {
   notificationConfigure:
     "اضبط ⁦NEXA_NOTIFICATION_WEBHOOK⁩ في بيئة الخادم وأعد تشغيله. يلزم ⁦HTTPS⁩ ما لم يُسمح بـ ⁦HTTP⁩ صراحةً على شبكة موثوقة.",
   notificationPrivacy:
-    "يتلقى المستلم اسم الخدمات المراقبة ومعرّفها، بما فيها المخفية. لا يتلقى عناوين فحص الحالة أو بيانات الاعتماد.",
+    "يتلقى المستلم اسم الخدمات المراقبة ومعرّفها، بما فيها المخفية. لا تُرسل عناوين فحص الحالة أو بيانات اعتماد المتصفح. يصل الرمز الموجود في عنوان Webhook إلى المستلم وقد يظهر في سجلات الوصول لديه.",
   notificationDelivery:
     "الإرسال غير مضمون ولا يُعاد تلقائياً؛ تُفقد قائمة الانتظار والحالة عند إعادة التشغيل. استجابة النجاح لا تضمن التسليم اللاحق.",
   notificationPending: "قيد الانتظار: {count}",
@@ -262,7 +262,7 @@ export const notificationHi: NotificationMessages = {
   notificationConfigure:
     "सर्वर परिवेश में NEXA_NOTIFICATION_WEBHOOK सेट करें और पुनः आरंभ करें। विश्वसनीय नेटवर्क पर HTTP को स्पष्ट अनुमति न हो तो HTTPS आवश्यक है।",
   notificationPrivacy:
-    "प्राप्तकर्ता को छिपी सेवाओं सहित निगरानी वाली सेवाओं का नाम और ID मिलता है। स्वास्थ्य जाँच URL या क्रेडेंशियल नहीं भेजे जाते।",
+    "प्राप्तकर्ता को छिपी सेवाओं सहित निगरानी वाली सेवाओं का नाम और ID मिलता है। स्वास्थ्य जाँच URL या ब्राउज़र क्रेडेंशियल नहीं भेजे जाते। Webhook URL में मौजूद टोकन प्राप्तकर्ता तक पहुँचता है और उसके एक्सेस लॉग में दिख सकता है।",
   notificationDelivery:
     "डिलीवरी का सर्वोत्तम प्रयास किया जाता है, दोबारा प्रयास नहीं होता; पुनः आरंभ पर कतार और स्थिति मिट जाती है। सफल जवाब आगे की डिलीवरी की गारंटी नहीं है।",
   notificationPending: "प्रतीक्षा में: {count}",

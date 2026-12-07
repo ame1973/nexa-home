@@ -220,6 +220,34 @@ func TestNotificationsDisabledAndRedirects(t *testing.T) {
 	}
 }
 
+func TestNotificationFailureDoesNotExposeWebhookQuery(t *testing.T) {
+	var followed atomic.Int32
+	other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		followed.Add(1)
+		w.WriteHeader(204)
+	}))
+	t.Cleanup(other.Close)
+	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, other.URL, http.StatusTemporaryRedirect)
+	}))
+	t.Cleanup(receiver.Close)
+	h := configuredNotificationHarness(t, receiver.URL+"/private-path?token=private-query")
+	h.request("POST", "/api/v1/admin/notifications/test", nil, 202)
+	deadline := time.Now().Add(5 * time.Second)
+	for h.server.notifications.snapshot().LastResult == "none" && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	status := h.request("GET", "/api/v1/admin/notifications", nil, 200)
+	if h.server.notifications.snapshot().LastResult != "failed" || followed.Load() != 0 {
+		t.Fatal("redirected notification did not fail closed")
+	}
+	for _, value := range []string{"private-path", "private-query", receiver.URL} {
+		if strings.Contains(status.Body.String(), value) || strings.Contains(h.logs.String(), value) {
+			t.Fatal("webhook URL was disclosed by failure handling")
+		}
+	}
+}
+
 func TestNotificationTLSVerificationAndDeliveryPacing(t *testing.T) {
 	var accepted atomic.Int32
 	tlsReceiver := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
