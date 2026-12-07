@@ -204,11 +204,19 @@ test("settings retain revision conflicts and password rotation revokes another r
     await expect(page.getByRole("main").getByRole("status")).toContainText(
       "All sessions were revoked",
     );
+    const toast = page
+      .locator("[data-sonner-toast]")
+      .filter({ hasText: "Password changed. All sessions were revoked" });
+    // Pause the toast timer and scan its settled, fully visible state.
+    await toast.hover();
+    await expect(toast).toHaveCSS("opacity", "1");
+    await expect(toast.locator("[data-content]")).toHaveCSS("opacity", "1");
     const rejected = await other.request.get(`${app.url}/api/v1/auth/me`);
     expect(rejected.status()).toBe(401);
     const accessibility = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
       .analyze();
+    await expect(toast).toBeVisible();
     expect(
       accessibility.violations.map(({ id, nodes }) => ({
         id,
