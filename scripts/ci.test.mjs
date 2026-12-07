@@ -257,11 +257,9 @@ test("PR title edits have a separate read-only check and cannot replace failed s
 });
 
 test("Pages deploys only the tested static site from master with isolated permissions", () => {
-  assert.deepEqual(pages.on.push, {
-    branches: ["master"],
-    paths: ["site/**", ".github/workflows/pages.yaml"],
-  });
+  assert.deepEqual(pages.on.push, { branches: ["master"] });
   assert.ok(Object.hasOwn(pages.on, "workflow_dispatch"));
+  assert.equal(pages.concurrency, undefined);
   assert.deepEqual(pages.permissions, { contents: "read" });
   assert.equal(pages.jobs.build.if, "${{ github.ref == 'refs/heads/master' }}");
   const build = pages.jobs.build.steps;
@@ -280,7 +278,19 @@ test("Pages deploys only the tested static site from master with isolated permis
       `${command} must precede upload`,
     );
   }
+  const sourceCheck = build.findIndex(
+    (step) => step.name === "Verify current source before upload",
+  );
+  assert.ok(sourceCheck > matching(build, "playwright test e2e/site.spec.ts"));
+  assert.ok(
+    sourceCheck < uploadIndex,
+    "Stale runs must not enter the deploy queue",
+  );
   assert.equal(pages.jobs.deploy.needs, "build");
+  assert.deepEqual(pages.jobs.deploy.concurrency, {
+    group: "pages-${{ github.repository }}-${{ github.ref }}",
+    "cancel-in-progress": false,
+  });
   assert.deepEqual(pages.jobs.deploy.permissions, {
     contents: "read",
     pages: "write",
@@ -290,10 +300,15 @@ test("Pages deploys only the tested static site from master with isolated permis
     name: "github-pages",
     url: "${{ steps.deployment.outputs.page_url }}",
   });
-  assert.equal(pages.jobs.deploy.steps.length, 1);
-  assert.ok(
-    pages.jobs.deploy.steps[0].uses.startsWith("actions/deploy-pages@"),
+  const deployment = pages.jobs.deploy.steps;
+  const deployIndex = actionAt(deployment, "actions/deploy-pages");
+  assert.ok(deployIndex > 0);
+  assert.equal(
+    deployment[deployIndex - 1].name,
+    "Verify current source before deployment",
   );
+  for (const guard of [build[sourceCheck], deployment[deployIndex - 1]])
+    assert.equal(guard.env.GH_TOKEN, "${{ github.token }}");
   for (const workflow of workflows)
     for (const [name, job] of Object.entries(workflow.jobs))
       if (!(workflow === pages && name === "deploy")) {
@@ -301,6 +316,86 @@ test("Pages deploys only the tested static site from master with isolated permis
         assert.equal(job.permissions?.["id-token"], undefined);
       }
 });
+
+const pagesGuardFixture = `
+git() {
+  case "$1:$2" in
+    rev-parse:HEAD) printf '%s\\n' "$MOCK_HEAD" ;;
+    status:--porcelain) printf '%s' "$MOCK_DIRTY" ;;
+    *) return 1 ;;
+  esac
+}
+gh() {
+  [ "$MOCK_API_FAIL" != 1 ] || return 1
+  case "$2" in
+    */git/ref/heads/master) printf '%s\\n' "$MOCK_LATEST" ;;
+    *) return 1 ;;
+  esac
+}
+find() {
+  case "$3" in
+    l) printf '%s' "$MOCK_LINK" ;;
+    f) printf '%s' "$MOCK_HARDLINK" ;;
+    *) return 1 ;;
+  esac
+}
+`;
+
+for (const [scenario, changes, buildAllowed, deployAllowed] of [
+  ["current master", {}, true, true],
+  [
+    "current master dispatch",
+    { GITHUB_EVENT_NAME: "workflow_dispatch" },
+    true,
+    true,
+  ],
+  ["differently cased ref", { GITHUB_REF: "refs/heads/Master" }, false, false],
+  ["unexpected event", { GITHUB_EVENT_NAME: "pull_request" }, false, false],
+  ["wrong checkout", { MOCK_HEAD: "other" }, false, false],
+  ["stale master commit", { MOCK_LATEST: "newer-commit" }, false, false],
+  ["missing master commit", { MOCK_LATEST: "" }, false, false],
+  ["modified artifact", { MOCK_DIRTY: "?? site/private" }, false, true],
+  ["symbolic link", { MOCK_LINK: "site/link" }, false, true],
+  ["hard link", { MOCK_HARDLINK: "site/link" }, false, true],
+  ["unavailable source API", { MOCK_API_FAIL: "1" }, false, false],
+]) {
+  test(`Pages source guards reject or accept ${scenario}`, () => {
+    const env = {
+      ...fixtureEnvironment(),
+      GITHUB_EVENT_NAME: "push",
+      GITHUB_REF: "refs/heads/master",
+      GITHUB_SHA: "source-commit",
+      GITHUB_REPOSITORY: "owner/repo",
+      MOCK_HEAD: "source-commit",
+      MOCK_LATEST: "source-commit",
+      MOCK_DIRTY: "",
+      MOCK_LINK: "",
+      MOCK_HARDLINK: "",
+      MOCK_API_FAIL: "0",
+      ...changes,
+    };
+    for (const [job, name, allowed] of [
+      [pages.jobs.build, "Verify current source before upload", buildAllowed],
+      [
+        pages.jobs.deploy,
+        "Verify current source before deployment",
+        deployAllowed,
+      ],
+    ]) {
+      const guard = job.steps.find((step) => step.name === name);
+      assert.ok(guard, `Missing ${name}`);
+      const result = spawnSync(
+        "bash",
+        ["-e", "-o", "pipefail", "-c", pagesGuardFixture + guard.run],
+        {
+          env,
+          encoding: "utf8",
+        },
+      );
+      assert.equal(result.status === 0, allowed, `${name}: ${scenario}`);
+    }
+  });
+}
 
 test("only the serialized release publisher has repository or registry write permissions", () => {
   assert.deepEqual(release.jobs.publish.permissions, {
