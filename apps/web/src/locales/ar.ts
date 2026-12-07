@@ -3,6 +3,7 @@ import { healthAr } from "./health-messages";
 import { batchAr } from "./batch-messages";
 import { installAr } from "./install-messages";
 import { notificationAr } from "./notification-messages";
+import { backupReminderAr } from "./backup-reminder-messages";
 import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
@@ -12,6 +13,7 @@ export const ar: Record<MessageKey, string> = {
   ...batchAr,
   ...installAr,
   ...notificationAr,
+  ...backupReminderAr,
   subtitleHint: "بحد أقصى 160 حرفًا.",
   accentHint: "يُضبط النص وعناصر التحكم للحفاظ على تباين يسهل قراءته.",
   reloadSettingsHint:

@@ -3,6 +3,7 @@ import { healthEs } from "./health-messages";
 import { batchEs } from "./batch-messages";
 import { installEs } from "./install-messages";
 import { notificationEs } from "./notification-messages";
+import { backupReminderEs } from "./backup-reminder-messages";
 import type { MessageKey } from "./en";
 
 export const es: Record<MessageKey, string> = {
@@ -11,6 +12,7 @@ export const es: Record<MessageKey, string> = {
   ...batchEs,
   ...installEs,
   ...notificationEs,
+  ...backupReminderEs,
   subtitleHint: "Hasta 160 caracteres.",
   accentHint:
     "El texto y los controles se ajustan para mantener un contraste accesible.",

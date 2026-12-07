@@ -5,6 +5,8 @@ import { useI18n } from "@/app/preferences";
 import { api, ApiError, invalidateConfiguration } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+import { BackupReminder } from "@/components/backup-reminder";
+import { recordBackupDownload } from "@/lib/backup-reminder";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,6 +31,8 @@ export function BackupPage() {
   const { t } = useI18n();
   const [includeIcons, setIncludeIcons] = useState(true);
   const [exporting, setExporting] = useState(false);
+  const [reminderVersion, setReminderVersion] = useState(0);
+  const [reminderWriteFailed, setReminderWriteFailed] = useState(false);
   const [exportError, setExportError] = useState<unknown>();
   const [file, setFile] = useState<File | null>(null);
   const [fileVersion, setFileVersion] = useState(0);
@@ -70,6 +74,10 @@ export function BackupPage() {
       try {
         document.body.append(link);
         link.click();
+        if (includeIcons) {
+          setReminderWriteFailed(!recordBackupDownload());
+          setReminderVersion((value) => value + 1);
+        }
         toast.success(t("exported"));
       } finally {
         link.remove();
@@ -149,6 +157,10 @@ export function BackupPage() {
     <>
       <PageHeading title={t("backup")} description={t("backupIntro")} />
       <div className="form-stack max-w-2xl">
+        <BackupReminder
+          key={reminderVersion}
+          writeFailed={reminderWriteFailed}
+        />
         {restored && (
           <p role="status" className="notice">
             {t("restoreSuccess")}

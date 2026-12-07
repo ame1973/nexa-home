@@ -3,6 +3,7 @@ import { healthPtBR } from "./health-messages";
 import { batchPtBR } from "./batch-messages";
 import { installPtBR } from "./install-messages";
 import { notificationPtBR } from "./notification-messages";
+import { backupReminderPtBR } from "./backup-reminder-messages";
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
@@ -11,6 +12,7 @@ export const ptBR: Record<MessageKey, string> = {
   ...batchPtBR,
   ...installPtBR,
   ...notificationPtBR,
+  ...backupReminderPtBR,
   subtitleHint: "Até 160 caracteres.",
   accentHint:
     "O texto e os controles são ajustados para manter um contraste acessível.",

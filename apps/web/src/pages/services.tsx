@@ -62,6 +62,7 @@ import {
   Pending,
 } from "@/components/common";
 import { ServiceIcon } from "@/components/service-tile";
+import { BackupReminder } from "@/components/backup-reminder";
 
 type BatchAction = "category" | "show" | "hide" | "addTag" | "removeTag";
 
@@ -308,6 +309,7 @@ export function ServicesPage() {
           </Link>
         </Button>
       </PageHeading>
+      {params.get("view") !== "services" && <BackupReminder link />}
       {readError && <ErrorState error={readError} retry={retry} />}
       {error && <ErrorState error={error} />}
       {partial && (

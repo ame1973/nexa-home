@@ -3,6 +3,7 @@ import { healthEn } from "./health-messages";
 import { batchEn } from "./batch-messages";
 import { installEn } from "./install-messages";
 import { notificationEn } from "./notification-messages";
+import { backupReminderEn } from "./backup-reminder-messages";
 
 export const en = {
   ...themeEn,
@@ -10,6 +11,7 @@ export const en = {
   ...batchEn,
   ...installEn,
   ...notificationEn,
+  ...backupReminderEn,
   subtitleHint: "Up to 160 characters.",
   accentHint: "Text and controls are adjusted for accessible contrast.",
   reloadSettingsHint:

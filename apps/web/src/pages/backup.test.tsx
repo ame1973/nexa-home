@@ -7,6 +7,7 @@ import { renderRoutes } from "@/test/render";
 import { apiURL, denied, server } from "@/test/server";
 import { bootstrap, stamp } from "@/test/fixtures";
 import { queryClient } from "@/lib/api/client";
+import { backupReminderKey } from "@/lib/backup-reminder";
 
 const backup = {
   format: "nexa-home-backup",
@@ -322,11 +323,101 @@ it("downloads a compact local JSON file and honors the include-icons option", as
     await user.click(screen.getByRole("button", { name: "Export backup" }));
     await waitFor(() => expect(downloaded).toBeDefined());
     expect(include).toBe("false");
+    expect(localStorage.getItem(backupReminderKey)).toBeNull();
     expect(filename).toMatch(/^nexa-home-.*\.json$/);
     expect(JSON.parse(await downloaded!.text())).toEqual(backup);
     await waitFor(() =>
       expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:local-backup"),
     );
+  } finally {
+    if (create) Object.defineProperty(URL, "createObjectURL", create);
+    else Reflect.deleteProperty(URL, "createObjectURL");
+    if (revoke) Object.defineProperty(URL, "revokeObjectURL", revoke);
+    else Reflect.deleteProperty(URL, "revokeObjectURL");
+  }
+});
+
+it("records only a started configuration backup with images", async () => {
+  const create = Object.getOwnPropertyDescriptor(URL, "createObjectURL");
+  const revoke = Object.getOwnPropertyDescriptor(URL, "revokeObjectURL");
+  Object.defineProperty(URL, "createObjectURL", {
+    configurable: true,
+    value: vi.fn(() => "blob:local-backup"),
+  });
+  Object.defineProperty(URL, "revokeObjectURL", {
+    configurable: true,
+    value: vi.fn(),
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  server.use(
+    http.get(apiURL("/admin/backup/export"), () => HttpResponse.json(backup)),
+  );
+  try {
+    const { user } = renderBackup();
+    const before = Date.now();
+    await user.click(screen.getByRole("button", { name: "Export backup" }));
+    await waitFor(() =>
+      expect(
+        Number(localStorage.getItem(backupReminderKey)),
+      ).toBeGreaterThanOrEqual(before),
+    );
+    expect(
+      screen.getByText(/Last configuration backup with images started/),
+    ).toBeVisible();
+    expect(screen.getByText(/cannot verify/)).toBeVisible();
+  } finally {
+    if (create) Object.defineProperty(URL, "createObjectURL", create);
+    else Reflect.deleteProperty(URL, "createObjectURL");
+    if (revoke) Object.defineProperty(URL, "revokeObjectURL", revoke);
+    else Reflect.deleteProperty(URL, "revokeObjectURL");
+  }
+});
+
+it("does not update the reminder when export fails", async () => {
+  const previous = String(Date.now() - 100_000);
+  localStorage.setItem(backupReminderKey, previous);
+  server.use(
+    http.get(apiURL("/admin/backup/export"), () =>
+      denied(500, "INTERNAL_ERROR"),
+    ),
+  );
+  const { user } = renderBackup();
+  await user.click(screen.getByRole("button", { name: "Export backup" }));
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(localStorage.getItem(backupReminderKey)).toBe(previous);
+});
+
+it("warns if the browser refuses to save the reminder", async () => {
+  const create = Object.getOwnPropertyDescriptor(URL, "createObjectURL");
+  const revoke = Object.getOwnPropertyDescriptor(URL, "revokeObjectURL");
+  Object.defineProperty(URL, "createObjectURL", {
+    configurable: true,
+    value: vi.fn(() => "blob:local-backup"),
+  });
+  Object.defineProperty(URL, "revokeObjectURL", {
+    configurable: true,
+    value: vi.fn(),
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  server.use(
+    http.get(apiURL("/admin/backup/export"), () => HttpResponse.json(backup)),
+  );
+  try {
+    const { user } = renderBackup();
+    const original = Storage.prototype.setItem;
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (
+      this: Storage,
+      key,
+      value,
+    ) {
+      if (key === backupReminderKey) throw new Error("storage blocked");
+      original.call(this, key, value);
+    });
+    await user.click(screen.getByRole("button", { name: "Export backup" }));
+    expect(
+      await screen.findByText(/could not store or read the reminder/),
+    ).toBeVisible();
+    expect(localStorage.getItem(backupReminderKey)).toBeNull();
   } finally {
     if (create) Object.defineProperty(URL, "createObjectURL", create);
     else Reflect.deleteProperty(URL, "createObjectURL");

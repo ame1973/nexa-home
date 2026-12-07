@@ -133,6 +133,8 @@ The built-in interface uses system fonts on the **browser's device** and does no
 
 Use **Manage → Backup → Export backup**. Leave **Include icons and site background** enabled for a fully restorable copy. Backups contain private names and URLs; protect them and keep a separate copy outside the application data directory. Credentials, sessions, rate-limit state, and audit history are not exported.
 
+In builds with backup reminders, the dashboard and Backup page show when this browser last started an export with images and suggest a new one after 30 days. The local reminder does not verify that a file was saved, encrypted, restorable or kept off-site; other browsers have separate records. See [backup and recovery](docs/backup-and-recovery.md#portable-export-and-restore).
+
 Current builds export **backup version 4**, including health-check configuration, shared layout/background and custom tokens/CSS; versions 1–3 remain importable. Browser-only styles, personal backgrounds, theme libraries and health results are not exported. Restore only trusted backups: enabled health checks resume and contact their configured targets after a successful restore. Review imported CSS and keep a complete pre-upgrade backup for rollback; see [themes and compatibility](docs/themes.md).
 
 <details>
