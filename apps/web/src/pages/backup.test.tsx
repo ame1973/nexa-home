@@ -28,6 +28,17 @@ const validated = {
     assets: 0,
     settingsChanged: 1,
   },
+  preview: {
+    currentAccessMode: "public",
+    restoreAccessMode: "private",
+    healthChecks: [
+      {
+        serviceId: "0c4a2a05-829d-4d67-9409-f5886a13c67c",
+        serviceName: "Hidden NAS",
+        url: "http://nas.example.test/readiness?source=backup",
+      },
+    ],
+  },
   importToken: token,
 };
 function renderBackup() {
@@ -128,6 +139,20 @@ it("shows a count/settings preview, requires explicit acknowledgement and consum
     within(dialog).getByText("Homepage settings will change."),
   ).toBeVisible();
   expect(within(dialog).getByText("6")).toBeVisible();
+  expect(dialog).toHaveTextContent(
+    "At validation: Public; after restore: Private.",
+  );
+  expect(
+    within(dialog).queryByText(
+      "http://nas.example.test/readiness?source=backup",
+    ),
+  ).not.toBeInTheDocument();
+  await user.click(within(dialog).getByText("Health check targets (1)"));
+  expect(within(dialog).getByText("Hidden NAS")).toBeVisible();
+  expect(
+    within(dialog).getByText("http://nas.example.test/readiness?source=backup"),
+  ).toBeVisible();
+  expect(within(dialog).queryByRole("link")).not.toBeInTheDocument();
   const replace = within(dialog).getByRole("button", {
     name: "Replace configuration",
   });
@@ -135,6 +160,7 @@ it("shows a count/settings preview, requires explicit acknowledgement and consum
   expect(committed).toBe(0);
   expect(document.body.textContent).not.toContain(token);
   expect(JSON.stringify(localStorage)).not.toContain(token);
+  expect(JSON.stringify(localStorage)).not.toContain("nas.example.test");
   await user.click(
     within(dialog).getByLabelText(
       "I understand this replaces the current configuration.",
@@ -157,6 +183,27 @@ it("shows a count/settings preview, requires explicit acknowledgement and consum
         .map((query) => query.state.data),
     ),
   ).not.toContain(token);
+});
+it("shows when a backup enables no health checks", async () => {
+  server.use(
+    http.post(apiURL("/admin/backup/validate"), () =>
+      HttpResponse.json({
+        ...validated,
+        preview: { ...validated.preview, healthChecks: [] },
+      }),
+    ),
+  );
+  const { user } = renderBackup();
+  await user.upload(
+    screen.getByLabelText("Backup JSON file"),
+    new File([JSON.stringify(backup)], "backup.json", {
+      type: "application/json",
+    }),
+  );
+  await user.click(screen.getByRole("button", { name: "Validate backup" }));
+  const dialog = await screen.findByRole("alertdialog");
+  expect(within(dialog).getByText("Health check targets (0)")).toBeVisible();
+  expect(dialog.querySelector("summary")).not.toBeInTheDocument();
 });
 it("does not replay a failed commit and requires a fresh validation", async () => {
   let attempts = 0;
@@ -269,7 +316,9 @@ it("downloads a compact local JSON file and honors the include-icons option", as
   );
   try {
     const { user } = renderBackup();
-    await user.click(screen.getByLabelText("Include icons and site background"));
+    await user.click(
+      screen.getByLabelText("Include icons and site background"),
+    );
     await user.click(screen.getByRole("button", { name: "Export backup" }));
     await waitFor(() => expect(downloaded).toBeDefined());
     expect(include).toBe("false");

@@ -35,6 +35,7 @@ export function BackupPage() {
   const [validating, setValidating] = useState(false);
   const [validationError, setValidationError] = useState<unknown>();
   const [preview, setPreview] = useState<Preview | null>(null);
+  const [targetsOpen, setTargetsOpen] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [committing, setCommitting] = useState(false);
   const [commitError, setCommitError] = useState<unknown>();
@@ -83,6 +84,7 @@ export function BackupPage() {
   const validate = async () => {
     if (!file || busy) return;
     setPreview(null);
+    setTargetsOpen(false);
     setValidationError(undefined);
     setCommitError(undefined);
     setRestored(false);
@@ -263,6 +265,50 @@ export function BackupPage() {
               ),
             )}
           </dl>
+          {preview && (
+            <>
+              <p>
+                <strong>{t("accessMode")}</strong>:{" "}
+                {t("restoreAccessTransition", {
+                  current: t(
+                    preview.preview.currentAccessMode === "public"
+                      ? "publicMode"
+                      : "privateMode",
+                  ),
+                  restored: t(
+                    preview.preview.restoreAccessMode === "public"
+                      ? "publicMode"
+                      : "privateMode",
+                  ),
+                })}
+              </p>
+              {preview.preview.healthChecks.length > 0 ? (
+                <details
+                  onToggle={(event) => setTargetsOpen(event.currentTarget.open)}
+                >
+                  <summary className="cursor-pointer py-3 font-medium">
+                    {t("restoreHealthTargets", {
+                      count: preview.preview.healthChecks.length,
+                    })}
+                  </summary>
+                  {targetsOpen && (
+                    <ul className="grid gap-3">
+                      {preview.preview.healthChecks.map((check) => (
+                        <li key={check.serviceId} className="min-w-0">
+                          <bdi>{check.serviceName}</bdi>
+                          <code dir="ltr" className="block break-all">
+                            {check.url}
+                          </code>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              ) : (
+                <p>{t("restoreHealthTargets", { count: 0 })}</p>
+              )}
+            </>
+          )}
           {!!preview?.summary.settingsChanged && (
             <p className="notice">{t("settingsChanged")}</p>
           )}
@@ -283,35 +329,37 @@ export function BackupPage() {
               {t("importExpired")}
             </p>
           )}
-          <label className="check-field">
-            <Checkbox
-              checked={confirmed}
-              disabled={committing || !preview?.importToken}
-              onCheckedChange={(value) => setConfirmed(value === true)}
-            />
-            <span>{t("confirmReplace")}</span>
-          </label>
-          <AlertDialogFooter>
-            <AlertDialogCancel
-              disabled={committing}
-              onClick={() => {
-                setPreview(null);
-                setConfirmed(false);
-              }}
-            >
-              {t("cancel")}
-            </AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              disabled={!confirmed || !preview?.importToken || committing}
-              onClick={(event) => {
-                event.preventDefault();
-                void commit();
-              }}
-            >
-              {committing ? t("restoring") : t("commitRestore")}
-            </AlertDialogAction>
-          </AlertDialogFooter>
+          <div className="sticky bottom-0 z-10 -mb-4 bg-popover">
+            <label className="check-field">
+              <Checkbox
+                checked={confirmed}
+                disabled={committing || !preview?.importToken}
+                onCheckedChange={(value) => setConfirmed(value === true)}
+              />
+              <span>{t("confirmReplace")}</span>
+            </label>
+            <AlertDialogFooter className="bg-popover">
+              <AlertDialogCancel
+                disabled={committing}
+                onClick={() => {
+                  setPreview(null);
+                  setConfirmed(false);
+                }}
+              >
+                {t("cancel")}
+              </AlertDialogCancel>
+              <AlertDialogAction
+                variant="destructive"
+                disabled={!confirmed || !preview?.importToken || committing}
+                onClick={(event) => {
+                  event.preventDefault();
+                  void commit();
+                }}
+              >
+                {committing ? t("restoring") : t("commitRestore")}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </div>
         </AlertDialogContent>
       </AlertDialog>
       {guard.dialog}

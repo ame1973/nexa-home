@@ -15,6 +15,9 @@ export const healthEn = {
   healthDown: "Unavailable",
   healthUnknown: "Status unknown",
   healthLastChecked: "Last checked: {time}",
+  restoreAccessTransition:
+    "At validation: {current}; after restore: {restored}.",
+  restoreHealthTargets: "Health check targets ({count})",
   healthRestoreWarning:
     "Restored health checks will contact their configured addresses. Restore only trusted backups.",
 } as const;
@@ -37,6 +40,8 @@ export const healthZhHant: HealthMessages = {
   healthDown: "無法使用",
   healthUnknown: "狀態未知",
   healthLastChecked: "上次檢查：{time}",
+  restoreAccessTransition: "驗證時：{current}；還原後：{restored}。",
+  restoreHealthTargets: "健康檢查目標（{count}）",
   healthRestoreWarning:
     "還原後，健康檢查會連線至設定的網址。請只還原可信任的備份。",
 };
@@ -57,6 +62,8 @@ export const healthZhHans: HealthMessages = {
   healthDown: "不可用",
   healthUnknown: "状态未知",
   healthLastChecked: "上次检查：{time}",
+  restoreAccessTransition: "验证时：{current}；恢复后：{restored}。",
+  restoreHealthTargets: "健康检查目标（{count}）",
   healthRestoreWarning:
     "恢复后，健康检查会连接到配置的地址。请只恢复可信的备份。",
 };
@@ -79,6 +86,8 @@ export const healthJa: HealthMessages = {
   healthDown: "利用不可",
   healthUnknown: "状態不明",
   healthLastChecked: "最終確認：{time}",
+  restoreAccessTransition: "検証時：{current}。復元後：{restored}。",
+  restoreHealthTargets: "ヘルスチェックの対象（{count}）",
   healthRestoreWarning:
     "復元されたヘルスチェックは設定先に接続します。信頼できるバックアップのみを復元してください。",
 };
@@ -101,6 +110,8 @@ export const healthKo: HealthMessages = {
   healthDown: "사용 불가",
   healthUnknown: "상태 알 수 없음",
   healthLastChecked: "마지막 확인: {time}",
+  restoreAccessTransition: "검증 시: {current}. 복원 후: {restored}.",
+  restoreHealthTargets: "상태 확인 대상 ({count})",
   healthRestoreWarning:
     "복원된 상태 확인은 설정된 주소에 연결합니다. 신뢰할 수 있는 백업만 복원하세요.",
 };
@@ -123,6 +134,8 @@ export const healthEs: HealthMessages = {
   healthDown: "No disponible",
   healthUnknown: "Estado desconocido",
   healthLastChecked: "Última comprobación: {time}",
+  restoreAccessTransition: "Al validar: {current}; tras restaurar: {restored}.",
+  restoreHealthTargets: "Destinos de comprobación ({count})",
   healthRestoreWarning:
     "Las comprobaciones restauradas contactarán con sus direcciones configuradas. Restaura solo copias de confianza.",
 };
@@ -145,6 +158,9 @@ export const healthFr: HealthMessages = {
   healthDown: "Indisponible",
   healthUnknown: "État inconnu",
   healthLastChecked: "Dernier contrôle : {time}",
+  restoreAccessTransition:
+    "Lors de la validation : {current} ; après restauration : {restored}.",
+  restoreHealthTargets: "Cibles des contrôles ({count})",
   healthRestoreWarning:
     "Les contrôles restaurés contacteront les adresses configurées. Restaurez uniquement des sauvegardes fiables.",
 };
@@ -167,6 +183,9 @@ export const healthDe: HealthMessages = {
   healthDown: "Nicht verfügbar",
   healthUnknown: "Status unbekannt",
   healthLastChecked: "Zuletzt geprüft: {time}",
+  restoreAccessTransition:
+    "Bei der Prüfung: {current}; nach der Wiederherstellung: {restored}.",
+  restoreHealthTargets: "Ziele der Zustandsprüfung ({count})",
   healthRestoreWarning:
     "Wiederhergestellte Zustandsprüfungen kontaktieren ihre konfigurierten Adressen. Stelle nur vertrauenswürdige Sicherungen wieder her.",
 };
@@ -189,6 +208,9 @@ export const healthPtBR: HealthMessages = {
   healthDown: "Indisponível",
   healthUnknown: "Estado desconhecido",
   healthLastChecked: "Última verificação: {time}",
+  restoreAccessTransition:
+    "Na validação: {current}; após restaurar: {restored}.",
+  restoreHealthTargets: "Destinos das verificações ({count})",
   healthRestoreWarning:
     "As verificações restauradas acessarão os endereços configurados. Restaure apenas backups confiáveis.",
 };
@@ -211,6 +233,9 @@ export const healthRu: HealthMessages = {
   healthDown: "Недоступен",
   healthUnknown: "Состояние неизвестно",
   healthLastChecked: "Последняя проверка: {time}",
+  restoreAccessTransition:
+    "При проверке: {current}; после восстановления: {restored}.",
+  restoreHealthTargets: "Адреса проверки состояния ({count})",
   healthRestoreWarning:
     "Восстановленные проверки обратятся к настроенным адресам. Восстанавливайте только доверенные резервные копии.",
 };
@@ -234,6 +259,8 @@ export const healthAr: HealthMessages = {
   healthDown: "غير متاح",
   healthUnknown: "الحالة غير معروفة",
   healthLastChecked: "آخر فحص: {time}",
+  restoreAccessTransition: "عند التحقق: {current}؛ بعد الاستعادة: {restored}.",
+  restoreHealthTargets: "عناوين فحص الحالة (\u{2066}{count}\u{2069})",
   healthRestoreWarning:
     "ستتصل فحوص الحالة المستعادة بالعناوين المحددة لها. استعد النسخ الاحتياطية الموثوقة فقط.",
 };
@@ -256,6 +283,8 @@ export const healthHi: HealthMessages = {
   healthDown: "अनुपलब्ध",
   healthUnknown: "स्थिति अज्ञात",
   healthLastChecked: "पिछली जाँच: {time}",
+  restoreAccessTransition: "जाँच के समय: {current}; बहाली के बाद: {restored}।",
+  restoreHealthTargets: "स्थिति जाँच के पते ({count})",
   healthRestoreWarning:
     "बहाल की गई स्थिति जाँचें अपने निर्धारित पतों से जुड़ेंगी। केवल भरोसेमंद बैकअप बहाल करें।",
 };

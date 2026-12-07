@@ -1,7 +1,7 @@
 import { once } from "node:events";
 import { createServer } from "node:http";
 import { accessibility, layoutAndTargets } from "./accessibility";
-import { test, expect, loginUI } from "./fixtures";
+import { test, expect, loginUI, seed } from "./fixtures";
 
 test("service health checks repeat, update the homepage, and resume after a trusted restore", async ({
   page,
@@ -239,6 +239,106 @@ test("service health checks repeat, update the homepage, and resume after a trus
       });
     }
     expect(JSON.stringify(app.logs)).not.toContain(targetURL);
+  } finally {
+    await new Promise<void>((resolve, reject) =>
+      target.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+});
+
+test("backup preview shows private access and hidden health targets without making requests", async ({
+  page,
+  app,
+}, testInfo) => {
+  let checks = 0;
+  const target = createServer((_request, response) => {
+    checks++;
+    response.writeHead(204).end();
+  });
+  target.listen(0, "127.0.0.1");
+  await once(target, "listening");
+  try {
+    const address = target.address();
+    if (!address || typeof address === "string")
+      throw new Error("No test health port");
+    const targetURL = `http://127.0.0.1:${address.port}/hidden-readiness`;
+    await seed(page, app, 1);
+    const exported = await page.request.get(
+      `${app.url}/api/v1/admin/backup/export`,
+    );
+    expect(exported.status()).toBe(200);
+    const value = (await exported.json()) as {
+      settings: { accessMode: string };
+      services: {
+        isVisible: boolean;
+        healthCheck?: { url: string; intervalSeconds: number };
+      }[];
+    };
+    value.settings.accessMode = "private";
+    value.services[0]!.isVisible = false;
+    value.services[0]!.healthCheck = { url: targetURL, intervalSeconds: 30 };
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${app.url}/admin/backup`);
+    await page.getByLabel("Backup JSON file", { exact: true }).setInputFiles({
+      name: "preview.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(value)),
+    });
+    await page.getByRole("button", { name: "Validate backup" }).click();
+    let dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText(
+      "At validation: Public; after restore: Private.",
+    );
+    const summary = dialog.getByText("Health check targets (1)");
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(
+      dialog.getByText("Synology Photos", { exact: true }),
+    ).toBeVisible();
+    await expect(dialog.getByText(targetURL, { exact: true })).toBeVisible();
+    await expect(dialog.getByText(targetURL)).toHaveAttribute("dir", "ltr");
+    await expect(
+      dialog.getByLabel(
+        "I understand this replaces the current configuration.",
+        { exact: true },
+      ),
+    ).toBeInViewport({ ratio: 1 });
+    await expect(
+      dialog.getByRole("button", { name: "Cancel", exact: true }),
+    ).toBeInViewport({ ratio: 1 });
+    await expect(
+      dialog.getByRole("button", {
+        name: "Replace configuration",
+        exact: true,
+      }),
+    ).toBeInViewport({ ratio: 1 });
+    await layoutAndTargets(page);
+    await accessibility(page);
+    await page.screenshot({
+      path: testInfo.outputPath("restore-preview-en-390.png"),
+    });
+    expect(checks).toBe(0);
+
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    await page.getByRole("button", { name: "Language", exact: true }).click();
+    await page
+      .getByRole("menuitemradio", { name: "العربية", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "التحقق من النسخة الاحتياطية" })
+      .click();
+    dialog = page.getByRole("alertdialog");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await dialog.locator("summary").click();
+    await expect(dialog.getByText(targetURL, { exact: true })).toBeVisible();
+    await layoutAndTargets(page);
+    await accessibility(page);
+    await page.screenshot({
+      path: testInfo.outputPath("restore-preview-ar-390.png"),
+    });
+    expect(checks).toBe(0);
   } finally {
     await new Promise<void>((resolve, reject) =>
       target.close((error) => (error ? reject(error) : resolve())),

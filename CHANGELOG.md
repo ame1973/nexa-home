@@ -8,6 +8,7 @@ Notable user-visible changes are recorded here. Versions follow Semantic Version
 
 ### Added
 
+- Restore previews show access modes and all validated health-check targets, including hidden services, before confirmation without contacting those targets.
 - Independently selectable color palettes and homepage layouts, with translucent glass, responsive hover/focus/press feedback and reduced-motion/transparency support.
 - Shared and browser-local PNG/JPEG/WebP background images with explicit preview, safe recovery and storage limits. Full backups now use version 4 and include the shared image; versions 1–3 remain importable.
 - JPG/JPEG icon uploads are validated, oriented using EXIF and stored as metadata-free PNG; portable backups keep the normalized PNG.
