@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { routes } from "@/app/routes";
 import { renderRoutes } from "@/test/render";
 import { apiURL, denied, server } from "@/test/server";
-import { bootstrap, csrf, fixtureServices } from "@/test/fixtures";
+import { bootstrap, csrf, fixtureId, fixtureServices } from "@/test/fixtures";
 import { queryClient } from "@/lib/api/client";
 
 it("redirects first run to protected setup and validates without sending invalid data", async () => {
@@ -142,6 +142,67 @@ it("filters local text with safe highlights and supports search shortcuts and Es
   expect(document.querySelector("script")).toBeNull();
   expect(requests).toBe(1);
 });
+it("keeps collections ordered and does not rescan services on search changes", async () => {
+  const [media, workspace] = bootstrap.categories;
+  const empty = { ...media!, id: fixtureId(3), name: "Empty" };
+  let data = { ...bootstrap, categories: [workspace!, empty, media!] };
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () => HttpResponse.json(data)),
+  );
+  renderRoutes(routes);
+  const search = await screen.findByRole("searchbox");
+  await screen.findByText("6 services");
+  const collections = () =>
+    Array.from(document.querySelectorAll(".home-collections > section")).map(
+      (section) => ({
+        heading: section.querySelector("h2")?.textContent,
+        services: Array.from(section.querySelectorAll("h3")).map(
+          (item) => item.textContent,
+        ),
+      }),
+    );
+  expect(collections()).toEqual([
+    { heading: "Favorites", services: ["Synology Photos", "Jellyfin"] },
+    { heading: "Workspace", services: ["Jellyfin", "Paperless"] },
+    { heading: "Media", services: ["Synology Photos", "Home Assistant"] },
+    { heading: "Other", services: ["Immich", "AdGuard"] },
+  ]);
+
+  const cached = queryClient.getQueryData<typeof bootstrap>(["bootstrap"]);
+  expect(cached).toBeDefined();
+  const scans = vi.spyOn(cached!.services, "filter");
+  fireEvent.change(search, { target: { value: "Jellyfin" } });
+  await screen.findByText("1 results");
+  expect(collections()).toEqual([
+    { heading: "Search", services: ["Jellyfin"] },
+  ]);
+  expect(scans).not.toHaveBeenCalled();
+  scans.mockRestore();
+  fireEvent.change(search, { target: { value: "" } });
+  await screen.findByText("6 services");
+
+  data = {
+    ...data,
+    categories: [{ ...media!, name: "Updated Media" }, workspace!, empty],
+    services: data.services.map((service) =>
+      service.name === "Jellyfin"
+        ? { ...service, categoryId: media!.id, isFavorite: false }
+        : service,
+    ),
+  };
+  await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+  await screen.findByRole("heading", { name: "Updated Media" });
+  expect(collections()).toEqual([
+    { heading: "Favorites", services: ["Synology Photos"] },
+    {
+      heading: "Updated Media",
+      services: ["Synology Photos", "Jellyfin", "Home Assistant"],
+    },
+    { heading: "Workspace", services: ["Paperless"] },
+    { heading: "Other", services: ["Immich", "AdGuard"] },
+  ]);
+});
+
 it("does not rerender every unchanged service before deferred search results", async () => {
   let services = fixtureServices(100);
   server.use(

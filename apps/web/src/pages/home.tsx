@@ -34,6 +34,33 @@ export function HomePage() {
     () => filterServices(index, deferred),
     [index, deferred],
   );
+  const services = bootstrap.data?.services;
+  const categories = bootstrap.data?.categories;
+  const collections = useMemo(() => {
+    const favorites: Service[] = [];
+    const byCategory = new Map<string | null, Service[]>();
+    for (const service of services ?? []) {
+      if (service.isFavorite) favorites.push(service);
+      const group = byCategory.get(service.categoryId);
+      if (group) group.push(service);
+      else byCategory.set(service.categoryId, [service]);
+    }
+    const groups = [
+      ...(categories ?? []).map((category) => ({
+        id: category.id,
+        name: category.name,
+        icon: category.icon,
+        services: byCategory.get(category.id) ?? [],
+      })),
+      {
+        id: "other",
+        name: null,
+        icon: "layout-grid",
+        services: byCategory.get(null) ?? [],
+      },
+    ].filter((group) => group.services.length > 0);
+    return { favorites, groups };
+  }, [services, categories]);
   const statuses = useMemo(() => {
     const data = bootstrap.data;
     if (!data) return new Map<string, HealthStatus>();
@@ -119,23 +146,7 @@ export function HomePage() {
       : hour >= 12 && hour < 18
         ? "goodAfternoon"
         : "goodEvening";
-  const favorites = data.services.filter((service) => service.isFavorite);
-  const groups = [
-    ...data.categories.map((category) => ({
-      id: category.id,
-      name: category.name,
-      icon: category.icon,
-      services: data.services.filter(
-        (service) => service.categoryId === category.id,
-      ),
-    })),
-    {
-      id: "other",
-      name: t("other"),
-      icon: "layout-grid",
-      services: data.services.filter((service) => service.categoryId === null),
-    },
-  ];
+  const { favorites, groups } = collections;
   const grid = (services: Service[]) => (
     <div className="service-grid">
       {services.map((service) => (
@@ -239,22 +250,20 @@ export function HomePage() {
                   {grid(favorites)}
                 </section>
               )}
-              {groups
-                .filter((group) => group.services.length > 0)
-                .map((group) => (
-                  <section className="collection" key={group.id}>
-                    <div className="collection-heading">
-                      <h2>
-                        <Icon name={group.icon} size={18} />
-                        <bdi>{group.name}</bdi>
-                      </h2>
-                      <span className="collection-count">
-                        {group.services.length}
-                      </span>
-                    </div>
-                    {grid(group.services)}
-                  </section>
-                ))}
+              {groups.map((group) => (
+                <section className="collection" key={group.id}>
+                  <div className="collection-heading">
+                    <h2>
+                      <Icon name={group.icon} size={18} />
+                      <bdi>{group.name ?? t("other")}</bdi>
+                    </h2>
+                    <span className="collection-count">
+                      {group.services.length}
+                    </span>
+                  </div>
+                  {grid(group.services)}
+                </section>
+              ))}
             </>
           )}
         </div>
