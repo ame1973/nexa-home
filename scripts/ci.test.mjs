@@ -1,6 +1,17 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import {
+  linkSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { parseEnv } from "node:util";
 import YAML from "yaml";
@@ -263,30 +274,36 @@ test("Pages deploys only the tested static site from master with isolated permis
   assert.deepEqual(pages.permissions, { contents: "read" });
   assert.equal(pages.jobs.build.if, "${{ github.ref == 'refs/heads/master' }}");
   const build = pages.jobs.build.steps;
-  const upload = build.find((step) =>
-    step.uses?.startsWith("actions/upload-pages-artifact@"),
-  );
-  assert.deepEqual(upload.with, { path: "site", "retention-days": 1 });
-  const uploadIndex = build.indexOf(upload);
   for (const command of [
     "npm run test:docs",
     "playwright test e2e/site.spec.ts",
-  ]) {
-    const check = matching(build, command);
+  ])
     assert.ok(
-      check >= 0 && check < uploadIndex,
-      `${command} must precede upload`,
+      matching(build, command) >= 0,
+      `${command} must run before packaging`,
     );
-  }
-  const sourceCheck = build.findIndex(
+  assert.equal(
+    build.some((step) => step.env?.GH_TOKEN),
+    false,
+  );
+  assert.equal(pages.jobs.package.needs, "build");
+  const packaging = pages.jobs.package.steps;
+  const upload = packaging.find((step) =>
+    step.uses?.startsWith("actions/upload-pages-artifact@"),
+  );
+  assert.deepEqual(upload.with, {
+    path: "${{ runner.temp }}/nexa-pages",
+    "retention-days": 1,
+  });
+  const sourceCheck = packaging.findIndex(
     (step) => step.name === "Verify current source before upload",
   );
-  assert.ok(sourceCheck > matching(build, "playwright test e2e/site.spec.ts"));
-  assert.ok(
-    sourceCheck < uploadIndex,
-    "Stale runs must not enter the deploy queue",
+  const archive = packaging.findIndex(
+    (step) => step.name === "Create artifact from committed files",
   );
-  assert.equal(pages.jobs.deploy.needs, "build");
+  assert.ok(sourceCheck >= 0 && sourceCheck < archive);
+  assert.ok(archive < packaging.indexOf(upload));
+  assert.equal(pages.jobs.deploy.needs, "package");
   assert.deepEqual(pages.jobs.deploy.concurrency, {
     group: "pages-${{ github.repository }}-${{ github.ref }}",
     "cancel-in-progress": false,
@@ -307,7 +324,7 @@ test("Pages deploys only the tested static site from master with isolated permis
     deployment[deployIndex - 1].name,
     "Verify current source before deployment",
   );
-  for (const guard of [build[sourceCheck], deployment[deployIndex - 1]])
+  for (const guard of [packaging[sourceCheck], deployment[deployIndex - 1]])
     assert.equal(guard.env.GH_TOKEN, "${{ github.token }}");
   for (const workflow of workflows)
     for (const [name, job] of Object.entries(workflow.jobs))
@@ -319,9 +336,9 @@ test("Pages deploys only the tested static site from master with isolated permis
 
 const pagesGuardFixture = `
 git() {
+  [ "$MOCK_GIT_FAIL" != 1 ] || return 1
   case "$1:$2" in
     rev-parse:HEAD) printf '%s\\n' "$MOCK_HEAD" ;;
-    status:--porcelain) printf '%s' "$MOCK_DIRTY" ;;
     *) return 1 ;;
   esac
 }
@@ -332,16 +349,9 @@ gh() {
     *) return 1 ;;
   esac
 }
-find() {
-  case "$3" in
-    l) printf '%s' "$MOCK_LINK" ;;
-    f) printf '%s' "$MOCK_HARDLINK" ;;
-    *) return 1 ;;
-  esac
-}
 `;
 
-for (const [scenario, changes, buildAllowed, deployAllowed] of [
+for (const [scenario, changes, packageAllowed, deployAllowed] of [
   ["current master", {}, true, true],
   [
     "current master dispatch",
@@ -354,9 +364,7 @@ for (const [scenario, changes, buildAllowed, deployAllowed] of [
   ["wrong checkout", { MOCK_HEAD: "other" }, false, false],
   ["stale master commit", { MOCK_LATEST: "newer-commit" }, false, false],
   ["missing master commit", { MOCK_LATEST: "" }, false, false],
-  ["modified artifact", { MOCK_DIRTY: "?? site/private" }, false, true],
-  ["symbolic link", { MOCK_LINK: "site/link" }, false, true],
-  ["hard link", { MOCK_HARDLINK: "site/link" }, false, true],
+  ["unavailable checkout", { MOCK_GIT_FAIL: "1" }, false, false],
   ["unavailable source API", { MOCK_API_FAIL: "1" }, false, false],
 ]) {
   test(`Pages source guards reject or accept ${scenario}`, () => {
@@ -368,14 +376,16 @@ for (const [scenario, changes, buildAllowed, deployAllowed] of [
       GITHUB_REPOSITORY: "owner/repo",
       MOCK_HEAD: "source-commit",
       MOCK_LATEST: "source-commit",
-      MOCK_DIRTY: "",
-      MOCK_LINK: "",
-      MOCK_HARDLINK: "",
+      MOCK_GIT_FAIL: "0",
       MOCK_API_FAIL: "0",
       ...changes,
     };
     for (const [job, name, allowed] of [
-      [pages.jobs.build, "Verify current source before upload", buildAllowed],
+      [
+        pages.jobs.package,
+        "Verify current source before upload",
+        packageAllowed,
+      ],
       [
         pages.jobs.deploy,
         "Verify current source before deployment",
@@ -396,6 +406,102 @@ for (const [scenario, changes, buildAllowed, deployAllowed] of [
     }
   });
 }
+
+test("Pages artifacts come from committed regular files and fail closed", () => {
+  const root = mkdtempSync(join(tmpdir(), "nexa-pages-archive-"));
+  const repo = join(root, "repo");
+  mkdirSync(join(repo, "site", "images"), { recursive: true });
+  writeFileSync(join(repo, "site", "index.html"), "<h1>Example</h1>\n");
+  linkSync(
+    join(repo, "site", "index.html"),
+    join(repo, "site", "duplicate.html"),
+  );
+  writeFileSync(join(repo, "site", "images", "sample.png"), "synthetic image");
+  const env = {
+    ...fixtureEnvironment(),
+    GIT_CONFIG_NOSYSTEM: "1",
+    GIT_CONFIG_GLOBAL: "/dev/null",
+  };
+  const git = (...args) => {
+    const result = spawnSync("git", args, { cwd: repo, env, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  };
+  const commit = () => {
+    git("add", "site");
+    git(
+      "-c",
+      "user.name=Fixture",
+      "-c",
+      "user.email=fixture@example.invalid",
+      "commit",
+      "-qm",
+      "test site",
+    );
+    return git("rev-parse", "HEAD");
+  };
+  const archive = pages.jobs.package.steps.find(
+    (step) => step.name === "Create artifact from committed files",
+  );
+  let attempt = 0;
+  const pack = (sha) => {
+    const runner = join(root, `runner-${attempt++}`);
+    mkdirSync(runner);
+    const result = spawnSync(
+      "bash",
+      ["-e", "-o", "pipefail", "-c", archive.run],
+      {
+        cwd: repo,
+        env: { ...env, RUNNER_TEMP: runner, GITHUB_SHA: sha },
+        encoding: "utf8",
+      },
+    );
+    return { result, runner };
+  };
+  try {
+    git("init", "-q", "--template=");
+    const sha = commit();
+    const clean = pack(sha);
+    assert.equal(clean.result.status, 0, clean.result.stderr);
+    assert.equal(
+      readFileSync(join(clean.runner, "nexa-pages", "index.html"), "utf8"),
+      "<h1>Example</h1>\n",
+    );
+    assert.equal(
+      statSync(join(clean.runner, "nexa-pages", "index.html")).nlink,
+      1,
+    );
+    assert.equal(
+      statSync(join(clean.runner, "nexa-pages", "duplicate.html")).nlink,
+      1,
+    );
+
+    writeFileSync(
+      join(repo, "site", "index.html"),
+      "modified after checkout\n",
+    );
+    assert.notEqual(
+      pack(sha).result.status,
+      0,
+      "Modified files must not be uploaded",
+    );
+    writeFileSync(join(repo, "site", "index.html"), "<h1>Example</h1>\n");
+    symlinkSync("../outside", join(repo, "site", "link"));
+    const linked = commit();
+    assert.notEqual(
+      pack(linked).result.status,
+      0,
+      "Symlinks must not be uploaded",
+    );
+    assert.notEqual(
+      pack("missing-commit").result.status,
+      0,
+      "Git errors must fail closed",
+    );
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("only the serialized release publisher has repository or registry write permissions", () => {
   assert.deepEqual(release.jobs.publish.permissions, {
