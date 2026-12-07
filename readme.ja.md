@@ -15,7 +15,9 @@ Go の単一プロセスとローカル SQLite で動作し、別途データベ
 
 </div>
 
-<!-- Preview slot: add the supplied desktop screenshot here. -->
+![サンプルサービスを表示した Nexa Home のデスクトップ画面](site/images/home-ja.png)
+
+_スクリーンショットは実際のアプリケーションで撮影し、サンプルデータを使用しています。_
 
 ## 主な機能
 
@@ -79,7 +81,9 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 
 公開モードでは、表示中のカテゴリ内にある表示中のサービスと、それらに必要なカテゴリ／タグのみを公開します。非公開モードでは、サービスデータや非公開アイコンを返す前に認証が必要です。パスワードを変更すると現在のセッションを含むすべてのセッションが失効します。設定には revision のチェックがあり、競合した下書きは明示的に再読み込みするまで保持されます。
 
-<!-- Gallery slot: add the supplied mobile and management screenshots here. -->
+| サービス管理                                                                      | スマートフォン画面                                                                           |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| ![サンプルサービスを表示した Nexa Home の管理画面](site/images/management-ja.png) | ![サンプルサービスを表示した Nexa Home のスマートフォン画面](site/images/home-mobile-ja.png) |
 
 ## 表示言語
 

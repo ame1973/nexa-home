@@ -15,7 +15,9 @@
 
 </div>
 
-<!-- Preview slot: add the supplied desktop screenshot here. -->
+![Nexa Home 桌面启动器，显示示例服务](site/images/home-zh-Hans.png)
+
+_截图来自实际应用程序，服务数据均为示例。_
 
 ## 核心功能
 
@@ -79,7 +81,9 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 
 公开模式只会显示可见分类中的可见服务，以及这些服务实际需要的分类／标签。私有模式会在返回服务数据或私有图标前要求登录。更改密码会撤销所有会话，包括当前会话。配置采用修订版本检查；冲突的草稿会保留，直到明确重新加载。
 
-<!-- Gallery slot: add the supplied mobile and management screenshots here. -->
+| 管理服务                                                                | 手机画面                                                                   |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| ![Nexa Home 管理画面，显示示例服务](site/images/management-zh-Hans.png) | ![Nexa Home 手机启动器，显示示例服务](site/images/home-mobile-zh-Hans.png) |
 
 ## 界面语言
 

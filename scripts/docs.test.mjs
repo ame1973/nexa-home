@@ -83,6 +83,25 @@ test("Each README links to all other README languages", () => {
   }
 });
 
+test("Each README displays its own localized app screenshots", () => {
+  for (const [name, locale] of [
+    ["readme.md", "en"],
+    ["readme.zh-Hant.md", "zh-Hant"],
+    ["readme.zh-Hans.md", "zh-Hans"],
+    ["readme.ja.md", "ja"],
+  ]) {
+    const source = readFileSync(name, "utf8");
+    const images = [...source.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g)];
+    for (const image of ["home", "management", "home-mobile"]) {
+      const path = `site/images/${image}-${locale}.png`;
+      assert.ok(
+        images.some(([, alt, target]) => alt.trim() && target === path),
+        `${name}: missing accessible screenshot ${path}`,
+      );
+    }
+  }
+});
+
 test("Translated documents retain language navigation, sections and exact operational examples", () => {
   for (const [english, translated] of translations) {
     const original = readFileSync(english, "utf8");

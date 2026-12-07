@@ -15,7 +15,9 @@ One Go process, local SQLite, and no separate database service.
 
 </div>
 
-<!-- Preview slot: add the supplied desktop screenshot here. -->
+![Nexa Home desktop launcher with example services](site/images/home-en.png)
+
+_Screenshots show the real application with example services._
 
 ## Features
 
@@ -79,7 +81,9 @@ Service health checks require a build or release containing this feature. The ea
 
 Public mode exposes only visible services in visible categories, plus the categories/tags actually needed by those services. Private mode requires authentication before service data or private icons are returned. Password changes revoke every session, including the current session. Settings use revision checks: a conflicting draft stays intact until you explicitly reload it.
 
-<!-- Gallery slot: add the supplied mobile and management screenshots here. -->
+| Manage your services                                                                | On your phone                                                                      |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ![Nexa Home service management with example entries](site/images/management-en.png) | ![Nexa Home mobile launcher with example services](site/images/home-mobile-en.png) |
 
 ## Interface languages
 
