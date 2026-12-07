@@ -126,7 +126,7 @@ export const en = {
   lanUrl: "LAN URL",
   wanUrl: "WAN URL",
   secondaryLinksHint:
-    "Optional LAN/WAN links are saved for future use. The launcher always opens the primary link.",
+    "The card opens the primary URL. Signed-in administrators can choose optional LAN/WAN links; visitors cannot see them.",
   basics: "Basics",
   links: "Links",
   icon: "Icon",

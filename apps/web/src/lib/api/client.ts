@@ -16,6 +16,17 @@ export type Bootstrap =
   paths["/api/v1/public/bootstrap"]["get"]["responses"][200]["content"]["application/json"];
 export type Me =
   paths["/api/v1/auth/me"]["get"]["responses"][200]["content"]["application/json"];
+
+export function hasAlternativeLinks(data: Bootstrap | null | undefined) {
+  return (
+    data?.services.some((service) =>
+      service.links.some(
+        (link) => link.label === "lan" || link.label === "wan",
+      ),
+    ) ?? false
+  );
+}
+
 type Envelope = components["schemas"]["Error"];
 
 export class ApiError extends Error {
@@ -41,9 +52,17 @@ export const queryClient = new QueryClient({
   },
 });
 let csrfToken = "";
+function hasSessionContext() {
+  return !!(
+    csrfToken ||
+    queryClient.getQueryData(["me"]) ||
+    hasAlternativeLinks(
+      queryClient.getQueryData<Bootstrap | null>(["bootstrap"]),
+    )
+  );
+}
 function expireSession(refreshBootstrap: boolean) {
-  if (csrfToken || queryClient.getQueryData(["me"]))
-    queryClient.setQueryData(["session-expired"], true);
+  if (hasSessionContext()) queryClient.setQueryData(["session-expired"], true);
   csrfToken = "";
   void queryClient.cancelQueries({
     predicate: (query) =>
@@ -160,7 +179,7 @@ export const api = {
       if (signal?.aborted)
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
-        if (csrfToken || queryClient.getQueryData(["me"])) expireSession(true);
+        if (hasSessionContext()) expireSession(true);
         csrfToken = "";
         return null;
       }

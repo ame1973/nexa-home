@@ -118,7 +118,7 @@ export const zhHant: Record<MessageKey, string> = {
   lanUrl: "LAN 網址",
   wanUrl: "WAN 網址",
   secondaryLinksHint:
-    "可選填 LAN／WAN 網址以供未來使用。目前主頁一律開啟主要網址。",
+    "卡片會開啟主要網址。已登入的管理員可選擇 LAN／WAN 備用網址；訪客無法查看。",
   basics: "基本資料",
   links: "連結",
   icon: "圖示",

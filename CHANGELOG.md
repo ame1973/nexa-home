@@ -8,6 +8,7 @@ Notable user-visible changes are recorded here. Versions follow Semantic Version
 
 ### Added
 
+- Signed-in administrators can manually open saved LAN/WAN links from visible service cards without automatically probing saved service URLs.
 - Administrator-only latest health diagnostics, including hidden services and sanitized failure categories or HTTP status codes.
 - Restore previews show access modes and all validated health-check targets, including hidden services, before confirmation without contacting those targets.
 - Independently selectable color palettes and homepage layouts, with translucent glass, responsive hover/focus/press feedback and reduced-motion/transparency support.

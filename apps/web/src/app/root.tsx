@@ -51,14 +51,15 @@ export function useAppData() {
   if (!value) throw new Error("AppData provider is required");
   return value;
 }
-export function useMe(enabled = true) {
+export function useMe(enabled = true, poll = false) {
   return useQuery({
     queryKey: ["me"],
     queryFn: ({ signal }) => api.me(signal),
     enabled,
     retry: false,
     refetchOnMount: "always",
-    refetchOnWindowFocus: false,
+    refetchInterval: poll ? 15_000 : false,
+    refetchOnWindowFocus: poll ? "always" : false,
   });
 }
 

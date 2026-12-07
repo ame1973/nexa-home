@@ -135,6 +135,11 @@
 .collection-count, .muted { color: var(--text-secondary); font-size: .875rem; }
 .service-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
 .service-link { border-radius: var(--radius); min-width: 0; }
+.service-with-alternatives { display: flex; flex-direction: column; min-width: 0; }
+.service-with-alternatives > .service-link { display: block; flex: 1; }
+.service-alternatives { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; }
+.service-alternatives a { display: inline-flex; flex: 1 1 4rem; align-items: center; justify-content: center; min-height: 44px; padding: 4px 8px; border: 1px solid var(--control-border); border-radius: calc(var(--radius) * .625); background: var(--surface); color: var(--text-primary); font-size: .875rem; text-align: center; overflow-wrap: anywhere; }
+.service-alternatives a:hover { border-color: var(--accent-ink); background: var(--surface-elevated); }
 .service-tile { border-radius: var(--radius); height: 100%; min-height: 156px; padding: 20px; gap: 12px; box-shadow: none; transition: border-color 160ms ease; }
 .service-link:hover .service-tile { border-color: var(--accent-ink); }
 .tile-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

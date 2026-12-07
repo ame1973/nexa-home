@@ -133,7 +133,7 @@ export const fr: Record<MessageKey, string> = {
   lanUrl: "URL du réseau local",
   wanUrl: "URL du réseau étendu",
   secondaryLinksHint:
-    "Les liens LAN/WAN facultatifs sont conservés pour un usage futur. Le lanceur ouvre toujours le lien principal.",
+    "La carte ouvre l’URL principale. L’administrateur connecté peut choisir des liens LAN/WAN alternatifs ; ils sont masqués aux visiteurs.",
   basics: "Informations de base",
   links: "Liens",
   icon: "Icône",

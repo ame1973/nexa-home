@@ -209,7 +209,7 @@
 @media (min-width: 1024px) {
   :root:is([data-layout-preset="future-glass"], [data-layout-preset="forest"], [data-layout-preset="dune"]) .home-page .home-collections { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   :root:is([data-layout-preset="future-glass"], [data-layout-preset="forest"], [data-layout-preset="dune"]) .home-page .collection-results,
-  :root:is([data-layout-preset="future-glass"], [data-layout-preset="forest"], [data-layout-preset="dune"]) .home-page .collection:has(.service-link:nth-child(9)) { grid-column: 1 / -1; }
+  :root:is([data-layout-preset="future-glass"], [data-layout-preset="forest"], [data-layout-preset="dune"]) .home-page .collection:has(.service-grid > :nth-child(9)) { grid-column: 1 / -1; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   :root:is([data-layout-preset="future-glass"]) .home-page .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

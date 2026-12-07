@@ -130,7 +130,7 @@ export const hi: Record<MessageKey, string> = {
   lanUrl: "LAN URL",
   wanUrl: "WAN URL",
   secondaryLinksHint:
-    "वैकल्पिक LAN/WAN लिंक भविष्य के लिए सहेजे जाते हैं। लॉन्चर हमेशा मुख्य लिंक खोलता है।",
+    "कार्ड मुख्य URL खोलता है। साइन इन किया हुआ व्यवस्थापक वैकल्पिक LAN/WAN लिंक चुन सकता है; आगंतुक उन्हें नहीं देख सकते।",
   basics: "मूल जानकारी",
   links: "लिंक",
   icon: "आइकन",

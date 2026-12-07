@@ -135,7 +135,7 @@ export const de: Record<MessageKey, string> = {
   lanUrl: "LAN-URL",
   wanUrl: "WAN-URL",
   secondaryLinksHint:
-    "Optionale LAN/WAN-Links werden für die spätere Nutzung gespeichert. Der Launcher öffnet immer den primären Link.",
+    "Die Karte öffnet die primäre URL. Angemeldete Administratoren können alternative LAN/WAN-Links wählen; Besucher sehen sie nicht.",
   basics: "Grunddaten",
   links: "Links",
   icon: "Symbol",

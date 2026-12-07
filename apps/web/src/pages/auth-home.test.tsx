@@ -308,17 +308,217 @@ it("shows fresh health results, updates them, and marks failures unknown", async
   expect((await screen.findAllByText("狀態未知")).length).toBeGreaterThan(0);
 });
 
-it("does not poll health when no visible service is monitored", async () => {
+it("does not poll health or session when neither monitoring nor alternative links are present", async () => {
   let calls = 0;
+  let sessionCalls = 0;
   server.use(
     http.get(apiURL("/public/health"), () => {
       calls++;
       return HttpResponse.json([]);
     }),
+    http.get(apiURL("/auth/me"), () => {
+      sessionCalls++;
+      return denied();
+    }),
   );
   renderRoutes(routes);
   await screen.findByRole("searchbox");
   expect(calls).toBe(0);
+  expect(sessionCalls).toBe(0);
+});
+
+it("shows alternative links only after a fresh administrator session check", async () => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const service = bootstrap.services[0]!;
+  const withAlternatives = {
+    ...bootstrap,
+    services: bootstrap.services.map((item) =>
+      item.id === service.id
+        ? {
+            ...item,
+            links: [
+              ...item.links,
+              {
+                id: fixtureId(31000),
+                label: "lan" as const,
+                url: "http://192.0.2.10:8080",
+              },
+              {
+                id: fixtureId(31001),
+                label: "wan" as const,
+                url: "https://wan.example.test",
+              },
+            ],
+          }
+        : item,
+    ),
+  };
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json(withAlternatives),
+    ),
+    http.get(apiURL("/auth/me"), async () => {
+      await gate;
+      return HttpResponse.json({ username: "owner", csrfToken: csrf });
+    }),
+  );
+  renderRoutes(routes);
+  await screen.findByRole("searchbox");
+  expect(
+    screen.queryByRole("link", { name: "LAN URL: Synology Photos" }),
+  ).not.toBeInTheDocument();
+  release();
+  const lan = await screen.findAllByRole("link", {
+    name: "LAN URL: Synology Photos",
+  });
+  expect(lan).toHaveLength(2);
+  for (const link of lan) {
+    expect(link).toHaveAttribute("href", "http://192.0.2.10:8080");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  expect(
+    screen.getAllByRole("link", { name: "WAN URL: Synology Photos" }),
+  ).toHaveLength(2);
+  for (const link of screen
+    .getAllByRole("link", { name: /Synology Photos/ })
+    .filter((item) => item.classList.contains("service-link"))) {
+    expect(link).toHaveAttribute("href", "https://service-1.example.test");
+  }
+  expect(JSON.stringify(localStorage)).not.toContain("192.0.2.10");
+});
+
+it("hides alternative links when session verification fails", async () => {
+  const service = bootstrap.services[0]!;
+  let fail = false;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json({
+        ...bootstrap,
+        services: bootstrap.services.map((item) =>
+          item.id === service.id
+            ? {
+                ...item,
+                links: [
+                  ...item.links,
+                  {
+                    id: fixtureId(31000),
+                    label: "lan",
+                    url: "http://192.0.2.10:8080",
+                  },
+                ],
+              }
+            : item,
+        ),
+      }),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      fail
+        ? denied(500, "INTERNAL_ERROR")
+        : HttpResponse.json({ username: "owner", csrfToken: csrf }),
+    ),
+  );
+  const { user } = renderRoutes(routes);
+  expect(
+    await screen.findAllByRole("link", { name: "LAN URL: Synology Photos" }),
+  ).toHaveLength(2);
+  fail = true;
+  await queryClient.invalidateQueries({ queryKey: ["me"] });
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("link", { name: "LAN URL: Synology Photos" }),
+    ).not.toBeInTheDocument(),
+  );
+  expect(await screen.findByRole("alert")).toBeVisible();
+  fail = false;
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect(
+    await screen.findAllByRole("link", { name: "LAN URL: Synology Photos" }),
+  ).toHaveLength(2);
+});
+
+it("clears cached alternative URLs when the first session check expires", async () => {
+  let bootstrapCalls = 0;
+  const service = bootstrap.services[0]!;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () => {
+      bootstrapCalls++;
+      return HttpResponse.json(
+        bootstrapCalls === 1
+          ? {
+              ...bootstrap,
+              services: bootstrap.services.map((item) =>
+                item.id === service.id
+                  ? {
+                      ...item,
+                      links: [
+                        ...item.links,
+                        {
+                          id: fixtureId(31000),
+                          label: "lan",
+                          url: "http://192.0.2.10:8080",
+                        },
+                      ],
+                    }
+                  : item,
+              ),
+            }
+          : bootstrap,
+      );
+    }),
+    http.get(apiURL("/auth/me"), () => denied()),
+  );
+  renderRoutes(routes);
+  await waitFor(() => expect(bootstrapCalls).toBeGreaterThanOrEqual(2));
+  await waitFor(() =>
+    expect(
+      JSON.stringify(queryClient.getQueryData(["bootstrap"])),
+    ).not.toContain("192.0.2.10"),
+  );
+  expect(
+    screen.queryByRole("link", { name: "LAN URL: Synology Photos" }),
+  ).not.toBeInTheDocument();
+  expect(queryClient.getQueryData(["session-expired"])).toBe(true);
+});
+
+it("opens alternative links in the same tab when the service requests it", async () => {
+  const service = bootstrap.services[0]!;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json({
+        ...bootstrap,
+        services: bootstrap.services.map((item) =>
+          item.id === service.id
+            ? {
+                ...item,
+                openMode: "same_tab",
+                links: [
+                  ...item.links,
+                  {
+                    id: fixtureId(31000),
+                    label: "lan",
+                    url: "http://192.0.2.10:8080",
+                  },
+                ],
+              }
+            : item,
+        ),
+      }),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      HttpResponse.json({ username: "owner", csrfToken: csrf }),
+    ),
+  );
+  renderRoutes(routes);
+  for (const link of await screen.findAllByRole("link", {
+    name: "LAN URL: Synology Photos",
+  })) {
+    expect(link).not.toHaveAttribute("target");
+    expect(link).not.toHaveAttribute("rel");
+  }
 });
 
 it("localizes the full homepage without storing private names or URLs", async () => {

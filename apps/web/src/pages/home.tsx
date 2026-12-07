@@ -2,10 +2,16 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate } from "react-router-dom";
 import { Search, Star, X } from "lucide-react";
-import { useAppData } from "@/app/root";
+import { useAppData, useMe } from "@/app/root";
 import { useI18n } from "@/app/preferences";
 import { filterServices, searchIndex } from "@/lib/search";
-import { api, type HealthStatus, type Service } from "@/lib/api/client";
+import {
+  api,
+  ApiError,
+  hasAlternativeLinks,
+  type HealthStatus,
+  type Service,
+} from "@/lib/api/client";
 import { Icon } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,6 +20,21 @@ import { ServiceTile } from "@/components/service-tile";
 
 export function HomePage() {
   const { setup, bootstrap } = useAppData();
+  const hasAlternatives = useMemo(
+    () => hasAlternativeLinks(bootstrap.data),
+    [bootstrap.data],
+  );
+  const session = useMe(hasAlternatives, true);
+  const refetchSession = session.refetch;
+  useEffect(() => {
+    if (hasAlternatives) void refetchSession();
+  }, [hasAlternatives, bootstrap.dataUpdatedAt, refetchSession]);
+  const showAlternatives =
+    hasAlternatives &&
+    !!session.data &&
+    !session.isError &&
+    session.fetchStatus !== "paused" &&
+    session.dataUpdatedAt >= bootstrap.dataUpdatedAt;
   const health = useQuery({
     queryKey: ["health"],
     queryFn: ({ signal }) => api.health(signal),
@@ -155,6 +176,7 @@ export function HomePage() {
           service={service}
           health={statuses.get(service.id)}
           query={active ? deferred : ""}
+          showAlternatives={showAlternatives}
         />
       ))}
     </div>
@@ -214,6 +236,15 @@ export function HomePage() {
           </p>
         </div>
       </section>
+      {hasAlternatives &&
+        (session.isError || session.fetchStatus === "paused") && (
+          <ErrorState
+            error={session.error ?? new ApiError(0, "NETWORK_ERROR")}
+            retry={() => {
+              void refetchSession();
+            }}
+          />
+        )}
       {data.services.length === 0 ? (
         <EmptyState title={t("emptyHome")} description={t("emptyHomeHint")}>
           <Button asChild>

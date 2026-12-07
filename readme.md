@@ -33,7 +33,7 @@ One Go process, local SQLite, and no separate database service.
 <details>
 <summary>Scope and limitations</summary>
 
-LAN and WAN links can be saved alongside the required primary URL. The launcher opens the primary URL; automatic network switching, uptime history, PWA/offline mode, multiple users, and NAS/Docker control are not included.
+LAN and WAN links can be saved alongside the required primary URL. In builds with protected alternatives, the card opens the primary URL and signed-in administrators can explicitly choose LAN/WAN links; anonymous visitors receive only the primary link. Automatic network switching, uptime history, PWA/offline mode, multiple users, and NAS/Docker control are not included.
 
 </details>
 
@@ -71,6 +71,7 @@ Open **http://127.0.0.1:8080/setup** on the same host. Read the one-time token *
 5. In Manage, choose manual order with no text/tag/visibility filter to reorder. Explicit up/down controls support keyboard and mobile use. Editing a service also supports moving it to an empty category.
 6. Use the palette button to choose a color palette, homepage layout, glass effect and optional personal background independently. The sun/moon menu controls dark/light/system. Personal styles and images stay in your browser; **Manage → Appearance** sets shared defaults. These options require a build containing independent layouts/backgrounds; the earlier `1.0.1` image does not have them. See [themes and advanced CSS](docs/themes.md) for image limits, library/JSON/CSS workflows and `/?appearance=safe` recovery without bypassing sign-in.
 7. To monitor a service, edit it, enable **Monitor this service**, and enter a separate trusted HTTP(S) health-check URL and interval. Checks are off by default, start immediately, and repeat 30–86400 seconds after completion (default 60). Only 2xx responses are available; redirects are not followed. The homepage shows available, unavailable or unknown, not an uptime history.
+8. In builds with protected alternatives, a signed-in administrator can choose a saved LAN or WAN link beneath a visible service card. The card itself still opens the primary URL, and each link follows the service's new-tab/same-tab setting. No automatic switching or server-side probing of saved links occurs. Visitors do not receive LAN/WAN links. Older builds may expose them in their public API.
 
 Checks originate from the server or container, not the browser; a container's loopback is not the host. Busy queues may delay checks and the homepage refreshes results approximately every 15 seconds. Only visible services in visible categories show their status publicly; hidden services can still be checked. The check URL is private but included in backups. In builds with administrator diagnostics, reopen a monitored service to see the last saved check, including for hidden services, its time and a sanitized failure reason or HTTP status. Editing the form does not change the saved check until you save it. Do not put secrets in URLs, and review [network and restore safety](SECURITY.md#content-and-network-boundaries).
 
@@ -124,7 +125,7 @@ Current builds export **backup version 4**, including health-check configuration
 <summary>Restore steps, size limits, and what is preserved</summary>
 
 1. Select a UTF-8 Nexa Home JSON backup, at most 16 MiB.
-2. Validate it and review the entity counts and settings-change warning.
+2. Validate it and review the entity counts and settings-change warning. Builds with expanded previews also show access modes and enabled health-check targets, including hidden services, without contacting those targets.
 3. Explicitly acknowledge replacement, then choose **Replace configuration**.
 
 Restore replaces services, categories, tags, appearance, and icons, but preserves the current administrator, sessions, and audit history. A preview belongs to the current session, expires after five minutes, and is single-use even when a commit attempt fails. Validate again before retrying. Validation rejects unknown/duplicate JSON fields, invalid references or IDs, unsafe content, unsupported versions, and oversized graphs before replacement.

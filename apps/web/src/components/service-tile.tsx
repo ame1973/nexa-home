@@ -17,9 +17,12 @@ export function ServiceIcon({ service }: { service: Pick<ServiceInput, 'iconKind
 function Highlight({ value, query }: { value: string; query: string }) {
   return <>{highlightParts(value, query).map((part, index) => part.match ? <mark key={index}>{part.value}</mark> : part.value)}</>;
 }
-export const ServiceTile = memo(function ServiceTile({ service, query = '', preview = false, health }: { service: ServiceInput; query?: string; preview?: boolean; health?: HealthStatus }) {
+export const ServiceTile = memo(function ServiceTile({ service, query = '', preview = false, health, showAlternatives = false }: { service: ServiceInput; query?: string; preview?: boolean; health?: HealthStatus; showAlternatives?: boolean }) {
   const { t, locale } = useI18n(); const described = useId();
   const primary = service.links.find((link) => link.label === 'primary')?.url ?? '';
+  const alternatives = showAlternatives ? service.links.filter((link) => (link.label === 'lan' || link.label === 'wan') && validURL(link.url)) : [];
+  const target = service.openMode === 'new_tab' ? '_blank' : undefined;
+  const rel = service.openMode === 'new_tab' ? 'noopener noreferrer' : undefined;
   const checked = health?.checkedAt ? t('healthLastChecked', { time: new Date(health.checkedAt).toLocaleString(locale) }) : undefined;
   const content = <Card className="service-tile">
     <div className="tile-top">
@@ -38,8 +41,18 @@ export const ServiceTile = memo(function ServiceTile({ service, query = '', prev
       {t(health.status === 'up' ? 'healthUp' : health.status === 'down' ? 'healthDown' : 'healthUnknown')}
       {checked && <span className="sr-only"> {checked}</span>}
     </span>}
-    <span className="sr-only">{service.openMode === 'new_tab' ? t('newTab') : t('sameTab')}</span>
+    <span id={`${described}-mode`} className="sr-only">{service.openMode === 'new_tab' ? t('newTab') : t('sameTab')}</span>
   </Card>;
   if (preview) return <div className="service-link">{content}</div>;
-  return <a className="service-link" href={validURL(primary) ? primary : undefined} target={service.openMode === 'new_tab' ? '_blank' : undefined} rel={service.openMode === 'new_tab' ? 'noopener noreferrer' : undefined} aria-describedby={service.description ? described : undefined}>{content}</a>;
+  const main = <a className="service-link" href={validURL(primary) ? primary : undefined} target={target} rel={rel} aria-describedby={service.description ? described : undefined}>{content}</a>;
+  if (alternatives.length === 0) return main;
+  return <div className="service-with-alternatives">
+    {main}
+    <div className="service-alternatives">
+      {alternatives.map((link) => {
+        const label = t(link.label === 'lan' ? 'lanUrl' : 'wanUrl');
+        return <a key={link.label} href={link.url} target={target} rel={rel} aria-label={`${label}: ${service.name}`} aria-describedby={`${described}-mode`}>{label}</a>;
+      })}
+    </div>
+  </div>;
 });

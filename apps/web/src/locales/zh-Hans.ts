@@ -118,7 +118,7 @@ export const zhHans: Record<MessageKey, string> = {
   lanUrl: "LAN 网址",
   wanUrl: "WAN 网址",
   secondaryLinksHint:
-    "可选的 LAN/WAN 链接会保存以供将来使用。启动器始终打开主要链接。",
+    "卡片会打开主要网址。已登录的管理员可以选择 LAN/WAN 备用网址；访客无法查看。",
   basics: "基本信息",
   links: "链接",
   icon: "图标",

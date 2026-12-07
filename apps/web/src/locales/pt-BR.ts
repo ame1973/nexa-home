@@ -132,7 +132,7 @@ export const ptBR: Record<MessageKey, string> = {
   lanUrl: "URL da LAN",
   wanUrl: "URL da WAN",
   secondaryLinksHint:
-    "Os links LAN/WAN opcionais são salvos para uso futuro. O iniciador sempre abre o link principal.",
+    "O cartão abre a URL principal. Administradores conectados podem escolher links LAN/WAN alternativos; visitantes não podem vê-los.",
   basics: "Informações básicas",
   links: "Links",
   icon: "Ícone",

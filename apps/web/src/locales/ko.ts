@@ -126,7 +126,7 @@ export const ko: Record<MessageKey, string> = {
   lanUrl: "LAN URL",
   wanUrl: "WAN URL",
   secondaryLinksHint:
-    "선택 사항인 LAN/WAN 링크는 나중을 위해 저장됩니다. 실행기는 항상 기본 링크를 엽니다.",
+    "카드는 기본 URL을 엽니다. 로그인한 관리자는 LAN/WAN 대체 링크를 선택할 수 있으며 방문자에게는 표시되지 않습니다.",
   basics: "기본 정보",
   links: "링크",
   icon: "아이콘",

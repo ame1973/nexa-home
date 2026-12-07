@@ -131,7 +131,7 @@ export const ja: Record<MessageKey, string> = {
   lanUrl: "LAN URL",
   wanUrl: "WAN URL",
   secondaryLinksHint:
-    "任意の LAN/WAN リンクは将来の利用に備えて保存します。ランチャーは常にメインのリンクを開きます。",
+    "カードはメイン URL を開きます。ログインした管理者は LAN/WAN の代替リンクを選択できますが、訪問者には表示されません。",
   basics: "基本情報",
   links: "リンク",
   icon: "アイコン",

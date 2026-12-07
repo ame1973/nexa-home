@@ -133,7 +133,7 @@ export const es: Record<MessageKey, string> = {
   lanUrl: "URL de LAN",
   wanUrl: "URL de WAN",
   secondaryLinksHint:
-    "Los enlaces LAN/WAN opcionales se guardan para su uso futuro. El lanzador siempre abre el enlace principal.",
+    "La tarjeta abre la URL principal. El administrador con sesión iniciada puede elegir enlaces LAN/WAN alternativos; los visitantes no pueden verlos.",
   basics: "Datos básicos",
   links: "Enlaces",
   icon: "Icono",
