@@ -434,8 +434,11 @@ test("administrator sees sanitized health diagnostics for a hidden service", asy
       .getByRole("menuitemradio", { name: "العربية", exact: true })
       .click();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.getByText("حالة فحص الإعدادات المحفوظة")).toBeVisible();
-    await expect(page.getByText("HTTP 503")).toBeVisible();
+    const arabicDiagnostic = page
+      .locator(".notice")
+      .filter({ hasText: "حالة فحص الإعدادات المحفوظة" });
+    await expect(arabicDiagnostic).toBeVisible();
+    await expect(arabicDiagnostic.getByText("HTTP 503")).toBeVisible();
     await layoutAndTargets(page);
     await accessibility(page);
     await page.screenshot({
