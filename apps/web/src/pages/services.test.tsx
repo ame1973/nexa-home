@@ -448,6 +448,84 @@ it("paginates the complete catalog and resets the page when changing sort", asyn
     "Synology Photos",
   );
 });
+it("confirms atomic batch changes and preserves the selection on conflict", async () => {
+  const services = fixtureServices(2);
+  let fail = true;
+  let payload: unknown;
+  server.use(
+    http.get(apiURL("/admin/services"), () =>
+      HttpResponse.json({
+        items: services,
+        total: services.length,
+        page: 1,
+        pageSize: 200,
+      }),
+    ),
+    http.post(apiURL("/admin/services/batch"), async ({ request }) => {
+      payload = await request.json();
+      return fail
+        ? denied(409, "CONFLICT")
+        : new HttpResponse(null, { status: 204 });
+    }),
+  );
+  const { user } = renderRoutes(routes, "/admin?view=services");
+  await user.click(
+    await screen.findByRole("checkbox", { name: "Select Synology Photos" }),
+  );
+  await user.click(screen.getByRole("checkbox", { name: "Select Jellyfin" }));
+  expect(screen.getByText("2 selected")).toBeVisible();
+  await user.click(screen.getByRole("combobox", { name: "Target" }));
+  await user.click(await screen.findByRole("option", { name: "Workspace" }));
+  await user.click(screen.getByRole("button", { name: "Apply to selected" }));
+  const dialog = await screen.findByRole("alertdialog");
+  expect(dialog).toHaveTextContent("2 services");
+  expect(dialog).toHaveTextContent("public homepage");
+  expect(dialog).toHaveTextContent("Workspace");
+  await user.click(
+    within(dialog).getByRole("button", { name: "Apply to selected" }),
+  );
+  expect(await within(dialog).findByRole("alert")).toBeVisible();
+  expect(screen.getByText("2 selected")).toBeVisible();
+  expect(payload).toEqual({
+    items: services.map(({ id, updatedAt }) => ({ id, updatedAt })),
+    action: "category",
+    targetId: fixtureId(2),
+  });
+  fail = false;
+  await user.click(
+    within(dialog).getByRole("button", { name: "Apply to selected" }),
+  );
+  await waitFor(() =>
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument(),
+  );
+  expect(screen.queryByText("2 selected")).not.toBeInTheDocument();
+});
+
+it("keeps batch selection across pages and supports selecting the current page", async () => {
+  const services = fixtureServices(51);
+  server.use(
+    http.get(apiURL("/admin/services"), () =>
+      HttpResponse.json({
+        items: services,
+        total: services.length,
+        page: 1,
+        pageSize: 200,
+      }),
+    ),
+  );
+  const { user } = renderRoutes(routes, "/admin");
+  await user.click(
+    await screen.findByRole("checkbox", { name: "Select this page" }),
+  );
+  expect(screen.getByText("50 selected")).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Next" }));
+  expect(await screen.findByText("Page 2 of 2")).toBeVisible();
+  await user.click(screen.getByRole("checkbox", { name: "Select this page" }));
+  expect(screen.getByText("51 selected")).toBeVisible();
+  await user.click(screen.getByRole("checkbox", { name: "Select this page" }));
+  expect(screen.getByText("50 selected")).toBeVisible();
+});
+
 it("supports cross-category dragging into empty groups and retries both partial scopes", async () => {
   let current = fixtureServices(1)[0]!;
   let fail = true;

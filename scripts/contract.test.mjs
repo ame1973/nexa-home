@@ -5,10 +5,10 @@ import YAML from 'yaml';
 
 const spec = YAML.parse(await readFile(new URL('../api/openapi.yaml', import.meta.url), 'utf8'));
 
-test('NH-023: all 35 operations have unique IDs and stable error responses', () => {
+test('NH-023: all 36 operations have unique IDs and stable error responses', () => {
   const operations = Object.values(spec.paths).flatMap(Object.values);
-  assert.equal(operations.length, 35);
-  assert.equal(new Set(operations.map((operation) => operation.operationId)).size, 35);
+  assert.equal(operations.length, 36);
+  assert.equal(new Set(operations.map((operation) => operation.operationId)).size, 36);
   for (const operation of operations) {
     assert.ok(operation.responses['500']);
     if (operation.requestBody) assert.ok(operation.responses['413']);

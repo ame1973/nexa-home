@@ -30,6 +30,7 @@ import { categoryIds, finishCategoryMove, moveId } from "@/lib/ordering";
 import { filterServices, searchIndex } from "@/lib/search";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -61,6 +62,8 @@ import {
   Pending,
 } from "@/components/common";
 import { ServiceIcon } from "@/components/service-tile";
+
+type BatchAction = "category" | "show" | "hide" | "addTag" | "removeTag";
 
 type Move = {
   id: string;
@@ -94,6 +97,12 @@ export function ServicesPage() {
   const [sort, setSort] = useState("manual");
   const [page, setPage] = useState(1);
   const [deleting, setDeleting] = useState<Service | null>(null);
+  const [selected, setSelected] = useState<Map<string, string>>(
+    () => new Map(),
+  );
+  const [batchAction, setBatchAction] = useState<BatchAction>("category");
+  const [batchTarget, setBatchTarget] = useState("");
+  const [confirmBatch, setConfirmBatch] = useState(false);
   const dragging = useRef<string | null>(null);
   const [dragOver, setDragOver] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -231,6 +240,30 @@ export function ServicesPage() {
   const pages = Math.max(1, Math.ceil(rows.length / 50));
   const currentPage = Math.min(page, pages);
   const shown = rows.slice((currentPage - 1) * 50, currentPage * 50);
+  const selectedOnPage = shown.filter((service) =>
+    selected.has(service.id),
+  ).length;
+  const needsTarget =
+    batchAction === "category" ||
+    batchAction === "addTag" ||
+    batchAction === "removeTag";
+  const batchActions: Record<BatchAction, string> = {
+    category: t("moveToCategory"),
+    show: t("batchShow"),
+    hide: t("batchHide"),
+    addTag: t("batchAddTag"),
+    removeTag: t("batchRemoveTag"),
+  };
+  const selectServices = (items: Service[], checked: boolean) => {
+    setSelected((current) => {
+      const next = new Map(current);
+      for (const item of items) {
+        if (checked) next.set(item.id, item.updatedAt);
+        else next.delete(item.id);
+      }
+      return next;
+    });
+  };
   const changeFilter = (set: (value: string) => void, value: string) => {
     set(value);
     setPage(1);
@@ -360,6 +393,63 @@ export function ServicesPage() {
       <p role="status" aria-live="polite" className="muted mb-3">
         {t("totalServices", { count: rows.length })}
       </p>
+      {selected.size > 0 && (
+        <div className="table-tools" aria-label={t("batchAction")}>
+          <span role="status">
+            {t("batchSelected", { count: selected.size })}
+          </span>
+          <Select
+            value={batchAction}
+            onValueChange={(value) => {
+              setBatchAction(value as BatchAction);
+              setBatchTarget("");
+            }}
+          >
+            <SelectTrigger aria-label={t("batchAction")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {(Object.keys(batchActions) as BatchAction[]).map((action) => (
+                <SelectItem key={action} value={action}>
+                  {batchActions[action]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {needsTarget && (
+            <Select value={batchTarget} onValueChange={setBatchTarget}>
+              <SelectTrigger aria-label={t("batchTarget")}>
+                <SelectValue placeholder={t("batchTarget")} />
+              </SelectTrigger>
+              <SelectContent>
+                {batchAction === "category" && (
+                  <SelectItem value="none">{t("uncategorized")}</SelectItem>
+                )}
+                {(batchAction === "category" ? categories.data : tags.data).map(
+                  (item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      {item.name}
+                    </SelectItem>
+                  ),
+                )}
+              </SelectContent>
+            </Select>
+          )}
+          <Button
+            disabled={busy || (needsTarget && !batchTarget)}
+            onClick={() => setConfirmBatch(true)}
+          >
+            {t("batchApply")}
+          </Button>
+          <Button
+            variant="outline"
+            disabled={busy}
+            onClick={() => setSelected(new Map())}
+          >
+            {t("clear")}
+          </Button>
+        </div>
+      )}
       <p className="field-hint mb-4">{t("orderHint")}</p>
       {isDragging && (
         <div
@@ -411,6 +501,24 @@ export function ServicesPage() {
             <Table className="service-table" aria-label={t("services")}>
               <TableHeader>
                 <TableRow>
+                  <TableHead scope="col">
+                    <label className="inline-flex min-h-11 min-w-11 items-center justify-center">
+                      <Checkbox
+                        aria-label={t("batchSelectPage")}
+                        checked={
+                          selectedOnPage === shown.length
+                            ? true
+                            : selectedOnPage > 0
+                              ? "indeterminate"
+                              : false
+                        }
+                        disabled={busy}
+                        onCheckedChange={(value) =>
+                          selectServices(shown, value === true)
+                        }
+                      />
+                    </label>
+                  </TableHead>
                   <TableHead scope="col">{t("name")}</TableHead>
                   <TableHead scope="col" className="desktop-column">
                     {t("category")}
@@ -474,6 +582,20 @@ export function ServicesPage() {
                       }
                     >
                       <TableCell>
+                        <label className="inline-flex min-h-11 min-w-11 items-center justify-center">
+                          <Checkbox
+                            aria-label={t("batchSelectService", {
+                              name: service.name,
+                            })}
+                            checked={selected.has(service.id)}
+                            disabled={busy}
+                            onCheckedChange={(value) =>
+                              selectServices([service], value === true)
+                            }
+                          />
+                        </label>
+                      </TableCell>
+                      <TableCell>
                         <div className="table-name">
                           <Button
                             variant="ghost"
@@ -524,7 +646,11 @@ export function ServicesPage() {
                         </span>
                       </TableCell>
                       <TableCell className="desktop-column" data-column="host">
-                        <span className="block max-w-40 truncate" dir="ltr" title={host}>
+                        <span
+                          className="block max-w-40 truncate"
+                          dir="ltr"
+                          title={host}
+                        >
                           {host}
                         </span>
                       </TableCell>
@@ -659,6 +785,27 @@ export function ServicesPage() {
           </div>
         </>
       )}
+      <ConfirmDialog
+        open={confirmBatch}
+        onOpenChange={setConfirmBatch}
+        title={t("batchConfirmTitle")}
+        description={`${t("batchConfirmDescription", { count: selected.size })} ${t("batchAction")}: ${batchActions[batchAction]}.${needsTarget ? ` ${t("batchTarget")}: ${batchTarget === "none" ? t("uncategorized") : ((batchAction === "category" ? categories.data : tags.data).find((item) => item.id === batchTarget)?.name ?? "")}.` : ""}`}
+        action={t("batchApply")}
+        onConfirm={async () => {
+          await api.batchServices({
+            items: Array.from(selected, ([id, updatedAt]) => ({
+              id,
+              updatedAt,
+            })),
+            action: batchAction,
+            targetId:
+              needsTarget && batchTarget !== "none" ? batchTarget : null,
+          });
+          setSelected(new Map());
+          await invalidateConfiguration();
+          toast.success(t("batchDone"));
+        }}
+      />
       <ConfirmDialog
         open={deleting !== null}
         onOpenChange={(open) => {

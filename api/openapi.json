@@ -2740,6 +2740,126 @@
         "operationId": "getApiV1AdminServicesByIdHealth"
       }
     },
+    "/api/v1/admin/services/batch": {
+      "post": {
+        "tags": [
+          "services"
+        ],
+        "summary": "Atomically change one property of selected services",
+        "description": "Each selected service must retain its supplied updatedAt value. A conflict or limit failure rolls back the entire operation.",
+        "responses": {
+          "204": {
+            "description": "All selected changes applied"
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchServicesInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "postApiV1AdminServicesBatch"
+      }
+    },
     "/api/v1/admin/services/reorder": {
       "put": {
         "tags": [
@@ -4432,6 +4552,62 @@
             "minLength": 8,
             "maxLength": 2048,
             "description": "Absolute http(s), no userinfo"
+          }
+        }
+      },
+      "BatchServicesInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "action",
+          "targetId"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5000,
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "updatedAt"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/UUID"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "maxLength": 64
+                }
+              }
+            }
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "category",
+              "show",
+              "hide",
+              "addTag",
+              "removeTag"
+            ]
+          },
+          "targetId": {
+            "description": "Category ID or null for Uncategorized; a tag ID for tag actions; null for visibility actions.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UUID"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },

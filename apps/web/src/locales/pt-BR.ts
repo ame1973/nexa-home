@@ -1,10 +1,12 @@
 import { themePtBR } from "./theme-messages";
 import { healthPtBR } from "./health-messages";
+import { batchPtBR } from "./batch-messages";
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
   ...themePtBR,
   ...healthPtBR,
+  ...batchPtBR,
   subtitleHint: "Até 160 caracteres.",
   accentHint:
     "O texto e os controles são ajustados para manter um contraste acessível.",

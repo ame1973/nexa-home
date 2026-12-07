@@ -343,6 +343,13 @@ export const api = {
             body,
           }),
         ),
+  batchServices: (body: components["schemas"]["BatchServicesInput"]) =>
+    take(
+      client.POST("/api/v1/admin/services/batch", {
+        params: { header: { "X-CSRF-Token": csrfToken } },
+        body,
+      }),
+    ),
   deleteService: (id: string) =>
     take(
       client.DELETE("/api/v1/admin/services/{id}", {

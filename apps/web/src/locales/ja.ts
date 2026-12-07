@@ -1,10 +1,12 @@
 import { themeJa } from "./theme-messages";
 import { healthJa } from "./health-messages";
+import { batchJa } from "./batch-messages";
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
   ...themeJa,
   ...healthJa,
+  ...batchJa,
   subtitleHint: "160 文字以内。",
   accentHint: "読みやすいコントラストになるよう文字と操作部品を調整します。",
   reloadSettingsHint:
