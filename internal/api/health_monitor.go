@@ -251,7 +251,7 @@ func (s *Server) adminServiceHealth(w http.ResponseWriter, r *http.Request, _ au
 }
 
 func (s *Server) publicHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
-	authenticated, err := s.publicSession(r)
+	authenticated, err := s.publicSession(r, false)
 	if err != nil {
 		return err
 	}

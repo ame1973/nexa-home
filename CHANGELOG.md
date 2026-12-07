@@ -23,6 +23,7 @@ Notable user-visible changes are recorded here. Versions follow Semantic Version
 
 ### Fixed
 
+- Automatic health-status polling no longer extends an authenticated session's idle deadline.
 - Updated the Go toolchain and container builder to 1.27.4 to address `GO-2026-6859`.
 
 ## 1.0.0 — 2026-11-05

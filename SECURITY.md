@@ -22,7 +22,7 @@ First run generates a random 256-bit setup token. Only its hash remains in proce
 
 Passwords are hashed with Argon2id using 19 MiB, two iterations, parallelism one, a random 16-byte salt and a 32-byte output. Choose a unique 12–128-character password and store it in a password manager. Password changes require the current password and revoke every session, including the current one.
 
-Session cookies are opaque 256-bit values with HttpOnly, SameSite=Lax and secure-by-default flags. Only digests are persisted. Sessions expire after 12 hours of inactivity or seven days absolutely. Authenticated mutations also require the synchronized CSRF token. CSRF and import tokens remain in browser memory; only locale, theme and appearance preferences enter localStorage.
+Session cookies are opaque 256-bit values with HttpOnly, SameSite=Lax and secure-by-default flags. Only digests are persisted. Sessions expire after 12 hours of inactivity or seven days absolutely. Authenticated requests normally refresh the idle deadline; automatic homepage and administrator health-status polling validates the session but does not refresh it. Browser-only interactions, such as local search, do not themselves send an authenticated request. Authenticated mutations also require the synchronized CSRF token. CSRF and import tokens remain in browser memory; only locale, theme and appearance preferences enter localStorage.
 
 Persistent login/setup rate limits survive restarts. Five failed attempts lock a bucket for 15 minutes. The limiter has a bounded 4096-bucket capacity and fails closed when saturated. Do not run multiple writers or disable the data lock to evade a lockout.
 

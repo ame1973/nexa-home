@@ -244,6 +244,85 @@ func TestSessionExpirations(t *testing.T) {
 	})
 }
 
+func TestPassiveAuthenticationKeepsIdleAndAbsoluteDeadlines(t *testing.T) {
+	t.Run("polling does not refresh idle", func(t *testing.T) {
+		s, now := initialized(t)
+		token, _ := login(t, s)
+		started := *now
+		*now = started.Add(IdleLifetime - time.Minute)
+		for range 3 {
+			if _, err := s.AuthenticatePassive(context.Background(), token); err != nil {
+				t.Fatal("valid passive authentication failed", err)
+			}
+		}
+		var seen string
+		if err := s.database.QueryRow("SELECT last_seen_at FROM admin_sessions").Scan(&seen); err != nil {
+			t.Fatal(err)
+		}
+		if seen != db.Timestamp(started) {
+			t.Fatal("passive authentication changed the last active time")
+		}
+		*now = started.Add(IdleLifetime)
+		if _, err := s.AuthenticatePassive(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("passive polling accepted a session at the idle deadline")
+		}
+		if _, err := s.Authenticate(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("active authentication revived an expired session")
+		}
+	})
+	t.Run("active requests refresh idle", func(t *testing.T) {
+		s, now := initialized(t)
+		token, _ := login(t, s)
+		*now = now.Add(11 * time.Hour)
+		if _, err := s.Authenticate(context.Background(), token); err != nil {
+			t.Fatal(err)
+		}
+		lastActivity := *now
+		*now = lastActivity.Add(IdleLifetime - time.Second)
+		if _, err := s.AuthenticatePassive(context.Background(), token); err != nil {
+			t.Fatal(err)
+		}
+		*now = lastActivity.Add(IdleLifetime)
+		if _, err := s.AuthenticatePassive(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("session survived its refreshed idle deadline")
+		}
+	})
+	t.Run("absolute expiry", func(t *testing.T) {
+		s, now := initialized(t)
+		token, _ := login(t, s)
+		deadline := now.Add(AbsoluteLifetime)
+		for now.Add(11 * time.Hour).Before(deadline) {
+			*now = now.Add(11 * time.Hour)
+			if _, err := s.Authenticate(context.Background(), token); err != nil {
+				t.Fatal(err)
+			}
+		}
+		*now = deadline
+		if _, err := s.AuthenticatePassive(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("passive authentication bypassed absolute expiry")
+		}
+	})
+	t.Run("revocation and integrity", func(t *testing.T) {
+		s, _ := initialized(t)
+		token, session := login(t, s)
+		if _, err := s.AuthenticatePassive(context.Background(), "invalid"); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("invalid token was accepted")
+		}
+		if _, err := s.database.Exec("UPDATE admin_sessions SET csrf_secret_hash='invalid' WHERE id_hash=?", session.IDHash); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := s.AuthenticatePassive(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("invalid CSRF state was accepted")
+		}
+		if err := s.Logout(context.Background(), session); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := s.AuthenticatePassive(context.Background(), token); !errors.Is(err, ErrUnauthenticated) {
+			t.Fatal("revoked session was accepted")
+		}
+	})
+}
+
 func TestPasswords(t *testing.T) {
 	password := strings.Repeat("密碼", 6)
 	if !validPassword(password) || validPassword("short") || validPassword(strings.Repeat("x", 129)) {

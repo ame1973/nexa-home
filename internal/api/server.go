@@ -129,11 +129,19 @@ func (s *Server) Close() error {
 }
 
 func (s *Server) route(method, path string, authenticated bool, fn handler) {
+	s.routeWithActivity(method, path, authenticated, true, fn)
+}
+
+func (s *Server) passiveAuthenticatedGet(path string, fn handler) {
+	s.routeWithActivity(http.MethodGet, path, true, false, fn)
+}
+
+func (s *Server) routeWithActivity(method, path string, authenticated, refresh bool, fn handler) {
 	s.mux.HandleFunc(method+" "+path, func(w http.ResponseWriter, r *http.Request) {
 		var session auth.Session
 		var err error
 		if authenticated {
-			session, err = s.session(r)
+			session, err = s.session(r, refresh)
 			if err != nil {
 				s.fail(w, r, err)
 				return
@@ -167,10 +175,13 @@ func validID(value string) bool {
 	return err == nil && id.Version() == 4 && id.Variant() == uuid.RFC4122 && id.String() == value
 }
 
-func (s *Server) session(r *http.Request) (auth.Session, error) {
+func (s *Server) session(r *http.Request, refresh bool) (auth.Session, error) {
 	cookies := r.CookiesNamed("nexa_session")
 	if len(cookies) != 1 {
 		return auth.Session{}, auth.ErrUnauthenticated
+	}
+	if !refresh {
+		return s.auth.AuthenticatePassive(r.Context(), cookies[0].Value)
 	}
 	return s.auth.Authenticate(r.Context(), cookies[0].Value)
 }

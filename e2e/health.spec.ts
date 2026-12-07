@@ -351,6 +351,7 @@ test("administrator sees sanitized health diagnostics for a hidden service", asy
   app,
   browser,
 }, testInfo) => {
+  test.setTimeout(65_000);
   let checks = 0;
   let browserProbes = 0;
   const target = createServer((_request, response) => {
@@ -441,6 +442,22 @@ test("administrator sees sanitized health diagnostics for a hidden service", asy
       path: testInfo.outputPath("admin-health-ar-390.png"),
       fullPage: true,
     });
+    // Revoke the owned session out of band; the untouched editor must react
+    // when its next passive poll receives the real server's 401 response.
+    const me = await page.request.get(`${app.url}/api/v1/auth/me`);
+    expect(me.status()).toBe(200);
+    const { csrfToken } = (await me.json()) as { csrfToken: string };
+    const logout = await page.request.post(`${app.url}/api/v1/auth/logout`, {
+      headers: { Origin: app.url, "X-CSRF-Token": csrfToken },
+    });
+    expect(logout.status()).toBe(204);
+    await expect(
+      page.getByRole("heading", { name: "تسجيل الدخول", exact: true }),
+    ).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByText("Hidden NAS", { exact: true })).toHaveCount(0);
+    expect(
+      await page.evaluate(() => JSON.stringify(localStorage)),
+    ).not.toContain("Hidden NAS");
   } finally {
     await visitor.close();
     await new Promise<void>((resolve, reject) =>

@@ -47,7 +47,7 @@ func (s *Server) serviceRoutes() {
 		w.WriteHeader(204)
 		return nil
 	})
-	s.route("GET", "/api/v1/admin/services/{id}/health", true, s.adminServiceHealth)
+	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health", s.adminServiceHealth)
 	s.route("PUT", "/api/v1/admin/services/reorder", true, s.reorderServices)
 }
 

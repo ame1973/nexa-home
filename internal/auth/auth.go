@@ -191,6 +191,15 @@ func (s *Service) Login(ctx context.Context, username, password, ip, userAgent s
 }
 
 func (s *Service) Authenticate(ctx context.Context, token string) (Session, error) {
+	return s.authenticate(ctx, token, true)
+}
+
+// AuthenticatePassive validates a session without extending its idle deadline.
+func (s *Service) AuthenticatePassive(ctx context.Context, token string) (Session, error) {
+	return s.authenticate(ctx, token, false)
+}
+
+func (s *Service) authenticate(ctx context.Context, token string, refresh bool) (Session, error) {
 	if !tokenValid(token) {
 		return Session{}, ErrUnauthenticated
 	}
@@ -220,8 +229,10 @@ func (s *Service) Authenticate(ctx context.Context, token string) (Session, erro
 	if !now.Before(deadline) || !now.Before(lastSeen.Add(IdleLifetime)) || subtle.ConstantTimeCompare([]byte(digest(session.CSRFToken)), []byte(csrfHash)) != 1 {
 		return Session{}, ErrUnauthenticated
 	}
-	if _, err := tx.ExecContext(ctx, "UPDATE admin_sessions SET last_seen_at=? WHERE id_hash=?", db.Timestamp(now), session.IDHash); err != nil {
-		return Session{}, err
+	if refresh {
+		if _, err := tx.ExecContext(ctx, "UPDATE admin_sessions SET last_seen_at=? WHERE id_hash=?", db.Timestamp(now), session.IDHash); err != nil {
+			return Session{}, err
+		}
 	}
 	if err := tx.Commit(); err != nil {
 		return Session{}, err

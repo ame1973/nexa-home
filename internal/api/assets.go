@@ -237,7 +237,7 @@ func (s *Server) deleteAsset(w http.ResponseWriter, r *http.Request, _ auth.Sess
 }
 
 func (s *Server) serveAsset(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
-	_, sessionError := s.session(r)
+	_, sessionError := s.session(r, true)
 	if sessionError != nil && !errors.Is(sessionError, auth.ErrUnauthenticated) {
 		return sessionError
 	}

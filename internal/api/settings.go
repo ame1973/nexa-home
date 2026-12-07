@@ -106,7 +106,7 @@ func (s *Server) settingsRoutes() {
 	s.route("GET", "/api/v1/public/background/{hash}", false, s.publicBackground)
 }
 
-func (s *Server) publicSession(r *http.Request) (bool, error) {
+func (s *Server) publicSession(r *http.Request, refresh bool) (bool, error) {
 	initialized, err := s.auth.Initialized(r.Context())
 	if err != nil {
 		return false, err
@@ -114,7 +114,7 @@ func (s *Server) publicSession(r *http.Request) (bool, error) {
 	if !initialized {
 		return false, &problem{status: 403, code: "FORBIDDEN", message: "Complete protected setup before accessing the homepage"}
 	}
-	_, sessionError := s.session(r)
+	_, sessionError := s.session(r, refresh)
 	if sessionError != nil && !errors.Is(sessionError, auth.ErrUnauthenticated) {
 		return false, sessionError
 	}
@@ -122,7 +122,7 @@ func (s *Server) publicSession(r *http.Request) (bool, error) {
 }
 
 func (s *Server) bootstrap(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
-	authenticated, err := s.publicSession(r)
+	authenticated, err := s.publicSession(r, true)
 	if err != nil {
 		return err
 	}

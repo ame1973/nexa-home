@@ -59,7 +59,7 @@ func writeBackground(ctx context.Context, tx *sql.Tx, value *assets.Background) 
 }
 
 func (s *Server) publicBackground(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
-	authenticated, err := s.publicSession(r)
+	authenticated, err := s.publicSession(r, true)
 	if err != nil {
 		return err
 	}
