@@ -140,8 +140,9 @@ test(
       NEXA_PUBLIC_ORIGIN: "",
       NEXA_TRUSTED_PROXY_CIDRS: "",
       NEXA_ALLOW_HTTP_COOKIE: "true",
-      NEXA_NOTIFICATION_WEBHOOK: "",
-      NEXA_NOTIFICATION_ALLOW_HTTP: "false",
+      // The fixture sends test notifications only to its own app container.
+      NEXA_NOTIFICATION_WEBHOOK: "http://127.0.0.1:8080/",
+      NEXA_NOTIFICATION_ALLOW_HTTP: "true",
       NEXA_LOG_LEVEL: "info",
     };
     const compose = (args, options) =>
@@ -302,6 +303,30 @@ test(
       csrf = (await api("/auth/login", { method: "POST", data: credentials }))
         .csrfToken;
       assert.ok(cookie && csrf, "Session credentials remain in process memory");
+      // The loopback-only test target is this same container's GET-only frontend.
+      // A 405 confirms the configured webhook was contacted without an external receiver.
+      const notification = await api("/admin/notifications");
+      assert.equal(notification.enabled, true);
+      assert.equal(
+        JSON.stringify(notification).includes(env.NEXA_NOTIFICATION_WEBHOOK),
+        false,
+      );
+      assert.deepEqual(
+        await api("/admin/notifications/test", { method: "POST", status: 202 }),
+        { queued: true },
+      );
+      let result;
+      for (let attempt = 0; attempt < 100; attempt++) {
+        result = await api("/admin/notifications");
+        if (result.lastResult !== "none" && result.pending === 0) break;
+        await delay(100);
+      }
+      assert.equal(result.lastResult, "failed");
+      assert.equal(result.httpStatus, 405);
+      assert.equal(result.pending, 0);
+      t.diagnostic(
+        "Configured webhook test reached the owned container's loopback frontend and safely reported its 405 response.",
+      );
       docker([
         "exec",
         "--env",
