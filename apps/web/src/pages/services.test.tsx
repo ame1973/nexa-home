@@ -148,6 +148,43 @@ it("shows the saved health diagnostic for a hidden service without exposing raw 
   expect(screen.getByText("HTTP 503")).toBeVisible();
 });
 
+it("shows recent sanitized history for a hidden service and retries a failed load", async () => {
+  const current = { ...fixtureServices(1)[0]!, isVisible: false };
+  let fail = true;
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.get(apiURL(`/admin/services/${current.id}/health/history`), () =>
+      fail
+        ? denied(500, "INTERNAL_ERROR")
+        : HttpResponse.json([
+            {
+              status: "down",
+              reason: "http",
+              httpStatus: 503,
+              occurredAt: stamp,
+            },
+            {
+              status: "unknown",
+              reason: "started",
+              httpStatus: null,
+              occurredAt: stamp,
+            },
+          ]),
+    ),
+  );
+  const { user } = renderRoutes(routes, `/admin/services/${current.id}`);
+  await user.click(await screen.findByText("Recent health events"));
+  expect(await screen.findByRole("alert")).toBeVisible();
+  fail = false;
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect(await screen.findByText("Unexpected HTTP response")).toBeVisible();
+  expect(screen.getByText("HTTP 503")).toBeVisible();
+  expect(screen.getByText("Monitoring started or restarted")).toBeVisible();
+  expect(screen.getByText(/not an uptime calculation/)).toBeVisible();
+});
+
 it.each([
   ["timeout", "Request timed out"],
   ["dns", "DNS lookup failed"],

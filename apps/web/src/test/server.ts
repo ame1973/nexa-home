@@ -14,4 +14,5 @@ export const server = setupServer(
   http.get(apiURL('/admin/settings'), () => HttpResponse.json(bootstrap.settings)),
   http.get(apiURL('/admin/services'), () => HttpResponse.json({ items: bootstrap.services, total: bootstrap.services.length, page: 1, pageSize: 200 })),
   http.get(apiURL('/admin/services/:id/health'), ({ params }) => HttpResponse.json({ serviceId: params.id, status: 'unknown', checkedAt: null, reason: null, httpStatus: null })),
+  http.get(apiURL('/admin/services/:id/health/history'), () => HttpResponse.json([])),
 );

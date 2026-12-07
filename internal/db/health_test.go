@@ -3,6 +3,7 @@ package db
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"net/url"
 	"path/filepath"
 	"testing"
@@ -51,7 +52,7 @@ func TestHealthMigrationPreservesVersionTwoAndEnforcesConstraints(t *testing.T) 
 		t.Fatal("deleting a service must delete its check", err)
 	}
 
-	uri := url.URL{Scheme: "file", Path: filepath.Join(directory, "nexa.pre-migration-v2-to-v4.db"), RawQuery: "mode=ro"}
+	uri := url.URL{Scheme: "file", Path: filepath.Join(directory, fmt.Sprintf("nexa.pre-migration-v2-to-v%d.db", Version)), RawQuery: "mode=ro"}
 	snapshot, err := sql.Open("sqlite", uri.String())
 	if err != nil {
 		t.Fatal(err)

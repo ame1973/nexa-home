@@ -412,6 +412,13 @@ export const api = {
         signal,
       }),
     ),
+  serviceHealthHistory: (id: string, signal?: AbortSignal) =>
+    take(
+      client.GET("/api/v1/admin/services/{id}/health/history", {
+        params: { path: { id } },
+        signal,
+      }),
+    ),
   async services(signal?: AbortSignal): Promise<Service[]> {
     const first = await take(
       client.GET("/api/v1/admin/services", {

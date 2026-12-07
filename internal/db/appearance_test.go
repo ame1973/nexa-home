@@ -45,7 +45,7 @@ func TestAppearanceMigrationPreservesExistingLayoutsAndSnapshot(t *testing.T) {
 			if _, err := database.Exec("UPDATE app_settings SET layout_preset='remote'"); err == nil {
 				t.Fatal("invalid layout accepted")
 			}
-			uri := url.URL{Scheme: "file", Path: filepath.Join(directory, "nexa.pre-migration-v3-to-v4.db"), RawQuery: "mode=ro"}
+			uri := url.URL{Scheme: "file", Path: filepath.Join(directory, fmt.Sprintf("nexa.pre-migration-v3-to-v%d.db", Version)), RawQuery: "mode=ro"}
 			snapshot, err := sql.Open("sqlite", uri.String())
 			if err != nil {
 				t.Fatal(err)

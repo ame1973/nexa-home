@@ -48,6 +48,7 @@ func (s *Server) serviceRoutes() {
 		return nil
 	})
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health", s.adminServiceHealth)
+	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health/history", s.adminHealthHistory)
 	s.route("PUT", "/api/v1/admin/services/reorder", true, s.reorderServices)
 	s.route("POST", "/api/v1/admin/services/batch", true, s.batchServices)
 }
@@ -223,6 +224,17 @@ func (s *Server) saveService(w http.ResponseWriter, r *http.Request, _ auth.Sess
 			}
 		}
 		if input.healthCheckProvided {
+			if r.Method == "PUT" && input.HealthCheck == nil {
+				var monitored bool
+				if err := tx.QueryRowContext(r.Context(), "SELECT EXISTS(SELECT 1 FROM service_health_checks WHERE service_id=?)", id).Scan(&monitored); err != nil {
+					return err
+				}
+				if monitored {
+					if err := insertHealthEvent(r.Context(), tx, id, "unknown", "disabled", 0, time.Now()); err != nil {
+						return err
+					}
+				}
+			}
 			if _, err := tx.ExecContext(r.Context(), "DELETE FROM service_health_checks WHERE service_id=?", id); err != nil {
 				return err
 			}

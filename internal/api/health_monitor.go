@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"database/sql"
 	"errors"
+	"log/slog"
 	"net"
 	"net/http"
 	"sync"
@@ -20,17 +21,21 @@ const (
 )
 
 type monitoredService struct {
-	config     HealthCheck
-	cancel     context.CancelFunc
-	status     string
-	checkedAt  time.Time
-	reason     string
-	httpStatus int
+	config         HealthCheck
+	cancel         context.CancelFunc
+	status         string
+	recordedStatus string
+	checkedAt      time.Time
+	reason         string
+	httpStatus     int
 }
 
 type healthMonitor struct {
 	ctx       context.Context
 	cancel    context.CancelFunc
+	database  *sql.DB
+	gate      *sync.Mutex
+	logger    *slog.Logger
 	transport *http.Transport
 	client    *http.Client
 	slots     chan struct{}
@@ -39,7 +44,7 @@ type healthMonitor struct {
 	workers   sync.WaitGroup
 }
 
-func newHealthMonitor(ctx context.Context, database *sql.DB) (*healthMonitor, error) {
+func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger) (*healthMonitor, error) {
 	rows, err := database.QueryContext(ctx, "SELECT service_id,url,interval_seconds FROM service_health_checks")
 	if err != nil {
 		return nil, err
@@ -65,6 +70,18 @@ func newHealthMonitor(ctx context.Context, database *sql.DB) (*healthMonitor, er
 		return nil, err
 	}
 
+	tx, err := database.BeginTx(ctx, nil)
+	if err != nil {
+		return nil, err
+	}
+	if err := pruneHealthHistory(ctx, tx, time.Now()); err != nil {
+		tx.Rollback()
+		return nil, err
+	}
+	if err := tx.Commit(); err != nil {
+		return nil, err
+	}
+
 	workerContext, cancel := context.WithCancel(ctx)
 	transport := &http.Transport{
 		Proxy:                  nil,
@@ -75,7 +92,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB) (*healthMonitor, er
 		TLSHandshakeTimeout:    healthCheckTimeout,
 	}
 	monitor := &healthMonitor{
-		ctx: workerContext, cancel: cancel, transport: transport,
+		ctx: workerContext, cancel: cancel, database: database, gate: gate, logger: logger, transport: transport,
 		client: &http.Client{
 			Transport: transport,
 			Timeout:   healthCheckTimeout,
@@ -148,8 +165,67 @@ func healthFailureReason(err error) string {
 	return "network"
 }
 
+// observe serializes against configuration replacement without holding the monitor
+// mutex while waiting for SQLite. Public reads acquire the database before that mutex.
+func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool) {
+	m.gate.Lock()
+	defer m.gate.Unlock()
+	if ctx.Err() != nil {
+		return
+	}
+	m.mu.RLock()
+	current := m.services[id] == entry
+	previousRecorded := entry.recordedStatus
+	m.mu.RUnlock()
+	if !current {
+		return
+	}
+	now := time.Now()
+	stored := false
+	if started || previousRecorded != status {
+		var err error
+		stored, err = m.storeObservation(ctx, id, entry.config, status, reason, httpStatus, now)
+		if err != nil && ctx.Err() == nil {
+			m.logger.WarnContext(ctx, "health history update failed")
+		}
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.services[id] != entry || ctx.Err() != nil {
+		return
+	}
+	if stored {
+		entry.recordedStatus = status
+	}
+	if !started {
+		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
+	}
+}
+
+func (m *healthMonitor) storeObservation(ctx context.Context, id string, check HealthCheck, status, reason string, httpStatus int, now time.Time) (bool, error) {
+	tx, err := m.database.BeginTx(ctx, nil)
+	if err != nil {
+		return false, err
+	}
+	defer tx.Rollback()
+	var found bool
+	if err := tx.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM service_health_checks WHERE service_id=? AND url=? AND interval_seconds=?)", id, check.URL, check.IntervalSeconds).Scan(&found); err != nil {
+		return false, err
+	}
+	if found {
+		if err := insertHealthEvent(ctx, tx, id, status, reason, httpStatus, now); err != nil {
+			return false, err
+		}
+	}
+	if err := tx.Commit(); err != nil {
+		return false, err
+	}
+	return found, nil
+}
+
 func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredService) {
 	defer m.workers.Done()
+	m.observe(ctx, id, entry, "unknown", "started", 0, true)
 	for {
 		select {
 		case <-ctx.Done():
@@ -177,11 +253,7 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 		if ctx.Err() != nil {
 			return
 		}
-		m.mu.Lock()
-		if m.services[id] == entry {
-			entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, time.Now(), reason, httpStatus
-		}
-		m.mu.Unlock()
+		m.observe(ctx, id, entry, status, reason, httpStatus, false)
 
 		timer := time.NewTimer(time.Duration(entry.config.IntervalSeconds) * time.Second)
 		select {

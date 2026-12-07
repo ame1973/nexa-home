@@ -1025,6 +1025,39 @@ paths:
       parameters:
       - *id007
       operationId: getApiV1AdminServicesByIdHealth
+  /api/v1/admin/services/{id}/health/history:
+    get:
+      tags:
+      - services
+      summary: Recent sanitized health transitions for one service
+      description: Administrator-only events, including hidden services. At most 100 events per response, retained for up to seven days and subject to a global limit. Unknown events indicate monitoring start or disablement, not measured uptime.
+      responses:
+        '200':
+          description: Most recent events first
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 100
+                items:
+                  $ref: '#/components/schemas/HealthEvent'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      parameters:
+      - *id007
+      operationId: getApiV1AdminServicesByIdHealthHistory
   /api/v1/admin/services/batch:
     post:
       tags:
@@ -1718,6 +1751,29 @@ components:
             minimum: 100
             maximum: 999
           - type: 'null'
+    HealthEvent:
+      type: object
+      description: Sanitized transition or monitoring boundary; never includes endpoint URLs or response bodies.
+      additionalProperties: false
+      required: [status, reason, httpStatus, occurredAt]
+      properties:
+        status:
+          type: string
+          enum: [unknown, up, down]
+        reason:
+          oneOf:
+          - type: string
+            enum: [started, disabled, http, timeout, dns, tls, network]
+          - type: 'null'
+        httpStatus:
+          oneOf:
+          - type: integer
+            minimum: 100
+            maximum: 999
+          - type: 'null'
+        occurredAt:
+          type: string
+          format: date-time
     HealthCheck:
       type: object
       description: Explicit administrator-configured HTTP(S) health endpoint. Never exposed in public homepage data.

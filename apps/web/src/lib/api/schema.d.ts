@@ -317,6 +317,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/services/{id}/health/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent sanitized health transitions for one service
+         * @description Administrator-only events, including hidden services. At most 100 events per response, retained for up to seven days and subject to a global limit. Unknown events indicate monitoring start or disablement, not measured uptime.
+         */
+        get: operations["getApiV1AdminServicesByIdHealthHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/services/batch": {
         parameters: {
             query?: never;
@@ -540,6 +560,15 @@ export interface components {
             /** @description TLS denotes certificate verification errors; other TLS failures may be classified as network errors. */
             reason: ("http" | "timeout" | "dns" | "tls" | "network") | null;
             httpStatus: number | null;
+        };
+        /** @description Sanitized transition or monitoring boundary; never includes endpoint URLs or response bodies. */
+        HealthEvent: {
+            /** @enum {string} */
+            status: "unknown" | "up" | "down";
+            reason: ("started" | "disabled" | "http" | "timeout" | "dns" | "tls" | "network") | null;
+            httpStatus: number | null;
+            /** Format: date-time */
+            occurredAt: string;
         };
         /** @description Explicit administrator-configured HTTP(S) health endpoint. Never exposed in public homepage data. */
         HealthCheck: {
@@ -2738,6 +2767,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthDiagnostic"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not permitted / CSRF failure */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Sanitized internal error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getApiV1AdminServicesByIdHealthHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["schemas"]["UUID"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Most recent events first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEvent"][];
                 };
             };
             /** @description Invalid request */

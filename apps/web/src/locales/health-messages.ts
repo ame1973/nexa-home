@@ -23,6 +23,11 @@ export const healthEn = {
   healthReasonDNS: "DNS lookup failed",
   healthReasonTLS: "TLS certificate verification failed",
   healthReasonNetwork: "Network request failed",
+  healthHistory: "Recent health events",
+  healthHistoryHint:
+    "Only recent changes are shown. Gaps in monitoring are unknown; this is not an uptime calculation.",
+  healthHistoryEmpty: "No recent health events.",
+  healthHistoryStarted: "Monitoring started or restarted",
   restoreAccessTransition:
     "At validation: {current}; after restore: {restored}.",
   restoreHealthTargets: "Health check targets ({count})",
@@ -56,6 +61,11 @@ export const healthZhHant: HealthMessages = {
   healthReasonDNS: "DNS 查詢失敗",
   healthReasonTLS: "TLS 憑證驗證失敗",
   healthReasonNetwork: "網路請求失敗",
+  healthHistory: "近期健康事件",
+  healthHistoryHint:
+    "只顯示近期狀態變化。未監控的期間為未知，這不是 uptime 計算。",
+  healthHistoryEmpty: "沒有近期健康事件。",
+  healthHistoryStarted: "監控已啟動或重新啟動",
   restoreAccessTransition: "驗證時：{current}；還原後：{restored}。",
   restoreHealthTargets: "健康檢查目標（{count}）",
   healthRestoreWarning:
@@ -86,6 +96,11 @@ export const healthZhHans: HealthMessages = {
   healthReasonDNS: "DNS 查询失败",
   healthReasonTLS: "TLS 证书验证失败",
   healthReasonNetwork: "网络请求失败",
+  healthHistory: "近期健康事件",
+  healthHistoryHint:
+    "仅显示近期状态变化。未监控的时段为未知，这不是运行时间计算。",
+  healthHistoryEmpty: "没有近期健康事件。",
+  healthHistoryStarted: "监控已启动或重新启动",
   restoreAccessTransition: "验证时：{current}；恢复后：{restored}。",
   restoreHealthTargets: "健康检查目标（{count}）",
   healthRestoreWarning:
@@ -119,6 +134,11 @@ export const healthJa: HealthMessages = {
   healthReasonDNS: "DNS の名前解決に失敗しました",
   healthReasonTLS: "TLS 証明書の検証に失敗しました",
   healthReasonNetwork: "ネットワークリクエストに失敗しました",
+  healthHistory: "最近の状態イベント",
+  healthHistoryHint:
+    "最近の状態変化のみを表示します。監視されていない期間は不明で、稼働率の計算ではありません。",
+  healthHistoryEmpty: "最近の状態イベントはありません。",
+  healthHistoryStarted: "監視を開始または再開しました",
   restoreAccessTransition: "検証時：{current}。復元後：{restored}。",
   restoreHealthTargets: "ヘルスチェックの対象（{count}）",
   healthRestoreWarning:
@@ -152,6 +172,11 @@ export const healthKo: HealthMessages = {
   healthReasonDNS: "DNS 조회 실패",
   healthReasonTLS: "TLS 인증서 검증 실패",
   healthReasonNetwork: "네트워크 요청 실패",
+  healthHistory: "최근 상태 이벤트",
+  healthHistoryHint:
+    "최근 상태 변화만 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동률 계산이 아닙니다.",
+  healthHistoryEmpty: "최근 상태 이벤트가 없습니다.",
+  healthHistoryStarted: "모니터링 시작 또는 재시작",
   restoreAccessTransition: "검증 시: {current}. 복원 후: {restored}.",
   restoreHealthTargets: "상태 확인 대상 ({count})",
   healthRestoreWarning:
@@ -185,6 +210,11 @@ export const healthEs: HealthMessages = {
   healthReasonDNS: "Falló la consulta DNS",
   healthReasonTLS: "Falló la verificación del certificado TLS",
   healthReasonNetwork: "Falló la solicitud de red",
+  healthHistory: "Eventos recientes de estado",
+  healthHistoryHint:
+    "Solo se muestran cambios recientes. Los períodos sin supervisión son desconocidos; esto no calcula el tiempo de actividad.",
+  healthHistoryEmpty: "No hay eventos recientes de estado.",
+  healthHistoryStarted: "Supervisión iniciada o reiniciada",
   restoreAccessTransition: "Al validar: {current}; tras restaurar: {restored}.",
   restoreHealthTargets: "Destinos de comprobación ({count})",
   healthRestoreWarning:
@@ -218,6 +248,11 @@ export const healthFr: HealthMessages = {
   healthReasonDNS: "Échec de la résolution DNS",
   healthReasonTLS: "Échec de la vérification du certificat TLS",
   healthReasonNetwork: "Échec de la requête réseau",
+  healthHistory: "Événements récents de disponibilité",
+  healthHistoryHint:
+    "Seuls les changements récents sont affichés. Les périodes sans surveillance sont inconnues ; ceci ne calcule pas le temps de disponibilité.",
+  healthHistoryEmpty: "Aucun événement récent de disponibilité.",
+  healthHistoryStarted: "Surveillance démarrée ou redémarrée",
   restoreAccessTransition:
     "Lors de la validation : {current} ; après restauration : {restored}.",
   restoreHealthTargets: "Cibles des contrôles ({count})",
@@ -252,6 +287,11 @@ export const healthDe: HealthMessages = {
   healthReasonDNS: "DNS-Auflösung fehlgeschlagen",
   healthReasonTLS: "Prüfung des TLS-Zertifikats fehlgeschlagen",
   healthReasonNetwork: "Netzwerkanfrage fehlgeschlagen",
+  healthHistory: "Letzte Zustandsereignisse",
+  healthHistoryHint:
+    "Nur jüngste Änderungen werden angezeigt. Zeiträume ohne Überwachung sind unbekannt; dies ist keine Verfügbarkeitsberechnung.",
+  healthHistoryEmpty: "Keine jüngsten Zustandsereignisse.",
+  healthHistoryStarted: "Überwachung gestartet oder neu gestartet",
   restoreAccessTransition:
     "Bei der Prüfung: {current}; nach der Wiederherstellung: {restored}.",
   restoreHealthTargets: "Ziele der Zustandsprüfung ({count})",
@@ -286,6 +326,11 @@ export const healthPtBR: HealthMessages = {
   healthReasonDNS: "Falha na consulta DNS",
   healthReasonTLS: "Falha na verificação do certificado TLS",
   healthReasonNetwork: "Falha na solicitação de rede",
+  healthHistory: "Eventos recentes de integridade",
+  healthHistoryHint:
+    "Somente alterações recentes são exibidas. Períodos sem monitoramento são desconhecidos; isto não calcula o tempo de atividade.",
+  healthHistoryEmpty: "Nenhum evento recente de integridade.",
+  healthHistoryStarted: "Monitoramento iniciado ou reiniciado",
   restoreAccessTransition:
     "Na validação: {current}; após restaurar: {restored}.",
   restoreHealthTargets: "Destinos das verificações ({count})",
@@ -320,6 +365,11 @@ export const healthRu: HealthMessages = {
   healthReasonDNS: "Не удалось разрешить DNS-имя",
   healthReasonTLS: "Не удалось проверить сертификат TLS",
   healthReasonNetwork: "Ошибка сетевого запроса",
+  healthHistory: "Последние события состояния",
+  healthHistoryHint:
+    "Показаны только недавние изменения. Периоды без мониторинга неизвестны; это не расчёт времени доступности.",
+  healthHistoryEmpty: "Недавних событий состояния нет.",
+  healthHistoryStarted: "Мониторинг запущен или перезапущен",
   restoreAccessTransition:
     "При проверке: {current}; после восстановления: {restored}.",
   restoreHealthTargets: "Адреса проверки состояния ({count})",
@@ -355,6 +405,11 @@ export const healthAr: HealthMessages = {
   healthReasonDNS: "فشل البحث عن \u{2066}DNS\u{2069}",
   healthReasonTLS: "فشل التحقق من شهادة \u{2066}TLS\u{2069}",
   healthReasonNetwork: "فشل طلب الشبكة",
+  healthHistory: "أحداث الحالة الأخيرة",
+  healthHistoryHint:
+    "تُعرض التغييرات الأخيرة فقط. الفترات دون مراقبة غير معروفة؛ وهذا ليس حسابًا لمدة التوفر.",
+  healthHistoryEmpty: "لا توجد أحداث حالة حديثة.",
+  healthHistoryStarted: "بدأت المراقبة أو أُعيد تشغيلها",
   restoreAccessTransition: "عند التحقق: {current}؛ بعد الاستعادة: {restored}.",
   restoreHealthTargets: "عناوين فحص الحالة (\u{2066}{count}\u{2069})",
   healthRestoreWarning:
@@ -388,6 +443,11 @@ export const healthHi: HealthMessages = {
   healthReasonDNS: "DNS खोज विफल हुई",
   healthReasonTLS: "TLS प्रमाणपत्र की जाँच विफल हुई",
   healthReasonNetwork: "नेटवर्क अनुरोध विफल हुआ",
+  healthHistory: "हाल के स्थिति इवेंट",
+  healthHistoryHint:
+    "केवल हाल के बदलाव दिखाए जाते हैं। निगरानी के बिना अवधि अज्ञात है; यह अपटाइम की गणना नहीं है।",
+  healthHistoryEmpty: "हाल का कोई स्थिति इवेंट नहीं है।",
+  healthHistoryStarted: "निगरानी शुरू या फिर से शुरू हुई",
   restoreAccessTransition: "जाँच के समय: {current}; बहाली के बाद: {restored}।",
   restoreHealthTargets: "स्थिति जाँच के पते ({count})",
   healthRestoreWarning:

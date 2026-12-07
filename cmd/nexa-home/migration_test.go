@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"database/sql"
+	"fmt"
 	"net/http"
 	"net/http/cookiejar"
 	"net/url"
@@ -59,7 +60,7 @@ func TestDoctorNeverMigratesLegacyData(t *testing.T) {
 	if err != nil || !bytes.Equal(before, after) {
 		t.Fatal("doctor migrated or changed the legacy database", err)
 	}
-	if _, err := os.Stat(filepath.Join(directory, "nexa.pre-migration-v1-to-v4.db")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(directory, fmt.Sprintf("nexa.pre-migration-v1-to-v%d.db", db.Version))); !os.IsNotExist(err) {
 		t.Fatal("doctor unexpectedly took an upgrade snapshot", err)
 	}
 	if !strings.Contains(output.String(), "are valid") || strings.Contains(output.String(), "setupToken") {
@@ -129,7 +130,7 @@ func TestThemeUpgradePreservesRealSessionCSRFAndPrivateCatalog(t *testing.T) {
 	}
 	client.CloseIdleConnections()
 	stop()
-	snapshotURI := url.URL{Scheme: "file", Path: filepath.Join(directory, "nexa.pre-migration-v1-to-v4.db"), RawQuery: "mode=ro"}
+	snapshotURI := url.URL{Scheme: "file", Path: filepath.Join(directory, fmt.Sprintf("nexa.pre-migration-v1-to-v%d.db", db.Version)), RawQuery: "mode=ro"}
 	snapshot, err := sql.Open("sqlite", snapshotURI.String())
 	if err != nil {
 		t.Fatal(err)

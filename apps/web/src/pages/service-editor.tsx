@@ -45,6 +45,11 @@ const healthReasons = {
   tls: "healthReasonTLS",
   network: "healthReasonNetwork",
 } as const;
+const historyReasons = {
+  ...healthReasons,
+  started: "healthHistoryStarted",
+  disabled: "healthDisabled",
+} as const;
 
 export function ServiceEditorPage() {
   const { id } = useParams();
@@ -96,6 +101,13 @@ function ServiceForm({
     queryFn: ({ signal }) => api.serviceHealth(original!.id, signal),
     enabled: !!original?.healthCheck,
     refetchInterval: 15_000,
+    retry: false,
+  });
+  const history = useQuery({
+    queryKey: ["admin", "service-health-history", original?.id],
+    queryFn: ({ signal }) => api.serviceHealthHistory(original!.id, signal),
+    enabled: !!original,
+    refetchInterval: original?.healthCheck ? 15_000 : false,
     retry: false,
   });
   const formRef = useRef<HTMLFormElement>(null);
@@ -431,6 +443,65 @@ function ServiceForm({
                       </div>
                     )}
                 </div>
+              )}
+              {original && (
+                <details className="notice">
+                  <summary className="min-h-11 cursor-pointer font-medium">
+                    {t("healthHistory")}
+                  </summary>
+                  <p className="mb-3">{t("healthHistoryHint")}</p>
+                  {history.isPending && history.fetchStatus !== "paused" && (
+                    <p role="status">{t("loading")}</p>
+                  )}
+                  {(history.isError || history.fetchStatus === "paused") && (
+                    <ErrorState
+                      error={history.error ?? new ApiError(0, "NETWORK_ERROR")}
+                      retry={() => {
+                        void history.refetch();
+                      }}
+                    />
+                  )}
+                  {history.data &&
+                    !history.isError &&
+                    history.fetchStatus !== "paused" &&
+                    (history.data.length === 0 ? (
+                      <p>{t("healthHistoryEmpty")}</p>
+                    ) : (
+                      <ol className="grid gap-3">
+                        {history.data.map((event, index) => (
+                          <li key={`${event.occurredAt}-${index}`}>
+                            <time dateTime={event.occurredAt} dir="ltr">
+                              {new Date(event.occurredAt).toLocaleString(
+                                locale,
+                              )}
+                            </time>
+                            {" — "}
+                            <strong>
+                              {t(
+                                event.status === "up"
+                                  ? "healthUp"
+                                  : event.status === "down"
+                                    ? "healthDown"
+                                    : "healthUnknown",
+                              )}
+                            </strong>
+                            {event.reason && (
+                              <>
+                                {" "}
+                                · <span>{t(historyReasons[event.reason])}</span>
+                              </>
+                            )}
+                            {event.httpStatus !== null && (
+                              <>
+                                {" "}
+                                · <code dir="ltr">HTTP {event.httpStatus}</code>
+                              </>
+                            )}
+                          </li>
+                        ))}
+                      </ol>
+                    ))}
+                </details>
               )}
             </section>
             <section className="form-section">
