@@ -47,6 +47,30 @@ test("a changed builder cannot reuse stale CA bundle provenance", (t) => {
   );
 });
 
+test("locked cross-spawn and minimatch versions exclude the reported advisories", () => {
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+  const compare = (left, right) =>
+    left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+  for (const [path, entry] of Object.entries(lock.packages)) {
+    if (!path.endsWith("/cross-spawn") && !path.endsWith("/minimatch"))
+      continue;
+    assert.match(
+      entry.version,
+      /^\d+\.\d+\.\d+$/,
+      `${path} must use a stable version`,
+    );
+    const version = entry.version.split(".").map(Number);
+    const vulnerable = path.endsWith("/cross-spawn")
+      ? compare(version, [6, 0, 8]) < 0 ||
+        (compare(version, [7, 0, 0]) >= 0 && compare(version, [7, 1, 1]) < 0)
+      : compare(version, [7, 4, 0]) >= 0 && compare(version, [11, 0, 8]) < 0;
+    assert.ok(
+      !vulnerable,
+      `${path}@${entry.version} is affected by a reported advisory`,
+    );
+  }
+});
+
 test("the reviewed scanner exception cannot silently broaden or outlive its review", () => {
   const policy = YAML.parse(readFileSync(".trivyignore.yaml", "utf8"));
   assert.deepEqual(Object.keys(policy), ["vulnerabilities"]);
