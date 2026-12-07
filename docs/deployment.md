@@ -9,7 +9,7 @@
 - Private, writable, persistent **local** storage. Do not use live SQLite on NFS/SMB, a synchronized folder, or a shared multi-writer volume.
 - An HTTPS reverse proxy and a trusted certificate for remote access. A firewall must prevent bypassing that proxy.
 
-Use the prebuilt quick start with a version that exists, or build from a reviewed source checkout and its dependency lockfiles. Local builds do not publish. See the [release guide](releases.md#use-a-published-image) for version/digest selection and publication.
+Use the prebuilt quick start with a version that exists, or build from a reviewed source checkout and its dependency lockfiles. Local builds do not publish.
 
 ## Prebuilt image quick start
 
@@ -29,9 +29,35 @@ docker compose logs nexa-home
 
 Do not publish startup logs. There is no default administrator/password. A remote browser cannot use the host's loopback address. For remote access, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
 
-The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.0.1`, or the full index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
+The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.4.0`, or the full index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
 
 Both Compose variants intentionally use project `nexa-home` and volume `nexa-home_nexa_data`. Before switching an existing installation, take a backup, stop the old service, and preserve that project/volume; never run two writers against the same data. The same nonroot user, healthcheck, resource limits and runtime protections apply to both files. Do not use `docker compose down --volumes` during normal updates. Keep local `.env` settings out of Git.
+
+## Release downloads and verification
+
+[GitHub Releases](https://github.com/ame1973/nexa-home/releases) provides Linux amd64/arm64 executable archives, `SHA256SUMS` and `image-digest.txt`. Each archive includes the executable and original license notices. Download all four assets from the intended release into an empty directory. For example, select an existing version and architecture, then verify and extract it:
+
+```sh
+VERSION=1.4.0
+ARCH=amd64
+sha256sum --check SHA256SUMS
+mkdir "nexa-home_${VERSION}_${ARCH}"
+tar -xzf "nexa-home_${VERSION}_linux_${ARCH}.tar.gz" \
+  -C "nexa-home_${VERSION}_${ARCH}"
+"./nexa-home_${VERSION}_${ARCH}/nexa-home" version
+```
+
+Use `ARCH=arm64` for AArch64. Checksums detect corruption, not publisher identity through an independent signature; verify the repository and HTTPS origin. Set private data-directory and transport options from the [README](../readme.md#run-locally) before starting the executable.
+
+To use an already published image with the source-build Compose file, set `NEXA_IMAGE` in ignored `deploy/.env` to the intended version or the exact reference in `image-digest.txt`, then pull and start it without rebuilding:
+
+```sh
+docker compose --env-file deploy/.env -f deploy/compose.yaml pull
+docker compose --env-file deploy/.env -f deploy/compose.yaml \
+  up --detach --no-build --pull always --wait
+```
+
+The image index selects the host's Linux architecture. Private packages require appropriate registry access; never put credentials in Compose, image URLs or public logs.
 
 ## Docker Compose
 

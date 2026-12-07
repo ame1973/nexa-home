@@ -62,7 +62,7 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 > [!WARNING]
 > 提供的 `.env.example` 仅针对**隔离的回环地址访问**启用 HTTP Cookie。其他设备的浏览器无法连接到服务器的 `127.0.0.1`。远程访问必须配置 HTTPS 反向代理、精确的 `NEXA_PUBLIC_ORIGIN` 及 `NEXA_ALLOW_HTTP_COOKIE=false`。不可将 HTTP 默认配置暴露到互联网；详见[部署指南（繁體中文）](docs/zh-Hant/deployment.md)。
 
-**更新与存储。** `latest` 跟随成功的稳定发行版本，`up` 会拉取所选镜像，但不是后台自动更新器。若要控制升级，可在 `.env` 将 `NEXA_IMAGE` 固定为已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.0.1`，或不可变的索引 digest。命名数据卷会持久保存 `/data`。**升级前先备份，普通更新不可使用 `docker compose down --volumes`。** 切换现有安装方式前，请先阅读部署指南。
+**更新与存储。** `latest` 跟随成功的稳定发行版本，`up` 会拉取所选镜像，但不是后台自动更新器。若要控制升级，可在 `.env` 将 `NEXA_IMAGE` 固定为已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.4.0`，或不可变的索引 digest。命名数据卷会持久保存 `/data`。**升级前先备份，普通更新不可使用 `docker compose down --volumes`。** 切换现有安装方式前，请先阅读部署指南。
 
 ## 使用启动器
 
@@ -149,7 +149,6 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 | [备份与恢复（繁體中文）](docs/zh-Hant/backup-and-recovery.md) | 可移植导出、完整备份、升级、版本回退与凭据丢失恢复。               |
 | [主题与高级 CSS（繁體中文）](docs/zh-Hant/themes.md)          | 五套风格、自定义颜色、浏览器主题库、任意 CSS 与安全恢复。          |
 | [安全说明（繁體中文）](SECURITY.zh-Hant.md)                   | 访问边界、会话处理、依赖检查与经过审查的公告政策。                 |
-| [发行操作（繁體中文）](docs/zh-Hant/releases.md)              | 自动版本、release notes、GHCR 镜像与发行操作。                     |
 | [更新记录（繁體中文）](CHANGELOG.zh-Hant.md)                  | 项目变更与 [1.0.0 版本说明](docs/zh-Hant/release-notes-1.0.0.md)。 |
 | [HTTP API](api/openapi.yaml)                                  | 用于生成 JSON 与 TypeScript 定义的 OpenAPI 契约。                  |
 
@@ -188,7 +187,7 @@ npm run build
 
 `npm run build:web` 会将编译后的前端写入 `internal/web/dist/`。运行会编译主程序或内嵌网页包的 Go 命令前，必须先完成此前端构建。请勿手动修改生成的包文件。浏览器包使用 `/static/`；`/assets/{id}` 保留给受保护的图标 API。
 
-`npm run build` 依次使用明确的 `NEXA_BUILD_VERSION`、checkout 的确切版本 tag，或一致的开发包基准。发行 CI 只同步临时 checkout 的版本，不提交版本变更；详见[自动版本规则（繁體中文）](docs/zh-Hant/releases.md#版本檔案與原始碼建置)。
+`npm run build` 依次使用明确的 `NEXA_BUILD_VERSION`、checkout 的确切版本 tag，或一致的开发包基准。
 
 完成前端构建后，可交叉编译 Linux arm64 可执行文件：
 
@@ -268,7 +267,7 @@ NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
 ## 开发与验证
 
 <details>
-<summary>构建与测试命令、浏览器验证与发行工具</summary>
+<summary>构建与测试命令及浏览器验证</summary>
 
 ```sh
 npm run check:generated
@@ -277,7 +276,6 @@ npm run test:contract
 npm run typecheck
 npm run lint:web
 npm run test:build
-npm run test:release
 npm run test:security-policy
 npm run test:docs
 npm run test:web
@@ -294,10 +292,9 @@ npm run test:e2e
 
 浏览器测试会启动实际构建的 Go 可执行文件，每个测试使用新的私有目录，涵盖真实设置／登录、CRUD、完整排序范围、备份／恢复、CSP、会话撤销、响应式触控目标、真正的 axe 对比度检查，以及 1000 条服务的输入至绘制时间测量。为避免凭据进入产物，已禁用 trace、视频及自动失败截图；明确生成的截图只使用合成数据及空白凭据字段。
 
-本地容器测试、镜像扫描与发行导出工具，需要支持按平台操作镜像的 Docker CLI 与 daemon：`image inspect --platform` 需要 API **1.49+**，`image save --platform` 需要 API **1.48+**。CI 通过由 Docker 维护且以 SHA 固定的 Actions 安装 Docker **29.5.3** 与 Buildx **0.38.2**，不依赖 runner 预装版本。发布格式测试需要 containerd 镜像存储及 `--output type=docker,oci-mediatypes=true`，确保 OCI manifest 在保存／加载／推送后仍被保留；也会使用临时、无凭据的回环注册表，验证发行注解、运行时 digest 及 `latest` 精确更新，不会对外发布或将 daemon socket 挂载给辅助容器。原生构建命令请见部署文档。这些是开发／发行工具的需求，不是运行预构建镜像的额外需求。
+本地容器测试与镜像扫描需要支持按平台操作镜像的 Docker CLI 与 daemon：`image inspect --platform` 需要 API **1.49+**，`image save --platform` 需要 API **1.48+**。OCI 格式往返测试还需要 containerd 镜像存储及 `--output type=docker,oci-mediatypes=true`。原生构建命令请见[部署指南（繁體中文）](docs/zh-Hant/deployment.md)。这些是测试需求，不是运行预构建镜像的额外需求。
 
-构建 Docker 镜像后，`npm run test:container` 会验证真实 Compose 部署、全新数据卷的冷备份恢复，以及含 Secure Cookie 与精确 Origin 检查的 HTTPS。测试需要 Docker／Compose、tar 与 OpenSSL，只会创建自己的隔离资源，且不会安装主机 CA 或特权模拟器。`npm run scan:image` 使用固定版本的 Trivy 扫描已保存的镜像，不会暴露 Docker daemon socket。未处理的发现会以非零状态报告并保持可见；经过审查的抑制项会在报告中保留理由与来源，报告仅存于本地且已被 Git 忽略。Verify 工作流运行原生 amd64／arm64 验证，不获取注册表凭据。Release 工作流根据 `master` 的 Conventional Commits 自动规划版本与 release notes，并保留明确 tag 的兼容路径。只有两个架构任务都通过后，才创建自动 tag、将确切已验证镜像发布到 GHCR，并提供版本化可执行文件与校验文件。预览 dispatch 绝不发布，规划失败仍会运行源代码验证；详见[发行配置与操作（繁體中文）](docs/zh-Hant/releases.md)。两个流程都不会将应用程序部署至远程服务器。
-
+构建 Docker 镜像后，`npm run test:container` 会验证真实 Compose 部署、全新数据卷的冷备份恢复，以及含 Secure Cookie 与精确 Origin 检查的 HTTPS。测试需要 Docker／Compose、tar 与 OpenSSL，只会创建自己的隔离资源，且不会安装主机 CA 或特权模拟器。`npm run scan:image` 使用固定版本的 Trivy 扫描已保存的镜像，不会暴露 Docker daemon socket。未处理的发现会以非零状态报告并保持可见；经过审查的抑制项会在报告中保留理由与来源，报告仅存于本地且已被 Git 忽略。
 HTTP 契约位于 [api/openapi.yaml](api/openapi.yaml)；生成的 JSON 与 TypeScript 会检查是否偏离来源。请勿手动修改生成的文件。
 
 使用 `npm run dev:web` 启动 Vite 开发服务器。它的 `/api` 与 `/assets` 代理指向 `127.0.0.1:8080`；在此隔离开发场景中，应将 Go 进程的公开 Origin 设为 Vite 的 Origin，并明确允许 HTTP Cookie。生产环境不使用 Vite 或其开发服务器提供服务。

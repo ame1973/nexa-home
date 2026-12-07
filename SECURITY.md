@@ -68,13 +68,11 @@ The supplied container runs as UID/GID `10001:10001` with a read-only root files
 
 Logs contain structured route templates, status, request ID and timing rather than request bodies, cookie headers or query strings. The first-run setup-token message is the deliberate local exception. Restrict Docker/NAS log access, rotate logs and do not upload unredacted startup logs. There is no remote telemetry.
 
-## Release workflow trust
+## Release artifacts and the project website
 
-Merges/pushes to `master` and explicit version tags can publish executable code and container images. Protect the release branch and tag creation/updates; review workflow, release-script and lockfile changes. Configure the `release` environment's reviewers and branch/tag restrictions explicitly; the YAML environment name alone does not require approval. Release-branch maintainers, tag issuers, workflow maintainers and package administrators remain trusted operators.
+Download executables and images only from the intended repository and registry. Check the version, verify the provided checksums and image digest, and keep a backup before upgrading. Checksums detect corruption but do not independently establish publisher identity. See [release downloads and verification](docs/deployment.md#release-downloads-and-verification).
 
-Planning and branch/PR verification are read-only. Only the gated publishing job receives short-lived release/package write permission, with registry authentication confined to a private runner-temporary Docker configuration. It downloads only the current run's plan and declared architecture artifacts, verifies the source/notes-bound plan digest and file hashes before login, and creates automatic tags only after verification. Public tag receipts contain bounded commit-derived release metadata/notes, not credentials or application data. The job loads tested OCI archives without rebuilding and verifies immutable runtime descriptors before publishing its same-plan draft. Runtime logs are never release artifacts. Failed publication may leave a tag, partial registry state or an unpublished draft because GitHub Releases and GHCR do not share an atomic transaction. See [release operation and recovery](docs/releases.md).
-
-The separate GitHub Pages workflow publishes the reviewed `site/` directory as a public static website, not the application or its data. Its environment-scoped deployment job has `pages: write` and `id-token: write`, but no repository or package write permission. Restrict and review the `github-pages` environment explicitly, and never place private data or credentials in `site/`. See [website publishing](docs/releases.md#website-publishing).
+The project website is public and separate from a Nexa Home installation. Never place private data, startup logs or credentials in its files or screenshots. Repository maintainers should protect `master`, restrict who can change workflows or deployments, and restrict the `github-pages` environment to `master`. An environment name alone does not restrict other workflows.
 
 ## Dependency checks and the OpenPGP advisory
 

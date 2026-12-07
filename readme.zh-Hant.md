@@ -62,7 +62,7 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 > [!WARNING]
 > 提供的 `.env.example` 僅針對**隔離的回送位址存取**啟用 HTTP Cookie。其他裝置的瀏覽器無法連到伺服器的 `127.0.0.1`。遠端存取必須設定 HTTPS 反向代理、精確的 `NEXA_PUBLIC_ORIGIN` 及 `NEXA_ALLOW_HTTP_COOKIE=false`。不可將 HTTP 預設設定暴露至網際網路；詳見[部署指南](docs/zh-Hant/deployment.md)。
 
-**更新與儲存。** `latest` 會跟隨成功的穩定發行版本，`up` 會拉取所選映像，但不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 固定為已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.0.1`，或不可變的索引 digest。具名資料卷會持久保存 `/data`。**升級前先備份，一般更新不可使用 `docker compose down --volumes`。** 切換既有安裝方式前，請先閱讀部署指南。
+**更新與儲存。** `latest` 會跟隨成功的穩定發行版本，`up` 會拉取所選映像，但不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 固定為已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.4.0`，或不可變的索引 digest。具名資料卷會持久保存 `/data`。**升級前先備份，一般更新不可使用 `docker compose down --volumes`。** 切換既有安裝方式前，請先閱讀部署指南。
 
 ## 使用啟動器
 
@@ -149,7 +149,6 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 | [備份與復原](docs/zh-Hant/backup-and-recovery.md) | 可攜式匯出、完整備份、升級、版本回復與憑證遺失復原。               |
 | [主題與進階 CSS](docs/zh-Hant/themes.md)          | 五套風格、自訂色彩、瀏覽器主題庫、任意 CSS 與安全復原。            |
 | [安全說明](SECURITY.zh-Hant.md)                   | 存取邊界、工作階段處理、相依套件檢查與經審查的公告政策。           |
-| [發行操作](docs/zh-Hant/releases.md)              | 自動版本、release notes、GHCR 映像與發行操作。                     |
 | [更新紀錄](CHANGELOG.zh-Hant.md)                  | 專案變更與 [1.0.0 版本說明](docs/zh-Hant/release-notes-1.0.0.md)。 |
 | [HTTP API](api/openapi.yaml)                      | 用於產生 JSON 與 TypeScript 定義的 OpenAPI 契約。                  |
 
@@ -188,7 +187,7 @@ npm run build
 
 `npm run build:web` 會將編譯後的前端寫入 `internal/web/dist/`。執行會編譯主程式或內嵌網頁套件的 Go 命令前，必須先完成此前端建置。請勿手動修改產生的套件檔。瀏覽器套件使用 `/static/`；`/assets/{id}` 保留給受保護的圖示 API。
 
-`npm run build` 依序使用明確的 `NEXA_BUILD_VERSION`、checkout 的確切版本 tag，或一致的開發套件基準。發行 CI 只同步暫存 checkout 的版本，不提交版本變更；詳見[自動版本規則](docs/zh-Hant/releases.md#版本檔案與原始碼建置)。
+`npm run build` 依序使用明確的 `NEXA_BUILD_VERSION`、checkout 的確切版本 tag，或一致的開發套件基準。
 
 完成前端建置後，可交叉編譯 Linux arm64 執行檔：
 
@@ -268,7 +267,7 @@ NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
 ## 開發與驗證
 
 <details>
-<summary>建置與測試命令、瀏覽器驗證與發行工具</summary>
+<summary>建置與測試命令及瀏覽器驗證</summary>
 
 ```sh
 npm run check:generated
@@ -277,7 +276,6 @@ npm run test:contract
 npm run typecheck
 npm run lint:web
 npm run test:build
-npm run test:release
 npm run test:security-policy
 npm run test:docs
 npm run test:web
@@ -294,10 +292,9 @@ npm run test:e2e
 
 瀏覽器測試會啟動實際建置的 Go 執行檔，每個測試使用新的私有目錄，涵蓋真實設定／登入、CRUD、完整排序範圍、備份／還原、CSP、工作階段撤銷、響應式觸控目標、真正的 axe 對比檢查，以及 1000 筆服務的輸入至繪製時間量測。為避免憑證進入產物，已停用 trace、影片及自動失敗截圖；明確產生的截圖只使用合成資料及空白憑證欄位。
 
-本機容器測試、映像掃描與發行匯出工具，需要支援依平台操作映像的 Docker CLI 與 daemon：`image inspect --platform` 需要 API **1.49+**，`image save --platform` 需要 API **1.48+**。CI 透過由 Docker 維護且以 SHA 固定的 Actions 安裝 Docker **29.5.3** 與 Buildx **0.38.2**，不依賴 runner 預裝版本。發布格式測試需要 containerd 映像儲存及 `--output type=docker,oci-mediatypes=true`，確保 OCI manifest 在儲存／載入／推送後仍被保留；也會使用暫存、無憑證的回送登錄檔，驗證發行註記、執行期 digest 及 `latest` 精確更新，不會對外發布或將 daemon socket 掛載給輔助容器。原生建置命令請見部署文件。這些是開發／發行工具的需求，不是執行預建置映像的額外需求。
+本機容器測試與映像掃描需要支援依平台操作映像的 Docker CLI 與 daemon：`image inspect --platform` 需要 API **1.49+**，`image save --platform` 需要 API **1.48+**。OCI 格式往返測試還需要 containerd 映像儲存及 `--output type=docker,oci-mediatypes=true`。原生建置命令請見[部署指南](docs/zh-Hant/deployment.md)。這些是測試需求，不是執行預建置映像的額外需求。
 
-建置 Docker 映像後，`npm run test:container` 會驗證真實 Compose 部署、全新資料卷的冷備份復原，以及含 Secure Cookie 與精確 Origin 檢查的 HTTPS。測試需要 Docker／Compose、tar 與 OpenSSL，只會建立自己的隔離資源，且不會安裝主機 CA 或特權模擬器。`npm run scan:image` 使用固定版本的 Trivy 掃描已儲存的映像，不會暴露 Docker daemon socket。未處理的發現會以非零狀態回報並保持可見；經審查的抑制項目會在報告中保留理由與來源，報告僅存於本機且已被 Git 忽略。Verify 工作流程執行原生 amd64／arm64 驗證，不取得登錄檔憑證。Release 工作流程依 `master` 的 Conventional Commits 自動規劃版本與 release notes，並保留明確 tag 的相容路徑。只有兩個架構工作都通過後，才建立自動 tag、將確切已驗證映像發布至 GHCR，並提供版本化執行檔與校驗檔。預覽 dispatch 絕不發布，規劃失敗仍會執行原始碼驗證；詳見[發行設定與操作](docs/zh-Hant/releases.md)。兩個流程都不會將應用程式部署至遠端伺服器。
-
+建置 Docker 映像後，`npm run test:container` 會驗證真實 Compose 部署、全新資料卷的冷備份復原，以及含 Secure Cookie 與精確 Origin 檢查的 HTTPS。測試需要 Docker／Compose、tar 與 OpenSSL，只會建立自己的隔離資源，且不會安裝主機 CA 或特權模擬器。`npm run scan:image` 使用固定版本的 Trivy 掃描已儲存的映像，不會暴露 Docker daemon socket。未處理的發現會以非零狀態回報並保持可見；經審查的抑制項目會在報告中保留理由與來源，報告僅存於本機且已被 Git 忽略。
 HTTP 契約位於 [api/openapi.yaml](api/openapi.yaml)；產生的 JSON 與 TypeScript 會檢查是否偏離來源。請勿手動修改產生的檔案。
 
 使用 `npm run dev:web` 啟動 Vite 開發伺服器。它的 `/api` 與 `/assets` 代理指向 `127.0.0.1:8080`；在此隔離開發情境中，應將 Go 程序的公開 Origin 設為 Vite 的 Origin，並明確允許 HTTP Cookie。正式環境不使用 Vite 或其開發伺服器提供服務。

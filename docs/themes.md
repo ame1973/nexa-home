@@ -6,7 +6,7 @@ Choose a visual style with the palette button (**Theme styles**) in the header. 
 
 ## Availability
 
-Use a release whose notes include independent layouts and background images, or build the corresponding reviewed source. The earlier `1.0.1` image predates these features; changing a setting cannot add them to an older image. See [deployment](deployment.md) and [release operation](releases.md). No theme setting downloads code, fonts or a remote theme URL.
+Use a release whose notes include independent layouts and background images, or build the corresponding reviewed source. The earlier `1.0.1` image predates these features; changing a setting cannot add them to an older image. See [deployment](deployment.md) and [GitHub Releases](https://github.com/ame1973/nexa-home/releases). No theme setting downloads code, fonts or a remote theme URL.
 
 ## Colors, layouts and glass
 

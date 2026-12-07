@@ -62,7 +62,7 @@ Open **http://127.0.0.1:8080/setup** on the same host. Read the one-time token *
 > [!WARNING]
 > The supplied `.env.example` enables HTTP cookies **only for isolated loopback access**. A browser on another device cannot reach the server's `127.0.0.1`. For remote access, configure an HTTPS reverse proxy, your exact `NEXA_PUBLIC_ORIGIN`, and `NEXA_ALLOW_HTTP_COOKIE=false`. Never expose the HTTP preset to the Internet. See the [deployment guide](docs/deployment.md).
 
-**Updates and storage.** `latest` follows successful stable releases, and `up` pulls the selected image; it is not a background updater. For controlled upgrades, pin `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.0.1`, or an immutable index digest. The named volume persists `/data`. **Back up before upgrading, and do not use `docker compose down --volumes` for normal updates.** Read the deployment guide before switching an existing installation.
+**Updates and storage.** `latest` follows successful stable releases, and `up` pulls the selected image; it is not a background updater. For controlled upgrades, pin `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.4.0`, or an immutable index digest. The named volume persists `/data`. **Back up before upgrading, and do not use `docker compose down --volumes` for normal updates.** Read the deployment guide before switching an existing installation.
 
 ## Use the launcher
 
@@ -149,7 +149,6 @@ All accepted configuration must fit a **16 MiB full export, including exact base
 | [Backup and recovery](docs/backup-and-recovery.md) | Portable exports, full backups, upgrades, rollback, and credential recovery.              |
 | [Themes and advanced CSS](docs/themes.md)          | Five presets, custom tokens, browser libraries, arbitrary CSS, and safe recovery.         |
 | [Security](SECURITY.md)                            | Access boundaries, session handling, dependency checks, and the reviewed advisory policy. |
-| [Releases](docs/releases.md)                       | Automatic versions, release notes, GHCR images, and release operation.                    |
 | [Changelog](CHANGELOG.md)                          | Project changes and the [1.0.0 release notes](docs/release-notes-1.0.0.md).               |
 | [HTTP API](api/openapi.yaml)                       | The OpenAPI contract used to generate the JSON and TypeScript definitions.                |
 
@@ -188,7 +187,7 @@ npm run build
 
 `npm run build:web` writes the compiled frontend into `internal/web/dist/`. Build it before running Go commands that compile the executable or embedded web package. Do not edit generated bundles. Browser bundles use `/static/`; `/assets/{id}` belongs to the protected icon API.
 
-`npm run build` resolves an explicit `NEXA_BUILD_VERSION`, an exact checkout version tag, or the coherent development package baseline, in that order. Release CI stamps only its temporary checkout and does not commit version bumps; see [automatic version policy](docs/releases.md#version-files-and-source-builds).
+`npm run build` resolves an explicit `NEXA_BUILD_VERSION`, an exact checkout version tag, or the coherent development package baseline, in that order.
 
 To cross-compile the Linux arm64 executable after building the frontend:
 
@@ -268,7 +267,7 @@ Doctor checks the known schema, SQLite integrity, foreign keys, stored icon and 
 ## Development and verification
 
 <details>
-<summary>Build and test commands, browser checks, and release tooling</summary>
+<summary>Build and test commands and browser checks</summary>
 
 ```sh
 npm run check:generated
@@ -277,7 +276,6 @@ npm run test:contract
 npm run typecheck
 npm run lint:web
 npm run test:build
-npm run test:release
 npm run test:security-policy
 npm run test:docs
 npm run test:web
@@ -294,10 +292,9 @@ npm run test:e2e
 
 Browser tests launch the actual built Go executable with a fresh private directory per test. They exercise real setup/login, CRUD, complete reorder scopes, backup/restore, CSP, session revocation, responsive targets, real axe contrast checks, and a 1000-service input-to-paint measurement. Traces, video, and automatic failure screenshots are disabled so credentials do not enter artifacts. Explicit screenshots use synthetic data and blank credential fields.
 
-The local container-test, image-scan and release-export helpers require a Docker CLI and daemon supporting platform-aware image operations: `image inspect --platform` needs API **1.49+**, and `image save --platform` needs API **1.48+**. CI installs Docker **29.5.3** and Buildx **0.38.2** through SHA-pinned Docker-maintained Actions rather than relying on the runner's preinstalled versions. Publication-format tests require containerd image storage and `--output type=docker,oci-mediatypes=true` so OCI manifests survive save/load/push. They also exercise a temporary, credential-free loopback registry, verifying release annotations, runtime digests and exact `latest` promotion without external publication or a helper-mounted daemon socket. See the native build commands in the deployment guide. These are development/release tooling requirements, not additional requirements for running a prebuilt image.
+Local container tests and image scans require a Docker CLI and daemon supporting platform-aware image operations: `image inspect --platform` needs API **1.49+**, and `image save --platform` needs API **1.48+**. OCI format roundtrip tests additionally need containerd image storage and `--output type=docker,oci-mediatypes=true`. See the native build commands in the [deployment guide](docs/deployment.md). These are test requirements, not additional requirements for running a prebuilt image.
 
-After building the Docker image, `npm run test:container` exercises real Compose deployment, fresh-volume cold recovery and verified HTTPS with Secure cookies and exact-origin checks. It requires Docker/Compose, tar and OpenSSL, creates only its own isolated resources, and never installs a host CA or privileged emulator. `npm run scan:image` scans a saved image with pinned Trivy without exposing the daemon socket. Unhandled findings return nonzero and remain visible; reviewed suppressions retain their reasons and source in reports, which stay local/ignored. The Verify workflow runs native amd64/arm64 checks without registry credentials. The Release workflow automatically plans versions and release notes from Conventional Commits on `master`, retaining explicit tag compatibility. Only after both architecture jobs succeed does it create the automatic tag, publish the exact verified images to GHCR and provide versioned executables/checksums. Preview dispatches never publish, and planning failures still run source verification; see [release setup and operation](docs/releases.md). Neither workflow deploys the application to a remote server.
-
+After building the Docker image, `npm run test:container` exercises real Compose deployment, fresh-volume cold recovery and verified HTTPS with Secure cookies and exact-origin checks. It requires Docker/Compose, tar and OpenSSL, creates only its own isolated resources, and never installs a host CA or privileged emulator. `npm run scan:image` scans a saved image with pinned Trivy without exposing the daemon socket. Unhandled findings return nonzero and remain visible; reviewed suppressions retain their reasons and source in reports, which stay local/ignored.
 The HTTP contract is in [api/openapi.yaml](api/openapi.yaml); generated JSON and TypeScript remain checked for drift. Do not modify generated artifacts by hand.
 
 Use `npm run dev:web` for the Vite development server. Its `/api` and `/assets` proxy points to `127.0.0.1:8080`; for this isolated development configuration set the Go process's public origin to the Vite origin and explicitly allow HTTP cookies. Production serving does not use Vite or its development server.

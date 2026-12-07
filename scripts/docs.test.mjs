@@ -14,7 +14,6 @@ const translations = [
   ["docs/backup-and-recovery.md", "docs/zh-Hant/backup-and-recovery.md"],
   ["docs/themes.md", "docs/zh-Hant/themes.md"],
   ["docs/release-notes-1.0.0.md", "docs/zh-Hant/release-notes-1.0.0.md"],
-  ["docs/releases.md", "docs/zh-Hant/releases.md"],
   ["licenses/readme.md", "licenses/readme.zh-Hant.md"],
 ];
 const documents = [...new Set(translations.flat())];
@@ -100,6 +99,41 @@ test("Each README displays its own localized app screenshots", () => {
       );
     }
   }
+});
+
+test("READMEs focus on product usage rather than release operations", () => {
+  for (const name of [
+    "readme.md",
+    "readme.zh-Hant.md",
+    "readme.zh-Hans.md",
+    "readme.ja.md",
+  ]) {
+    const source = readFileSync(name, "utf8");
+    assert.doesNotMatch(source, /docs\/(?:zh-Hant\/)?releases\.md/);
+  }
+});
+
+test("Changelog versions and published dates match in both languages", () => {
+  const entries = (name) =>
+    [
+      ...readFileSync(name, "utf8").matchAll(
+        /^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2})$/gm,
+      ),
+    ].map(([, version, date]) => [version, date]);
+  const english = entries("CHANGELOG.md");
+  assert.deepEqual(entries("CHANGELOG.zh-Hant.md"), english);
+  const known = [
+    ["1.4.0", "2026-12-07"],
+    ["1.3.0", "2026-11-16"],
+    ["1.2.0", "2026-11-11"],
+    ["1.1.0", "2026-11-09"],
+    ["1.0.1", "2026-11-06"],
+    ["1.0.0", "2026-11-05"],
+  ];
+  assert.deepEqual(
+    english.filter(([version]) => known.some(([name]) => name === version)),
+    known,
+  );
 });
 
 test("Translated documents retain language navigation, sections and exact operational examples", () => {

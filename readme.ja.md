@@ -62,7 +62,7 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 > [!WARNING]
 > 付属の `.env.example` は、**隔離されたループバックアクセスに限って** HTTP Cookie を有効にします。別の端末のブラウザーからサーバーの `127.0.0.1` には接続できません。リモートアクセスには、HTTPS リバースプロキシ、正確な `NEXA_PUBLIC_ORIGIN`、`NEXA_ALLOW_HTTP_COOKIE=false` の設定が必要です。HTTP の既定設定をインターネットに公開しないでください。[デプロイガイド（英語）](docs/deployment.md)を参照してください。
 
-**更新とストレージ。** `latest` は成功した安定版リリースを追跡し、`up` は選択したイメージを取得しますが、バックグラウンドの自動更新機能ではありません。アップグレードを管理するには、`.env` の `NEXA_IMAGE` を `ghcr.io/ame1973/nexa-home:1.0.1` のような既存のバージョン、または不変のインデックス digest に固定します。名前付きボリュームは `/data` を永続化します。**アップグレード前にバックアップを作成し、通常の更新には `docker compose down --volumes` を使用しないでください。** 既存のインストール方法を切り替える前にデプロイガイドをお読みください。
+**更新とストレージ。** `latest` は成功した安定版リリースを追跡し、`up` は選択したイメージを取得しますが、バックグラウンドの自動更新機能ではありません。アップグレードを管理するには、`.env` の `NEXA_IMAGE` を `ghcr.io/ame1973/nexa-home:1.4.0` のような既存のバージョン、または不変のインデックス digest に固定します。名前付きボリュームは `/data` を永続化します。**アップグレード前にバックアップを作成し、通常の更新には `docker compose down --volumes` を使用しないでください。** 既存のインストール方法を切り替える前にデプロイガイドをお読みください。
 
 ## ランチャーの使い方
 
@@ -149,7 +149,6 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 | [バックアップと復旧（英語）](docs/backup-and-recovery.md) | ポータブルエクスポート、完全バックアップ、アップグレード、ロールバック、認証情報の復旧。 |
 | [テーマと高度な CSS（英語）](docs/themes.md)              | 5 種類のプリセット、カスタムカラー、ブラウザーのライブラリ、任意の CSS、安全な復旧。     |
 | [セキュリティ（英語）](SECURITY.md)                       | アクセス境界、セッション管理、依存関係の検査、レビュー済みアドバイザリーポリシー。       |
-| [リリース運用（英語）](docs/releases.md)                  | 自動バージョン、release notes、GHCR イメージ、リリース運用。                             |
 | [変更履歴（英語）](CHANGELOG.md)                          | プロジェクトの変更と [1.0.0 リリースノート](docs/release-notes-1.0.0.md)。               |
 | [HTTP API](api/openapi.yaml)                              | JSON と TypeScript の定義を生成する OpenAPI 契約。                                       |
 
@@ -188,7 +187,7 @@ npm run build
 
 `npm run build:web` はコンパイル済みフロントエンドを `internal/web/dist/` に書き込みます。実行ファイルまたは組み込みウェブパッケージをコンパイルする Go コマンドの前にビルドしてください。生成されたバンドルを手動で変更しないでください。ブラウザーのバンドルは `/static/` を使用し、`/assets/{id}` は保護されたアイコン API 用です。
 
-`npm run build` は明示的な `NEXA_BUILD_VERSION`、チェックアウトした正確なバージョン tag、一貫した開発パッケージの基準の順に解決します。リリース CI は一時的なチェックアウトのバージョンのみを設定し、バージョン変更をコミットしません。[自動バージョンポリシー（英語）](docs/releases.md#version-files-and-source-builds)を参照してください。
+`npm run build` は明示的な `NEXA_BUILD_VERSION`、チェックアウトした正確なバージョン tag、一貫した開発パッケージの基準の順に解決します。
 
 フロントエンドのビルド後、Linux arm64 の実行ファイルをクロスコンパイルできます。
 
@@ -268,7 +267,7 @@ NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
 ## 開発と検証
 
 <details>
-<summary>ビルドとテストのコマンド、ブラウザー検証、リリースツール</summary>
+<summary>ビルドとテストのコマンド、ブラウザー検証</summary>
 
 ```sh
 npm run check:generated
@@ -277,7 +276,6 @@ npm run test:contract
 npm run typecheck
 npm run lint:web
 npm run test:build
-npm run test:release
 npm run test:security-policy
 npm run test:docs
 npm run test:web
@@ -294,10 +292,9 @@ npm run test:e2e
 
 ブラウザーテストは実際にビルドした Go 実行ファイルを起動し、テストごとに新しい非公開ディレクトリを使用します。実際のセットアップ／ログイン、CRUD、完全な並べ替え範囲、バックアップ／復元、CSP、セッションの失効、レスポンシブなタッチ領域、実際の axe コントラスト検査、1000 件のサービスでの入力から描画までの時間測定を検証します。認証情報が成果物に入らないよう trace、動画、自動失敗スクリーンショットは無効です。明示的に作成するスクリーンショットには合成データを使用し、認証情報の欄は空にします。
 
-ローカルのコンテナーテスト、イメージスキャン、リリースエクスポートツールには、プラットフォーム別のイメージ操作に対応する Docker CLI と daemon が必要です。`image inspect --platform` は API **1.49+**、`image save --platform` は API **1.48+** を必要とします。CI は runner のプリインストール版に依存せず、Docker が管理する SHA 固定 Actions で Docker **29.5.3** と Buildx **0.38.2** をインストールします。公開形式のテストには containerd イメージストレージと `--output type=docker,oci-mediatypes=true` が必要で、保存／読み込み／プッシュ後も OCI manifest が維持されることを確認します。また、一時的な認証情報のないループバックレジストリで、リリース注釈、実行時 digest、`latest` の正確な更新を検証します。外部への公開や、ヘルパーへの daemon socket のマウントは行いません。ネイティブビルドコマンドはデプロイガイドを参照してください。これらは開発／リリースツールの要件であり、ビルド済みイメージを実行するための追加要件ではありません。
+ローカルのコンテナーテストとイメージスキャンには、プラットフォーム別のイメージ操作に対応する Docker CLI と daemon が必要です。`image inspect --platform` は API **1.49+**、`image save --platform` は API **1.48+** を必要とします。OCI 形式の往復テストには containerd イメージストレージと `--output type=docker,oci-mediatypes=true` も必要です。ネイティブビルドコマンドは[デプロイガイド（英語）](docs/deployment.md)を参照してください。これらはテストの要件であり、ビルド済みイメージを実行するための追加要件ではありません。
 
-Docker イメージのビルド後、`npm run test:container` は実際の Compose デプロイ、新しいボリュームへのコールドバックアップからの復旧、Secure Cookie と正確な Origin のチェックを含む HTTPS を検証します。Docker／Compose、tar、OpenSSL が必要で、独自の隔離されたリソースのみを作成し、ホスト CA や特権エミュレーターはインストールしません。`npm run scan:image` は固定バージョンの Trivy で保存済みイメージをスキャンし、Docker daemon socket を公開しません。未処理の検出事項は表示されたままゼロ以外のステータスを返します。レビュー済みの抑制項目は理由と出典がレポートに残り、レポートはローカルにのみ保存され Git では無視されます。Verify ワークフローはレジストリ認証情報なしでネイティブ amd64／arm64 の検証を実行します。Release ワークフローは `master` の Conventional Commits からバージョンと release notes を自動計画し、明示的な tag との互換性も維持します。両アーキテクチャーのジョブが成功して初めて自動 tag を作成し、検証済みの正確なイメージを GHCR に公開し、バージョン付き実行ファイルとチェックサムを提供します。プレビュー dispatch は公開せず、計画に失敗してもソース検証は実行されます。[リリース設定と運用（英語）](docs/releases.md)を参照してください。どちらのワークフローもアプリケーションをリモートサーバーにデプロイしません。
-
+Docker イメージのビルド後、`npm run test:container` は実際の Compose デプロイ、新しいボリュームへのコールドバックアップからの復旧、Secure Cookie と正確な Origin のチェックを含む HTTPS を検証します。Docker／Compose、tar、OpenSSL が必要で、独自の隔離されたリソースのみを作成し、ホスト CA や特権エミュレーターはインストールしません。`npm run scan:image` は固定バージョンの Trivy で保存済みイメージをスキャンし、Docker daemon socket を公開しません。未処理の検出事項は表示されたままゼロ以外のステータスを返します。レビュー済みの抑制項目は理由と出典がレポートに残り、レポートはローカルにのみ保存され Git では無視されます。
 HTTP 契約は [api/openapi.yaml](api/openapi.yaml) にあり、生成された JSON と TypeScript はソースとの差異が検査されます。生成されたファイルを手動で変更しないでください。
 
 `npm run dev:web` で Vite 開発サーバーを起動します。その `/api` と `/assets` のプロキシは `127.0.0.1:8080` を指します。この隔離された開発環境では、Go プロセスの公開 Origin を Vite の Origin に設定し、HTTP Cookie を明示的に許可してください。本番環境では Vite やその開発サーバーを使用しません。
