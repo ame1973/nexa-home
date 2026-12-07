@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import {
   Archive,
+  Bell,
   Folder,
   LayoutDashboard,
   LayoutGrid,
@@ -17,6 +18,7 @@ const sections = [
   { to: "/admin/categories", key: "categories", icon: Folder },
   { to: "/admin/tags", key: "tags", icon: Tags },
   { to: "/admin/appearance", key: "appearance", icon: Palette },
+  { to: "/admin/notifications", key: "notifications", icon: Bell },
   { to: "/admin/backup", key: "backup", icon: Archive },
   { to: "/admin/security", key: "security", icon: Shield },
 ] satisfies { to: string; key: MessageKey; icon: typeof LayoutGrid }[];

@@ -14,12 +14,14 @@ import (
 )
 
 type Config struct {
-	Listen          string
-	DataDir         string
-	PublicOrigin    string
-	TrustedProxies  []netip.Prefix
-	AllowHTTPCookie bool
-	LogLevel        slog.Level
+	Listen                string
+	DataDir               string
+	PublicOrigin          string
+	TrustedProxies        []netip.Prefix
+	AllowHTTPCookie       bool
+	NotificationWebhook   string
+	NotificationAllowHTTP bool
+	LogLevel              slog.Level
 }
 
 func Load(getenv func(string) string) (Config, error) {
@@ -70,6 +72,13 @@ func Load(getenv func(string) string) (Config, error) {
 		if c.PublicOrigin == "" {
 			return c, errors.New("trusted reverse proxies require NEXA_PUBLIC_ORIGIN")
 		}
+	}
+	c.NotificationWebhook = getenv("NEXA_NOTIFICATION_WEBHOOK")
+	if value := getenv("NEXA_NOTIFICATION_ALLOW_HTTP"); value != "" {
+		if value != "true" && value != "false" {
+			return c, errors.New("NEXA_NOTIFICATION_ALLOW_HTTP must be true or false")
+		}
+		c.NotificationAllowHTTP = value == "true"
 	}
 	if value := getenv("NEXA_LOG_LEVEL"); value != "" {
 		switch value {

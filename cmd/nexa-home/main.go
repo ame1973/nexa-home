@@ -44,7 +44,7 @@ func run(ctx context.Context, args []string, getenv func(string) string, output 
 	}
 	switch command {
 	case "help", "--help", "-h":
-		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|healthcheck|doctor|version|help]\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE and NEXA_LOG_LEVEL through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
+		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|healthcheck|doctor|version|help]\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE, NEXA_LOG_LEVEL, NEXA_NOTIFICATION_WEBHOOK and NEXA_NOTIFICATION_ALLOW_HTTP through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
 		return err
 	case "version", "--version":
 		_, err := fmt.Fprintln(output, "Nexa Home "+version)
@@ -95,6 +95,9 @@ func doctor(ctx context.Context, c config.Config, output io.Writer) (err error) 
 }
 
 func serve(ctx context.Context, c config.Config, logger *slog.Logger, output io.Writer) (err error) {
+	if err := api.ValidateNotificationConfig(c); err != nil {
+		return err
+	}
 	frontend, err := web.New()
 	if err != nil {
 		return fmt.Errorf("load embedded frontend: %w", err)

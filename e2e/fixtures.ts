@@ -9,6 +9,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { mkdtemp, chmod, rm } from "node:fs/promises";
 import { createServer } from "node:net";
+import { createServer as createHTTPServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
@@ -24,8 +25,60 @@ export type App = {
   setupToken: string;
   logs: Record<string, unknown>[];
 };
-export const test = base.extend<{ app: App; browserErrors: string[] }>({
-  app: async ({}, use) => {
+type WebhookEvent = {
+  event: string;
+  serviceId: string | null;
+  serviceName: string | null;
+  reason: string | null;
+  httpStatus: number | null;
+  occurredAt: string;
+};
+type Webhook = { url: string; events: WebhookEvent[]; unsafeHeaders: boolean };
+export const test = base.extend<{
+  app: App;
+  browserErrors: string[];
+  notificationWebhook: boolean;
+  webhook: Webhook | null;
+}>({
+  notificationWebhook: [false, { option: true }],
+  webhook: async ({ notificationWebhook }, use) => {
+    if (!notificationWebhook) {
+      await use(null);
+      return;
+    }
+    const result: Webhook = { url: "", events: [], unsafeHeaders: false };
+    const receiver = createHTTPServer((request, response) => {
+      if (
+        request.headers.cookie ||
+        request.headers.authorization ||
+        request.headers.referer
+      )
+        result.unsafeHeaders = true;
+      const chunks: Buffer[] = [];
+      request.on("data", (chunk: Buffer) => chunks.push(chunk));
+      request.on("end", () => {
+        result.events.push(
+          JSON.parse(Buffer.concat(chunks).toString()) as WebhookEvent,
+        );
+        response.writeHead(204);
+        response.end();
+      });
+    });
+    receiver.listen(0, "127.0.0.1");
+    await once(receiver, "listening");
+    const address = receiver.address();
+    if (!address || typeof address === "string")
+      throw new Error("No local webhook port");
+    result.url = `http://127.0.0.1:${address.port}/owned-webhook`;
+    try {
+      await use(result);
+    } finally {
+      const closed = once(receiver, "close");
+      receiver.close();
+      await closed;
+    }
+  },
+  app: async ({ webhook }, use) => {
     const directory = await mkdtemp(join(tmpdir(), "nexa-e2e-"));
     await chmod(directory, 0o700);
     const probe = createServer();
@@ -47,6 +100,8 @@ export const test = base.extend<{ app: App; browserErrors: string[] }>({
         NEXA_PUBLIC_ORIGIN: url,
         NEXA_ALLOW_HTTP_COOKIE: "true",
         NEXA_TRUSTED_PROXY_CIDRS: "",
+        NEXA_NOTIFICATION_WEBHOOK: webhook?.url ?? "",
+        NEXA_NOTIFICATION_ALLOW_HTTP: webhook ? "true" : "false",
         NEXA_LOG_LEVEL: "info",
         TZ: "UTC",
       },

@@ -115,6 +115,24 @@ services:
 
 Do not add a Docker socket, privileged mode, host networking or unrelated host mounts. `docker compose exec ... sh` is not a maintenance interface; use `healthcheck`, `doctor` and the backup UI instead.
 
+## Optional outage notifications
+
+In a build containing this feature, set `NEXA_NOTIFICATION_WEBHOOK` to a trusted receiver's complete HTTPS URL in the local environment file, then recreate the service. The root and source-build Compose files both pass this variable through. Leave it empty to disable notifications. Plain HTTP requires `NEXA_NOTIFICATION_ALLOW_HTTP=true` and is appropriate only on an isolated trusted network; it is independent of the HTTP cookie exception. Restart the standalone binary after changing its environment. Old releases do not gain this feature from configuration alone.
+
+Treat the URL as a credential if its path or query contains a token. Keep `.env` private and out of Git; Docker administrators can inspect container environments, and rendered Compose configuration may disclose its values. Single-quote a value containing `$` in the Compose environment file. The webhook is not in the database, public API or portable backup. Never expose it in logs or screenshots.
+
+Enable health checks on the services to monitor, then open **Manage → Notifications** to inspect delivery status and send a confirmed test. An outage is sent on the first observed down state (including after a restart); recovery is sent only after a previously observed down state. Repeated checks in the same state do not send repeated events. The receiver gets names and IDs of monitored services, including hidden ones. Use a trusted receiver and network egress controls; normal service links are never used as notification destinations.
+
+The webhook receives JSON via POST; for example:
+
+```json
+{"event":"down","serviceId":"00000000-0000-4000-8000-000000000001","serviceName":"Example service","reason":"http","httpStatus":503,"occurredAt":"2026-01-01T00:00:00Z"}
+```
+
+The event is `down`, `recovered`, or `test`; a test has null service, reason and HTTP status fields. The bounded reason is `http`, `timeout`, `dns`, `tls`, or `network`; HTTP status may be null. A recovery has no reason. No health URL, response body, browser cookie, Authorization or Referer is sent. The receiver must accept this JSON format; a service expecting a different payload requires a separate trusted adapter.
+
+Delivery is best-effort, not an alarm system: a single worker sends at most one event per second, with a five-second timeout, no redirects, no proxy and no retries. TLS certificates are verified. The in-memory queue holds 128 waiting events plus one in progress; overflow is dropped and counted. Events and delivery status are lost on restart, and already queued events may still be sent after configuration changes. The latest result applies to any event, not necessarily the test; a 2xx response indicates only that the receiver responded successfully, not that downstream notifications arrived. Test requests are limited to one per 30 seconds. Monitor the receiver separately for important alerts.
+
 ## Isolated HTTP exception
 
 For loopback testing, change the local environment file to:

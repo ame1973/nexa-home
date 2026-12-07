@@ -66,6 +66,15 @@ test("pull-only Compose is standalone and retains the source deployment's securi
   expected.services["nexa-home"].image =
     "${NEXA_IMAGE:-ghcr.io/ame1973/nexa-home:latest}";
   expected.services["nexa-home"].pull_policy = "always";
+  const notificationEnv = quick.services["nexa-home"].environment;
+  assert.equal(
+    notificationEnv.NEXA_NOTIFICATION_WEBHOOK,
+    "${NEXA_NOTIFICATION_WEBHOOK:-}",
+  );
+  assert.equal(
+    notificationEnv.NEXA_NOTIFICATION_ALLOW_HTTP,
+    "${NEXA_NOTIFICATION_ALLOW_HTTP:-false}",
+  );
   assert.deepEqual(
     quick,
     expected,
@@ -81,6 +90,8 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
     NEXA_PUBLIC_ORIGIN: "http://127.0.0.1:8080",
     NEXA_TRUSTED_PROXY_CIDRS: "",
     NEXA_ALLOW_HTTP_COOKIE: "true",
+    NEXA_NOTIFICATION_WEBHOOK: "",
+    NEXA_NOTIFICATION_ALLOW_HTTP: "false",
     NEXA_LOG_LEVEL: "info",
   });
 });

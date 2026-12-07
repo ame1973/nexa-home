@@ -2,6 +2,7 @@ import { themeJa } from "./theme-messages";
 import { healthJa } from "./health-messages";
 import { batchJa } from "./batch-messages";
 import { installJa } from "./install-messages";
+import { notificationJa } from "./notification-messages";
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
@@ -9,6 +10,7 @@ export const ja: Record<MessageKey, string> = {
   ...healthJa,
   ...batchJa,
   ...installJa,
+  ...notificationJa,
   subtitleHint: "160 文字以内。",
   accentHint: "読みやすいコントラストになるよう文字と操作部品を調整します。",
   reloadSettingsHint:

@@ -31,20 +31,21 @@ type monitoredService struct {
 }
 
 type healthMonitor struct {
-	ctx       context.Context
-	cancel    context.CancelFunc
-	database  *sql.DB
-	gate      *sync.Mutex
-	logger    *slog.Logger
-	transport *http.Transport
-	client    *http.Client
-	slots     chan struct{}
-	mu        sync.RWMutex
-	services  map[string]*monitoredService
-	workers   sync.WaitGroup
+	ctx           context.Context
+	cancel        context.CancelFunc
+	database      *sql.DB
+	gate          *sync.Mutex
+	logger        *slog.Logger
+	notifications *notificationDispatcher
+	transport     *http.Transport
+	client        *http.Client
+	slots         chan struct{}
+	mu            sync.RWMutex
+	services      map[string]*monitoredService
+	workers       sync.WaitGroup
 }
 
-func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger) (*healthMonitor, error) {
+func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notificationDispatcher) (*healthMonitor, error) {
 	rows, err := database.QueryContext(ctx, "SELECT service_id,url,interval_seconds FROM service_health_checks")
 	if err != nil {
 		return nil, err
@@ -92,7 +93,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		TLSHandshakeTimeout:    healthCheckTimeout,
 	}
 	monitor := &healthMonitor{
-		ctx: workerContext, cancel: cancel, database: database, gate: gate, logger: logger, transport: transport,
+		ctx: workerContext, cancel: cancel, database: database, gate: gate, logger: logger, notifications: notifications, transport: transport,
 		client: &http.Client{
 			Transport: transport,
 			Timeout:   healthCheckTimeout,
@@ -190,15 +191,37 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 		}
 	}
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	if m.services[id] != entry || ctx.Err() != nil {
+		m.mu.Unlock()
 		return
 	}
+	previous := entry.status
 	if stored {
 		entry.recordedStatus = status
 	}
 	if !started {
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
+	}
+	m.mu.Unlock()
+	if !started && m.notifications.url != "" && ((status == "down" && previous != "down") || (status == "up" && previous == "down")) {
+		var name string
+		err := m.database.QueryRowContext(ctx, "SELECT name FROM services WHERE id=?", id).Scan(&name)
+		if err != nil {
+			if ctx.Err() == nil {
+				m.logger.WarnContext(ctx, "health notification could not be queued")
+			}
+			return
+		}
+		event := notificationEvent{Event: "down", ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
+		if status == "up" {
+			event.Event = "recovered"
+		} else if reason != "" {
+			event.Reason = &reason
+		}
+		if httpStatus != 0 {
+			event.HTTPStatus = &httpStatus
+		}
+		m.notifications.enqueue(event)
 	}
 }
 

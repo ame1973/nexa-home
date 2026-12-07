@@ -28,20 +28,21 @@ import (
 const JSONLimit = 128 << 10
 
 type Server struct {
-	database *sql.DB
-	config   config.Config
-	auth     *auth.Service
-	contract *contract.Contract
-	logger   *slog.Logger
-	mux      *http.ServeMux
-	assets   *assets.Store
-	health   *healthMonitor
-	healthMu sync.Mutex
-	assetMu  sync.Mutex
-	importMu sync.Mutex
-	imports  map[[32]byte]*stagedImport
-	lifeMu   sync.RWMutex
-	closed   bool
+	database      *sql.DB
+	config        config.Config
+	auth          *auth.Service
+	contract      *contract.Contract
+	logger        *slog.Logger
+	mux           *http.ServeMux
+	assets        *assets.Store
+	health        *healthMonitor
+	notifications *notificationDispatcher
+	healthMu      sync.Mutex
+	assetMu       sync.Mutex
+	importMu      sync.Mutex
+	imports       map[[32]byte]*stagedImport
+	lifeMu        sync.RWMutex
+	closed        bool
 }
 
 type handler func(http.ResponseWriter, *http.Request, auth.Session) error
@@ -67,6 +68,9 @@ var safeRequestID = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,64}$`)
 
 // New does not log or retain the returned setup token; main prints it locally once.
 func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Logger, frontend http.Handler) (*Server, string, error) {
+	if err := ValidateNotificationConfig(c); err != nil {
+		return nil, "", err
+	}
 	definition, err := contract.New()
 	if err != nil {
 		return nil, "", err
@@ -87,8 +91,14 @@ func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Lo
 		store.Close()
 		return nil, "", err
 	}
-	s.health, err = newHealthMonitor(ctx, database, &s.healthMu, logger)
+	s.notifications, err = newNotificationDispatcher(ctx, c)
 	if err != nil {
+		store.Close()
+		return nil, "", err
+	}
+	s.health, err = newHealthMonitor(ctx, database, &s.healthMu, logger, s.notifications)
+	if err != nil {
+		s.notifications.close()
 		store.Close()
 		return nil, "", err
 	}
@@ -98,6 +108,7 @@ func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Lo
 	s.serviceRoutes()
 	s.assetRoutes()
 	s.backupRoutes()
+	s.notificationRoutes()
 	s.mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		root, _, _ := strings.Cut(strings.TrimPrefix(r.URL.Path, "/"), "/")
 		if frontend != nil && root != "api" && root != "assets" && root != "healthz" && root != "readyz" {
@@ -119,6 +130,7 @@ func (s *Server) Close() error {
 	}
 	s.closed = true
 	s.health.close()
+	s.notifications.close()
 	s.importMu.Lock()
 	for _, pending := range s.imports {
 		pending.timer.Stop()

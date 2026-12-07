@@ -5,9 +5,12 @@ import { accessibility, layoutAndTargets } from "./accessibility";
 import { fixtureServices } from "../apps/web/src/test/fixtures";
 import { serviceInput } from "../apps/web/src/lib/forms";
 
+test.use({ notificationWebhook: true });
+
 test("health history records real outages and recovery without exposing hidden targets", async ({
   page,
   app,
+  webhook,
 }) => {
   test.setTimeout(110_000);
   let status = 200;
@@ -70,6 +73,18 @@ test("health history records real outages and recovery without exposing hidden t
       "unknown",
     ]);
     expect(events[1]).toMatchObject({ reason: "http", httpStatus: 503 });
+    expect(webhook).not.toBeNull();
+    await expect
+      .poll(() => webhook!.events.map((event) => event.event))
+      .toEqual(["down", "recovered"]);
+    expect(webhook!.events[0]).toMatchObject({
+      serviceId: id,
+      serviceName: "Monitored NAS",
+      reason: "http",
+      httpStatus: 503,
+    });
+    expect(webhook!.unsafeHeaders).toBe(false);
+    expect(JSON.stringify(webhook!.events)).not.toContain(healthURL);
     expect(JSON.stringify(events)).not.toContain(healthURL);
     const publicResponse = await page.request.get(
       `${app.url}/api/v1/public/health`,

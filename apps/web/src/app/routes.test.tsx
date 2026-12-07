@@ -18,6 +18,7 @@ it.each([
   ["/admin/appearance", "Appearance"],
   ["/admin/security", "Security"],
   ["/admin/backup", "Backup"],
+  ["/admin/notifications", "Notifications"],
   ["/missing-route", "This page is not here."],
 ])(
   "renders the real %s route with accessible semantics",

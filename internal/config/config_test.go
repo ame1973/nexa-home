@@ -26,6 +26,8 @@ func TestLoad(t *testing.T) {
 		{"invalid listen", map[string]string{"NEXA_LISTEN": "localhost"}, false},
 		{"invalid port", map[string]string{"NEXA_LISTEN": "localhost:0"}, false},
 		{"invalid bool", map[string]string{"NEXA_ALLOW_HTTP_COOKIE": "yes"}, false},
+		{"invalid notification bool", map[string]string{"NEXA_NOTIFICATION_ALLOW_HTTP": "yes"}, false},
+		{"explicit notification HTTP", map[string]string{"NEXA_NOTIFICATION_ALLOW_HTTP": "true"}, true},
 		{"invalid log", map[string]string{"NEXA_LOG_LEVEL": "trace"}, false},
 		{"debug", map[string]string{"NEXA_LOG_LEVEL": "debug"}, true},
 		{"warn", map[string]string{"NEXA_LOG_LEVEL": "warn"}, true},

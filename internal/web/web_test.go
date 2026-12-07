@@ -33,7 +33,7 @@ func TestNoncePolicyAndSPARoutes(t *testing.T) {
 		t.Fatal(err)
 	}
 	var previous string
-	for _, name := range []string{"/", "/login", "/setup", "/admin", "/admin/services/new", "/admin/services/00000000-0000-4000-8000-000000000001", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/missing-page"} {
+	for _, name := range []string{"/", "/login", "/setup", "/admin", "/admin/services/new", "/admin/services/00000000-0000-4000-8000-000000000001", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/admin/notifications", "/missing-page"} {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", name, nil))
 		expected := 200

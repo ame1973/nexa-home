@@ -2,6 +2,7 @@ import { themeKo } from "./theme-messages";
 import { healthKo } from "./health-messages";
 import { batchKo } from "./batch-messages";
 import { installKo } from "./install-messages";
+import { notificationKo } from "./notification-messages";
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
@@ -9,6 +10,7 @@ export const ko: Record<MessageKey, string> = {
   ...healthKo,
   ...batchKo,
   ...installKo,
+  ...notificationKo,
   subtitleHint: "최대 160자입니다.",
   accentHint: "텍스트와 컨트롤은 읽기 쉬운 대비를 유지하도록 조정됩니다.",
   reloadSettingsHint:

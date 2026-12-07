@@ -140,6 +140,8 @@ test(
       NEXA_PUBLIC_ORIGIN: "",
       NEXA_TRUSTED_PROXY_CIDRS: "",
       NEXA_ALLOW_HTTP_COOKIE: "true",
+      NEXA_NOTIFICATION_WEBHOOK: "",
+      NEXA_NOTIFICATION_ALLOW_HTTP: "false",
       NEXA_LOG_LEVEL: "info",
     };
     const compose = (args, options) =>

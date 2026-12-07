@@ -341,6 +341,14 @@ export const api = {
   },
   health: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/public/health", { signal })),
+  notifications: (signal?: AbortSignal) =>
+    take(client.GET("/api/v1/admin/notifications", { signal })),
+  testNotification: () =>
+    take(
+      client.POST("/api/v1/admin/notifications/test", {
+        params: { header: { "X-CSRF-Token": csrfToken } },
+      }),
+    ),
   settings: () => take(client.GET("/api/v1/admin/settings")),
   async saveSettings(body: SettingsInput) {
     const saved = await take(

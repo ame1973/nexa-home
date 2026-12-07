@@ -11,6 +11,7 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"net/http/httptrace"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -287,6 +288,18 @@ func TestCommandsConfigurationAndOfflineDoctor(t *testing.T) {
 		t.Fatal("doctor silently initialized a nonexistent database")
 	}
 }
+func TestInvalidNotificationFailsBeforeDataInitialization(t *testing.T) {
+	directory := filepath.Join(t.TempDir(), "uncreated")
+	values := map[string]string{"NEXA_DATA_DIR": directory, "NEXA_NOTIFICATION_WEBHOOK": "http://127.0.0.1/private-token"}
+	err := run(context.Background(), []string{"serve"}, func(key string) string { return values[key] }, io.Discard)
+	if err == nil || strings.Contains(err.Error(), "private-token") {
+		t.Fatal("invalid webhook was accepted or disclosed")
+	}
+	if _, err := os.Stat(directory); !os.IsNotExist(err) {
+		t.Fatal("invalid webhook touched the data directory")
+	}
+}
+
 func TestSetupTokenBypassesErrorLogLevel(t *testing.T) {
 	listener, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
