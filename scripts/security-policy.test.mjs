@@ -63,7 +63,7 @@ test("locked cross-spawn and minimatch versions exclude the reported advisories"
     const vulnerable = path.endsWith("/cross-spawn")
       ? compare(version, [6, 0, 8]) < 0 ||
         (compare(version, [7, 0, 0]) >= 0 && compare(version, [7, 1, 1]) < 0)
-      : compare(version, [7, 4, 0]) >= 0 && compare(version, [11, 0, 8]) < 0;
+      : compare(version, [7, 4, 0]) >= 0 && compare(version, [11, 0, 10]) < 0;
     assert.ok(
       !vulnerable,
       `${path}@${entry.version} is affected by a reported advisory`,
