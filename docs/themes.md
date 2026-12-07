@@ -40,7 +40,7 @@ When glass is enabled, translucent surfaces and backdrop blur reveal the backgro
 - **Manage → Appearance → Save changes** sets the shared default for browsers without a personal style. Only the signed-in administrator can save shared configuration; normal Origin, CSRF and revision checks apply. Conflicting drafts are retained until explicit reload.
 - On first visit, a private site uses the built-in appearance until sign-in allows bootstrap settings. A previously used browser may apply its cached presentation before sign-in. That cache contains no account, session or service catalog.
 
-Only presentation preferences are stored locally: locale, mode, cached shared appearance, personal appearance, a personal background image and the saved token library. Custom theme names/CSS are presentation, not a place for passwords, tokens, private service addresses or other secrets. Shared appearance enters portable backups; personal choices and the browser library do not.
+Presentation preferences are stored locally: locale, mode, cached shared appearance, personal appearance, a personal background image and the saved token library. The homepage also remembers collapsed collection IDs: public sites use browser-local storage, while private sites use tab session storage, cleared on logout or detected expiry. IDs no longer present in the accessible catalog are removed. Neither collection preference is included in backups. Custom theme names/CSS are presentation, not a place for passwords, tokens, private service addresses or other secrets. Shared appearance enters portable backups; personal choices and the browser library do not.
 
 ## Background images
 

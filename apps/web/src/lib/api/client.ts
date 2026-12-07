@@ -1,5 +1,11 @@
 import createClient from "openapi-fetch";
 import { QueryClient } from "@tanstack/react-query";
+import {
+  clearPrivateCollections,
+  clearPublicCollections,
+  readCollapsed,
+  writeCollapsed,
+} from "@/lib/collections";
 import type { components, paths } from "./schema";
 
 export type Settings = components["schemas"]["Settings"];
@@ -62,6 +68,7 @@ function hasSessionContext() {
   );
 }
 function expireSession(refreshBootstrap: boolean) {
+  clearPrivateCollections();
   if (hasSessionContext()) queryClient.setQueryData(["session-expired"], true);
   csrfToken = "";
   void queryClient.cancelQueries({
@@ -137,6 +144,7 @@ async function take<T>(
 }
 
 export async function clearSession() {
+  clearPrivateCollections();
   csrfToken = "";
   await queryClient.cancelQueries();
   queryClient.removeQueries({ queryKey: ["admin"] });
@@ -157,6 +165,7 @@ export const api = {
     const result = await take(
       client.POST("/api/v1/auth/login", { body: { username, password } }),
     );
+    clearPrivateCollections();
     csrfToken = result.csrfToken;
     const me = await api.me();
     if (me === null) {
@@ -179,6 +188,7 @@ export const api = {
       if (signal?.aborted)
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
+        clearPrivateCollections();
         if (hasSessionContext()) expireSession(true);
         csrfToken = "";
         return null;
@@ -221,11 +231,27 @@ export const api = {
   },
   async bootstrap(signal?: AbortSignal): Promise<Bootstrap | null> {
     try {
-      return await take(client.GET("/api/v1/public/bootstrap", { signal }));
+      const data = await take(
+        client.GET("/api/v1/public/bootstrap", { signal }),
+      );
+      if (signal?.aborted)
+        throw new DOMException("Request aborted", "AbortError");
+      const allowed = new Set(data.categories.map((category) => category.id));
+      if (data.services.some((service) => service.isFavorite))
+        allowed.add("favorites");
+      if (data.services.some((service) => service.categoryId === null))
+        allowed.add("other");
+      if (data.settings.accessMode === "public") clearPrivateCollections();
+      writeCollapsed(
+        data.settings.accessMode,
+        readCollapsed(data.settings.accessMode, allowed),
+      );
+      return data;
     } catch (error) {
       if (signal?.aborted)
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
+        clearPublicCollections();
         expireSession(false);
         return null;
       }
@@ -235,13 +261,16 @@ export const api = {
   health: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/public/health", { signal })),
   settings: () => take(client.GET("/api/v1/admin/settings")),
-  saveSettings: (body: SettingsInput) =>
-    take(
+  async saveSettings(body: SettingsInput) {
+    const saved = await take(
       client.PUT("/api/v1/admin/settings", {
         body,
         params: { header: { "X-CSRF-Token": csrfToken } },
       }),
-    ),
+    );
+    if (saved.accessMode === "private") clearPublicCollections();
+    return saved;
+  },
   categories: () => take(client.GET("/api/v1/admin/categories")),
   saveCategory: (body: CategoryInput, id?: string) =>
     id

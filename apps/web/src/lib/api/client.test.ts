@@ -11,7 +11,7 @@ import {
   fixtureServices,
   stamp,
 } from "@/test/fixtures";
-import { serviceInput } from "@/lib/forms";
+import { serviceInput, settingsInput } from "@/lib/forms";
 
 it("uses the synchronized CSRF token and strips response-only link fields", async () => {
   server.use(
@@ -67,6 +67,73 @@ it("clears private query and mutation data when a protected request loses authen
   expect(queryClient.getMutationCache().getAll()).toHaveLength(0);
   expect(queryClient.getQueryData(["me"])).toBeNull();
   expect(queryClient.getQueryData(["bootstrap"])).toBeNull();
+});
+
+it("clears private collection preferences on logout and when authentication expires", async () => {
+  const key = "nexa.privateCollapsedCollections";
+  sessionStorage.setItem(key, JSON.stringify([fixtureId(1)]));
+  server.use(
+    http.post(
+      apiURL("/auth/logout"),
+      () => new HttpResponse(null, { status: 204 }),
+    ),
+  );
+  await api.logout();
+  expect(sessionStorage.getItem(key)).toBeNull();
+  sessionStorage.setItem(key, JSON.stringify([fixtureId(1)]));
+  queryClient.setQueryData(["me"], { username: "admin", csrfToken: csrf });
+  server.use(http.get(apiURL("/admin/settings"), () => denied()));
+  await expect(api.settings()).rejects.toMatchObject({ status: 401 });
+  expect(sessionStorage.getItem(key)).toBeNull();
+});
+
+it("clears stale collection IDs when the accessible catalog or session changes", async () => {
+  const publicKey = "nexa.collapsedCollections";
+  const privateKey = "nexa.privateCollapsedCollections";
+  localStorage.setItem(publicKey, JSON.stringify([fixtureId(1), fixtureId(2)]));
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json({
+        ...bootstrap,
+        categories: [bootstrap.categories[1]],
+        services: bootstrap.services.filter(
+          (service) => service.categoryId === fixtureId(2),
+        ),
+      }),
+    ),
+  );
+  await api.bootstrap();
+  expect(JSON.parse(localStorage.getItem(publicKey)!)).toEqual([fixtureId(2)]);
+  sessionStorage.setItem(privateKey, JSON.stringify([fixtureId(1)]));
+  server.use(http.get(apiURL("/public/bootstrap"), () => denied()));
+  expect(await api.bootstrap()).toBeNull();
+  expect(localStorage.getItem(publicKey)).toBeNull();
+  expect(sessionStorage.getItem(privateKey)).toBeNull();
+});
+
+it("purges old public IDs after enabling private mode and private IDs on a new login", async () => {
+  const publicKey = "nexa.collapsedCollections";
+  const privateKey = "nexa.privateCollapsedCollections";
+  localStorage.setItem(publicKey, JSON.stringify([fixtureId(1)]));
+  sessionStorage.setItem(privateKey, JSON.stringify([fixtureId(2)]));
+  server.use(
+    http.put(apiURL("/admin/settings"), () =>
+      HttpResponse.json({ ...bootstrap.settings, accessMode: "private" }),
+    ),
+    http.post(apiURL("/auth/login"), () =>
+      HttpResponse.json({ csrfToken: csrf }),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      HttpResponse.json({ username: "admin", csrfToken: csrf }),
+    ),
+  );
+  await api.saveSettings({
+    ...settingsInput(bootstrap.settings),
+    accessMode: "private",
+  });
+  expect(localStorage.getItem(publicKey)).toBeNull();
+  await api.login("admin", "a strong test password");
+  expect(sessionStorage.getItem(privateKey)).toBeNull();
 });
 
 it("reports secure-cookie setup problems instead of looping after a successful login", async () => {
