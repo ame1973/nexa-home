@@ -1,5 +1,5 @@
 import { expect, it, vi } from "vitest";
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { routes } from "@/app/routes";
 import { renderRoutes } from "@/test/render";
@@ -142,6 +142,83 @@ it("filters local text with safe highlights and supports search shortcuts and Es
   expect(document.querySelector("script")).toBeNull();
   expect(requests).toBe(1);
 });
+it("persists collapsed collections without hiding search results", async () => {
+  const first = renderRoutes(routes);
+  const media = await screen.findByRole("button", { name: "Media" });
+  const mediaSection = media.closest("section")!;
+  expect(
+    within(mediaSection).getByRole("link", { name: /Home Assistant/ }),
+  ).toBeVisible();
+  await first.user.click(media);
+  await first.user.click(screen.getByRole("button", { name: "Favorites" }));
+  expect(media).toHaveAttribute("aria-expanded", "false");
+  expect(
+    within(mediaSection).queryByRole("link", { name: /Home Assistant/ }),
+  ).not.toBeInTheDocument();
+  expect(
+    JSON.parse(localStorage.getItem("nexa.collapsedCollections")!),
+  ).toEqual([fixtureId(1), "favorites"]);
+  expect(localStorage.getItem("nexa.collapsedCollections")).not.toContain(
+    "Home Assistant",
+  );
+  await first.user.type(screen.getByRole("searchbox"), "Home Assistant");
+  expect(
+    await screen.findByRole("link", { name: /Home Assistant/ }),
+  ).toBeVisible();
+  await first.user.keyboard("{Escape}");
+  expect(screen.getByRole("button", { name: "Media" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  first.unmount();
+  const second = renderRoutes(routes);
+  expect(await screen.findByRole("button", { name: "Media" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await second.user.click(screen.getByRole("button", { name: "Media" }));
+  expect(screen.getByRole("button", { name: "Media" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  expect(
+    within(
+      screen.getByRole("button", { name: "Media" }).closest("section")!,
+    ).getByRole("link", { name: /Home Assistant/ }),
+  ).toBeVisible();
+});
+
+it("ignores corrupt collapsed collection preferences and works without browser storage", async () => {
+  localStorage.setItem("nexa.collapsedCollections", "[invalid");
+  const first = renderRoutes(routes);
+  expect(await screen.findByRole("button", { name: "Media" })).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  first.unmount();
+  const get = Storage.prototype.getItem;
+  const set = Storage.prototype.setItem;
+  vi.spyOn(Storage.prototype, "getItem").mockImplementation(function (
+    this: Storage,
+    key,
+  ) {
+    if (key === "nexa.collapsedCollections") throw new Error("unavailable");
+    return get.call(this, key);
+  });
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (
+    this: Storage,
+    key,
+    value,
+  ) {
+    if (key === "nexa.collapsedCollections") throw new Error("unavailable");
+    return set.call(this, key, value);
+  });
+  const { user } = renderRoutes(routes);
+  const media = await screen.findByRole("button", { name: "Media" });
+  await user.click(media);
+  expect(media).toHaveAttribute("aria-expanded", "false");
+});
+
 it("keeps collections ordered and does not rescan services on search changes", async () => {
   const [media, workspace] = bootstrap.categories;
   const empty = { ...media!, id: fixtureId(3), name: "Empty" };

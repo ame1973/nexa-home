@@ -1,10 +1,11 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate } from "react-router-dom";
-import { Search, Star, X } from "lucide-react";
+import { ChevronDown, Search, Star, X } from "lucide-react";
 import { useAppData, useMe } from "@/app/root";
 import { useI18n } from "@/app/preferences";
 import { filterServices, searchIndex } from "@/lib/search";
+import { persist, preference } from "@/lib/themes";
 import {
   api,
   ApiError,
@@ -17,6 +18,29 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState, ErrorState } from "@/components/common";
 import { ServiceTile } from "@/components/service-tile";
+
+const collapsedKey = "nexa.collapsedCollections";
+const collectionID =
+  /^(favorites|other|[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/;
+
+function readCollapsed(): Set<string> {
+  const raw = preference(collapsedKey);
+  if (!raw || raw.length > 220_000) return new Set();
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    return new Set(
+      parsed
+        .filter(
+          (value): value is string =>
+            typeof value === "string" && collectionID.test(value),
+        )
+        .slice(-5002),
+    );
+  } catch {
+    return new Set();
+  }
+}
 
 export function HomePage() {
   const { setup, bootstrap } = useAppData();
@@ -45,6 +69,18 @@ export function HomePage() {
   });
   const { t } = useI18n();
   const [query, setQuery] = useState("");
+  const [collapsed, setCollapsed] = useState(readCollapsed);
+  useEffect(() => {
+    persist(collapsedKey, JSON.stringify([...collapsed]));
+  }, [collapsed]);
+  const toggleCollection = (id: string) => {
+    setCollapsed((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return new Set([...next].slice(-5002));
+    });
+  };
   const deferred = useDeferredValue(query);
   const input = useRef<HTMLInputElement>(null);
   const index = useMemo(
@@ -269,30 +305,52 @@ export function HomePage() {
             </section>
           ) : (
             <>
-              {favorites.length > 0 && (
-                <section className="collection">
-                  <div className="collection-heading">
-                    <h2>
-                      <Star size={18} aria-hidden="true" />
-                      {t("favorites")}
-                    </h2>
-                    <span className="collection-count">{favorites.length}</span>
-                  </div>
-                  {grid(favorites)}
-                </section>
-              )}
-              {groups.map((group) => (
+              {[
+                ...(favorites.length
+                  ? [
+                      {
+                        id: "favorites",
+                        name: t("favorites"),
+                        icon: "",
+                        services: favorites,
+                      },
+                    ]
+                  : []),
+                ...groups,
+              ].map((group) => (
                 <section className="collection" key={group.id}>
                   <div className="collection-heading">
                     <h2>
-                      <Icon name={group.icon} size={18} />
-                      <bdi>{group.name ?? t("other")}</bdi>
+                      <button
+                        type="button"
+                        className="collection-toggle"
+                        aria-expanded={!collapsed.has(group.id)}
+                        aria-controls={`collection-${group.id}`}
+                        onClick={() => toggleCollection(group.id)}
+                      >
+                        <ChevronDown
+                          className="collection-chevron"
+                          size={18}
+                          aria-hidden="true"
+                        />
+                        {group.id === "favorites" ? (
+                          <Star size={18} aria-hidden="true" />
+                        ) : (
+                          <Icon name={group.icon} size={18} />
+                        )}
+                        <bdi>{group.name ?? t("other")}</bdi>
+                      </button>
                     </h2>
                     <span className="collection-count">
                       {group.services.length}
                     </span>
                   </div>
-                  {grid(group.services)}
+                  <div
+                    id={`collection-${group.id}`}
+                    hidden={collapsed.has(group.id)}
+                  >
+                    {grid(group.services)}
+                  </div>
                 </section>
               ))}
             </>

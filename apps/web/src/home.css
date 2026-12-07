@@ -25,6 +25,10 @@
 .home-page .collection { min-width: 0; margin: 0; }
 .home-page .collection-heading { margin-bottom: 16px; }
 .home-page .collection-heading h2 { min-width: 0; font-size: 1.05rem; }
+.home-page .collection-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: start; border-radius: var(--radius); }
+.home-page .collection-toggle:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.home-page .collection-toggle[aria-expanded="false"] .collection-chevron { transform: rotate(-90deg); }
+:root[dir="rtl"] .home-page .collection-toggle[aria-expanded="false"] .collection-chevron { transform: rotate(90deg); }
 .home-page .collection-heading h2 svg { flex-shrink: 0; color: var(--accent-ink); }
 .home-page .collection-heading bdi { overflow-wrap: anywhere; }
 .home-page .collection-count {
