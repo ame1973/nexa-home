@@ -9,7 +9,7 @@
 A clean, personal launcher for your NAS, homelab, and everyday links.<br>
 One Go process, local SQLite, and no separate database service.
 
-**English** | [繁體中文](readme.zh-Hant.md)
+**English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
 [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
 

@@ -9,7 +9,7 @@
 為 NAS、Homelab 與日常連結打造的簡潔個人啟動器。<br>
 單一 Go 程序、本機 SQLite，不必另外架設資料庫服務。
 
-[English](readme.md) | **繁體中文**
+[English](readme.md) | **繁體中文** | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
 [核心功能](#核心功能) · [快速開始](#快速開始) · [文件導覽](#文件導覽) · [發行版本](https://github.com/ame1973/nexa-home/releases)
 

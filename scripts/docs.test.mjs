@@ -6,6 +6,8 @@ import test from "node:test";
 
 const translations = [
   ["readme.md", "readme.zh-Hant.md"],
+  ["readme.md", "readme.zh-Hans.md"],
+  ["readme.md", "readme.ja.md"],
   ["SECURITY.md", "SECURITY.zh-Hant.md"],
   ["CHANGELOG.md", "CHANGELOG.zh-Hant.md"],
   ["docs/deployment.md", "docs/zh-Hant/deployment.md"],
@@ -15,7 +17,7 @@ const translations = [
   ["docs/releases.md", "docs/zh-Hant/releases.md"],
   ["licenses/readme.md", "licenses/readme.zh-Hant.md"],
 ];
-const documents = translations.flat();
+const documents = [...new Set(translations.flat())];
 
 function operationalExamples(source) {
   return [
@@ -67,7 +69,21 @@ test("product documentation links resolve and shell examples parse without execu
   );
 });
 
-test("Traditional Chinese documents retain language navigation, sections and exact operational examples", () => {
+test("Each README links to all other README languages", () => {
+  const readmes = [
+    "readme.md",
+    "readme.zh-Hant.md",
+    "readme.zh-Hans.md",
+    "readme.ja.md",
+  ];
+  for (const name of readmes) {
+    const source = readFileSync(name, "utf8");
+    for (const other of readmes.filter((file) => file !== name))
+      assert.ok(source.includes(`](${other})`), `${name}: missing ${other}`);
+  }
+});
+
+test("Translated documents retain language navigation, sections and exact operational examples", () => {
   for (const [english, translated] of translations) {
     const original = readFileSync(english, "utf8");
     const localized = readFileSync(translated, "utf8");
