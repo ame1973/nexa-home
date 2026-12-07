@@ -28,6 +28,7 @@ func TestBackgroundHealthPollingDoesNotExtendIdleSession(t *testing.T) {
 	for range 3 {
 		h.request("GET", "/api/v1/public/health", nil, 200)
 		h.request("GET", "/api/v1/admin/services/"+service.ID+"/health", nil, 200)
+		h.request("GET", "/api/v1/auth/me", nil, 200)
 	}
 	var seen string
 	if err := h.database.QueryRow("SELECT last_seen_at FROM admin_sessions").Scan(&seen); err != nil {
@@ -51,4 +52,5 @@ func TestBackgroundHealthPollingDoesNotExtendIdleSession(t *testing.T) {
 	}
 	h.request("GET", "/api/v1/public/health", nil, 401)
 	h.request("GET", "/api/v1/admin/services/"+service.ID+"/health", nil, 401)
+	h.request("GET", "/api/v1/auth/me", nil, 401)
 }

@@ -55,7 +55,7 @@ func (s *Server) authRoutes() {
 		s.cookie(w, r, token)
 		return jsonResponse(w, 200, map[string]string{"csrfToken": session.CSRFToken})
 	})
-	s.route("GET", "/api/v1/auth/me", true, func(w http.ResponseWriter, r *http.Request, session auth.Session) error {
+	s.passiveAuthenticatedGet("/api/v1/auth/me", func(w http.ResponseWriter, r *http.Request, session auth.Session) error {
 		return jsonResponse(w, 200, map[string]string{"username": session.Username, "csrfToken": session.CSRFToken})
 	})
 	s.route("POST", "/api/v1/auth/logout", true, func(w http.ResponseWriter, r *http.Request, session auth.Session) error {

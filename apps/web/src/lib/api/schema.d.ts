@@ -91,7 +91,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Current admin and CSRF token */
+        /**
+         * Current admin and CSRF token
+         * @description Validates the session without extending its idle deadline.
+         */
         get: operations["getApiV1AuthMe"];
         put?: never;
         post?: never;
@@ -142,7 +145,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Public/authorized homepage data, filtered for visible entries; 401 in private mode */
+        /**
+         * Public/authorized homepage data, filtered for visible entries; 401 in private mode
+         * @description Anonymous visitors receive only primary service links. Valid administrator sessions also receive LAN/WAN links for visible services.
+         */
         get: operations["getApiV1PublicBootstrap"];
         put?: never;
         post?: never;

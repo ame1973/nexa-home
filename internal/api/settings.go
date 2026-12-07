@@ -167,6 +167,15 @@ func (s *Server) bootstrap(w http.ResponseWriter, r *http.Request, _ auth.Sessio
 			result.Health = append(result.Health, s.health.status(service.ID, *service.HealthCheck))
 		}
 		service.HealthCheck = nil
+		if !authenticated {
+			links := make([]Link, 0, 1)
+			for _, link := range service.Links {
+				if link.Label == "primary" {
+					links = append(links, link)
+				}
+			}
+			service.Links = links
+		}
 		services = append(services, service)
 		if service.CategoryID != nil {
 			usedCategories[*service.CategoryID] = true

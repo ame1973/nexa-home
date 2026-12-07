@@ -23,6 +23,7 @@ Notable user-visible changes are recorded here. Versions follow Semantic Version
 
 ### Fixed
 
+- Anonymous homepage responses no longer expose LAN/WAN service links; this changes the public API response for visible services.
 - Automatic health-status polling no longer extends an authenticated session's idle deadline.
 - Updated the Go toolchain and container builder to 1.27.4 to address `GO-2026-6859`.
 
