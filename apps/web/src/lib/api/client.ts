@@ -89,6 +89,19 @@ function hasSessionContext() {
     hasAlternativeLinks(bootstrap)
   );
 }
+function applyBootstrapPreferences(data: Bootstrap) {
+  const allowed = new Set(data.categories.map((category) => category.id));
+  if (data.services.some((service) => service.isFavorite))
+    allowed.add("favorites");
+  if (data.services.some((service) => service.categoryId === null))
+    allowed.add("other");
+  if (data.settings.accessMode === "public") clearPrivateCollections();
+  writeCollapsed(
+    data.settings.accessMode,
+    readCollapsed(data.settings.accessMode, allowed),
+  );
+}
+
 function expireSession(
   refreshBootstrap: boolean,
   notify = true,
@@ -128,8 +141,14 @@ function expireSession(
             retry: false,
           })
           .then((data) => {
-            if (authGeneration === generation)
+            if (
+              data &&
+              authGeneration === generation &&
+              queryClient.getQueryData(["bootstrap"]) === null
+            ) {
+              applyBootstrapPreferences(data);
               queryClient.setQueryData(["bootstrap"], data);
+            }
           })
           .finally(() => queryClient.removeQueries({ queryKey: key }));
       })
@@ -305,24 +324,16 @@ export const api = {
       );
       if (signal?.aborted || generation !== authGeneration)
         throw new DOMException("Request aborted", "AbortError");
-      const allowed = new Set(data.categories.map((category) => category.id));
-      if (data.services.some((service) => service.isFavorite))
-        allowed.add("favorites");
-      if (data.services.some((service) => service.categoryId === null))
-        allowed.add("other");
-      if (data.settings.accessMode === "public") clearPrivateCollections();
-      writeCollapsed(
-        data.settings.accessMode,
-        readCollapsed(data.settings.accessMode, allowed),
-      );
+      if (notify) applyBootstrapPreferences(data);
       return data;
     } catch (error) {
       if (signal?.aborted || generation !== authGeneration)
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
+        if (!notify) return null;
         clearPublicCollections();
-        if (notify && !hasSessionContext()) announceSessionEnd();
-        expireSession(false, notify);
+        if (!hasSessionContext()) announceSessionEnd();
+        expireSession(false);
         return null;
       }
       throw error;

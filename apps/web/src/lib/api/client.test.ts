@@ -411,6 +411,75 @@ it("suppresses only the peer-triggered refresh, not later unrelated failures", a
   );
 });
 
+it("announces a normal 401 even when a concurrent peer refresh also fails", async () => {
+  const set = vi.spyOn(Storage.prototype, "setItem");
+  let releasePeer!: () => void;
+  let releaseNormal!: () => void;
+  const peer = new Promise<void>((resolve) => {
+    releasePeer = resolve;
+  });
+  const normal = new Promise<void>((resolve) => {
+    releaseNormal = resolve;
+  });
+  let calls = 0;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), async () => {
+      const index = ++calls;
+      await (index === 1 ? peer : normal);
+      return denied();
+    }),
+  );
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  await vi.waitFor(() => expect(calls).toBe(1));
+  const ownRequest = api.bootstrap();
+  await vi.waitFor(() => expect(calls).toBe(2));
+  releasePeer();
+  await vi.waitFor(() =>
+    expect(queryClient.isFetching({ queryKey: ["peer-bootstrap"] })).toBe(0),
+  );
+  expect(set.mock.calls.some(([key]) => key === "nexa.session-ended")).toBe(
+    false,
+  );
+  releaseNormal();
+  expect(await ownRequest).toBeNull();
+  expect(set.mock.calls.some(([key]) => key === "nexa.session-ended")).toBe(
+    true,
+  );
+});
+
+it("does not let a peer 401 erase a concurrent successful private bootstrap", async () => {
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let calls = 0;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), async () => {
+      if (++calls === 1) {
+        await pending;
+        return denied();
+      }
+      return HttpResponse.json({
+        ...bootstrap,
+        settings: { ...bootstrap.settings, accessMode: "private" },
+      });
+    }),
+  );
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  await vi.waitFor(() => expect(calls).toBe(1));
+  const fresh = await api.bootstrap();
+  queryClient.setQueryData(["bootstrap"], fresh);
+  release();
+  await vi.waitFor(() =>
+    expect(queryClient.isFetching({ queryKey: ["peer-bootstrap"] })).toBe(0),
+  );
+  expect(queryClient.getQueryData(["bootstrap"])).toEqual(fresh);
+});
+
 it("does not let an old peer refresh revoke a newly authenticated session", async () => {
   let release!: () => void;
   let started = false;
