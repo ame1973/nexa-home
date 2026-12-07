@@ -1,13 +1,24 @@
 import { test, expect } from "@playwright/test";
 import { createServer, type Server } from "node:http";
-import { readFile } from "node:fs/promises";
+import {
+  cp,
+  mkdir,
+  mkdtemp,
+  readFile,
+  realpath,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises";
 import { once } from "node:events";
-import { extname, resolve, sep } from "node:path";
+import { tmpdir } from "node:os";
+import { extname, join, resolve, sep } from "node:path";
 import { accessibility, layoutAndTargets } from "./accessibility";
 
-let server: Server;
+let server: Server | undefined;
 let base: string;
-const root = resolve("site");
+let directory = "";
+let root = "";
 const prefix = "/nexa-home/";
 const mime: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -17,6 +28,10 @@ const mime: Record<string, string> = {
 };
 
 test.beforeAll(async () => {
+  directory = await mkdtemp(join(tmpdir(), "nexa-site-"));
+  root = join(directory, "site");
+  await cp(resolve("site"), root, { recursive: true, dereference: false });
+  root = await realpath(root);
   server = createServer(async (request, response) => {
     const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
     const file = resolve(root, path.slice(prefix.length) || "index.html");
@@ -25,9 +40,14 @@ test.beforeAll(async () => {
       return;
     }
     try {
-      const content = await readFile(file);
+      const resolved = await realpath(file);
+      if (!resolved.startsWith(root + sep)) {
+        response.writeHead(404).end();
+        return;
+      }
+      const content = await readFile(resolved);
       response.writeHead(200, {
-        "Content-Type": mime[extname(file)] ?? "application/octet-stream",
+        "Content-Type": mime[extname(resolved)] ?? "application/octet-stream",
       });
       response.end(content);
     } catch {
@@ -43,9 +63,39 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
-  await new Promise<void>((done, reject) =>
-    server.close((error) => (error ? reject(error) : done())),
-  );
+  try {
+    const runningServer = server;
+    if (runningServer)
+      await new Promise<void>((done, reject) =>
+        runningServer.close((error) => (error ? reject(error) : done())),
+      );
+  } finally {
+    if (directory) await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test("website fixture rejects symlinks that escape its root", async ({
+  request,
+}) => {
+  const outside = join(directory, "outside.txt");
+  await writeFile(outside, "synthetic private data");
+  await symlink(outside, join(root, "outside.txt"));
+  await symlink(directory, join(root, "outside-dir"));
+  const sibling = join(directory, "site-other");
+  await mkdir(sibling);
+  await writeFile(join(sibling, "private.txt"), "synthetic private data");
+  await symlink(join(sibling, "private.txt"), join(root, "sibling.txt"));
+  await symlink(join(directory, "missing.txt"), join(root, "broken.txt"));
+  for (const path of [
+    "outside.txt",
+    "outside-dir/outside.txt",
+    "sibling.txt",
+    "broken.txt",
+  ]) {
+    const response = await request.get(`${base}${path}`);
+    expect(response.status()).toBe(404);
+    expect(await response.text()).not.toContain("synthetic private data");
+  }
 });
 
 const locales = [
