@@ -38,6 +38,14 @@ import {
 import { IconPicker } from "@/components/icon-picker";
 import { ServiceTile } from "@/components/service-tile";
 
+const healthReasons = {
+  http: "healthReasonHttp",
+  timeout: "healthReasonTimeout",
+  dns: "healthReasonDNS",
+  tls: "healthReasonTLS",
+  network: "healthReasonNetwork",
+} as const;
+
 export function ServiceEditorPage() {
   const { id } = useParams();
   const service = useQuery({
@@ -81,8 +89,15 @@ function ServiceForm({
   categories: Category[];
   tags: Tag[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const navigate = useNavigate();
+  const diagnostic = useQuery({
+    queryKey: ["admin", "service-health", original?.id],
+    queryFn: ({ signal }) => api.serviceHealth(original!.id, signal),
+    enabled: !!original?.healthCheck,
+    refetchInterval: 15_000,
+    retry: false,
+  });
   const formRef = useRef<HTMLFormElement>(null);
   const draft = useDraft(serviceInput(original));
   const value = draft.value;
@@ -361,6 +376,61 @@ function ServiceForm({
                     />
                   </Field>
                 </>
+              )}
+              {original?.healthCheck && (
+                <div className="notice grid gap-2">
+                  <strong>{t("healthSavedStatus")}</strong>
+                  <p>{t("healthSavedHint")}</p>
+                  {diagnostic.isPending &&
+                    diagnostic.fetchStatus !== "paused" && (
+                      <p role="status">{t("loading")}</p>
+                    )}
+                  {(diagnostic.isError ||
+                    diagnostic.fetchStatus === "paused") && (
+                    <ErrorState
+                      error={
+                        diagnostic.error ?? new ApiError(0, "NETWORK_ERROR")
+                      }
+                      retry={() => {
+                        void diagnostic.refetch();
+                      }}
+                    />
+                  )}
+                  {diagnostic.data &&
+                    !diagnostic.isError &&
+                    diagnostic.fetchStatus !== "paused" && (
+                      <div role="status" className="grid gap-1">
+                        <strong>
+                          {t(
+                            diagnostic.data.status === "up"
+                              ? "healthUp"
+                              : diagnostic.data.status === "down"
+                                ? "healthDown"
+                                : diagnostic.data.status === "disabled"
+                                  ? "healthDisabled"
+                                  : "healthUnknown",
+                          )}
+                        </strong>
+                        {diagnostic.data.reason && (
+                          <p>{t(healthReasons[diagnostic.data.reason])}</p>
+                        )}
+                        {diagnostic.data.httpStatus !== null && (
+                          <code dir="ltr">
+                            HTTP {diagnostic.data.httpStatus}
+                          </code>
+                        )}
+                        {diagnostic.data.checkedAt && (
+                          <p>
+                            {t("healthLastChecked", {
+                              time: new Date(
+                                diagnostic.data.checkedAt,
+                              ).toLocaleString(locale),
+                            })}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                </div>
               )}
             </section>
             <section className="form-section">

@@ -345,3 +345,106 @@ test("backup preview shows private access and hidden health targets without maki
     );
   }
 });
+
+test("administrator sees sanitized health diagnostics for a hidden service", async ({
+  page,
+  app,
+  browser,
+}, testInfo) => {
+  let checks = 0;
+  let browserProbes = 0;
+  const target = createServer((_request, response) => {
+    checks++;
+    response.writeHead(503).end("private-response-body");
+  });
+  target.listen(0, "127.0.0.1");
+  await once(target, "listening");
+  const visitor = await browser.newContext({ locale: "en-US" });
+  try {
+    const address = target.address();
+    if (!address || typeof address === "string")
+      throw new Error("No test health port");
+    const targetURL = `http://127.0.0.1:${address.port}/hidden-health`;
+    page.on("request", (request) => {
+      if (new URL(request.url()).origin === new URL(targetURL).origin)
+        browserProbes++;
+    });
+    await loginUI(page, app);
+    await page.goto(`${app.url}/admin/services/new`);
+    await page.getByLabel("Name", { exact: true }).fill("Hidden NAS");
+    await page
+      .getByLabel("Primary URL", { exact: true })
+      .fill("https://nas.example.test");
+    await page.getByRole("switch", { name: "Monitor this service" }).check();
+    await page.getByLabel("Health check URL").fill(targetURL);
+    await page.getByRole("switch", { name: "Visible", exact: true }).uncheck();
+    await page
+      .getByRole("button", { name: "Save changes", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Services", exact: true }),
+    ).toBeVisible();
+    await expect.poll(() => checks).toBe(1);
+    await page.getByRole("link", { name: "Hidden NAS", exact: true }).click();
+    const diagnostic = page
+      .locator(".notice")
+      .filter({ hasText: "Saved health check status" });
+    await expect(
+      diagnostic.getByText("Unavailable", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      diagnostic.getByText("Unexpected HTTP response"),
+    ).toBeVisible();
+    await expect(diagnostic.getByText("HTTP 503")).toBeVisible();
+    await expect(diagnostic.getByText(/Last checked:/)).toBeVisible();
+    const serviceID = new URL(page.url()).pathname.split("/").at(-1);
+    const endpoint = `${app.url}/api/v1/admin/services/${serviceID}/health`;
+    const adminResult = await page.request.get(endpoint);
+    expect(adminResult.status()).toBe(200);
+    const adminBody = await adminResult.text();
+    expect(adminBody).not.toContain(targetURL);
+    expect(adminBody).not.toContain("private-response-body");
+    expect((await visitor.request.get(endpoint)).status()).toBe(401);
+    expect(
+      await (
+        await visitor.request.get(`${app.url}/api/v1/public/health`)
+      ).json(),
+    ).toEqual([]);
+    expect(
+      await (
+        await visitor.request.get(`${app.url}/api/v1/public/bootstrap`)
+      ).text(),
+    ).not.toContain("Hidden NAS");
+    expect(browserProbes).toBe(0);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page
+      .getByRole("switch", { name: "Monitor this service" })
+      .scrollIntoViewIfNeeded();
+    await layoutAndTargets(page);
+    await accessibility(page);
+    await page.screenshot({
+      path: testInfo.outputPath("admin-health-en-390.png"),
+      fullPage: true,
+    });
+    await page.getByRole("button", { name: "Language", exact: true }).click();
+    await page
+      .getByRole("menuitemradio", { name: "العربية", exact: true })
+      .click();
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByText("حالة فحص الإعدادات المحفوظة")).toBeVisible();
+    await expect(page.getByText("HTTP 503")).toBeVisible();
+    await layoutAndTargets(page);
+    await accessibility(page);
+    await page.screenshot({
+      path: testInfo.outputPath("admin-health-ar-390.png"),
+      fullPage: true,
+    });
+  } finally {
+    await visitor.close();
+    await new Promise<void>((resolve, reject) =>
+      target.close((error) => (error ? reject(error) : resolve())),
+    );
+  }
+});

@@ -7,7 +7,12 @@ import { ServiceEditorPage } from "./service-editor";
 import { ServicesPage } from "./services";
 import { renderRoutes } from "@/test/render";
 import { apiURL, denied, server } from "@/test/server";
-import { fixtureId, fixtureServices, savedService } from "@/test/fixtures";
+import {
+  fixtureId,
+  fixtureServices,
+  savedService,
+  stamp,
+} from "@/test/fixtures";
 import { queryClient, type ServiceInput } from "@/lib/api/client";
 
 const routes = [
@@ -99,6 +104,118 @@ it("enables a health check only with a valid endpoint and interval", async () =>
     url: "https://nas.example.test/health",
     intervalSeconds: 30,
   });
+});
+
+it("shows the saved health diagnostic for a hidden service without exposing raw errors", async () => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    isVisible: false,
+    healthCheck: {
+      url: "https://nas.example.test/private-check",
+      intervalSeconds: 60,
+    },
+  };
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.get(apiURL(`/admin/services/${current.id}/health`), () =>
+      HttpResponse.json({
+        serviceId: current.id,
+        status: "down",
+        checkedAt: "2026-12-01T10:00:00Z",
+        reason: "http",
+        httpStatus: 503,
+      }),
+    ),
+  );
+  const { user } = renderRoutes(routes, `/admin/services/${current.id}`);
+  expect(await screen.findByText("Saved health check status")).toBeVisible();
+  expect(await screen.findByText("Unavailable")).toBeVisible();
+  expect(screen.getByText("Unexpected HTTP response")).toBeVisible();
+  expect(screen.getByText("HTTP 503")).toBeVisible();
+  expect(screen.getByText(/Last checked:/)).toBeVisible();
+  await user.clear(screen.getByLabelText("Health check URL"));
+  await user.type(
+    screen.getByLabelText("Health check URL"),
+    "https://nas.example.test/new",
+  );
+  expect(
+    screen.getByText(
+      "This status reflects saved settings, not unsaved changes.",
+    ),
+  ).toBeVisible();
+  expect(screen.getByText("HTTP 503")).toBeVisible();
+});
+
+it.each([
+  ["timeout", "Request timed out"],
+  ["dns", "DNS lookup failed"],
+  ["tls", "TLS certificate verification failed"],
+  ["network", "Network request failed"],
+] as const)("shows the sanitized %s diagnosis", async (reason, message) => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    healthCheck: {
+      url: "https://nas.example.test/health",
+      intervalSeconds: 60,
+    },
+  };
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.get(apiURL(`/admin/services/${current.id}/health`), () =>
+      HttpResponse.json({
+        serviceId: current.id,
+        status: "down",
+        checkedAt: stamp,
+        reason,
+        httpStatus: null,
+      }),
+    ),
+  );
+  renderRoutes(routes, `/admin/services/${current.id}`);
+  expect(await screen.findByText(message)).toBeVisible();
+  expect(screen.queryByText(/^HTTP \d/)).not.toBeInTheDocument();
+});
+
+it("hides stale diagnostics after a failed refresh and allows retry", async () => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    healthCheck: {
+      url: "https://nas.example.test/health",
+      intervalSeconds: 60,
+    },
+  };
+  let fail = false;
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.get(apiURL(`/admin/services/${current.id}/health`), () =>
+      fail
+        ? denied(500, "INTERNAL_ERROR")
+        : HttpResponse.json({
+            serviceId: current.id,
+            status: "down",
+            checkedAt: stamp,
+            reason: "http",
+            httpStatus: 503,
+          }),
+    ),
+  );
+  const { user } = renderRoutes(routes, `/admin/services/${current.id}`);
+  expect(await screen.findByText("HTTP 503")).toBeVisible();
+  fail = true;
+  await queryClient.invalidateQueries({
+    queryKey: ["admin", "service-health", current.id],
+  });
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.queryByText("HTTP 503")).not.toBeInTheDocument();
+  fail = false;
+  await user.click(screen.getByRole("button", { name: "Retry" }));
+  expect(await screen.findByText("HTTP 503")).toBeVisible();
 });
 
 it("explicitly disables an existing health check without changing its service links", async () => {

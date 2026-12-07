@@ -276,6 +276,13 @@ export const api = {
     take(
       client.GET("/api/v1/admin/services/{id}", { params: { path: { id } } }),
     ),
+  serviceHealth: (id: string, signal?: AbortSignal) =>
+    take(
+      client.GET("/api/v1/admin/services/{id}/health", {
+        params: { path: { id } },
+        signal,
+      }),
+    ),
   async services(signal?: AbortSignal): Promise<Service[]> {
     const first = await take(
       client.GET("/api/v1/admin/services", {
