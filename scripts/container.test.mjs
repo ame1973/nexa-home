@@ -347,7 +347,11 @@ test(
         isFavorite: true,
         isVisible: true,
         tagIds: [],
-        links: [{ label: "primary", url: "https://service.example.test" }],
+        links: [
+          { label: "primary", url: "https://service.example.test" },
+          { label: "lan", url: "http://192.0.2.10:8080/private-lan" },
+          { label: "wan", url: "https://alternate.example.test/private-wan" },
+        ],
         healthCheck: {
           url: "http://nexa-home:8080/healthz",
           intervalSeconds: 30,
@@ -363,13 +367,46 @@ test(
         data: { ...serviceInput, description: "Edited in the real container" },
       });
       await waitForHealth(service.id, "up");
+      const diagnostic = await api(`/admin/services/${service.id}/health`);
+      assert.equal(diagnostic.status, "up");
+      assert.equal(diagnostic.httpStatus, 200);
+      assert.equal(diagnostic.reason, null);
+      assert.ok(
+        diagnostic.checkedAt,
+        "Administrator diagnostic has a timestamp",
+      );
+      assert.ok(
+        !JSON.stringify(diagnostic).includes(serviceInput.healthCheck.url),
+      );
       const publicBeforeRestore = await api("/public/bootstrap");
+      assert.equal(publicBeforeRestore.services[0].links.length, 3);
       assert.ok(
         !JSON.stringify(publicBeforeRestore).includes(
           serviceInput.healthCheck.url,
         ),
         "Public bootstrap excludes the health endpoint",
       );
+      const savedCookie = cookie;
+      const savedCSRF = csrf;
+      try {
+        cookie = "";
+        csrf = "";
+        const anonymous = await api("/public/bootstrap");
+        assert.deepEqual(
+          anonymous.services[0].links.map((link) => link.label),
+          ["primary"],
+        );
+        assert.ok(!JSON.stringify(anonymous).includes("private-lan"));
+        assert.ok(!JSON.stringify(anonymous).includes("private-wan"));
+        const deniedDiagnostic = await api(
+          `/admin/services/${service.id}/health`,
+          { status: 401 },
+        );
+        assert.equal(deniedDiagnostic.error.code, "UNAUTHENTICATED");
+      } finally {
+        cookie = savedCookie;
+        csrf = savedCSRF;
+      }
       const currentSettings = await api("/admin/settings");
       const {
         revision,
@@ -436,6 +473,15 @@ test(
         method: "POST",
         data: exported,
       });
+      assert.equal(preview.preview.currentAccessMode, "public");
+      assert.equal(preview.preview.restoreAccessMode, "public");
+      assert.deepEqual(preview.preview.healthChecks, [
+        {
+          serviceId: service.id,
+          serviceName: serviceInput.name,
+          url: serviceInput.healthCheck.url,
+        },
+      ]);
       await api("/admin/backup/commit", {
         method: "POST",
         data: { importToken: preview.importToken, replace: true },
