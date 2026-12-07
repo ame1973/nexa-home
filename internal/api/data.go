@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"net/http"
+	"strings"
 	"time"
 
 	"nexa-home/internal/db"
@@ -81,6 +82,10 @@ func readTags(ctx context.Context, tx *sql.Tx) ([]Tag, error) {
 
 // readServices uses three bounded queries, not one query per link or tag.
 func readServices(ctx context.Context, tx *sql.Tx, id string) ([]Service, error) {
+	return readServicesLimited(ctx, tx, id, 0, 0)
+}
+
+func readServicesLimited(ctx context.Context, tx *sql.Tx, id string, limit, offset int) ([]Service, error) {
 	where, childrenWhere := "", ""
 	var args []any
 	if id != "" {
@@ -88,12 +93,17 @@ func readServices(ctx context.Context, tx *sql.Tx, id string) ([]Service, error)
 		childrenWhere = " WHERE service_id=?"
 		args = []any{id}
 	}
-	rows, err := tx.QueryContext(ctx, `SELECT s.id,s.name,s.description,s.category_id,s.icon_kind,s.icon_value,s.icon_asset_id,s.color,s.open_mode,s.is_favorite,s.is_visible,s.position,s.created_at,s.updated_at,h.url,h.interval_seconds FROM services s LEFT JOIN service_health_checks h ON h.service_id=s.id`+where+" ORDER BY s.position,s.id", args...)
+	query := `SELECT s.id,s.name,s.description,s.category_id,s.icon_kind,s.icon_value,s.icon_asset_id,s.color,s.open_mode,s.is_favorite,s.is_visible,s.position,s.created_at,s.updated_at,h.url,h.interval_seconds FROM services s LEFT JOIN service_health_checks h ON h.service_id=s.id` + where + " ORDER BY s.position,s.id"
+	if limit > 0 {
+		query += " LIMIT ? OFFSET ?"
+		args = append(args, limit, offset)
+	}
+	rows, err := tx.QueryContext(ctx, query, args...)
 	if err != nil {
 		return nil, err
 	}
-	values := make([]Service, 0)
-	index := make(map[string]int)
+	values := make([]Service, 0, limit)
+	index := make(map[string]int, limit)
 	for rows.Next() {
 		var value Service
 		var checkURL sql.NullString
@@ -114,6 +124,16 @@ func readServices(ctx context.Context, tx *sql.Tx, id string) ([]Service, error)
 	rows.Close()
 	if err != nil {
 		return nil, err
+	}
+	if limit > 0 {
+		if len(values) == 0 {
+			return values, nil
+		}
+		childrenWhere = " WHERE service_id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(values)), ",") + ")"
+		args = make([]any, len(values))
+		for i, value := range values {
+			args[i] = value.ID
+		}
 	}
 	rows, err = tx.QueryContext(ctx, "SELECT id,service_id,label,url FROM service_links"+childrenWhere+" ORDER BY position,id", args...)
 	if err != nil {

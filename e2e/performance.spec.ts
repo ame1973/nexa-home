@@ -119,3 +119,45 @@ test("1000-service search measures real input-to-paint p95 without per-keystroke
   expect(result.p95Ms).toBeLessThan(150);
   expect(result.maxLongTaskMs).toBeLessThan(200);
 });
+
+test("5000-service management loads every page without losing entries", async ({
+  page,
+  app,
+}) => {
+  await seed(page, app, 5000);
+  const samples: number[] = [];
+  for (let iteration = 0; iteration < 3; iteration++) {
+    const ids = new Set<string>();
+    const started = performance.now();
+    for (let number = 1; number <= 25; number++) {
+      const response = await page.request.get(
+        `${app.url}/api/v1/admin/services?page=${number}&pageSize=200`,
+      );
+      expect(response.status()).toBe(200);
+      const result = (await response.json()) as {
+        total: number;
+        items: { id: string }[];
+      };
+      expect(result.total).toBe(5000);
+      expect(result.items).toHaveLength(200);
+      for (const item of result.items) ids.add(item.id);
+    }
+    samples.push(performance.now() - started);
+    expect(ids.size).toBe(5000);
+  }
+  samples.sort((a, b) => a - b);
+  console.log(
+    "Management pagination performance:",
+    JSON.stringify({
+      services: 5000,
+      pages: 25,
+      samples: samples.length,
+      medianMs: samples[1],
+    }),
+  );
+  await page.goto(`${app.url}/admin?view=services`);
+  await expect(page.getByRole("status")).toHaveText("5000 services");
+  await expect(page.locator("table tbody tr")).toHaveCount(50);
+  await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("Page 2 of 100", { exact: true })).toBeVisible();
+});

@@ -92,11 +92,25 @@ func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Ses
 		return invalid("q", "Use at most 100 characters")
 	}
 	term := strings.ToLower(strings.TrimSpace(query.Get("q")))
-	var values []Service
+	result := ServicePage{Items: make([]Service, 0), Page: page, PageSize: size}
 	err = s.withTx(r.Context(), func(tx *sql.Tx) error {
-		var err error
-		values, err = readServices(r.Context(), tx, "")
-		if err != nil || term == "" {
+		if term == "" {
+			if err := tx.QueryRowContext(r.Context(), "SELECT COUNT(*) FROM services").Scan(&result.Total); err != nil {
+				return err
+			}
+			// Check the quotient before multiplying an attacker-controlled page number.
+			if page-1 <= result.Total/size {
+				start := (page - 1) * size
+				if start < result.Total {
+					var err error
+					result.Items, err = readServicesLimited(r.Context(), tx, "", size, start)
+					return err
+				}
+			}
+			return nil
+		}
+		values, err := readServices(r.Context(), tx, "")
+		if err != nil {
 			return err
 		}
 		categories, err := readCategories(r.Context(), tx)
@@ -131,18 +145,16 @@ func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Ses
 				}
 			}
 		}
-		values = filtered
+		result.Total = len(filtered)
+		if page-1 <= result.Total/size {
+			start := (page - 1) * size
+			end := min(start+size, result.Total)
+			result.Items = filtered[start:end]
+		}
 		return nil
 	})
 	if err != nil {
 		return err
-	}
-	result := ServicePage{Items: make([]Service, 0), Total: len(values), Page: page, PageSize: size}
-	// Check the quotient before multiplying an attacker-controlled page number.
-	if page-1 <= len(values)/size {
-		start := (page - 1) * size
-		end := min(start+size, len(values))
-		result.Items = values[start:end]
 	}
 	return jsonResponse(w, 200, result)
 }
