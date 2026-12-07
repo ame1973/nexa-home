@@ -145,6 +145,10 @@ Configure HTTP-to-HTTPS redirection and certificate renewal in your existing pro
 
 `NEXA_PUBLIC_ORIGIN` must be the exact browser origin. Forwarded host/protocol headers never redefine it. A host reverse proxy talking through a Docker-published port may appear to the app as the Docker bridge gateway, not `127.0.0.1`. If accurate forwarded client addresses are required, determine the actual peer and trust its exact address or dedicated network. Never trust all addresses or unrelated containers. An empty trusted-proxy list is preferable to guessing.
 
+## Install on a device
+
+In a build containing the installation feature, open the configured HTTPS origin and choose **Install app** at the bottom of the page. If the browser does not provide an installation prompt, use its install or add-to-home-screen menu. On iPhone/iPad, open the page in Safari and choose Share → Add to Home Screen. Browser support and menu labels vary; loopback development may also be installable. The installed shortcut does not include a service worker or offline cache and never bypasses authentication. Older releases such as `1.4.0` do not contain this feature.
+
 ## Storage and bind mounts
 
 The named volume inherits the image's `10001:10001` ownership and `0700` directory mode. The application creates database/lock files as `0600` and refuses unsafe existing paths instead of silently chmod/chowning them.

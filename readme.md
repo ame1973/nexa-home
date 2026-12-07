@@ -35,7 +35,7 @@ _Screenshots show the real application with example services._
 <details>
 <summary>Scope and limitations</summary>
 
-LAN and WAN links can be saved alongside the required primary URL. In builds with protected alternatives, the card opens the primary URL and signed-in administrators can explicitly choose LAN/WAN links; anonymous visitors receive only the primary link. Automatic network switching, uptime history, PWA/offline mode, multiple users, and NAS/Docker control are not included.
+LAN and WAN links can be saved alongside the required primary URL. In builds with protected alternatives, the card opens the primary URL and signed-in administrators can explicitly choose LAN/WAN links; anonymous visitors receive only the primary link. Automatic network switching, uptime history, offline mode, multiple users, and NAS/Docker control are not included.
 
 </details>
 
@@ -75,7 +75,9 @@ Open **http://127.0.0.1:8080/setup** on the same host. Read the one-time token *
 7. To monitor a service, edit it, enable **Monitor this service**, and enter a separate trusted HTTP(S) health-check URL and interval. Checks are off by default, start immediately, and repeat 30–86400 seconds after completion (default 60). Only 2xx responses are available; redirects are not followed. The homepage shows available, unavailable or unknown, not an uptime history.
 8. In builds with protected alternatives, a signed-in administrator can choose a saved LAN or WAN link beneath a visible service card. The card itself still opens the primary URL, and each link follows the service's new-tab/same-tab setting. No automatic switching or server-side probing of saved links occurs. Visitors do not receive LAN/WAN links. Older builds may expose them in their public API.
 
-Select a category or Favorites heading to collapse or expand it. The choice is stored in this browser, not in the portable backup; searching still includes collapsed services.
+Select a category or Favorites heading to collapse or expand it. Public sites remember the choice in this browser; private sites keep it only in memory until reload. Neither choice enters the portable backup; searching still includes collapsed services.
+
+In builds with the install feature, choose **Install app** at the bottom of the page or use your browser's install menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. Installation does not provide offline access or bypass sign-in; remote devices still need HTTPS. Older releases such as `1.4.0` do not include this feature.
 
 In **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
 

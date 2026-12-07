@@ -1,11 +1,13 @@
 import { themeEn } from "./theme-messages";
 import { healthEn } from "./health-messages";
 import { batchEn } from "./batch-messages";
+import { installEn } from "./install-messages";
 
 export const en = {
   ...themeEn,
   ...healthEn,
   ...batchEn,
+  ...installEn,
   subtitleHint: "Up to 160 characters.",
   accentHint: "Text and controls are adjusted for accessible contrast.",
   reloadSettingsHint:

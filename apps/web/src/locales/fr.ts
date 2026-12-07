@@ -1,12 +1,14 @@
 import { themeFr } from "./theme-messages";
 import { healthFr } from "./health-messages";
 import { batchFr } from "./batch-messages";
+import { installFr } from "./install-messages";
 import type { MessageKey } from "./en";
 
 export const fr: Record<MessageKey, string> = {
   ...themeFr,
   ...healthFr,
   ...batchFr,
+  ...installFr,
   subtitleHint: "160 caractères maximum.",
   accentHint:
     "Le texte et les commandes sont ajustés pour garantir un contraste accessible.",

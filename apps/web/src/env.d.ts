@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 interface Window {
+  NexaInstallPrompt?: (Event & { prompt(): Promise<unknown> }) | null;
   __webpack_nonce__?: string;
   NexaTheme: {
     presets: import("./lib/themes").BuiltinPreset[];

@@ -211,6 +211,7 @@
 .notice strong { color: var(--text-primary); }
 .result-summary { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 16px 0; }
 .site-footer { text-align: center; padding: 24px; color: var(--text-secondary); font-size: .8125rem; }
+@media (display-mode: standalone) { .install-launch { display: none; } }
 :root[data-wallpaper]:not([data-wallpaper="none"]) :is(.admin-main, .site-footer) { background: var(--bg); }
 :root[data-wallpaper]:not([data-wallpaper="none"]) :is(.empty-state, .error-state, .page-heading) { background: var(--surface); }
 :root[data-wallpaper]:not([data-wallpaper="none"]) .page-heading { padding: 20px; border-radius: var(--radius); }

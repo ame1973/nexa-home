@@ -53,8 +53,12 @@ func newHandler(source fs.FS) (*Handler, error) {
 			return nil
 		}
 		name = strings.TrimPrefix(name, "dist/")
-		if name != "theme-init.js" && name != "favicon.svg" && !(strings.HasPrefix(name, "static/") && (path.Ext(name) == ".js" || path.Ext(name) == ".css")) {
-			return nil
+		switch name {
+		case "theme-init.js", "install-init.js", "favicon.svg", "manifest.webmanifest", "apple-touch-icon.png", "pwa-192.png", "pwa-512.png":
+		default:
+			if !(strings.HasPrefix(name, "static/") && (path.Ext(name) == ".js" || path.Ext(name) == ".css")) {
+				return nil
+			}
 		}
 		data, err := fs.ReadFile(source, "dist/"+name)
 		if err != nil {
@@ -67,6 +71,12 @@ func newHandler(source fs.FS) (*Handler, error) {
 		if path.Ext(name) == ".svg" {
 			mime = "image/svg+xml"
 		}
+		if path.Ext(name) == ".png" {
+			mime = "image/png"
+		}
+		if path.Ext(name) == ".webmanifest" {
+			mime = "application/manifest+json"
+		}
 		hash := sha256.Sum256(data)
 		h.resources["/"+name] = resource{data, mime, `"` + hex.EncodeToString(hash[:]) + `"`}
 		return nil
@@ -74,8 +84,10 @@ func newHandler(source fs.FS) (*Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	if _, ok := h.resources["/theme-init.js"]; !ok {
-		return nil, errors.New("compiled theme bootstrap is missing")
+	for _, name := range []string{"/theme-init.js", "/install-init.js", "/manifest.webmanifest", "/apple-touch-icon.png", "/pwa-192.png", "/pwa-512.png"} {
+		if _, ok := h.resources[name]; !ok {
+			return nil, errors.New("compiled application resource is missing: " + name)
+		}
 	}
 	return h, nil
 }

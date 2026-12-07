@@ -1,6 +1,9 @@
 package web
 
 import (
+	"bytes"
+	"encoding/json"
+	"image/png"
 	"net/http/httptest"
 	"regexp"
 	"strings"
@@ -9,7 +12,20 @@ import (
 )
 
 func fixture() fstest.MapFS {
-	return fstest.MapFS{"dist/index.html": {Data: []byte(`<html><head><meta name="nexa-style-nonce" content="` + nonceMarker + `"><script src="/theme-init.js"></script></head><body>Application</body></html>`)}, "dist/internal.json": {Data: []byte("never-public")}, "dist/theme-init.js": {Data: []byte("window.themeReady=true;")}, "dist/static/app-01234567.js": {Data: []byte("export const loaded=true;")}, "dist/static/app-01234567.css": {Data: []byte("body{color:white}")}, "dist/.env": {Data: []byte("never-public")}, "dist/static/app.js.map": {Data: []byte("never-public")}}
+	return fstest.MapFS{
+		"dist/index.html":              {Data: []byte(`<html><head><meta name="nexa-style-nonce" content="` + nonceMarker + `"><script src="/theme-init.js"></script></head><body>Application</body></html>`)},
+		"dist/internal.json":           {Data: []byte("never-public")},
+		"dist/theme-init.js":           {Data: []byte("window.themeReady=true;")},
+		"dist/install-init.js":         {Data: []byte("window.installReady=true;")},
+		"dist/manifest.webmanifest":    {Data: []byte(`{"name":"Nexa Home"}`)},
+		"dist/apple-touch-icon.png":    {Data: []byte("icon")},
+		"dist/pwa-192.png":             {Data: []byte("icon")},
+		"dist/pwa-512.png":             {Data: []byte("icon")},
+		"dist/static/app-01234567.js":  {Data: []byte("export const loaded=true;")},
+		"dist/static/app-01234567.css": {Data: []byte("body{color:white}")},
+		"dist/.env":                    {Data: []byte("never-public")},
+		"dist/static/app.js.map":       {Data: []byte("never-public")},
+	}
 }
 func TestNoncePolicyAndSPARoutes(t *testing.T) {
 	h, err := newHandler(fixture())
@@ -33,7 +49,7 @@ func TestNoncePolicyAndSPARoutes(t *testing.T) {
 		}
 		previous = match[1]
 		policy := w.Header().Get("Content-Security-Policy")
-		if !strings.Contains(policy, "script-src 'self';") || !strings.Contains(policy, "'nonce-"+previous+"'") || strings.Contains(policy, "'sha256-") || strings.Contains(policy, "unsafe-eval") || strings.Contains(policy, "style-src 'self' 'unsafe-inline'") {
+		if !strings.Contains(policy, "default-src 'none';") || !strings.Contains(policy, "manifest-src 'self';") || !strings.Contains(policy, "script-src 'self';") || !strings.Contains(policy, "'nonce-"+previous+"'") || strings.Contains(policy, "'sha256-") || strings.Contains(policy, "unsafe-eval") || strings.Contains(policy, "style-src 'self' 'unsafe-inline'") || strings.Contains(policy, "worker-src") {
 			t.Fatal("weakened CSP", policy)
 		}
 		if w.Header().Get("Cache-Control") != "no-store" || w.Header().Get("X-Content-Type-Options") != "nosniff" {
@@ -90,8 +106,60 @@ func TestStaticCachingMethodsAndNoPrivateFallback(t *testing.T) {
 		t.Fatal(method.Code)
 	}
 }
+func TestInstallManifestAndIcons(t *testing.T) {
+	h, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	manifest := httptest.NewRecorder()
+	h.ServeHTTP(manifest, httptest.NewRequest("GET", "/manifest.webmanifest", nil))
+	if manifest.Code != 200 || manifest.Header().Get("Content-Type") != "application/manifest+json" || strings.Contains(manifest.Header().Get("Cache-Control"), "immutable") {
+		t.Fatal("manifest delivery", manifest.Code, manifest.Header())
+	}
+	var value struct {
+		Name     string `json:"name"`
+		StartURL string `json:"start_url"`
+		Scope    string `json:"scope"`
+		Display  string `json:"display"`
+		Icons    []struct {
+			Src   string `json:"src"`
+			Sizes string `json:"sizes"`
+			Type  string `json:"type"`
+		} `json:"icons"`
+	}
+	if err := json.Unmarshal(manifest.Body.Bytes(), &value); err != nil || value.Name != "Nexa Home" || value.StartURL != "/" || value.Scope != "/" || value.Display != "standalone" || len(value.Icons) != 2 {
+		t.Fatal("invalid manifest", err)
+	}
+	for i, icon := range value.Icons {
+		expected := []struct {
+			path, size string
+			pixels     int
+		}{{"/pwa-192.png", "192x192", 192}, {"/pwa-512.png", "512x512", 512}}[i]
+		if icon.Src != expected.path || icon.Sizes != expected.size || icon.Type != "image/png" {
+			t.Fatal("unexpected icon metadata")
+		}
+		response := httptest.NewRecorder()
+		h.ServeHTTP(response, httptest.NewRequest("GET", icon.Src, nil))
+		image, err := png.DecodeConfig(bytes.NewReader(response.Body.Bytes()))
+		if err != nil || response.Code != 200 || response.Header().Get("Content-Type") != "image/png" || image.Width != expected.pixels || image.Height != expected.pixels {
+			t.Fatal("invalid install icon", icon.Src, err)
+		}
+	}
+	apple := httptest.NewRecorder()
+	h.ServeHTTP(apple, httptest.NewRequest("GET", "/apple-touch-icon.png", nil))
+	appleIcon, err := png.DecodeConfig(bytes.NewReader(apple.Body.Bytes()))
+	if err != nil || apple.Code != 200 || apple.Header().Get("Content-Type") != "image/png" || appleIcon.Width != 180 || appleIcon.Height != 180 {
+		t.Fatal("invalid Apple touch icon", err)
+	}
+	response := httptest.NewRecorder()
+	h.ServeHTTP(response, httptest.NewRequest("GET", "/service-worker.js", nil))
+	if response.Code != 404 {
+		t.Fatal("unexpected service worker")
+	}
+}
+
 func TestRejectsIncompleteOrUntrustedBuildMetadata(t *testing.T) {
-	for _, name := range []string{"html", "theme"} {
+	for _, name := range []string{"html", "theme", "install", "manifest", "apple", "icon192", "icon512"} {
 		t.Run(name, func(t *testing.T) {
 			source := fixture()
 			switch name {
@@ -99,6 +167,16 @@ func TestRejectsIncompleteOrUntrustedBuildMetadata(t *testing.T) {
 				source["dist/index.html"] = &fstest.MapFile{Data: []byte("missing nonce")}
 			case "theme":
 				delete(source, "dist/theme-init.js")
+			case "install":
+				delete(source, "dist/install-init.js")
+			case "manifest":
+				delete(source, "dist/manifest.webmanifest")
+			case "apple":
+				delete(source, "dist/apple-touch-icon.png")
+			case "icon192":
+				delete(source, "dist/pwa-192.png")
+			case "icon512":
+				delete(source, "dist/pwa-512.png")
 			}
 			if _, err := newHandler(source); err == nil {
 				t.Fatal("accepted incomplete build")

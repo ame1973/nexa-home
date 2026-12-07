@@ -1,12 +1,14 @@
 import { themeDe } from "./theme-messages";
 import { healthDe } from "./health-messages";
 import { batchDe } from "./batch-messages";
+import { installDe } from "./install-messages";
 import type { MessageKey } from "./en";
 
 export const de: Record<MessageKey, string> = {
   ...themeDe,
   ...healthDe,
   ...batchDe,
+  ...installDe,
   subtitleHint: "Bis zu 160 Zeichen.",
   accentHint:
     "Text und Bedienelemente werden für einen barrierefreien Kontrast angepasst.",

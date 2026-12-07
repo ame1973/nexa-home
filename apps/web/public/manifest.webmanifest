@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "Nexa Home",
+  "short_name": "Nexa Home",
+  "description": "Your self-hosted home for services.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111a2a",
+  "theme_color": "#111a2a",
+  "icons": [
+    { "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pwa-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

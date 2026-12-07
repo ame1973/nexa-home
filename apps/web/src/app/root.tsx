@@ -19,6 +19,7 @@ import { isLocale, localeRegistry } from "@/locales";
 import { ManagementNavigation } from "./navigation";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { InstallControl } from "@/components/install-control";
 import { Toaster } from "@/components/ui/sonner";
 import {
   DropdownMenu,
@@ -107,7 +108,12 @@ export function RootLayout() {
 }
 function Footer() {
   const { t } = useI18n();
-  return <footer className="site-footer">{t("footer")}</footer>;
+  return (
+    <footer className="site-footer">
+      <p>{t("footer")}</p>
+      <InstallControl />
+    </footer>
+  );
 }
 function Chrome() {
   const { t } = useI18n();
