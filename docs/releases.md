@@ -19,6 +19,20 @@ Before enabling automatic releases:
 
 The workflow publishes downloads/images, not an application deployment to a NAS or remote server. Adopting this workflow on `master` may itself trigger the first real release.
 
+## Website publishing
+
+The separate [Pages workflow](../.github/workflows/pages.yaml) publishes only the static [website](../site/index.html), not the application or its data. Configure **Settings → Pages → Build and deployment → Source → GitHub Actions** before the first run. Configure the `github-pages` environment's branch restrictions and reviewers explicitly if needed; its name alone does not create an approval gate. Review everything under `site/`, including screenshots, as public content.
+
+A `master` push changing `site/` or the Pages workflow, or an explicit dispatch on `master`, runs the documentation and Chromium website checks before uploading the `site/` artifact. Only the deploy job receives `pages: write` and `id-token: write`; it has no repository or package write permission. The site uses relative paths and also works under a repository subpath. Pushing to `master` separately triggers the normal release planning and verification described above.
+
+The following command starts a **public deployment**, not a preview:
+
+```sh
+gh workflow run pages.yaml --ref master
+```
+
+Check the run and its deployment URL before treating the website as published. Local browser tests do not deploy it.
+
 ## Commit and version policy
 
 The highest change since the latest successful stable release reachable from the source commit determines one version:
@@ -77,7 +91,7 @@ Verification and publishing use one [shared Docker toolchain](../.github/actions
 
 A versioned plan exports both verified architecture artifacts; no-release verification does not. The same-run plan/artifacts expire after seven days. Uploads contain declared public build files, never application data, credentials, startup logs, browser traces or local process reports. Reruns replace only their own same-run named artifacts; downloads never select a different run.
 
-Only the environment-gated publisher receives write permission. It checks the plan digest and complete artifact set before registry login, then uses SHA-pinned `docker/login-action` with a private `DOCKER_CONFIG`, the job's short-lived token and post-job logout. It rechecks the published baseline, creates an annotated automatic tag at the tested SHA, and creates its own draft. The tag contains a bounded public plan receipt, allowing recovery without relying on expired Actions artifacts. Existing automatic tags must match that exact receipt; manually managed tags are not silently adopted.
+Only the environment-gated release publisher receives repository and package write permissions. It checks the plan digest and complete artifact set before registry login, then uses SHA-pinned `docker/login-action` with a private `DOCKER_CONFIG`, the job's short-lived token and post-job logout. It rechecks the published baseline, creates an annotated automatic tag at the tested SHA, and creates its own draft. The tag contains a bounded public plan receipt, allowing recovery without relying on expired Actions artifacts. Existing automatic tags must match that exact receipt; manually managed tags are not silently adopted.
 
 The publisher loads and pushes the tested image archives **without rebuilding**. It does not invoke `build-push-action` a second time: the remaining `docker load`/`tag`/`push` and `buildx imagetools` commands publish the already verified images, not another build. Immutable pushed digests form a two-platform index whose runtime descriptors must equal the verified architectures. Assets/notes are uploaded, the tag/baseline are checked again, and only then is the draft made public. A tag created with `GITHUB_TOKEN` does not trigger another push workflow; this pipeline completes directly rather than relying on such recursion.
 

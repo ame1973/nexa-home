@@ -1,0 +1,152 @@
+import { test, expect } from "@playwright/test";
+import { createServer, type Server } from "node:http";
+import { readFile } from "node:fs/promises";
+import { once } from "node:events";
+import { extname, resolve, sep } from "node:path";
+import { accessibility, layoutAndTargets } from "./accessibility";
+
+let server: Server;
+let base: string;
+const root = resolve("site");
+const prefix = "/nexa-home/";
+const mime: Record<string, string> = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+};
+
+test.beforeAll(async () => {
+  server = createServer(async (request, response) => {
+    const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
+    const file = resolve(root, path.slice(prefix.length) || "index.html");
+    if (!path.startsWith(prefix) || !file.startsWith(root + sep)) {
+      response.writeHead(404).end();
+      return;
+    }
+    try {
+      const content = await readFile(file);
+      response.writeHead(200, {
+        "Content-Type": mime[extname(file)] ?? "application/octet-stream",
+      });
+      response.end(content);
+    } catch {
+      response.writeHead(404).end();
+    }
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const address = server.address();
+  if (!address || typeof address === "string")
+    throw new Error("No local website port");
+  base = `http://127.0.0.1:${address.port}${prefix}`;
+});
+
+test.afterAll(async () => {
+  await new Promise<void>((done, reject) =>
+    server.close((error) => (error ? reject(error) : done())),
+  );
+});
+
+const locales = [
+  ["index.html", "en", "zh-Hant.html", "zh-Hant"],
+  ["zh-Hant.html", "zh-Hant", "zh-Hans.html", "zh-Hans"],
+  ["zh-Hans.html", "zh-Hans", "ja.html", "ja"],
+  ["ja.html", "ja", "index.html", "en"],
+] as const;
+
+for (const [file, locale, nextFile, nextLocale] of locales) {
+  test(`static website ${locale} works under a Pages subpath`, async ({
+    page,
+  }, testInfo) => {
+    const failures: string[] = [];
+    page.on("pageerror", (error) => failures.push(error.name));
+    page.on("request", (request) => {
+      if (
+        ["http:", "https:"].includes(new URL(request.url()).protocol) &&
+        !request.url().startsWith(base)
+      )
+        failures.push("Unexpected non-local request");
+    });
+    page.on("response", (response) => {
+      if (response.url().startsWith(base) && response.status() >= 400)
+        failures.push(`Local asset failed: ${response.status()}`);
+    });
+    await page.goto(`${base}${file}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("main h1")).toHaveCount(1);
+    await expect(
+      page.locator(`.hero-visual img[src="images/home-${locale}.png"]`),
+    ).toBeVisible();
+    expect(await page.locator("pre code").innerText()).toBe(
+      "cp .env.example .env\ndocker compose up --detach --wait\ndocker compose exec -T nexa-home /nexa-home healthcheck",
+    );
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await layoutAndTargets(page);
+      if (width === 320) {
+        await page.locator("summary").click();
+        await expect(
+          page.locator(`.language-menu a[href="${nextFile}"]`),
+        ).toBeInViewport();
+        await layoutAndTargets(page);
+        await page.locator("summary").click();
+      }
+      if (width === 390 || width === 1440) {
+        await accessibility(page);
+        if (locale === "en" || locale === "ja")
+          await page.screenshot({
+            path: testInfo.outputPath(`landing-${locale}-${width}.png`),
+            fullPage: true,
+          });
+      }
+    }
+    await page.locator(".management").scrollIntoViewIfNeeded();
+    for (const image of [".hero-visual img", ".management", ".mobile"]) {
+      await expect
+        .poll(() =>
+          page
+            .locator(image)
+            .evaluate(
+              (node: HTMLImageElement) =>
+                node.complete && node.naturalWidth > 0,
+            ),
+        )
+        .toBe(true);
+    }
+    const languageButton = page.locator("summary");
+    await languageButton.scrollIntoViewIfNeeded();
+    await languageButton.focus();
+    await expect(languageButton).toBeFocused();
+    await page.keyboard.press("Enter");
+    await accessibility(page);
+    const languages = page.locator(".language-menu a");
+    await expect(languages).toHaveCount(4);
+    await expect(
+      page.locator('.language-menu a[aria-current="page"]'),
+    ).toHaveCount(1);
+    const nextLanguage = page.locator(`.language-menu a[href="${nextFile}"]`);
+    await expect(nextLanguage).toBeInViewport();
+    await nextLanguage.focus();
+    await expect(nextLanguage).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(`${base}${nextFile}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", nextLocale);
+    expect(failures).toEqual([]);
+  });
+}
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("language switching and quick start remain usable", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto(base);
+    await expect(page.locator("script")).toHaveCount(0);
+    await page.locator("summary").click();
+    await page.getByRole("link", { name: "日本語", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await page.getByRole("link", { name: "はじめる", exact: true }).click();
+    await expect(page).toHaveURL(`${base}ja.html#quick-start`);
+  });
+});

@@ -11,7 +11,8 @@ const readWorkflow = (name) =>
 const verify = readWorkflow("ci");
 const release = readWorkflow("release");
 const pullRequest = readWorkflow("pull-request");
-const workflows = [verify, release, pullRequest];
+const pages = readWorkflow("pages");
+const workflows = [verify, release, pullRequest, pages];
 const toolchain = YAML.parse(
   readFileSync(".github/actions/docker-toolchain/action.yaml", "utf8"),
 );
@@ -22,6 +23,8 @@ const actions = {
   "actions/setup-go": "924ae3a1cded613372ab5595356fb5720e22ba16",
   "actions/upload-artifact": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
   "actions/download-artifact": "9000827ccba6bdab643e8b6fd33ac0654aef8333",
+  "actions/upload-pages-artifact": "7b1f4a764d45c48632c6b24a0339c27f5614fb0b",
+  "actions/deploy-pages": "d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e",
   "docker/setup-docker-action": "3f1ab1ab0e29231562e4db4ca600c1a49653bac6",
   "docker/setup-buildx-action": "f87e5991a6d7451dcb8d9637bfbc97413f497069",
   "docker/build-push-action": "c3c9e263c25d99ce0380d002d59b67737d91b0dc",
@@ -90,6 +93,7 @@ test("branch/PR verification remains read-only; master reuses it without duplica
   for (const value of [
     "github.com/rhysd/actionlint/cmd/actionlint@v1.7.12",
     "pull-request.yaml",
+    "pages.yaml",
     "npm run test:release",
     "npm run test:web",
     "playwright test",
@@ -252,7 +256,53 @@ test("PR title edits have a separate read-only check and cannot replace failed s
   assert.equal(verify.jobs.verify.if, undefined);
 });
 
-test("only the serialized environment-scoped publisher has write permissions or registry credentials", () => {
+test("Pages deploys only the tested static site from master with isolated permissions", () => {
+  assert.deepEqual(pages.on.push, {
+    branches: ["master"],
+    paths: ["site/**", ".github/workflows/pages.yaml"],
+  });
+  assert.ok(Object.hasOwn(pages.on, "workflow_dispatch"));
+  assert.deepEqual(pages.permissions, { contents: "read" });
+  assert.equal(pages.jobs.build.if, "${{ github.ref == 'refs/heads/master' }}");
+  const build = pages.jobs.build.steps;
+  const upload = build.find((step) =>
+    step.uses?.startsWith("actions/upload-pages-artifact@"),
+  );
+  assert.deepEqual(upload.with, { path: "site", "retention-days": 1 });
+  const uploadIndex = build.indexOf(upload);
+  for (const command of [
+    "npm run test:docs",
+    "playwright test e2e/site.spec.ts",
+  ]) {
+    const check = matching(build, command);
+    assert.ok(
+      check >= 0 && check < uploadIndex,
+      `${command} must precede upload`,
+    );
+  }
+  assert.equal(pages.jobs.deploy.needs, "build");
+  assert.deepEqual(pages.jobs.deploy.permissions, {
+    contents: "read",
+    pages: "write",
+    "id-token": "write",
+  });
+  assert.deepEqual(pages.jobs.deploy.environment, {
+    name: "github-pages",
+    url: "${{ steps.deployment.outputs.page_url }}",
+  });
+  assert.equal(pages.jobs.deploy.steps.length, 1);
+  assert.ok(
+    pages.jobs.deploy.steps[0].uses.startsWith("actions/deploy-pages@"),
+  );
+  for (const workflow of workflows)
+    for (const [name, job] of Object.entries(workflow.jobs))
+      if (!(workflow === pages && name === "deploy")) {
+        assert.equal(job.permissions?.pages, undefined);
+        assert.equal(job.permissions?.["id-token"], undefined);
+      }
+});
+
+test("only the serialized release publisher has repository or registry write permissions", () => {
   assert.deepEqual(release.jobs.publish.permissions, {
     contents: "write",
     packages: "write",

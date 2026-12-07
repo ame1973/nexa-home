@@ -11,7 +11,7 @@ Go の単一プロセスとローカル SQLite で動作し、別途データベ
 
 [English](readme.md) | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | **日本語**
 
-[主な機能](#主な機能) · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [リリース](https://github.com/ame1973/nexa-home/releases)
+[紹介サイト](https://ame1973.github.io/nexa-home/ja.html) · [主な機能](#主な機能) · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [リリース](https://github.com/ame1973/nexa-home/releases)
 
 </div>
 

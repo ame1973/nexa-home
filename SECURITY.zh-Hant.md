@@ -74,6 +74,8 @@ JSON 會拒絕未知／重複鍵、無效 UTF-8 與過深巢狀結構。一般 J
 
 規劃與分支／PR 驗證維持唯讀。只有通過閘門的發布工作取得短期發行／套件寫入權限，登錄檔登入資訊只保留在 runner 暫存目錄中的私人 Docker 設定。流程只下載目前 run 的計畫與宣告的架構產物，在登入前驗證綁定來源／notes 的計畫雜湊及檔案雜湊，並只在驗證後建立自動 tag。公開 tag 收據只包含有大小限制、來自 commit 的發行中繼資料／notes，不含憑證或應用程式資料。工作直接載入已測試的 OCI 封存檔而不重新建置，在發布相同計畫的草稿前驗證不可變執行期 descriptor。執行期日誌絕不是發行產物。由於 GitHub Releases 與 GHCR 不是同一個原子交易，失敗時可能留下 tag、部分登錄檔狀態或未發布草稿；詳見[發行操作與復原](docs/zh-Hant/releases.md)。
 
+獨立的 GitHub Pages 工作流程會將經審查的 `site/` 目錄發布為公開靜態網站，不會發布應用程式或其資料。受 environment 約束的部署工作具有 `pages: write` 與 `id-token: write`，但沒有儲存庫或套件寫入權限。請明確限制並審查 `github-pages` environment，絕不可將私人資料或憑證放入 `site/`。詳見[網站發布](docs/zh-Hant/releases.md#網站發布)。
+
 ## 相依套件檢查與 OpenPGP 公告
 
 先完成前端建置，再於原始碼工作目錄執行：

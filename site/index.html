@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nexa Home is a simple, self-hosted launcher for your services, NAS and homelab."
+    />
+    <meta name="theme-color" content="#0b1425" />
+    <title>Nexa Home — one home for your services</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
+    <link rel="alternate" hreflang="ja" href="ja.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="top">
+      <header class="container header">
+        <a class="brand" href="index.html"
+          ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+        >
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
+        <details class="language">
+          <summary aria-label="Change language: English">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"
+              />
+            </svg>
+            English
+          </summary>
+          <nav class="language-menu" aria-label="Language">
+            <a href="index.html" lang="en" aria-current="page">English</a>
+            <a href="zh-Hant.html" lang="zh-Hant">繁體中文</a>
+            <a href="zh-Hans.html" lang="zh-Hans">简体中文</a>
+            <a href="ja.html" lang="ja">日本語</a>
+          </nav>
+        </details>
+      </header>
+    </div>
+    <main id="main">
+      <div class="top hero-background">
+        <section class="hero container" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">A home for<br />everything<br />you host.</h1>
+            <p>
+              Bring your NAS, homelab and everyday links together in one quiet,
+              personal launcher.
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#quick-start"
+                >Get started</a
+              >
+              <a
+                class="button button-secondary"
+                href="https://github.com/ame1973/nexa-home"
+                >View on GitHub</a
+              >
+            </div>
+            <p class="hero-note">
+              <strong>Your hardware, your home.</strong> One Go process, local
+              SQLite, no separate database.
+            </p>
+          </div>
+          <figure class="hero-visual">
+            <img
+              src="images/home-en.png"
+              alt="Nexa Home desktop launcher showing example services organized into favorites and categories"
+              width="1440"
+              height="1000"
+            />
+            <figcaption>
+              The real application, shown with example data.
+            </figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="facts">
+        <ul class="container facts-list">
+          <li><strong>Self-hosted</strong><span>on your own device</span></li>
+          <li>
+            <strong>12 languages</strong
+            ><span>including right-to-left Arabic</span>
+          </li>
+          <li><strong>Open source</strong><span>MIT licensed</span></li>
+        </ul>
+      </div>
+      <section
+        class="section container features-layout"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div>
+          <h2 id="features-title">Everything in its place.</h2>
+          <p class="section-intro">
+            A simple starting point for the services you already use, designed
+            to feel at home on every screen.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <h3>Find what you need</h3>
+              <p>
+                Group services by category, save favorites, add tags and search
+                without leaving your browser.
+              </p>
+            </li>
+            <li>
+              <h3>Make it yours</h3>
+              <p>
+                Choose your layout and palette, add a background, and make your
+                homepage feel familiar.
+              </p>
+            </li>
+            <li>
+              <h3>Share on your terms</h3>
+              <p>
+                Choose a public or private homepage, monitor trusted endpoints
+                and keep a portable backup.
+              </p>
+            </li>
+          </ul>
+        </div>
+        <figure class="showcase">
+          <img
+            class="management"
+            src="images/management-en.png"
+            alt="Service management screen with example entries and ordering controls"
+            width="1440"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="mobile"
+            src="images/home-mobile-en.png"
+            alt="Nexa Home launcher on a phone, with example favorites"
+            width="390"
+            height="844"
+            loading="lazy"
+          />
+          <figcaption>
+            Manage your services and find them on desktop or mobile.
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="section start"
+        id="quick-start"
+        aria-labelledby="start-title"
+      >
+        <div class="container start-layout">
+          <div>
+            <h2 id="start-title">Make yourself at home.</h2>
+            <p class="section-intro">
+              A machine with Docker and Compose is all you need to get started.
+            </p>
+            <ol class="steps">
+              <li>
+                Download <code>compose.yaml</code> and
+                <code>.env.example</code> from the same reviewed repository
+                revision into an empty directory.
+              </li>
+              <li>Start the container and check that it is healthy.</li>
+              <li>
+                Open <code>http://127.0.0.1:8080/setup</code> on that machine.
+                Read the one-time token locally with
+                <code>docker compose logs nexa-home</code> and create your
+                administrator.
+              </li>
+            </ol>
+            <a
+              class="guide-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/readme.md#quick-start"
+              >Read the complete setup guide</a
+            >
+          </div>
+          <div>
+            <div class="code-panel">
+              <div class="code-heading">
+                Run in the directory containing the downloaded files
+              </div>
+              <pre tabindex="0"><code>cp .env.example .env
+docker compose up --detach --wait
+docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+            </div>
+            <p class="security-note">
+              <strong>For local access only:</strong> the example configuration
+              binds to loopback. Remote access needs an HTTPS reverse proxy, the
+              exact public origin and secure cookies. Never share setup tokens
+              or expose the HTTP preset to the Internet.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-layout">
+        <div>
+          <a class="brand" href="index.html"
+            ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+          >
+          <p>
+            This page introduces Nexa Home; it is not a live app. Screenshots
+            use example data.
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="Project links">
+          <a href="https://github.com/ame1973/nexa-home">Source code</a>
+          <a href="https://github.com/ame1973/nexa-home/releases">Releases</a>
+          <a href="https://github.com/ame1973/nexa-home/blob/master/LICENSE"
+            >MIT license</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

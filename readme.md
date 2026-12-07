@@ -11,7 +11,7 @@ One Go process, local SQLite, and no separate database service.
 
 **English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
+[Website](https://ame1973.github.io/nexa-home/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
 
 </div>
 
@@ -87,7 +87,7 @@ Public mode exposes only visible services in visible categories, plus the catego
 
 ## Interface languages
 
-Switch immediately with the globe button in the header. Language and personal appearance preferences stay in your browser; product manuals are available in **English and Traditional Chinese**.
+Switch immediately with the globe button in the header. Language and personal appearance preferences stay in your browser; the other product manuals are available in **English and Traditional Chinese**.
 
 繁體中文 · 简体中文 · English · 日本語 · 한국어 · Español · Français · Deutsch · Português (Brasil) · Русский · العربية · हिन्दी
 

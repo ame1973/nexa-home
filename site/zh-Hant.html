@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nexa Home 是為自架服務、NAS 與 Homelab 打造的簡潔個人啟動器。"
+    />
+    <meta name="theme-color" content="#0b1425" />
+    <title>Nexa Home — 讓自架服務有個共同的家</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
+    <link rel="alternate" hreflang="ja" href="ja.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳至主要內容</a>
+    <div class="top">
+      <header class="container header">
+        <a class="brand" href="zh-Hant.html"
+          ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+        >
+        <nav class="header-nav" aria-label="主要導覽">
+          <a href="#features">功能特色</a>
+          <a href="#quick-start">快速開始</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
+        <details class="language">
+          <summary aria-label="切換語言：繁體中文">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"
+              />
+            </svg>
+            繁體中文
+          </summary>
+          <nav class="language-menu" aria-label="語言">
+            <a href="index.html" lang="en">English</a>
+            <a href="zh-Hant.html" lang="zh-Hant" aria-current="page"
+              >繁體中文</a
+            >
+            <a href="zh-Hans.html" lang="zh-Hans">简体中文</a>
+            <a href="ja.html" lang="ja">日本語</a>
+          </nav>
+        </details>
+      </header>
+    </div>
+    <main id="main">
+      <div class="top hero-background">
+        <section class="hero container" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">自架服務，<br />有個共同的家。</h1>
+            <p>將 NAS、Homelab 與日常連結整合在一個簡潔、專屬於你的啟動頁。</p>
+            <div class="actions">
+              <a class="button button-primary" href="#quick-start">開始使用</a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/ame1973/nexa-home"
+                >前往 GitHub</a
+              >
+            </div>
+            <p class="hero-note">
+              <strong>自己的設備，自己的家。</strong>單一 Go 程序、本機
+              SQLite，無須另設資料庫。
+            </p>
+          </div>
+          <figure class="hero-visual">
+            <img
+              src="images/home-zh-Hant.png"
+              alt="Nexa Home 桌面啟動器，將範例服務整理為收藏與分類"
+              width="1440"
+              height="1000"
+            />
+            <figcaption>實際應用程式畫面，使用範例資料。</figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="facts">
+        <ul class="container facts-list">
+          <li><strong>自行架設</strong><span>在自己的設備上執行</span></li>
+          <li>
+            <strong>12 種語言</strong><span>包含阿拉伯文由右至左排版</span>
+          </li>
+          <li><strong>開放原始碼</strong><span>採用 MIT 授權</span></li>
+        </ul>
+      </div>
+      <section
+        class="section container features-layout"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div>
+          <h2 id="features-title">每個服務，都有自己的位置。</h2>
+          <p class="section-intro">
+            為你已經使用的服務建立簡單的入口，在各種螢幕上都得心應手。
+          </p>
+          <ul class="feature-list">
+            <li>
+              <h3>快速找到所需服務</h3>
+              <p>
+                依分類整理服務、收藏常用項目、加入標籤，並直接在瀏覽器內搜尋。
+              </p>
+            </li>
+            <li>
+              <h3>打造喜歡的樣子</h3>
+              <p>選擇版面與色盤、加入背景，讓首頁成為熟悉的空間。</p>
+            </li>
+            <li>
+              <h3>由你決定如何分享</h3>
+              <p>選擇公開或私人首頁、監控可信任的端點，並保留可攜式備份。</p>
+            </li>
+          </ul>
+        </div>
+        <figure class="showcase">
+          <img
+            class="management"
+            src="images/management-zh-Hant.png"
+            alt="管理畫面顯示範例服務及排序控制"
+            width="1440"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="mobile"
+            src="images/home-mobile-zh-Hant.png"
+            alt="手機上的 Nexa Home 啟動器，顯示範例收藏"
+            width="390"
+            height="844"
+            loading="lazy"
+          />
+          <figcaption>在桌面管理服務，也能隨時用手機開啟。</figcaption>
+        </figure>
+      </section>
+      <section
+        class="section start"
+        id="quick-start"
+        aria-labelledby="start-title"
+      >
+        <div class="container start-layout">
+          <div>
+            <h2 id="start-title">在自己的設備上開始。</h2>
+            <p class="section-intro">
+              只要在自己的機器上安裝 Docker 與 Compose，即可開始使用。
+            </p>
+            <ol class="steps">
+              <li>
+                從同一個經審查的儲存庫 revision，將 <code>compose.yaml</code> 與
+                <code>.env.example</code> 下載至空目錄。
+              </li>
+              <li>啟動容器並檢查其健康狀態。</li>
+              <li>
+                在該機器開啟 <code>http://127.0.0.1:8080/setup</code>，透過
+                <code>docker compose logs nexa-home</code>
+                在本機讀取一次性權杖，再建立管理員。
+              </li>
+            </ol>
+            <a
+              class="guide-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md#快速開始"
+              >閱讀完整設定指南</a
+            >
+          </div>
+          <div>
+            <div class="code-panel">
+              <div class="code-heading">在存放下載檔案的目錄中執行</div>
+              <pre tabindex="0"><code>cp .env.example .env
+docker compose up --detach --wait
+docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+            </div>
+            <p class="security-note">
+              <strong>僅供本機存取：</strong>範例設定綁定回送位址。遠端存取需要
+              HTTPS 反向代理、精確的公開 Origin 與安全
+              Cookie。請勿分享設定權杖或將 HTTP 預設設定暴露至網際網路。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-layout">
+        <div>
+          <a class="brand" href="zh-Hant.html"
+            ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+          >
+          <p>本頁介紹 Nexa Home，並非可操作的應用程式；截圖使用範例資料。</p>
+        </div>
+        <nav class="footer-nav" aria-label="專案連結">
+          <a href="https://github.com/ame1973/nexa-home">原始碼</a>
+          <a href="https://github.com/ame1973/nexa-home/releases">發行版本</a>
+          <a href="https://github.com/ame1973/nexa-home/blob/master/LICENSE"
+            >MIT 授權</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

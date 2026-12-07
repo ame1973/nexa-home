@@ -74,6 +74,8 @@ Merges/pushes to `master` and explicit version tags can publish executable code 
 
 Planning and branch/PR verification are read-only. Only the gated publishing job receives short-lived release/package write permission, with registry authentication confined to a private runner-temporary Docker configuration. It downloads only the current run's plan and declared architecture artifacts, verifies the source/notes-bound plan digest and file hashes before login, and creates automatic tags only after verification. Public tag receipts contain bounded commit-derived release metadata/notes, not credentials or application data. The job loads tested OCI archives without rebuilding and verifies immutable runtime descriptors before publishing its same-plan draft. Runtime logs are never release artifacts. Failed publication may leave a tag, partial registry state or an unpublished draft because GitHub Releases and GHCR do not share an atomic transaction. See [release operation and recovery](docs/releases.md).
 
+The separate GitHub Pages workflow publishes the reviewed `site/` directory as a public static website, not the application or its data. Its environment-scoped deployment job has `pages: write` and `id-token: write`, but no repository or package write permission. Restrict and review the `github-pages` environment explicitly, and never place private data or credentials in `site/`. See [website publishing](docs/releases.md#website-publishing).
+
 ## Dependency checks and the OpenPGP advisory
 
 Run the following on a frontend-built source tree:

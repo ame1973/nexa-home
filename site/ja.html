@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Nexa Home は、セルフホストのサービスや NAS、Homelab のためのシンプルなランチャーです。"
+    />
+    <meta name="theme-color" content="#0b1425" />
+    <title>Nexa Home — 自分のサービスに、ひとつの居場所を</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="alternate" hreflang="en" href="index.html" />
+    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
+    <link rel="alternate" hreflang="ja" href="ja.html" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <div class="top">
+      <header class="container header">
+        <a class="brand" href="ja.html"
+          ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+        >
+        <nav class="header-nav" aria-label="メインナビゲーション">
+          <a href="#features">主な機能</a>
+          <a href="#quick-start">はじめ方</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
+        <details class="language">
+          <summary aria-label="言語を変更：日本語">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path
+                d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21M12 3c-2.5 2.5-3.5 5.5-3.5 9s1 6.5 3.5 9"
+              />
+            </svg>
+            日本語
+          </summary>
+          <nav class="language-menu" aria-label="言語">
+            <a href="index.html" lang="en">English</a>
+            <a href="zh-Hant.html" lang="zh-Hant">繁體中文</a>
+            <a href="zh-Hans.html" lang="zh-Hans">简体中文</a>
+            <a href="ja.html" lang="ja" aria-current="page">日本語</a>
+          </nav>
+        </details>
+      </header>
+    </div>
+    <main id="main">
+      <div class="top hero-background">
+        <section class="hero container" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title">サービスに、<br />ひとつの<br />居場所を。</h1>
+            <p>
+              NAS、Homelab、普段使いのリンクを、自分だけのシンプルなランチャーにまとめましょう。
+            </p>
+            <div class="actions">
+              <a class="button button-primary" href="#quick-start">はじめる</a>
+              <a
+                class="button button-secondary"
+                href="https://github.com/ame1973/nexa-home"
+                >GitHub で見る</a
+              >
+            </div>
+            <p class="hero-note">
+              <strong>自分の機器に、自分の居場所を。</strong>Go
+              の単一プロセスとローカル SQLite
+              で動作し、別のデータベースは不要です。
+            </p>
+          </div>
+          <figure class="hero-visual">
+            <img
+              src="images/home-ja.png"
+              alt="サンプルサービスをお気に入りとカテゴリに整理した Nexa Home のデスクトップ画面"
+              width="1440"
+              height="1000"
+            />
+            <figcaption>
+              実際のアプリ画面にサンプルデータを表示しています。
+            </figcaption>
+          </figure>
+        </section>
+      </div>
+      <div class="facts">
+        <ul class="container facts-list">
+          <li><strong>セルフホスト</strong><span>自分の機器で動作</span></li>
+          <li>
+            <strong>12 の表示言語</strong
+            ><span>右から左のアラビア語にも対応</span>
+          </li>
+          <li><strong>オープンソース</strong><span>MIT ライセンス</span></li>
+        </ul>
+      </div>
+      <section
+        class="section container features-layout"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div>
+          <h2 id="features-title">それぞれのサービスに、定位置を。</h2>
+          <p class="section-intro">
+            使い慣れたサービスのためのシンプルな入口。どの画面でも快適に使えます。
+          </p>
+          <ul class="feature-list">
+            <li>
+              <h3>必要なものをすぐに検索</h3>
+              <p>
+                サービスをカテゴリで整理し、お気に入りやタグを付けて、ブラウザー内で検索できます。
+              </p>
+            </li>
+            <li>
+              <h3>自分好みの外観に</h3>
+              <p>
+                レイアウトや配色を選び、背景を追加して、使い慣れたホーム画面に。
+              </p>
+            </li>
+            <li>
+              <h3>公開範囲は自分で決定</h3>
+              <p>
+                ホームの公開・非公開を選び、信頼できるエンドポイントを監視し、ポータブルなバックアップを保存できます。
+              </p>
+            </li>
+          </ul>
+        </div>
+        <figure class="showcase">
+          <img
+            class="management"
+            src="images/management-ja.png"
+            alt="サンプルサービスと並べ替え操作を表示した管理画面"
+            width="1440"
+            height="1000"
+            loading="lazy"
+          />
+          <img
+            class="mobile"
+            src="images/home-mobile-ja.png"
+            alt="サンプルのお気に入りを表示したスマートフォンの Nexa Home 画面"
+            width="390"
+            height="844"
+            loading="lazy"
+          />
+          <figcaption>
+            デスクトップで管理し、スマートフォンからも開けます。
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="section start"
+        id="quick-start"
+        aria-labelledby="start-title"
+      >
+        <div class="container start-layout">
+          <div>
+            <h2 id="start-title">自分の機器ではじめましょう。</h2>
+            <p class="section-intro">
+              Docker と Compose
+              をインストールしたマシンがあれば、すぐにはじめられます。
+            </p>
+            <ol class="steps">
+              <li>
+                同じレビュー済みリポジトリ revision の
+                <code>compose.yaml</code> と
+                <code>.env.example</code>
+                を空のディレクトリにダウンロードします。
+              </li>
+              <li>コンテナーを起動し、正常に動作していることを確認します。</li>
+              <li>
+                そのマシンで
+                <code>http://127.0.0.1:8080/setup</code> を開き、<code
+                  >docker compose logs nexa-home</code
+                >
+                でワンタイムトークンをローカルで確認して、管理者を作成します。
+              </li>
+            </ol>
+            <a
+              class="guide-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md#クイックスタート"
+              >詳しいセットアップガイドを読む</a
+            >
+          </div>
+          <div>
+            <div class="code-panel">
+              <div class="code-heading">
+                ダウンロードしたファイルのディレクトリで実行
+              </div>
+              <pre tabindex="0"><code>cp .env.example .env
+docker compose up --detach --wait
+docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+            </div>
+            <p class="security-note">
+              <strong>ローカルアクセス専用：</strong
+              >サンプル設定はループバックにバインドします。リモートアクセスには
+              HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
+              が必要です。セットアップトークンを共有したり、HTTP
+              の既定設定をインターネットに公開したりしないでください。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer-layout">
+        <div>
+          <a class="brand" href="ja.html"
+            ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
+          >
+          <p>
+            このページは Nexa Home
+            の紹介であり、操作できるアプリではありません。画像にはサンプルデータを使用しています。
+          </p>
+        </div>
+        <nav class="footer-nav" aria-label="プロジェクトリンク">
+          <a href="https://github.com/ame1973/nexa-home">ソースコード</a>
+          <a href="https://github.com/ame1973/nexa-home/releases">リリース</a>
+          <a href="https://github.com/ame1973/nexa-home/blob/master/LICENSE"
+            >MIT ライセンス</a
+          >
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

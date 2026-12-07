@@ -11,7 +11,7 @@
 
 [English](readme.md) | **繁體中文** | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[核心功能](#核心功能) · [快速開始](#快速開始) · [文件導覽](#文件導覽) · [發行版本](https://github.com/ame1973/nexa-home/releases)
+[介紹網站](https://ame1973.github.io/nexa-home/zh-Hant.html) · [核心功能](#核心功能) · [快速開始](#快速開始) · [文件導覽](#文件導覽) · [發行版本](https://github.com/ame1973/nexa-home/releases)
 
 </div>
 
@@ -87,7 +87,7 @@ docker compose exec -T nexa-home /nexa-home healthcheck
 
 ## 介面語言
 
-使用頁首的地球圖示即可立即切換。語言與個人外觀偏好保留在目前瀏覽器；產品操作文件提供**英文與繁體中文版**。
+使用頁首的地球圖示即可立即切換。語言與個人外觀偏好保留在目前瀏覽器；其他產品操作手冊提供**英文與繁體中文版**。
 
 繁體中文 · 简体中文 · English · 日本語 · 한국어 · Español · Français · Deutsch · Português (Brasil) · Русский · العربية · हिन्दी
 

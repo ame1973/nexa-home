@@ -19,6 +19,20 @@
 
 流程會發布下載資產／映像，不會將應用程式部署到 NAS 或遠端伺服器。將此工作流程導入 `master`，本身就可能觸發第一次真正發行。
 
+## 網站發布
+
+獨立的 [Pages 工作流程](../../.github/workflows/pages.yaml)只發布靜態[網站](../../site/index.html)，不發布應用程式或其資料。首次執行前，請在 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。如有需要，請明確設定 `github-pages` environment 的分支限制及審核者；僅有環境名稱不會建立核准閘門。請將 `site/` 內所有內容（包括截圖）視為公開資料並加以審查。
+
+推送至 `master` 且變更 `site/` 或 Pages 工作流程時，或明確在 `master` 執行 dispatch 時，流程會先通過文件與 Chromium 網站檢查，再上傳 `site/` 產物。只有部署工作取得 `pages: write` 與 `id-token: write`；它沒有儲存庫或套件寫入權限。網站使用相對路徑，也可在儲存庫子路徑下運作。推送至 `master` 亦會分別觸發上述一般發行規劃與驗證。
+
+以下命令會啟動**公開部署**，不是預覽：
+
+```sh
+gh workflow run pages.yaml --ref master
+```
+
+請確認 run 與其部署網址，再認定網站已發布。本機瀏覽器測試不會部署網站。
+
 ## Commit 與版本規則
 
 從來源 commit 可追溯的最近成功穩定版本之後，取最高變更等級，決定單一新版本：
@@ -77,7 +91,7 @@ GitHub Releases 是自動產生的逐版歷程。儲存庫的 `CHANGELOG.md` 與
 
 有版本的計畫才匯出兩種已驗證架構的產物；不發行的驗證不會匯出。同一次 run 的計畫／產物七天後到期。上傳僅包含明確宣告的公開建置檔，不包含應用程式資料、憑證、啟動日誌、瀏覽器 trace 或本機過程報告。重跑只取代同一次 run 自己的同名產物；下載不會選取其他 run。
 
-只有通過 environment 閘門的發布工作取得寫入權限。它在登入登錄檔前檢查計畫雜湊與完整產物集合，再透過以 SHA 固定的 `docker/login-action`，使用私有 `DOCKER_CONFIG`、該工作的短期權杖及工作結束後的登出。接著重新確認已發布基準，在已測試 SHA 建立自動附註 tag，再建立自己的草稿。Tag 包含有大小限制的公開計畫收據，因此不必依賴已到期的 Actions 產物即可復原。既有自動 tag 必須與該確切收據相符；不會悄悄接管人工管理的 tag。
+只有通過 environment 閘門的發行發布工作取得儲存庫與套件寫入權限。它在登入登錄檔前檢查計畫雜湊與完整產物集合，再透過以 SHA 固定的 `docker/login-action`，使用私有 `DOCKER_CONFIG`、該工作的短期權杖及工作結束後的登出。接著重新確認已發布基準，在已測試 SHA 建立自動附註 tag，再建立自己的草稿。Tag 包含有大小限制的公開計畫收據，因此不必依賴已到期的 Actions 產物即可復原。既有自動 tag 必須與該確切收據相符；不會悄悄接管人工管理的 tag。
 
 發布工作載入並推送已測試的映像封存檔，**不重新建置**。不會再次呼叫 `build-push-action`；保留的 `docker load`／`tag`／`push` 與 `buildx imagetools` 命令，發布的是已驗證映像，不是另一次建置。推送後的不可變 digest 組成雙平台索引，其執行期 descriptor 必須與已驗證架構一致。上傳資產／notes，重新檢查 tag／基準後，才公開草稿。由 `GITHUB_TOKEN` 建立的 tag 不會再觸發另一個 push workflow；此流程直接完成，不依賴遞迴觸發。
 
