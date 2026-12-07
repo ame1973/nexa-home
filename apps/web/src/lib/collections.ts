@@ -23,11 +23,9 @@ export function readCollapsed(
   mode: AccessMode,
   allowed: Set<string>,
 ): Set<string> {
+  if (mode === "private") return new Set();
   try {
-    const raw =
-      mode === "private"
-        ? sessionStorage.getItem(privateKey)
-        : localStorage.getItem(publicKey);
+    const raw = localStorage.getItem(publicKey);
     if (!raw || raw.length > 220_000) return new Set();
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return new Set();
@@ -49,7 +47,7 @@ export function writeCollapsed(mode: AccessMode, values: Set<string>) {
   try {
     if (mode === "private") {
       clearPublicCollections();
-      sessionStorage.setItem(privateKey, JSON.stringify([...values]));
+      clearPrivateCollections();
     } else {
       localStorage.setItem(publicKey, JSON.stringify([...values]));
     }

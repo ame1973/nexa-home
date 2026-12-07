@@ -87,6 +87,24 @@ it("clears private collection preferences on logout and when authentication expi
   expect(sessionStorage.getItem(key)).toBeNull();
 });
 
+it("clears private queries and legacy preferences when another tab ends its session", async () => {
+  sessionStorage.setItem(
+    "nexa.privateCollapsedCollections",
+    JSON.stringify([fixtureId(1)]),
+  );
+  queryClient.setQueryData(["bootstrap"], {
+    ...bootstrap,
+    settings: { ...bootstrap.settings, accessMode: "private" },
+  });
+  queryClient.setQueryData(["admin", "services"], bootstrap.services);
+  window.dispatchEvent(
+    new StorageEvent("storage", { key: "nexa.session-ended", newValue: "1" }),
+  );
+  expect(queryClient.getQueryData(["bootstrap"])).toBeNull();
+  expect(queryClient.getQueryData(["admin", "services"])).toBeUndefined();
+  expect(sessionStorage.getItem("nexa.privateCollapsedCollections")).toBeNull();
+});
+
 it("clears stale collection IDs when the accessible catalog or session changes", async () => {
   const publicKey = "nexa.collapsedCollections";
   const privateKey = "nexa.privateCollapsedCollections";

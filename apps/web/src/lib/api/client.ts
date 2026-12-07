@@ -58,18 +58,43 @@ export const queryClient = new QueryClient({
   },
 });
 let csrfToken = "";
+const sessionSignal = "nexa.session-ended";
+let sessionChannel: BroadcastChannel | null = null;
+try {
+  if (typeof window.BroadcastChannel === "function")
+    sessionChannel = new window.BroadcastChannel("nexa-session");
+} catch {
+  // Storage events remain available where channels are disabled.
+}
+function announceSessionEnd() {
+  try {
+    sessionChannel?.postMessage("ended");
+  } catch {
+    /* The channel may be unavailable. */
+  }
+  try {
+    localStorage.setItem(sessionSignal, "1");
+    localStorage.removeItem(sessionSignal);
+  } catch {
+    // No credentials or catalog data are placed in the signal.
+  }
+}
 function hasSessionContext() {
+  const bootstrap = queryClient.getQueryData<Bootstrap | null>(["bootstrap"]);
   return !!(
     csrfToken ||
     queryClient.getQueryData(["me"]) ||
-    hasAlternativeLinks(
-      queryClient.getQueryData<Bootstrap | null>(["bootstrap"]),
-    )
+    bootstrap?.settings.accessMode === "private" ||
+    hasAlternativeLinks(bootstrap)
   );
 }
-function expireSession(refreshBootstrap: boolean) {
+function expireSession(refreshBootstrap: boolean, notify = true) {
   clearPrivateCollections();
-  if (hasSessionContext()) queryClient.setQueryData(["session-expired"], true);
+  const active = hasSessionContext();
+  if (active) {
+    queryClient.setQueryData(["session-expired"], true);
+    if (notify) announceSessionEnd();
+  }
   csrfToken = "";
   void queryClient.cancelQueries({
     predicate: (query) =>
@@ -86,6 +111,16 @@ function expireSession(refreshBootstrap: boolean) {
   if (refreshBootstrap)
     void queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
 }
+function expireFromOtherTab() {
+  if (hasSessionContext()) expireSession(true, false);
+}
+sessionChannel?.addEventListener("message", (event) => {
+  if (event.data === "ended") expireFromOtherTab();
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === sessionSignal && event.newValue === "1")
+    expireFromOtherTab();
+});
 const client = createClient<paths>({
   baseUrl: window.location.origin,
   credentials: "same-origin",
@@ -144,6 +179,7 @@ async function take<T>(
 }
 
 export async function clearSession() {
+  if (hasSessionContext()) announceSessionEnd();
   clearPrivateCollections();
   csrfToken = "";
   await queryClient.cancelQueries();
@@ -252,6 +288,7 @@ export const api = {
         throw new DOMException("Request aborted", "AbortError");
       if (error instanceof ApiError && error.status === 401) {
         clearPublicCollections();
+        if (!hasSessionContext()) announceSessionEnd();
         expireSession(false);
         return null;
       }

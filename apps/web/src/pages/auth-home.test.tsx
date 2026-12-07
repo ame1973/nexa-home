@@ -219,8 +219,8 @@ it("persists collapsed collections without hiding search results", async () => {
   ).toBeVisible();
 });
 
-it("keeps private collection preferences in the session and prunes inaccessible groups", async () => {
-  let data = {
+it("keeps private collection preferences only in memory and clears legacy storage", async () => {
+  const data = {
     ...bootstrap,
     settings: { ...bootstrap.settings, accessMode: "private" as const },
   };
@@ -231,30 +231,23 @@ it("keeps private collection preferences in the session and prunes inaccessible 
     "nexa.collapsedCollections",
     JSON.stringify([fixtureId(1)]),
   );
+  sessionStorage.setItem(
+    "nexa.privateCollapsedCollections",
+    JSON.stringify([fixtureId(1)]),
+  );
   const first = renderRoutes(routes);
   const media = await screen.findByRole("button", { name: "Media" });
   expect(localStorage.getItem("nexa.collapsedCollections")).toBeNull();
+  expect(sessionStorage.getItem("nexa.privateCollapsedCollections")).toBeNull();
   await first.user.click(media);
-  expect(
-    JSON.parse(sessionStorage.getItem("nexa.privateCollapsedCollections")!),
-  ).toContain(fixtureId(1));
+  expect(media).toHaveAttribute("aria-expanded", "false");
   expect(localStorage.getItem("nexa.collapsedCollections")).toBeNull();
+  expect(sessionStorage.getItem("nexa.privateCollapsedCollections")).toBeNull();
   first.unmount();
   renderRoutes(routes);
   expect(await screen.findByRole("button", { name: "Media" })).toHaveAttribute(
     "aria-expanded",
-    "false",
-  );
-  data = {
-    ...data,
-    categories: data.categories.filter((item) => item.id !== fixtureId(1)),
-    services: data.services.filter((item) => item.categoryId !== fixtureId(1)),
-  };
-  await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
-  await waitFor(() =>
-    expect(
-      sessionStorage.getItem("nexa.privateCollapsedCollections"),
-    ).not.toContain(fixtureId(1)),
+    "true",
   );
 });
 

@@ -36,7 +36,7 @@ test("collection collapse survives reload and search still finds hidden cards", 
   await expect(media).toHaveAttribute("aria-expanded", "true");
 });
 
-test("private collection state is session-scoped and cleared on logout or expiry", async ({
+test("private collapse stays in memory and logout clears another tab", async ({
   page,
   app,
 }) => {
@@ -69,38 +69,92 @@ test("private collection state is session-scoped and cleared on logout or expiry
     await page.evaluate(() =>
       sessionStorage.getItem("nexa.privateCollapsedCollections"),
     ),
-  ).toContain(fixtureId(1));
-  await page.reload();
-  await expect(media).toHaveAttribute("aria-expanded", "false");
-  await page.goto(`${app.url}/admin`);
-  await page.getByRole("button", { name: "Sign out", exact: true }).click();
-  await page
-    .getByRole("alertdialog")
-    .getByRole("button", { name: "Sign out", exact: true })
-    .click();
-  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
-  expect(
-    await page.evaluate(() =>
-      sessionStorage.getItem("nexa.privateCollapsedCollections"),
-    ),
   ).toBeNull();
+  await page.reload();
+  await expect(media).toHaveAttribute("aria-expanded", "true");
 
-  const nextCSRF = await loginAPI(page, app);
-  await page.goto(app.url);
-  await media.click();
+  const other = await page.context().newPage();
+  try {
+    // Exercise the storage-event fallback if BroadcastChannel is unavailable.
+    await other.addInitScript(() =>
+      Object.defineProperty(window, "BroadcastChannel", { value: undefined }),
+    );
+    await other.goto(app.url);
+    const otherMedia = other.getByRole("button", {
+      name: "Media",
+      exact: true,
+    });
+    await otherMedia.click();
+    await expect(otherMedia).toHaveAttribute("aria-expanded", "false");
+    expect(
+      await other.evaluate(() =>
+        JSON.stringify({ ...localStorage, ...sessionStorage }),
+      ),
+    ).not.toContain(fixtureId(1));
+    await page.goto(`${app.url}/admin`);
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Sign out", exact: true })
+      .click();
+    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(other.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(other.getByText("Home Assistant")).toHaveCount(0);
+
+    const nextCSRF = await loginAPI(page, app);
+    await page.goto(app.url);
+    await other.goto(app.url);
+    await otherMedia.click();
+    expect(
+      (await post(page.request, app, "/auth/logout", {}, nextCSRF)).status(),
+    ).toBe(204);
+    await page.reload();
+    await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(other.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(other.getByText("Home Assistant")).toHaveCount(0);
+  } finally {
+    await other.close();
+  }
+});
+
+test("cross-tab logout still clears private data when storage signals are blocked", async ({
+  page,
+  app,
+}) => {
+  await page.addInitScript(() => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "nexa.session-ended") throw new Error("Storage blocked");
+      return set.call(this, key, value);
+    };
+  });
+  const csrf = await seed(page, app, 6);
+  const response = await page.request.get(`${app.url}/api/v1/admin/settings`);
+  const input = settingsInput((await response.json()) as Settings);
+  input.accessMode = "private";
   expect(
-    await page.evaluate(() =>
-      sessionStorage.getItem("nexa.privateCollapsedCollections"),
-    ),
-  ).toContain(fixtureId(1));
-  expect(
-    (await post(page.request, app, "/auth/logout", {}, nextCSRF)).status(),
-  ).toBe(204);
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
-  expect(
-    await page.evaluate(() =>
-      sessionStorage.getItem("nexa.privateCollapsedCollections"),
-    ),
-  ).toBeNull();
+    (
+      await page.request.put(`${app.url}/api/v1/admin/settings`, {
+        data: input,
+        headers: { Origin: app.url, "X-CSRF-Token": csrf },
+      })
+    ).status(),
+  ).toBe(200);
+  await page.goto(`${app.url}/admin`);
+  const other = await page.context().newPage();
+  try {
+    await other.goto(app.url);
+    await expect(
+      other.getByRole("link", { name: /Home Assistant/ }).first(),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await page
+      .getByRole("alertdialog")
+      .getByRole("button", { name: "Sign out", exact: true })
+      .click();
+    await expect(other.getByRole("heading", { name: "Sign in" })).toBeVisible();
+    await expect(other.getByText("Home Assistant")).toHaveCount(0);
+  } finally {
+    await other.close();
+  }
 });
