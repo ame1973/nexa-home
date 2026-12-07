@@ -11,7 +11,7 @@ One Go process, local SQLite, and no separate database service.
 
 **English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[Website](https://ame1973.github.io/nexa-home/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
+[Website](https://nexa.huanxiang.io/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
 
 </div>
 

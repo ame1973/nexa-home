@@ -82,6 +82,21 @@ test("Each README links to all other README languages", () => {
   }
 });
 
+test("Each README links to its localized custom-domain website", () => {
+  for (const [name, path] of [
+    ["readme.md", ""],
+    ["readme.zh-Hant.md", "zh-Hant.html"],
+    ["readme.zh-Hans.md", "zh-Hans.html"],
+    ["readme.ja.md", "ja.html"],
+  ]) {
+    const source = readFileSync(name, "utf8");
+    assert.ok(
+      source.includes(`](https://nexa.huanxiang.io/${path})`),
+      `${name}: missing localized website link`,
+    );
+  }
+});
+
 test("Each README displays its own localized app screenshots", () => {
   for (const [name, locale] of [
     ["readme.md", "en"],

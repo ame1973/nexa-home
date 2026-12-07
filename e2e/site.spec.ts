@@ -34,8 +34,11 @@ test.beforeAll(async () => {
   root = await realpath(root);
   server = createServer(async (request, response) => {
     const path = new URL(request.url ?? "/", "http://127.0.0.1").pathname;
-    const file = resolve(root, path.slice(prefix.length) || "index.html");
-    if (!path.startsWith(prefix) || !file.startsWith(root + sep)) {
+    const relativePath = path.startsWith(prefix)
+      ? path.slice(prefix.length)
+      : path.slice(1);
+    const file = resolve(root, relativePath || "index.html");
+    if (!path.startsWith("/") || !file.startsWith(root + sep)) {
       response.writeHead(404).end();
       return;
     }
@@ -86,15 +89,17 @@ test("website fixture rejects symlinks that escape its root", async ({
   await writeFile(join(sibling, "private.txt"), "synthetic private data");
   await symlink(join(sibling, "private.txt"), join(root, "sibling.txt"));
   await symlink(join(directory, "missing.txt"), join(root, "broken.txt"));
-  for (const path of [
-    "outside.txt",
-    "outside-dir/outside.txt",
-    "sibling.txt",
-    "broken.txt",
-  ]) {
-    const response = await request.get(`${base}${path}`);
-    expect(response.status()).toBe(404);
-    expect(await response.text()).not.toContain("synthetic private data");
+  for (const mount of [base, new URL("/", base).href]) {
+    for (const path of [
+      "outside.txt",
+      "outside-dir/outside.txt",
+      "sibling.txt",
+      "broken.txt",
+    ]) {
+      const response = await request.get(`${mount}${path}`);
+      expect(response.status()).toBe(404);
+      expect(await response.text()).not.toContain("synthetic private data");
+    }
   }
 });
 
@@ -104,6 +109,38 @@ const locales = [
   ["zh-Hans.html", "zh-Hans", "ja.html", "ja"],
   ["ja.html", "ja", "index.html", "en"],
 ] as const;
+
+test("localized website works at the custom-domain root", async ({ page }) => {
+  const rootURL = new URL("/", base).href;
+  const failures: string[] = [];
+  page.on("response", (response) => {
+    if (response.url().startsWith(rootURL) && response.status() >= 400)
+      failures.push(`Local asset failed: ${response.status()}`);
+  });
+  for (const [file, locale, nextFile, nextLocale] of locales) {
+    const response = await page.goto(
+      locale === "en" ? rootURL : `${rootURL}${file}`,
+    );
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    for (const selector of [".hero-visual img", ".management", ".mobile"]) {
+      const image = page.locator(selector);
+      await image.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (node: HTMLImageElement) => node.complete && node.naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+    }
+    await page.locator("summary").click();
+    await page.locator(`.language-menu a[href="${nextFile}"]`).click();
+    await expect(page).toHaveURL(`${rootURL}${nextFile}`);
+    await expect(page.locator("html")).toHaveAttribute("lang", nextLocale);
+  }
+  expect(failures).toEqual([]);
+});
 
 for (const [file, locale, nextFile, nextLocale] of locales) {
   test(`static website ${locale} works under a Pages subpath`, async ({

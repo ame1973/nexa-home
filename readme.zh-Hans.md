@@ -11,7 +11,7 @@
 
 [English](readme.md) | [繁體中文](readme.zh-Hant.md) | **简体中文** | [日本語](readme.ja.md)
 
-[介绍网站](https://ame1973.github.io/nexa-home/zh-Hans.html) · [核心功能](#核心功能) · [快速开始](#快速开始) · [文档导航](#文档导航) · [发行版本](https://github.com/ame1973/nexa-home/releases)
+[介绍网站](https://nexa.huanxiang.io/zh-Hans.html) · [核心功能](#核心功能) · [快速开始](#快速开始) · [文档导航](#文档导航) · [发行版本](https://github.com/ame1973/nexa-home/releases)
 
 </div>
 
