@@ -1,15 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, relative, resolve, sep } from "node:path";
 import test from "node:test";
 
 const translations = [
@@ -27,6 +19,10 @@ const translations = [
   ["licenses/readme.md", "licenses/readme.zh-Hant.md"],
 ];
 const documents = [...new Set(translations.flat())];
+
+function checkShellSyntax(body) {
+  return spawnSync("sh", ["-n"], { input: body, encoding: "utf8" });
+}
 
 function operationalExamples(source) {
   return [
@@ -64,7 +60,7 @@ test("product documentation links resolve and shell examples parse without execu
           `${name}: JSON example syntax`,
         );
       if (language !== "sh") continue;
-      const parsed = spawnSync("sh", ["-n"], { input: body, encoding: "utf8" });
+      const parsed = checkShellSyntax(body);
       assert.equal(parsed.status, 0, `${name}: shell example syntax`);
       scripts++;
     }
@@ -75,6 +71,15 @@ test("product documentation links resolve and shell examples parse without execu
   );
   t.diagnostic(
     `${documents.length} product documents, ${links} local links and ${scripts} non-executed shell examples checked.`,
+  );
+});
+
+test("shell syntax validation does not execute commands", () => {
+  const parsed = checkShellSyntax("exit 42\n");
+  assert.equal(
+    parsed.status,
+    0,
+    "Valid shell must be parsed without executing exit",
   );
 });
 
@@ -148,12 +153,22 @@ test("Every quick start uses the current published image with isolated Docker se
     assert.deepEqual(operationalExamples(source)[0], original, name);
     assert.doesNotMatch(source, /ghcr\.io\/ame1973\/nexa-home:v?\d+\.\d+\.\d+/);
   }
-  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"])
-    assert.deepEqual(
-      operationalExamples(readFileSync(name, "utf8"))[0],
-      original,
-      name,
+  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"]) {
+    const examples = operationalExamples(readFileSync(name, "utf8"));
+    assert.deepEqual(examples[0], original, name);
+    const update = examples.find(({ body }) =>
+      body.includes("docker rename nexa-home"),
     );
+    assert.equal(
+      update?.body,
+      [
+        `docker pull ${image} &&`,
+        "docker stop nexa-home &&",
+        "docker rename nexa-home nexa-home-previous",
+      ].join("\n"),
+      `${name}: failed pulls must not stop the existing container`,
+    );
+  }
   for (const name of [
     "index.html",
     "zh-Hant.html",
@@ -169,7 +184,49 @@ test("Every quick start uses the current published image with isolated Docker se
   }
 });
 
-test("Docker backups record and restore the exact image instead of floating latest", () => {
+test("Docker backup and recovery examples retain their safe command sequence", () => {
+  const expectedBackup = String.raw`set -eu
+umask 077
+backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
+docker stop nexa-home
+test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
+docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
+docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
+(cd "$backup_dir" && sha256sum data.tar image-id.txt > data.tar.sha256)
+docker start nexa-home
+printf 'Private backup directory: %s\n' "$backup_dir"`;
+  const expectedRestore = [
+    "set -eu",
+    "backup_dir=/absolute/private/backup-directory",
+    '(cd "$backup_dir" && sha256sum -c data.tar.sha256)',
+    'IFS= read -r image < "$backup_dir/image-id.txt"',
+    String.raw`case "$image" in sha256:*) ;; *) printf 'Invalid recorded image ID.\n' >&2; exit 1 ;; esac`,
+    'docker image inspect "$image" >/dev/null',
+    'recovery_volume="nexa-recovery-$(date -u +%Y%m%d%H%M%S)-$$"',
+    'recovery_doctor="${recovery_volume}-doctor"',
+    'if docker volume inspect "$recovery_volume" >/dev/null 2>&1; then',
+    String.raw`  printf 'Recovery volume already exists; choose a new name.\n' >&2`,
+    "  exit 1",
+    "fi",
+    'docker create --pull never --name "$recovery_doctor" --network none \\',
+    '  --volume "$recovery_volume:/data" "$image" doctor',
+    'docker cp --archive - "$recovery_doctor:/data" < "$backup_dir/data.tar"',
+    'docker start --attach "$recovery_doctor"',
+  ].join("\n");
+  const expectedStart = [
+    'docker network create "${recovery_volume}-net" &&',
+    'docker run --pull never --detach --name "${recovery_volume}-app" \\',
+    '  --network "${recovery_volume}-net" \\',
+    "  --publish 127.0.0.1:18081:8080 \\",
+    "  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:18081 \\",
+    "  --env NEXA_ALLOW_HTTP_COOKIE=true \\",
+    '  --volume "$recovery_volume:/data" \\',
+    "  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \\",
+    "  --cap-drop ALL --security-opt no-new-privileges \\",
+    "  --pids-limit 128 --memory 512m --stop-timeout 40 \\",
+    "  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \\",
+    '  "$image"',
+  ].join("\n");
   for (const name of [
     "docs/backup-and-recovery.md",
     "docs/zh-Hant/backup-and-recovery.md",
@@ -181,156 +238,12 @@ test("Docker backups record and restore the exact image instead of floating late
     const restore = examples.find(({ body }) =>
       body.includes("recovery_doctor="),
     );
-    assert.ok(
-      backup?.body.includes("docker inspect --format '{{.Image}}' nexa-home"),
+    const start = examples.find(({ body }) =>
+      body.includes('docker network create "${recovery_volume}-net"'),
     );
-    assert.ok(backup?.body.includes("sha256sum data.tar image-id.txt"));
-    assert.ok(
-      restore?.body.includes('IFS= read -r image < "$backup_dir/image-id.txt"'),
-    );
-    assert.ok(restore?.body.includes("docker create --pull never"));
-    assert.doesNotMatch(restore.body, /\blatest\b/);
-  }
-});
-
-test("Docker quick start, backup and recovery examples run against an isolated stub", () => {
-  const directory = mkdtempSync(join(tmpdir(), "nexa-doc-example-"));
-  try {
-    const bin = join(directory, "bin");
-    const log = join(directory, "docker.log");
-    const archive = join(directory, "expected-archive");
-    const image = `sha256:${"a".repeat(64)}`;
-    mkdirSync(bin);
-    writeFileSync(archive, "synthetic archive\n");
-    writeFileSync(
-      join(bin, "docker"),
-      `#!/bin/sh
-set -eu
-printf '%s\n' "$*" >> "$NEXA_DOCKER_LOG"
-case "$1:$2" in
-  stop:*|start:*) ;;
-  pull:*) test "$NEXA_FAIL_PULL" != 1 ;;
-  network:create) test "$NEXA_FAIL_NETWORK" != 1 ;;
-  run:--pull) test "$3" = never ;;
-  inspect:--format)
-    case "$3" in
-      '{{.State.ExitCode}}') printf '0\n' ;;
-      '{{.Image}}') printf '%s\n' "$NEXA_EXPECTED_IMAGE" ;;
-      *) exit 1 ;;
-    esac ;;
-  image:inspect) test "$3" = "$NEXA_EXPECTED_IMAGE" ;;
-  volume:inspect) exit 1 ;;
-  create:--pull)
-    case "$*" in *"$NEXA_EXPECTED_IMAGE doctor") ;; *) exit 1 ;; esac ;;
-  cp:--archive)
-    if [ "$3" = '-' ]; then cmp - "$NEXA_EXPECTED_ARCHIVE"; else printf 'synthetic archive\n'; fi ;;
-  *) exit 1 ;;
-esac
-`,
-      { mode: 0o700 },
-    );
-    const env = {
-      ...process.env,
-      HOME: directory,
-      PATH: `${bin}:${process.env.PATH}`,
-      NEXA_DOCKER_LOG: log,
-      NEXA_EXPECTED_IMAGE: image,
-      NEXA_EXPECTED_ARCHIVE: archive,
-      NEXA_FAIL_PULL: "0",
-      NEXA_FAIL_NETWORK: "0",
-    };
-    const run = (script, extra = {}) =>
-      spawnSync("sh", ["-c", script], {
-        env: { ...env, ...extra },
-        encoding: "utf8",
-      });
-    const quickStart = operationalExamples(readFileSync("readme.md", "utf8"))[0]
-      .body;
-    const pulled = run(quickStart);
-    assert.equal(pulled.status, 0, "the quick start succeeds with the stub");
-    writeFileSync(log, "");
-    const failedPull = run(quickStart, { NEXA_FAIL_PULL: "1" });
-    assert.notEqual(failedPull.status, 0, "a failed pull aborts startup");
-    assert.doesNotMatch(readFileSync(log, "utf8"), /^(?:network create|run )/m);
-    writeFileSync(log, "");
-    const failedNetwork = run(quickStart, { NEXA_FAIL_NETWORK: "1" });
-    assert.notEqual(
-      failedNetwork.status,
-      0,
-      "a failed network creation aborts startup",
-    );
-    assert.doesNotMatch(readFileSync(log, "utf8"), /^run /m);
-    const update = operationalExamples(
-      readFileSync("docs/deployment.md", "utf8"),
-    ).find(({ body }) => body.includes("docker rename nexa-home"));
-    assert.ok(update);
-    writeFileSync(log, "");
-    const failedUpdatePull = run(update.body, { NEXA_FAIL_PULL: "1" });
-    assert.notEqual(failedUpdatePull.status, 0);
-    assert.doesNotMatch(readFileSync(log, "utf8"), /^(?:stop|rename) /m);
-
-    const blocks = operationalExamples(
-      readFileSync("docs/backup-and-recovery.md", "utf8"),
-    );
-    const backup = blocks.find(({ body }) =>
-      body.includes("docker stop nexa-home"),
-    );
-    const restore = blocks.find(({ body }) =>
-      body.includes("recovery_doctor="),
-    );
-    const start = blocks.find(({ body }) =>
-      body.includes(
-        'docker run --pull never --detach --name "${recovery_volume}-app"',
-      ),
-    );
-    assert.ok(backup && restore && start);
-    const created = run(backup.body);
-    assert.equal(
-      created.status,
-      0,
-      "the backup example succeeds with the stub",
-    );
-    const backupDir = /^Private backup directory: (.+)$/m.exec(
-      created.stdout,
-    )?.[1];
-    assert.ok(backupDir?.startsWith(`${directory}${sep}`));
-    assert.equal(
-      readFileSync(join(backupDir, "image-id.txt"), "utf8").trim(),
-      image,
-    );
-    const restoreScript = restore.body.replace(
-      "backup_dir=/absolute/private/backup-directory",
-      'backup_dir="$NEXA_BACKUP_DIR"',
-    );
-    assert.notEqual(restoreScript, restore.body);
-    const recovered = run(`${restoreScript}\n${start.body}`, {
-      NEXA_BACKUP_DIR: backupDir,
-    });
-    assert.equal(
-      recovered.status,
-      0,
-      "the recovery example uses the saved image",
-    );
-    assert.ok(readFileSync(log, "utf8").includes(`image inspect ${image}`));
-
-    writeFileSync(
-      join(backupDir, "image-id.txt"),
-      `sha256:${"b".repeat(64)}\n`,
-    );
-    writeFileSync(log, "");
-    const tampered = run(restoreScript, { NEXA_BACKUP_DIR: backupDir });
-    assert.notEqual(
-      tampered.status,
-      0,
-      "a changed image ID fails checksum validation",
-    );
-    assert.equal(
-      readFileSync(log, "utf8"),
-      "",
-      "a changed backup fails before Docker runs",
-    );
-  } finally {
-    rmSync(directory, { recursive: true, force: true });
+    assert.equal(backup?.body, expectedBackup, name);
+    assert.equal(restore?.body, expectedRestore, name);
+    assert.equal(start?.body, expectedStart, name);
   }
 });
 
