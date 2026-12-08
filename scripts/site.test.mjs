@@ -29,7 +29,13 @@ function verifyPage(file, locale, source) {
     assert.ok(
       document.querySelectorAll(".faq-list details > summary").length > 0,
     );
-    assert.equal(document.querySelectorAll("script").length, 0);
+    assert.equal(
+      document.querySelectorAll(
+        "script, iframe, object, embed, video, audio, source, base, img[srcset]",
+      ).length,
+      0,
+      `${file}: active or unvalidated resources are not allowed`,
+    );
     assert.equal(document.querySelectorAll(".language-menu a").length, 4);
     assert.equal(
       document.querySelectorAll('.language-menu a[aria-current="page"]').length,
@@ -45,6 +51,7 @@ function verifyPage(file, locale, source) {
       const value = element.getAttribute(attribute);
       const target = new URL(value, base);
       if (target.origin !== origin) {
+        assert.equal(element.localName, "a", `${file}: external resource`);
         assert.equal(target.protocol, "https:", `${file}: non-HTTPS link`);
         continue;
       }
@@ -55,7 +62,15 @@ function verifyPage(file, locale, source) {
       const relative = decodeURIComponent(target.pathname.slice(prefix.length));
       const path = resolve(root, relative);
       assert.ok(path.startsWith(root + sep), `${file}: path leaves site`);
-      assert.ok(statSync(path).isFile(), `${file}: missing file ${relative}`);
+      const resolved = realpathSync(path);
+      assert.ok(
+        resolved.startsWith(root + sep),
+        `${file}: symlink leaves site`,
+      );
+      assert.ok(
+        statSync(resolved).isFile(),
+        `${file}: missing file ${relative}`,
+      );
       if (!target.hash) continue;
       const id = decodeURIComponent(target.hash.slice(1));
       if (relative === file) {
@@ -85,12 +100,17 @@ for (const [file, locale] of locales) {
   });
 }
 
-test("static checks reject broken anchors, images and SVG symbols", () => {
+test("static checks reject broken or external resources and active content", () => {
   const source = readFileSync(resolve(root, "index.html"), "utf8");
   for (const [original, broken] of [
     ['href="#features"', 'href="#missing-section"'],
     ["images/home-en.png", "images/missing.png"],
+    ["images/home-en.png", "https://example.invalid/tracking.png"],
     ["icons.svg#search", "icons.svg#missing"],
+    [
+      "</body>",
+      '<script src="https://example.invalid/script.js"></script></body>',
+    ],
   ]) {
     const changed = source.replace(original, broken);
     assert.notEqual(changed, source);

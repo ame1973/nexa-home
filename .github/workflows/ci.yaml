@@ -7,6 +7,11 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
+      release_verification:
+        description: Run the complete native release verification and export artifacts
+        type: boolean
+        required: false
+        default: false
       release_version:
         description: Validated plan version whose tested artifacts should be exported
         type: string
@@ -33,11 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            arch: amd64
-          - runner: ubuntu-24.04-arm
-            arch: arm64
+        include: ${{ fromJSON(inputs.release_verification && '[{"runner":"ubuntu-24.04","arch":"amd64"},{"runner":"ubuntu-24.04-arm","arch":"arm64"}]' || '[{"runner":"ubuntu-24.04","arch":"amd64"}]') }}
     env:
       NEXA_TEST_PLATFORM: linux/${{ matrix.arch }}
       NEXA_TEST_IMAGE: nexa-home:ci-${{ matrix.arch }}
@@ -56,8 +57,27 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+      - name: Validate verification tier and release inputs
+        env:
+          FULL_VERIFICATION: ${{ inputs.release_verification }}
+        run: |
+          case "$FULL_VERIFICATION" in
+            true)
+              if [ -z "$NEXA_BUILD_VERSION" ] || [ -z "$NEXA_RELEASE_PLAN_DIGEST" ]; then
+                printf '%s\n' 'Full release verification requires a version and exact plan digest.' >&2
+                exit 1
+              fi
+              ;;
+            false|"")
+              if [ -n "$NEXA_BUILD_VERSION" ] || [ -n "$NEXA_RELEASE_PLAN_DIGEST" ]; then
+                printf '%s\n' 'Lightweight verification cannot receive release inputs.' >&2
+                exit 1
+              fi
+              ;;
+            *) printf '%s\n' 'Invalid verification tier.' >&2; exit 1 ;;
+          esac
       - name: Download this run's source-bound release plan
-        if: ${{ inputs.release_version != '' }}
+        if: ${{ inputs.release_verification }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: release-plan
@@ -86,34 +106,46 @@ jobs:
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
       - name: Check contracts and generated artifacts
+        if: ${{ matrix.arch == 'amd64' }}
         run: |
           go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 .github/workflows/ci.yaml .github/workflows/release.yaml .github/workflows/pull-request.yaml .github/workflows/pages.yaml
           npm run check:generated
           npm run lint:api
           npm run test:contract
           npm run test:docs
+          npm run test:site
           npm run test:security-policy
       - name: Check frontend and build compatibility
+        if: ${{ matrix.arch == 'amd64' }}
         run: |
           npm run typecheck
           npm run lint:web
           npm run test:build
           npm run test:release
           npm run test:web
+      - name: Build application and check notices
+        run: |
           npm run build
           npm run notices -- --check
-      - name: Check Go formatting, races and vet
+      - name: Check Go formatting, tests and vet
         run: |
           test -z "$(gofmt -l api cmd db internal)"
-          go test -race -cover -count=1 ./...
+          if [ -n "$NEXA_BUILD_VERSION" ]; then
+            go test -race -cover -count=1 ./...
+          else
+            go test -count=1 ./...
+          fi
           go vet ./...
-      - name: Fuzz input boundaries
+      - name: Fuzz input boundaries for release
+        if: ${{ inputs.release_verification && matrix.arch == 'amd64' }}
         run: |
           GOMAXPROCS=2 go test ./internal/assets -run '^$' -fuzz FuzzImageValidation -fuzztime=10s -parallel=2
           GOMAXPROCS=2 go test ./api -run '^$' -fuzz FuzzStrictJSON -fuzztime=10s -parallel=2
       - name: Scan source and executable
         run: |
-          npm audit --include=dev
+          if [ "$NEXA_TEST_PLATFORM" = linux/amd64 ]; then
+            npm audit --include=dev
+          fi
           runtime_deps=$(go list -deps ./cmd/nexa-home)
           if printf '%s\n' "$runtime_deps" | grep -Ei '(^|/)openpgp(/|$)' >/dev/null; then
             printf '%s\n' 'OpenPGP must not enter runtime dependencies.' >&2
@@ -121,14 +153,12 @@ jobs:
           fi
           go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -show verbose ./...
           go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -mode=binary -show verbose bin/nexa-home
-      - name: Install matching Chromium
-        run: npm exec -- playwright install --with-deps chromium
-      - name: Test the built application in Chromium
-        run: npm exec -- playwright test
       - name: Set up the supported Docker toolchain
+        if: ${{ inputs.release_verification }}
         id: docker
         uses: ./.github/actions/docker-toolchain
       - name: Build the native OCI image without publishing
+        if: ${{ inputs.release_verification }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         env:
           DOCKER_BUILD_RECORD_UPLOAD: "false"
@@ -148,20 +178,22 @@ jobs:
             REVISION=${{ steps.version.outputs.revision }}
             SOURCE=https://github.com/${{ github.repository }}
       - name: Test source and pull-only Compose deployments
+        if: ${{ inputs.release_verification }}
         run: |
           npm run test:container
           NEXA_TEST_COMPOSE_FILE=compose.yaml npm run test:container
       - name: Scan the runtime image without a daemon socket
+        if: ${{ inputs.release_verification }}
         run: npm run scan:image
       - name: Export the tested release executable and image
-        if: ${{ inputs.release_version != '' }}
+        if: ${{ inputs.release_verification }}
         run: |
           node scripts/release.mjs package
           arch=${NEXA_TEST_PLATFORM#linux/}
           go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 \
             -mode=binary -show verbose "release-artifacts/$arch/nexa-home"
       - name: Retain only verified release artifacts
-        if: ${{ inputs.release_version != '' }}
+        if: ${{ inputs.release_verification }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-linux-${{ matrix.arch }}

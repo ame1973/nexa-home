@@ -297,6 +297,7 @@ npm run lint:web
 npm run test:build
 npm run test:security-policy
 npm run test:docs
+npm run test:site
 npm run test:web
 npm run build
 npm run notices -- --check
@@ -308,6 +309,8 @@ go vet ./...
 npm exec -- playwright install chromium
 npm run test:e2e
 ```
+
+**CI 与本地浏览器。** 分支、Pull Request 和不发布的计划使用较轻量的 amd64 检查；实际发布会验证原生 amd64／arm64 镜像、两种 Compose 及安全关卡。GitHub Actions 不会安装或运行 Chromium。发布前请在本地运行 `npm run test:e2e`；CI 无法强制确认本地已运行。`npm run test:site` 只检查静态结构与链接，不能替代浏览器渲染或无障碍测试。
 
 浏览器测试会启动实际构建的 Go 可执行文件，每个测试使用新的私有目录，涵盖真实设置／登录、CRUD、完整排序范围、备份／恢复、CSP、会话撤销、响应式触控目标、真正的 axe 对比度检查，以及 1000 条服务的输入至绘制时间测量。为避免凭据进入产物，已禁用 trace、视频及自动失败截图；明确生成的截图只使用合成数据及空白凭据字段。
 

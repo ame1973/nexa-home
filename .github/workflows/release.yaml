@@ -60,15 +60,16 @@ jobs:
           archive: true
 
   verify:
-    name: Verify both native Linux architectures
+    name: Verify source and release
     needs: plan
     if: ${{ !cancelled() }}
     permissions:
       contents: read
     uses: ./.github/workflows/ci.yaml
     with:
-      release_version: ${{ needs.plan.result == 'success' && needs.plan.outputs.version || '' }}
-      release_plan_digest: ${{ needs.plan.result == 'success' && needs.plan.outputs.version != '' && needs.plan.outputs.plan_digest || '' }}
+      release_verification: ${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' }}
+      release_version: ${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' && needs.plan.outputs.version || '' }}
+      release_plan_digest: ${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' && needs.plan.outputs.plan_digest || '' }}
 
   publish:
     name: Publish tested images and GitHub Release

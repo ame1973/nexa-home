@@ -297,6 +297,7 @@ npm run lint:web
 npm run test:build
 npm run test:security-policy
 npm run test:docs
+npm run test:site
 npm run test:web
 npm run build
 npm run notices -- --check
@@ -308,6 +309,8 @@ go vet ./...
 npm exec -- playwright install chromium
 npm run test:e2e
 ```
+
+**CI とローカルブラウザー。** ブランチ、Pull Request、公開しないプランでは軽量な amd64 チェックを行い、実際のリリースではネイティブ amd64／arm64 イメージ、両方の Compose とセキュリティを検証します。GitHub Actions は Chromium をインストール・実行しません。リリース前に `npm run test:e2e` をローカルで実行してください。CI ではローカル実行を強制できません。`npm run test:site` は静的な構造とリンクの検査であり、ブラウザー描画やアクセシビリティのテストには代わりません。
 
 ブラウザーテストは実際にビルドした Go 実行ファイルを起動し、テストごとに新しい非公開ディレクトリを使用します。実際のセットアップ／ログイン、CRUD、完全な並べ替え範囲、バックアップ／復元、CSP、セッションの失効、レスポンシブなタッチ領域、実際の axe コントラスト検査、1000 件のサービスでの入力から描画までの時間測定を検証します。認証情報が成果物に入らないよう trace、動画、自動失敗スクリーンショットは無効です。明示的に作成するスクリーンショットには合成データを使用し、認証情報の欄は空にします。
 

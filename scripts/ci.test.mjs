@@ -5,6 +5,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   rmSync,
   statSync,
   symlinkSync,
@@ -96,17 +97,37 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
   });
 });
 
-test("branch/PR verification remains read-only; master reuses it without duplicate push runs", () => {
+test("branch and PR verification is lightweight; releases use both native architectures", () => {
   assert.deepEqual(verify.on.push, { "branches-ignore": ["master"] });
   assert.ok(Object.hasOwn(verify.on, "pull_request"));
+  assert.equal(
+    verify.on.workflow_call.inputs.release_verification.type,
+    "boolean",
+  );
+  assert.equal(
+    verify.on.workflow_call.inputs.release_verification.default,
+    false,
+  );
   for (const name of ["release_version", "release_plan_digest"]) {
     assert.equal(verify.on.workflow_call.inputs[name].type, "string");
     assert.equal(verify.on.workflow_call.inputs[name].default, "");
   }
   assert.deepEqual(verify.permissions, { contents: "read" });
-  assert.deepEqual(verify.jobs.verify.strategy.matrix.include, [
+  const matrix = verify.jobs.verify.strategy.matrix.include;
+  const tiers =
+    /^\$\{\{ fromJSON\(inputs\.release_verification && '([^']+)' \|\| '([^']+)'\) \}\}$/.exec(
+      matrix,
+    );
+  assert.ok(
+    tiers,
+    "The architecture matrix must depend only on the release tier",
+  );
+  assert.deepEqual(JSON.parse(tiers[1]), [
     { runner: "ubuntu-24.04", arch: "amd64" },
     { runner: "ubuntu-24.04-arm", arch: "arm64" },
+  ]);
+  assert.deepEqual(JSON.parse(tiers[2]), [
+    { runner: "ubuntu-24.04", arch: "amd64" },
   ]);
   assert.equal(
     steps(verify).some((step) => step.env?.GH_TOKEN),
@@ -118,8 +139,9 @@ test("branch/PR verification remains read-only; master reuses it without duplica
     "pages.yaml",
     "npm run test:release",
     "npm run test:web",
-    "playwright test",
+    "npm run test:site",
     "go test -race",
+    "go test -count=1",
     "govulncheck",
     "npm audit",
     "OpenPGP",
@@ -130,10 +152,30 @@ test("branch/PR verification remains read-only; master reuses it without duplica
     );
 });
 
+test("GitHub Actions never install or run Chromium", () => {
+  const forbidden =
+    /(?:playwright\s+(?:test|install)|npm\s+run\s+test:e2e|chromium)/i;
+  for (const file of readdirSync(".github/workflows").filter((name) =>
+    /\.ya?ml$/.test(name),
+  ))
+    assert.doesNotMatch(
+      readFileSync(join(".github/workflows", file), "utf8"),
+      forbidden,
+      file,
+    );
+  for (const step of toolchain.runs.steps)
+    assert.doesNotMatch(`${step.run ?? ""}\n${step.uses ?? ""}`, forbidden);
+  const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
+  assert.equal(scripts["test:site"], "node --test scripts/site.test.mjs");
+  assert.equal(scripts["test:e2e"], "npm run build && playwright test");
+});
+
 test("Go verification always executes lifecycle tests instead of reusing cached results", () => {
   const list = verify.jobs.verify.steps;
   const check = list.find((step) => step.run?.includes("go test -race"));
+  assert.ok(check.run.includes('if [ -n "$NEXA_BUILD_VERSION" ]'));
   assert.ok(check.run.includes("go test -race -cover -count=1 ./..."));
+  assert.ok(check.run.includes("go test -count=1 ./..."));
   assert.ok(check.run.includes('test -z "$(gofmt -l api cmd db internal)"'));
   assert.ok(check.run.includes("go vet ./..."));
 });
@@ -228,18 +270,22 @@ test("master pushes plan semantic releases, tag compatibility remains, and dispa
   assert.equal(
     release.jobs.verify.if,
     "${{ !cancelled() }}",
-    "No-release and failed-plan commits still receive full verification",
+    "No-release, preview and failed-plan commits still receive lightweight verification",
   );
   assert.equal(release.jobs.verify.uses, "./.github/workflows/ci.yaml");
   assert.deepEqual(release.jobs.verify.permissions, { contents: "read" });
   assert.equal(release.jobs.verify.secrets, undefined);
   assert.equal(
+    release.jobs.verify.with.release_verification,
+    "${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' }}",
+  );
+  assert.equal(
     release.jobs.verify.with.release_version,
-    "${{ needs.plan.result == 'success' && needs.plan.outputs.version || '' }}",
+    "${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' && needs.plan.outputs.version || '' }}",
   );
   assert.equal(
     release.jobs.verify.with.release_plan_digest,
-    "${{ needs.plan.result == 'success' && needs.plan.outputs.version != '' && needs.plan.outputs.plan_digest || '' }}",
+    "${{ needs.plan.result == 'success' && needs.plan.outputs.publish == 'true' && needs.plan.outputs.plan_digest || '' }}",
   );
   assert.deepEqual(release.jobs.publish.needs, ["plan", "verify"]);
   assert.equal(
@@ -285,10 +331,7 @@ test("Pages deploys only the tested static site from master with isolated permis
   assert.deepEqual(pages.permissions, { contents: "read" });
   assert.equal(pages.jobs.build.if, "${{ github.ref == 'refs/heads/master' }}");
   const build = pages.jobs.build.steps;
-  for (const command of [
-    "npm run test:docs",
-    "playwright test e2e/site.spec.ts",
-  ])
+  for (const command of ["npm run test:docs", "npm run test:site"])
     assert.ok(
       matching(build, command) >= 0,
       `${command} must run before packaging`,
@@ -590,12 +633,54 @@ test("runner-scoped values never appear in job-level environment expressions", (
           );
 });
 
+for (const [tier, version, digest, valid] of [
+  ["", "", "", true],
+  ["false", "", "", true],
+  ["true", "1.5.0", "plan-digest", true],
+  ["false", "1.5.0", "plan-digest", false],
+  ["false", "", "plan-digest", false],
+  ["true", "", "plan-digest", false],
+  ["true", "1.5.0", "", false],
+  ["unexpected", "", "", false],
+])
+  test(`verification tier guard ${JSON.stringify([tier, version, digest])}`, () => {
+    const list = verify.jobs.verify.steps;
+    const guard = list.find(
+      (step) => step.name === "Validate verification tier and release inputs",
+    );
+    assert.ok(guard);
+    assert.equal(
+      guard.env.FULL_VERIFICATION,
+      "${{ inputs.release_verification }}",
+    );
+    assert.ok(
+      list.indexOf(guard) <
+        list.findIndex((step) =>
+          step.uses?.startsWith("actions/download-artifact@"),
+        ),
+    );
+    const result = spawnSync(
+      "bash",
+      ["-e", "-o", "pipefail", "-c", guard.run],
+      {
+        encoding: "utf8",
+        env: {
+          ...fixtureEnvironment(),
+          FULL_VERIFICATION: tier,
+          NEXA_BUILD_VERSION: version,
+          NEXA_RELEASE_PLAN_DIGEST: digest,
+        },
+      },
+    );
+    assert.equal(result.status === 0, valid, result.stderr);
+  });
+
 test("versioned builds require a source-bound plan and stamp all version files before dependency installation", () => {
   const list = verify.jobs.verify.steps;
   const download = list.find((step) =>
     step.uses?.startsWith("actions/download-artifact@"),
   );
-  assert.equal(download.if, "${{ inputs.release_version != '' }}");
+  assert.equal(download.if, "${{ inputs.release_verification }}");
   assert.deepEqual(download.with, {
     name: "release-plan",
     path: "release-plan",
@@ -681,8 +766,15 @@ test("artifact export follows every gate on both branch and tag releases and ret
   assert.ok(list.findIndex((step) => step.uses === toolchainPath) < build);
   assert.ok(list.some((step) => step.run?.includes("git rev-parse HEAD")));
   assert.ok(list[packaged].run.includes("-mode=binary"));
-  for (const step of [list[packaged], list[uploaded]])
-    assert.equal(step.if, "${{ inputs.release_version != '' }}");
+  for (const step of [
+    list.find((step) => step.uses === toolchainPath),
+    list[build],
+    list[deployed],
+    list[scanned],
+    list[packaged],
+    list[uploaded],
+  ])
+    assert.equal(step.if, "${{ inputs.release_verification }}");
   assert.deepEqual(list[uploaded].with, {
     name: "release-linux-${{ matrix.arch }}",
     path: "release-artifacts/${{ matrix.arch }}/",
@@ -694,6 +786,41 @@ test("artifact export follows every gate on both branch and tag releases and ret
     ),
     false,
   );
+});
+
+test("architecture-independent checks run once and fuzzing runs only for releases", () => {
+  const list = verify.jobs.verify.steps;
+  for (const name of [
+    "Check contracts and generated artifacts",
+    "Check frontend and build compatibility",
+  ]) {
+    const step = list.find((entry) => entry.name === name);
+    assert.ok(step);
+    assert.equal(step.if, "${{ matrix.arch == 'amd64' }}");
+  }
+  const fuzz = list.find(
+    (entry) => entry.name === "Fuzz input boundaries for release",
+  );
+  assert.equal(
+    fuzz.if,
+    "${{ inputs.release_verification && matrix.arch == 'amd64' }}",
+  );
+  assert.ok(fuzz.run.includes("./internal/assets"));
+  assert.ok(fuzz.run.includes("./api -run '^$' -fuzz FuzzStrictJSON"));
+  const build = list.find(
+    (entry) => entry.name === "Build application and check notices",
+  );
+  assert.equal(build.if, undefined);
+  assert.ok(build.run.includes("npm run build"));
+  const scan = list.find(
+    (entry) => entry.name === "Scan source and executable",
+  );
+  assert.equal(scan.if, undefined);
+  assert.ok(scan.run.includes('if [ "$NEXA_TEST_PLATFORM" = linux/amd64 ]'));
+  assert.ok(scan.run.includes("go list -deps ./cmd/nexa-home"));
+  assert.ok(scan.run.includes("openpgp"));
+  assert.ok(scan.run.includes("govulncheck@v1.9.0 -show verbose ./..."));
+  assert.ok(scan.run.includes("-mode=binary -show verbose bin/nexa-home"));
 });
 
 test("publication downloads only this run's separate plan and architecture artifacts before registry login, without rebuilding", () => {
