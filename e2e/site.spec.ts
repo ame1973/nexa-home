@@ -300,12 +300,74 @@ test("motion respects browser preferences without hiding content", async ({
   await expect.poll(animation).toBe("orbit");
 });
 
+test("website CSP blocks injected scripts, handlers and off-origin requests", async ({
+  page,
+}) => {
+  let hits = 0;
+  const probe = createServer((_request, response) => {
+    hits++;
+    response.writeHead(204).end();
+  });
+  probe.listen(0, "127.0.0.1");
+  await once(probe, "listening");
+  const address = probe.address();
+  if (!address || typeof address === "string")
+    throw new Error("No local probe port");
+  try {
+    await page.addInitScript(() => {
+      const state = window as Window & {
+        siteCSPViolations?: string[];
+        siteCSPExecuted?: boolean;
+      };
+      state.siteCSPViolations = [];
+      state.siteCSPExecuted = false;
+      window.addEventListener("securitypolicyviolation", (event) => {
+        state.siteCSPViolations?.push(event.effectiveDirective);
+      });
+    });
+    await page.goto(base);
+    await page.evaluate((port) => {
+      const image = document.createElement("img");
+      image.setAttribute("onerror", "window.siteCSPExecuted = true");
+      image.src = `http://127.0.0.1:${port}/probe.png`;
+      document.body.append(image);
+      const script = document.createElement("script");
+      script.textContent = "window.siteCSPExecuted = true";
+      document.body.append(script);
+    }, address.port);
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const violations =
+            (window as Window & { siteCSPViolations?: string[] })
+              .siteCSPViolations ?? [];
+          return ["img-src", "script-src-attr", "script-src-elem"].every(
+            (name) => violations.includes(name),
+          );
+        }),
+      )
+      .toBe(true);
+    expect(
+      await page.evaluate(
+        () =>
+          (window as Window & { siteCSPExecuted?: boolean }).siteCSPExecuted,
+      ),
+    ).toBe(false);
+    expect(hits).toBe(0);
+  } finally {
+    await new Promise<void>((done, reject) =>
+      probe.close((error) => (error ? reject(error) : done())),
+    );
+  }
+});
+
 test("landscape and enlarged text keep the new content usable", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(`${base}zh-Hant.html`);
-  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  await writeFile(join(root, "test-zoom.css"), "html { font-size: 200%; }");
+  await page.addStyleTag({ url: `${base}test-zoom.css` });
   for (const viewport of [
     { width: 375, height: 812 },
     { width: 667, height: 375 },
