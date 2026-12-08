@@ -118,6 +118,28 @@ test("The supplied logo is used consistently across READMEs and SVG icons", () =
   }
 });
 
+test("Website guide links point to files in this repository", () => {
+  const prefix = "https://github.com/ame1973/nexa-home/blob/master/";
+  for (const name of [
+    "index.html",
+    "zh-Hant.html",
+    "zh-Hans.html",
+    "ja.html",
+  ]) {
+    const source = readFileSync(`site/${name}`, "utf8");
+    const links = [...source.matchAll(/href="([^"]+)"/g)]
+      .map(([, target]) => target)
+      .filter((target) => target.startsWith(prefix));
+    assert.ok(links.length >= 6, `${name}: expected documentation links`);
+    for (const target of links) {
+      const path = decodeURIComponent(
+        target.slice(prefix.length).split("#")[0],
+      );
+      assert.ok(existsSync(path), `${name}: missing guide ${path}`);
+    }
+  }
+});
+
 test("Each README displays its own localized app screenshots", () => {
   for (const [name, locale] of [
     ["readme.md", "en"],

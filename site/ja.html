@@ -25,6 +25,7 @@
         >
         <nav class="header-nav" aria-label="メインナビゲーション">
           <a href="#features">主な機能</a>
+          <a href="#resources">ガイド</a>
           <a href="#quick-start">はじめ方</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -152,6 +153,166 @@
         </figure>
       </section>
       <section
+        class="section capabilities"
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">毎日のセルフホストのために</p>
+              <h2 id="capabilities-title">リンク集を、もっと便利に。</h2>
+            </div>
+            <p>
+              入口の整理から公開範囲の選択まで。使い慣れたサービスを見つけやすく、自分らしく使えます。
+            </p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability capability-wide">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#search"></use>
+              </svg>
+              <h3>すぐに探して、整理する</h3>
+              <p>
+                カテゴリ、タグ、お気に入りでサービスを整理。名前や説明、タグをブラウザー内で検索でき、ショートカットで検索欄に移動できます。
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability capability-wide capability-appearance">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#appearance"></use>
+              </svg>
+              <h3>自分らしいホームに</h3>
+              <p>
+                5
+                種類の配色とレイアウトを組み合わせ、明暗モードや背景画像、ガラス効果を選択。個人の外観設定はブラウザーに保存されます。
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#monitor"></use>
+              </svg>
+              <h3>最新の状態を確認</h3>
+              <p>
+                信頼できる HTTP(S)
+                ヘルスチェックを必要なサービスに設定し、最新の状態をホームで確認。既定では無効です。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#lock"></use>
+              </svg>
+              <h3>公開範囲を選ぶ</h3>
+              <p>
+                ホームを公開・非公開から選択。管理にはサインインが必要で、初回設定にはワンタイムトークンを使います。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#backup"></use>
+              </svg>
+              <h3>設定を持ち運ぶ</h3>
+              <p>
+                ローカル画像を含められる JSON
+                バックアップを書き出し。復元は検証とプレビューの後、明示的に確認します。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#globe"></use>
+              </svg>
+              <h3>使い慣れた言語で</h3>
+              <p>
+                右から左のアラビア語を含む 12
+                言語に対応。デスクトップでもスマートフォンでも使えます。
+              </p>
+            </article>
+          </div>
+          <div class="source-features">
+            <h3>新しいビルドで使える機能</h3>
+            <ul>
+              <li>
+                <strong>折りたたみと一括編集</strong
+                ><span
+                  >ホームのカテゴリを折りたたみ、複数サービスのカテゴリ、表示設定、タグをまとめて変更できます。</span
+                >
+              </li>
+              <li>
+                <strong>最近のイベントと通知</strong
+                ><span
+                  >管理者は最近のヘルスイベントを確認でき、運用者は障害通知用の
+                  Webhook を設定できます。</span
+                >
+              </li>
+              <li>
+                <strong>ホーム画面に追加</strong
+                ><span
+                  >ランチャーをショートカットとしてインストール。オフラインアクセスやサインインの省略はできません。</span
+                >
+              </li>
+            </ul>
+            <p>
+              これらの機能には対応する変更を含むビルドが必要で、公開済みの 1.4.0
+              には含まれません。Webhook の受信先には非表示サービスを含む名前と
+              ID が渡されます。<a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md"
+                >ユーザーガイド</a
+              >とリリース情報をご確認ください。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section principles"
+        id="security"
+        aria-labelledby="security-title"
+      >
+        <div class="container principles-layout">
+          <div>
+            <p class="section-label">自分の機器に、自分の選択を</p>
+            <h2 id="security-title">データもアクセスも、<br />自分で管理。</h2>
+            <p class="principles-intro">
+              Nexa Home
+              は自分の機器で動き、サービスへの入口を自分で決めた場所に置きます。共有する前に、安全上の境界を確認しましょう。
+            </p>
+            <a
+              class="principles-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.md"
+              >セキュリティガイドを読む（英語）
+              <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="principle-list">
+            <article>
+              <h3>データは自分の環境に</h3>
+              <p>
+                Go の単一プロセスとローカル SQLite
+                を使用。コンテナーでは設定されたボリュームにデータを保存します。
+              </p>
+            </article>
+            <article>
+              <h3>公開・非公開を選択</h3>
+              <p>
+                非公開ホームにはサインインが必要です。公開ホームには表示対象のサービスと関連カテゴリのみを表示します。
+              </p>
+            </article>
+            <article>
+              <h3>リモートアクセスには HTTPS</h3>
+              <p>
+                サンプル設定はローカルのループバック専用です。リモート利用前に
+                HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
+                を設定してください。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
         class="section start"
         id="quick-start"
         aria-labelledby="start-title"
@@ -202,6 +363,117 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
               の既定設定をインターネットに公開したりしないでください。
             </p>
           </div>
+        </div>
+      </section>
+      <section
+        class="section resources"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
+        <div class="container resources-layout">
+          <div>
+            <p class="section-label">はじめる前に</p>
+            <h2 id="resources-title">よくある質問。</h2>
+            <div class="faq-list">
+              <details>
+                <summary>
+                  Docker は必須ですか？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  必須ではありません。Docker Compose
+                  のほか、単一の実行ファイルを自分でビルドして実行できます。どちらもローカル
+                  SQLite を使います。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  ネットワークを自動でスキャンしますか？<span
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <p>
+                  しません。ヘルスチェックは既定で無効です。有効にした場合も、管理者が別途設定した信頼できるエンドポイントのみを確認し、保存したサービスリンクは調べません。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  バックアップにパスワードは含まれますか？<span
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <p>
+                  ポータブルな JSON
+                  に管理者の認証情報やセッションは含まれません。バックアップには非公開
+                  URL
+                  が含まれる場合があるため保護し、必要に応じてデータボリューム全体も別途バックアップしてください。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  別の機器から接続できますか？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  できます。ただしサンプルはローカルのループバック専用です。リモート利用前に、デプロイガイドに従って
+                  HTTPS、公開 Origin、セキュア Cookie を設定してください。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  このサイトはライブデモですか？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  いいえ。サンプルデータを使った実際の画面を紹介しています。Nexa
+                  Home はご自身の機器で実行できます。
+                </p>
+              </details>
+            </div>
+          </div>
+          <aside class="resource-panel" aria-labelledby="guides-title">
+            <h2 id="guides-title">さらに詳しく。</h2>
+            <p>
+              インストールからバックアップまで、次のステップに合ったガイドをご覧ください。
+            </p>
+            <nav
+              class="resource-links"
+              aria-label="ドキュメントとプロジェクト情報"
+            >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md"
+                ><span
+                  >ユーザーガイド<small>機能、インストールと設定</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md"
+                ><span
+                  >デプロイと HTTPS<small
+                    >コンテナー、ネットワークとアクセス（英語）</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/backup-and-recovery.md"
+                ><span
+                  >バックアップと復元<small
+                    >書き出し、アップグレードと復元（英語）</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/themes.md"
+                ><span
+                  >テーマと外観<small
+                    >配色、背景と高度な CSS（英語）</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/CHANGELOG.md"
+                ><span>変更履歴<small>バージョンごとの変更（英語）</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </nav>
+          </aside>
         </div>
       </section>
     </main>

@@ -134,7 +134,7 @@ test("localized website works at the custom-domain root", async ({ page }) => {
         )
         .toBe(true);
     }
-    await page.locator("summary").click();
+    await page.locator(".language > summary").click();
     await page.locator(`.language-menu a[href="${nextFile}"]`).click();
     await expect(page).toHaveURL(`${rootURL}${nextFile}`);
     await expect(page.locator("html")).toHaveAttribute("lang", nextLocale);
@@ -173,6 +173,21 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
         )
         .toBe(true);
     }
+    await expect(page.locator(".capability-grid article")).toHaveCount(6);
+    await expect(page.locator(".capability-icon use")).toHaveCount(6);
+    await expect(page.locator(".source-features li")).toHaveCount(3);
+    await expect(page.locator(".source-features")).toContainText("1.4.0");
+    await expect(page.locator(".faq-list details")).toHaveCount(5);
+    await expect(page.locator(".resource-links a")).toHaveCount(5);
+    expect(
+      await page
+        .locator('a[href^="#"]')
+        .evaluateAll((links) =>
+          links
+            .map((link) => link.getAttribute("href")?.slice(1))
+            .filter((id) => !id || !document.getElementById(id)),
+        ),
+    ).toEqual([]);
     await expect(
       page.locator(`.hero-visual img[src="images/home-${locale}.png"]`),
     ).toBeVisible();
@@ -190,12 +205,12 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
         expect(heading.height).toBeLessThanOrEqual(heading.lineHeight * 2 + 1);
       }
       if (width === 320) {
-        await page.locator("summary").click();
+        await page.locator(".language > summary").click();
         await expect(
           page.locator(`.language-menu a[href="${nextFile}"]`),
         ).toBeInViewport();
         await layoutAndTargets(page);
-        await page.locator("summary").click();
+        await page.locator(".language > summary").click();
       }
       if (width === 930 && locale === "zh-Hant")
         await page.screenshot({
@@ -208,6 +223,10 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
           await page.screenshot({
             path: testInfo.outputPath(`landing-${locale}-${width}.png`),
             fullPage: true,
+          });
+        if (locale === "zh-Hant")
+          await page.locator("#capabilities").screenshot({
+            path: testInfo.outputPath(`features-${locale}-${width}.png`),
           });
       }
     }
@@ -224,7 +243,21 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
         )
         .toBe(true);
     }
-    const languageButton = page.locator("summary");
+    await page.setViewportSize({ width: 320, height: 900 });
+    const question = page.locator(".faq-list details").first();
+    const answer = question.locator("p");
+    const summary = question.locator("summary");
+    await summary.scrollIntoViewIfNeeded();
+    const target = await summary.boundingBox();
+    expect(target?.height).toBeGreaterThanOrEqual(44);
+    await summary.focus();
+    await page.keyboard.press("Enter");
+    await expect(question).toHaveAttribute("open", "");
+    await expect(answer).toBeVisible();
+    await accessibility(page);
+    await page.keyboard.press("Enter");
+    await expect(question).not.toHaveAttribute("open");
+    const languageButton = page.locator(".language > summary");
     await languageButton.scrollIntoViewIfNeeded();
     await languageButton.focus();
     await expect(languageButton).toBeFocused();
@@ -246,6 +279,50 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
   });
 }
 
+test("motion respects browser preferences without hiding content", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(base);
+  await expect(page.locator("#capabilities h2")).toBeVisible();
+  const animation = () =>
+    page
+      .locator(".hero-visual")
+      .evaluate((node) => getComputedStyle(node, "::before").animationName);
+  expect(await animation()).toBe("none");
+  expect(
+    await page
+      .locator(".capability-grid")
+      .evaluate((node) => getComputedStyle(node).animationName),
+  ).toBe("none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect.poll(animation).toBe("orbit");
+});
+
+test("landscape and enlarged text keep the new content usable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(`${base}zh-Hant.html`);
+  await page.addStyleTag({ content: "html { font-size: 200%; }" });
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 667, height: 375 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.locator(".hero h1").scrollIntoViewIfNeeded();
+    await layoutAndTargets(page);
+    await page.locator("#capabilities").scrollIntoViewIfNeeded();
+    await layoutAndTargets(page);
+    const question = page.locator(".faq-list details").first();
+    await question.locator("summary").scrollIntoViewIfNeeded();
+    if ((await question.getAttribute("open")) === null)
+      await question.locator("summary").click();
+    await expect(question.locator("p")).toBeVisible();
+    await layoutAndTargets(page);
+  }
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -253,7 +330,10 @@ test.describe("without JavaScript", () => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(base);
     await expect(page.locator("script")).toHaveCount(0);
-    await page.locator("summary").click();
+    const question = page.locator(".faq-list details").first();
+    await question.locator("summary").click();
+    await expect(question.locator("p")).toBeVisible();
+    await page.locator(".language > summary").click();
     await page.getByRole("link", { name: "日本語", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     await page.getByRole("link", { name: "はじめる", exact: true }).click();

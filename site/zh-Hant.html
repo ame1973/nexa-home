@@ -25,6 +25,7 @@
         >
         <nav class="header-nav" aria-label="主要導覽">
           <a href="#features">功能特色</a>
+          <a href="#resources">使用指南</a>
           <a href="#quick-start">快速開始</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -142,6 +143,160 @@
         </figure>
       </section>
       <section
+        class="section capabilities"
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">為日常自架而生</p>
+              <h2 id="capabilities-title">不只是連結的集合。</h2>
+            </div>
+            <p>
+              從整理入口到選擇存取方式，讓常用服務更容易找到，也更容易照自己的習慣使用。
+            </p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability capability-wide">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#search"></use>
+              </svg>
+              <h3>快速搜尋，隨手整理</h3>
+              <p>
+                依分類、標籤與我的最愛整理服務，在瀏覽器內搜尋名稱、描述與標籤，也可用鍵盤快速聚焦搜尋。
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability capability-wide capability-appearance">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#appearance"></use>
+              </svg>
+              <h3>讓首頁像自己的家</h3>
+              <p>
+                搭配五種色盤與版面，選擇深淺模式、背景圖片和玻璃效果；個人外觀留在自己的瀏覽器。
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#monitor"></use>
+              </svg>
+              <h3>掌握最新狀態</h3>
+              <p>
+                可選擇為服務設定可信任的 HTTP(S)
+                健康檢查，在首頁查看最新狀態。檢查預設停用。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#lock"></use>
+              </svg>
+              <h3>決定誰能看見</h3>
+              <p>
+                選擇公開或私人首頁；管理設定需要登入，首次設定使用一次性權杖。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#backup"></use>
+              </svg>
+              <h3>帶著設定一起走</h3>
+              <p>
+                匯出可包含本機圖片的 JSON
+                備份；還原前先驗證、預覽，再明確確認取代。
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#globe"></use>
+              </svg>
+              <h3>在熟悉的語言使用</h3>
+              <p>
+                介面提供 12
+                種語言，包含繁體中文與阿拉伯文由右至左排版，桌面和手機都能使用。
+              </p>
+            </article>
+          </div>
+          <div class="source-features">
+            <h3>較新建置還能做到</h3>
+            <ul>
+              <li>
+                <strong>收合與批次整理</strong
+                ><span
+                  >收合首頁分類，或選取多個服務一起調整分類、可見性和標籤。</span
+                >
+              </li>
+              <li>
+                <strong>近期事件與通知</strong
+                ><span
+                  >管理員可查看近期健康事件；維運者也可設定 Webhook
+                  接收故障通知。</span
+                >
+              </li>
+              <li>
+                <strong>加入主畫面</strong
+                ><span
+                  >將啟動器安裝為捷徑；安裝不提供離線存取，也不會繞過登入。</span
+                >
+              </li>
+            </ul>
+            <p>
+              這些功能需要包含對應變更的建置，已發布的 1.4.0 尚未提供。Webhook
+              接收端會取得服務名稱與 ID，包括隱藏服務。請參閱<a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md"
+                >使用指南</a
+              >與版本說明。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section principles"
+        id="security"
+        aria-labelledby="security-title"
+      >
+        <div class="container principles-layout">
+          <div>
+            <p class="section-label">自己的設備，自己的選擇</p>
+            <h2 id="security-title">從資料到存取，<br />由你掌握。</h2>
+            <p class="principles-intro">
+              Nexa Home
+              在你的設備上執行，將服務入口放在你決定的位置。了解邊界，才能安心分享。
+            </p>
+            <a
+              class="principles-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.zh-Hant.md"
+              >閱讀安全說明 <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="principle-list">
+            <article>
+              <h3>資料留在自架環境</h3>
+              <p>
+                單一 Go 程序搭配本機
+                SQLite；使用容器時，資料保存在設定的資料卷。
+              </p>
+            </article>
+            <article>
+              <h3>公開或私人，由你選擇</h3>
+              <p>私人首頁需要登入；公開首頁只顯示可見的服務與相關分類。</p>
+            </article>
+            <article>
+              <h3>遠端使用需要 HTTPS</h3>
+              <p>
+                範例設定僅供本機回送存取。遠端存取前，請設定 HTTPS
+                反向代理、精確的公開 Origin 與安全 Cookie。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
         class="section start"
         id="quick-start"
         aria-labelledby="start-title"
@@ -183,6 +338,95 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
               Cookie。請勿分享設定權杖或將 HTTP 預設設定暴露至網際網路。
             </p>
           </div>
+        </div>
+      </section>
+      <section
+        class="section resources"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
+        <div class="container resources-layout">
+          <div>
+            <p class="section-label">開始之前</p>
+            <h2 id="resources-title">常見問題。</h2>
+            <div class="faq-list">
+              <details>
+                <summary>
+                  一定要使用 Docker 嗎？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  不一定。可以使用 Docker
+                  Compose，也可以自行建置並執行單一程式；兩者都使用本機 SQLite。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  會自動掃描我的網路嗎？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  不會。健康檢查預設停用，啟用時只會檢查管理員另外設定的可信任端點，不會探測已儲存的服務連結。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  備份包含管理員密碼嗎？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  可攜式 JSON
+                  不包含管理員憑證或工作階段。備份可能包含私人網址，請妥善保護，並依需要另備完整資料卷。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  可以從其他裝置連線嗎？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  可以，但範例預設只允許本機回送存取。遠端使用前，請依部署指南設定
+                  HTTPS、公開 Origin 與安全 Cookie。
+                </p>
+              </details>
+              <details>
+                <summary>
+                  這個介紹網站是線上示範嗎？<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  不是。這裡展示使用範例資料的實際畫面；你可以在自己的設備上架設
+                  Nexa Home。
+                </p>
+              </details>
+            </div>
+          </div>
+          <aside class="resource-panel" aria-labelledby="guides-title">
+            <h2 id="guides-title">繼續了解。</h2>
+            <p>從安裝到備份，找到適合目前步驟的說明。</p>
+            <nav class="resource-links" aria-label="文件與專案資訊">
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md"
+                ><span>產品使用指南<small>功能、安裝與設定</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/deployment.md"
+                ><span>部署與 HTTPS<small>容器、網路與存取</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/backup-and-recovery.md"
+                ><span>備份與復原<small>匯出、升級與還原</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/themes.md"
+                ><span>主題與外觀<small>色盤、背景與進階 CSS</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/CHANGELOG.zh-Hant.md"
+                ><span>更新紀錄<small>查看版本變更</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </nav>
+          </aside>
         </div>
       </section>
     </main>

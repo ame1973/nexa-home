@@ -25,6 +25,7 @@
         >
         <nav class="header-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
+          <a href="#resources">Guides</a>
           <a href="#quick-start">Quick start</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -158,6 +159,176 @@
         </figure>
       </section>
       <section
+        class="section capabilities"
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Made for everyday self-hosting</p>
+              <h2 id="capabilities-title">More than a collection of links.</h2>
+            </div>
+            <p>
+              From organizing your starting point to choosing who can see it,
+              keep your services easy to find and comfortable to use.
+            </p>
+          </div>
+          <div class="capability-grid">
+            <article class="capability capability-wide">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#search"></use>
+              </svg>
+              <h3>Find and organize</h3>
+              <p>
+                Arrange services with categories, tags and favorites. Search
+                names, descriptions and tags in your browser, with a shortcut to
+                focus search.
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability capability-wide capability-appearance">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#appearance"></use>
+              </svg>
+              <h3>Make it feel like home</h3>
+              <p>
+                Mix five palettes and layouts, choose a light or dark mode, add
+                a background and glass effects. Personal appearance stays in
+                your browser.
+              </p>
+              <div class="capability-art" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#monitor"></use>
+              </svg>
+              <h3>See the latest status</h3>
+              <p>
+                Optionally configure a trusted HTTP(S) health check for a
+                service and see its latest status. Checks are off by default.
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#lock"></use>
+              </svg>
+              <h3>Choose who can see it</h3>
+              <p>
+                Choose a public or private homepage. Management requires
+                sign-in, and first-run setup uses a one-time token.
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#backup"></use>
+              </svg>
+              <h3>Take your settings with you</h3>
+              <p>
+                Export a JSON backup with optional local images. Validate and
+                preview a restore before confirming replacement.
+              </p>
+            </article>
+            <article class="capability">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#globe"></use>
+              </svg>
+              <h3>Use a familiar language</h3>
+              <p>
+                Choose from 12 interface languages, including right-to-left
+                Arabic, on desktop or mobile.
+              </p>
+            </article>
+          </div>
+          <div class="source-features">
+            <h3>More in newer builds</h3>
+            <ul>
+              <li>
+                <strong>Collapse and batch-edit</strong
+                ><span
+                  >Collapse homepage collections or update the category,
+                  visibility and tags of several services together.</span
+                >
+              </li>
+              <li>
+                <strong>Recent events and notifications</strong
+                ><span
+                  >Administrators can review recent health events; operators can
+                  configure a webhook for outage notifications.</span
+                >
+              </li>
+              <li>
+                <strong>Add to your home screen</strong
+                ><span
+                  >Install the launcher as a shortcut. Installation does not
+                  provide offline access or bypass sign-in.</span
+                >
+              </li>
+            </ul>
+            <p>
+              These features require a build containing the corresponding
+              changes; the published 1.4.0 release does not include them.
+              Webhook receivers receive service names and IDs, including hidden
+              services. See the
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.md"
+                >user guide</a
+              >
+              and release notes.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section principles"
+        id="security"
+        aria-labelledby="security-title"
+      >
+        <div class="container principles-layout">
+          <div>
+            <p class="section-label">Your device, your choices</p>
+            <h2 id="security-title">Your data.<br />Your boundaries.</h2>
+            <p class="principles-intro">
+              Nexa Home runs on your own device, keeping your starting point
+              where you choose. Know the boundaries before you share it.
+            </p>
+            <a
+              class="principles-link"
+              href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.md"
+              >Read the security guide <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="principle-list">
+            <article>
+              <h3>Data stays in your environment</h3>
+              <p>
+                One Go process uses local SQLite. When running in a container,
+                data is kept in the configured volume.
+              </p>
+            </article>
+            <article>
+              <h3>Public or private, your choice</h3>
+              <p>
+                A private homepage requires sign-in. A public homepage shows
+                only visible services and their relevant categories.
+              </p>
+            </article>
+            <article>
+              <h3>Use HTTPS for remote access</h3>
+              <p>
+                The example configuration is for local loopback only. Configure
+                an HTTPS reverse proxy, the exact public origin and secure
+                cookies before remote access.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
         class="section start"
         id="quick-start"
         aria-labelledby="start-title"
@@ -204,6 +375,122 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
               or expose the HTTP preset to the Internet.
             </p>
           </div>
+        </div>
+      </section>
+      <section
+        class="section resources"
+        id="resources"
+        aria-labelledby="resources-title"
+      >
+        <div class="container resources-layout">
+          <div>
+            <p class="section-label">Before you begin</p>
+            <h2 id="resources-title">A few good questions.</h2>
+            <div class="faq-list">
+              <details>
+                <summary>
+                  Do I need Docker?<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  Not necessarily. Use Docker Compose or build and run the
+                  single executable yourself; both use local SQLite.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Does it scan my network automatically?<span
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <p>
+                  No. Health checks are off by default. When enabled, they check
+                  only the trusted endpoints separately configured by the
+                  administrator, not saved service links.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Does the backup contain my password?<span
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <p>
+                  The portable JSON excludes administrator credentials and
+                  sessions. Backups can contain private URLs, so protect them
+                  and separately back up the full data volume when needed.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Can I connect from another device?<span
+                    aria-hidden="true"
+                  ></span>
+                </summary>
+                <p>
+                  Yes, but the example defaults to local loopback access. Follow
+                  the deployment guide to configure HTTPS, the public origin and
+                  secure cookies before remote use.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Is this website a live demo?<span aria-hidden="true"></span>
+                </summary>
+                <p>
+                  No. It shows real application screens with example data; you
+                  can run Nexa Home on your own device.
+                </p>
+              </details>
+            </div>
+          </div>
+          <aside class="resource-panel" aria-labelledby="guides-title">
+            <h2 id="guides-title">Go a little further.</h2>
+            <p>
+              From installation to backups, find the guide for your next step.
+            </p>
+            <nav
+              class="resource-links"
+              aria-label="Documentation and project information"
+            >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/readme.md"
+                ><span
+                  >User guide<small
+                    >Features, installation and settings</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md"
+                ><span
+                  >Deployment and HTTPS<small
+                    >Containers, networking and access</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/backup-and-recovery.md"
+                ><span
+                  >Backup and recovery<small
+                    >Export, upgrades and restore</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/themes.md"
+                ><span
+                  >Themes and appearance<small
+                    >Palettes, backgrounds and advanced CSS</small
+                  ></span
+                ><span aria-hidden="true">↗</span></a
+              >
+              <a
+                href="https://github.com/ame1973/nexa-home/blob/master/CHANGELOG.md"
+                ><span>Changelog<small>See what has changed</small></span
+                ><span aria-hidden="true">↗</span></a
+              >
+            </nav>
+          </aside>
         </div>
       </section>
     </main>

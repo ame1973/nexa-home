@@ -448,7 +448,392 @@ pre {
   font-weight: 600;
 }
 
+/* Product details and supporting information. */
+.capabilities {
+  background: #fff;
+}
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 32px 72px;
+  align-items: end;
+}
+.section-heading > p {
+  max-width: 34rem;
+  margin: 0;
+  color: #4b5973;
+  font-size: 1.1rem;
+}
+.section-label {
+  margin: 0 0 16px;
+  color: #495f9a;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.capability {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid #d9e0ee;
+  border-radius: 18px;
+  background: #f8faff;
+}
+.capability-wide {
+  grid-column: span 2;
+  min-height: 228px;
+  padding-right: clamp(150px, 15vw, 210px);
+  background: #edf1fc;
+}
+.capability-appearance {
+  background: #f2effb;
+}
+.capability-icon {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #e1e7fa;
+  color: #314f9d;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.capability h3 {
+  position: relative;
+  margin: 20px 0 8px;
+  color: #172e5a;
+  font-size: 1.13rem;
+  line-height: 1.35;
+}
+.capability p {
+  position: relative;
+  margin: 0;
+  color: #455671;
+}
+.capability-art {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  display: grid;
+  gap: 10px;
+  width: 116px;
+  padding: 14px;
+  border: 1px solid #a8b8e8;
+  border-radius: 14px;
+  background: #ffffffb8;
+  box-shadow: 12px 12px 0 #dce4fa;
+  transform: translateY(-50%) rotate(5deg);
+  pointer-events: none;
+}
+.capability-art span {
+  height: 20px;
+  border-radius: 6px;
+  background: #c5d0f1;
+}
+.capability-art span:nth-child(2) {
+  width: 75%;
+  background: #9cafe9;
+}
+.capability-art span:nth-child(3) {
+  width: 90%;
+}
+.capability-appearance .capability-art {
+  transform: translateY(-50%) rotate(-5deg);
+  box-shadow: -12px 12px 0 #e4dcf5;
+}
+.capability-appearance .capability-art span:nth-child(1) {
+  background: #b6a8e3;
+}
+.capability-appearance .capability-art span:nth-child(2) {
+  background: #a6cdd0;
+}
+.capability-appearance .capability-art span:nth-child(3) {
+  background: #d7bba2;
+}
+
+/* Newer builds contain features not yet present in the published release. */
+.source-features {
+  margin-top: 24px;
+  padding: clamp(24px, 3vw, 36px);
+  border-left: 4px solid #7186d5;
+  border-radius: 0 18px 18px 0;
+  background: #f0f3fb;
+}
+.source-features h3 {
+  margin: 0;
+  color: #172e5a;
+  font-size: 1.3rem;
+}
+.source-features ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 24px 0 12px;
+  padding: 0;
+}
+.source-features li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding-top: 16px;
+  border-top: 1px solid #c5d0e4;
+  color: #455671;
+}
+.source-features li strong {
+  color: #253b66;
+}
+.source-features > p {
+  margin: 0;
+  color: #455671;
+  font-size: 0.95rem;
+}
+.source-features a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #263f7c;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.principles {
+  color: #e7ecfa;
+  background:
+    radial-gradient(ellipse at 10% 10%, #253b68 0%, transparent 50%), #101c32;
+}
+.principles-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 8vw, 120px);
+}
+.principles .section-label {
+  color: #b4c2ff;
+}
+.principles h2 {
+  color: #f4f6ff;
+}
+.principles-intro {
+  max-width: 35rem;
+  margin: 24px 0;
+  color: #c6d1e7;
+  font-size: 1.1rem;
+}
+.principles-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: #d3dcff;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.principle-list article {
+  padding: 20px 0;
+  border-top: 1px solid #50607b;
+}
+.principle-list h3 {
+  margin: 0 0 6px;
+  color: #f0f3ff;
+  font-size: 1.1rem;
+}
+.principle-list p {
+  margin: 0;
+  color: #c5d0e5;
+}
+
+.resources-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: start;
+}
+.faq-list {
+  margin-top: 32px;
+  border-top: 1px solid #c7d1e4;
+}
+.faq-list details {
+  border-bottom: 1px solid #c7d1e4;
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 16px 0;
+  color: #253b66;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary span {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: #36559c;
+}
+.faq-list summary span::before,
+.faq-list summary span::after {
+  content: "";
+  position: absolute;
+  inset: 9px 3px auto;
+  height: 2px;
+  background: currentColor;
+}
+.faq-list summary span::after {
+  transform: rotate(90deg);
+}
+.faq-list details[open] summary span::after {
+  transform: rotate(0);
+}
+.faq-list details p {
+  max-width: 38rem;
+  margin: 0;
+  padding: 0 36px 22px 0;
+  color: #455671;
+}
+.resource-panel {
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid #d1daec;
+  border-radius: 22px;
+  background: #e9eef9;
+}
+.resource-panel h2 {
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
+}
+.resource-panel > p {
+  margin: 14px 0 26px;
+  color: #455671;
+}
+.resource-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-top: 1px solid #c5d0e4;
+  color: #243d77;
+  font-weight: 700;
+  text-decoration: none;
+}
+.resource-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.resource-links small {
+  display: block;
+  margin-top: 2px;
+  color: #455671;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.resource-links a > span:last-child {
+  flex: none;
+}
+
+.hero-visual {
+  isolation: isolate;
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -36px;
+  right: -35px;
+  width: min(60%, 380px);
+  aspect-ratio: 1;
+  border: 1px dashed #91a4ed80;
+  border-right-color: transparent;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 26px #8798e30b,
+    0 0 0 52px #8798e308;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .hero-visual::before {
+    animation: orbit 3s ease-out both;
+  }
+  .hero-visual img {
+    animation: settle 600ms ease-out both;
+  }
+  .capability-icon,
+  .faq-list summary span::after,
+  .resource-links a > span:last-child {
+    transition: transform 220ms ease;
+  }
+  .capability:hover .capability-icon {
+    transform: translateY(-4px);
+  }
+  .resource-links a:hover > span:last-child,
+  .resource-links a:focus-visible > span:last-child {
+    transform: translate(3px, -3px);
+  }
+  @supports (animation-timeline: view()) {
+    .capability-grid {
+      animation: reveal 1s linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(48deg);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes reveal {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .capability-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 @media (max-width: 900px) {
+  .header {
+    gap: 20px;
+  }
+  .header-nav {
+    gap: 14px;
+  }
+  .principles-layout,
+  .resources-layout,
+  .source-features ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero {
     grid-template-columns: 1fr;
     padding-block: 72px 68px;
@@ -471,6 +856,37 @@ pre {
   }
 }
 @media (max-width: 600px) {
+  .section-heading,
+  .capability-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .capability {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    column-gap: 16px;
+    align-content: start;
+    padding: 20px;
+  }
+  .capability-wide {
+    grid-column: auto;
+    min-height: 0;
+    padding-right: 20px;
+  }
+  .capability-icon {
+    grid-row: span 2;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+  }
+  .capability h3 {
+    margin: 0 0 6px;
+  }
+  .capability p {
+    grid-column: 2;
+  }
+  .capability-art {
+    display: none;
+  }
   .container {
     width: calc(100% - 36px);
   }
