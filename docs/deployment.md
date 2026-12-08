@@ -29,7 +29,7 @@ docker compose logs nexa-home
 
 Do not publish startup logs. There is no default administrator/password. A remote browser cannot use the host's loopback address. For remote access, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
 
-The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.4.0`, or the full index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
+The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.5.0`, or the full index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
 
 Both Compose variants intentionally use project `nexa-home` and volume `nexa-home_nexa_data`. Before switching an existing installation, take a backup, stop the old service, and preserve that project/volume; never run two writers against the same data. The same nonroot user, healthcheck, resource limits and runtime protections apply to both files. Do not use `docker compose down --volumes` during normal updates. Keep local `.env` settings out of Git.
 
@@ -38,7 +38,7 @@ Both Compose variants intentionally use project `nexa-home` and volume `nexa-hom
 [GitHub Releases](https://github.com/ame1973/nexa-home/releases) provides Linux amd64/arm64 executable archives, `SHA256SUMS` and `image-digest.txt`. Each archive includes the executable and original license notices. Download all four assets from the intended release into an empty directory. For example, select an existing version and architecture, then verify and extract it:
 
 ```sh
-VERSION=1.4.0
+VERSION=1.5.0
 ARCH=amd64
 sha256sum --check SHA256SUMS
 mkdir "nexa-home_${VERSION}_${ARCH}"

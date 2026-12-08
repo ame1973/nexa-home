@@ -176,7 +176,8 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(page.locator(".capability-grid article")).toHaveCount(6);
     await expect(page.locator(".capability-icon use")).toHaveCount(6);
     await expect(page.locator(".source-features li")).toHaveCount(3);
-    await expect(page.locator(".source-features")).toContainText("1.4.0");
+    await expect(page.locator(".source-features h3")).toContainText("1.5.0");
+    await expect(page.locator(".source-features")).toContainText("v1.5.0");
     await expect(page.locator(".faq-list details")).toHaveCount(5);
     await expect(page.locator(".resource-links a")).toHaveCount(5);
     expect(

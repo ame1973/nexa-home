@@ -2,18 +2,33 @@
 
 **English** | [繁體中文](CHANGELOG.zh-Hant.md)
 
-Notable user-visible changes are recorded here. Dates for published releases are in UTC. The unreleased section describes source changes that are not part of a tagged release. See [GitHub Releases](https://github.com/ame1973/nexa-home/releases) for versioned downloads and complete notes.
+Notable user-visible changes are recorded here. Dates for published releases are in UTC. See [GitHub Releases](https://github.com/ame1973/nexa-home/releases) for versioned downloads and complete notes.
 
-## Unreleased
+## 1.5.0 — 2026-12-08
 
 ### Added
 
-- Simplified Chinese and Japanese README translations, with desktop, mobile and management screenshots captured from the application using example data.
-- A four-language introduction website with GitHub Pages deployment.
+- Collapse homepage categories and favorites, and open search results using the keyboard. Public collapse preferences stay in the browser; private preferences are kept only in memory.
+- Select services across pages and apply confirmed category, visibility or tag changes atomically.
+- Install the launcher as an application shortcut; this does not provide offline access or bypass authentication.
+- Review bounded recent health events as an administrator, including for hidden services. Monitoring gaps remain unknown rather than measured uptime.
+- Optionally send outage and recovery events to a trusted webhook. Delivery is best-effort, without retries; the receiver obtains service names and IDs, including hidden services.
+- A browser-local backup reminder suggests another image-inclusive export after 30 days. It records the start of an export, not successful storage or recovery.
+- Simplified Chinese and Japanese README translations, example application screenshots, a four-language introduction website and the Nexa Home logo.
 
 ### Changed
 
 - Streamlined public documentation to focus on using and developing Nexa Home.
+
+### Fixed
+
+- Clear private state across tabs after logout and isolate concurrent session refreshes.
+- Improve backup-reminder contrast and fit batch controls on narrow screens.
+
+### Upgrade and compatibility
+
+- Upgrading an existing database to schema version 5 creates a private pre-migration snapshot. It contains authentication state but not matching icons and is not an off-volume backup. Before upgrading, keep a portable export and a complete stopped data archive; use the pre-upgrade archive and a compatible older version for rollback. See [backup and recovery](docs/backup-and-recovery.md#upgrade-protocol).
+- Portable backups remain version 4. Recent health events are not exported and are cleared when configuration is restored.
 
 ## 1.4.0 — 2026-12-07
 

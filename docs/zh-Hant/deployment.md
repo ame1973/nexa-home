@@ -29,7 +29,7 @@ docker compose logs nexa-home
 
 請勿公開啟動日誌。系統沒有預設管理員／密碼，遠端瀏覽器也無法使用主機的回送位址。遠端存取必須依下方說明設定 HTTPS 代理、精確的 HTTPS `NEXA_PUBLIC_ORIGIN` 及 `NEXA_ALLOW_HTTP_COOKIE=false`，並維持後端私有。不可將 HTTP 預設設定暴露至網際網路。
 
-映像預設為 `ghcr.io/ame1973/nexa-home:latest`，會選取主機的 Linux 架構。`pull_policy: always` 會在 `up` 時拉取所選參照，不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 固定為已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.4.0`，或使用 `image-digest.txt` 中的完整索引參照。Fork 可設定自己的 GHCR namespace；shell 環境變數會優先於 `.env`。
+映像預設為 `ghcr.io/ame1973/nexa-home:latest`，會選取主機的 Linux 架構。`pull_policy: always` 會在 `up` 時拉取所選參照，不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 固定為已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.5.0`，或使用 `image-digest.txt` 中的完整索引參照。Fork 可設定自己的 GHCR namespace；shell 環境變數會優先於 `.env`。
 
 兩份 Compose 刻意使用相同的 `nexa-home` 專案名稱與 `nexa-home_nexa_data` 資料卷。切換既有安裝方式前，先備份並停止舊服務，再保留相同的專案／資料卷；不可讓兩個寫入者共用同一份資料。兩份檔案套用相同的非 root 使用者、健康檢查、資源上限與執行期保護。一般更新不可使用 `docker compose down --volumes`，本機 `.env` 設定也不可提交至 Git。
 
@@ -38,7 +38,7 @@ docker compose logs nexa-home
 [GitHub Releases](https://github.com/ame1973/nexa-home/releases) 提供 Linux amd64／arm64 執行檔封存、`SHA256SUMS` 與 `image-digest.txt`。各封存檔包含執行檔與授權原文。請從預定版本將四個資產下載到空目錄。例如，選擇已存在的版本與架構，再驗證並解開：
 
 ```sh
-VERSION=1.4.0
+VERSION=1.5.0
 ARCH=amd64
 sha256sum --check SHA256SUMS
 mkdir "nexa-home_${VERSION}_${ARCH}"

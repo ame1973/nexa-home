@@ -560,7 +560,7 @@ pre {
   background: #d7bba2;
 }
 
-/* Newer builds contain features not yet present in the published release. */
+/* Highlights from the 1.5.0 release. */
 .source-features {
   margin-top: 24px;
   padding: clamp(24px, 3vw, 36px);

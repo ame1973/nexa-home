@@ -9,6 +9,8 @@
 A clean, personal launcher for your NAS, homelab, and everyday links.<br>
 One Go process, local SQLite, and no separate database service.
 
+**[v1.5.0 is available](https://github.com/ame1973/nexa-home/releases/tag/v1.5.0)** with batch management, recent health events, optional notifications, and an installable shortcut.
+
 **English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
 [Website](https://nexa.huanxiang.io/) · [Features](#features) · [Quick start](#quick-start) · [Documentation](#documentation) · [Releases](https://github.com/ame1973/nexa-home/releases)
@@ -23,19 +25,20 @@ _Screenshots show the real application with example services._
 
 | Make it yours              | What Nexa Home provides                                                                                                                |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **Organize your services** | Favorites, categories, tags, keyboard ordering, and desktop drag-and-drop ordering.                                                    |
-| **Find a link quickly**    | Search names, descriptions, categories, and tags entirely in the browser without fetching saved service links.                         |
-| **Monitor availability**   | Optionally check a separately configured HTTP(S) endpoint and show its latest status on the homepage.                                  |
+| **Organize your services** | Favorites, categories, tags, collapsible groups, atomic batch changes, and manual ordering.                                            |
+| **Find a link quickly**    | Search locally and open results with the keyboard, without fetching saved service links.                                               |
+| **Monitor availability**   | Optional HTTP(S) checks, recent administrator-only health events, and optional webhook notifications.                                  |
 | **Choose your look**       | Independently mix five layouts and palettes, choose a background image, enable glass effects, and use advanced CSS with safe recovery. |
 | **Use your language**      | Twelve interface languages, including Traditional/Simplified Chinese and Arabic right-to-left layouts.                                 |
 | **Control access**         | One administrator, protected first-run setup, and a public or private homepage.                                                        |
 | **Pick your icons**        | Built-in Lucide icons and validated PNG, JPG/JPEG, WebP, or inert SVG uploads. Favicons are uploaded, never fetched remotely.          |
-| **Keep a portable copy**   | JSON export with local icons, validated restore previews, and explicit confirmation before replacement.                                |
+| **Keep a portable copy**   | JSON export with local images, validated restore previews, and browser-local backup reminders.                                         |
+| **Install a shortcut**     | Add the launcher to your home screen without offline access or bypassing sign-in.                                                      |
 
 <details>
 <summary>Scope and limitations</summary>
 
-LAN and WAN links can be saved alongside the required primary URL. In builds with protected alternatives, the card opens the primary URL and signed-in administrators can explicitly choose LAN/WAN links; anonymous visitors receive only the primary link. Automatic network switching, uptime history, offline mode, multiple users, and NAS/Docker control are not included.
+LAN and WAN links can be saved alongside the required primary URL. In builds with protected alternatives, the card opens the primary URL and signed-in administrators can explicitly choose LAN/WAN links; anonymous visitors receive only the primary link. Recent health events are not an uptime calculation. Automatic network switching, offline mode, multiple users, and NAS/Docker control are not included.
 
 </details>
 
@@ -62,7 +65,9 @@ Open **http://127.0.0.1:8080/setup** on the same host. Read the one-time token *
 > [!WARNING]
 > The supplied `.env.example` enables HTTP cookies **only for isolated loopback access**. A browser on another device cannot reach the server's `127.0.0.1`. For remote access, configure an HTTPS reverse proxy, your exact `NEXA_PUBLIC_ORIGIN`, and `NEXA_ALLOW_HTTP_COOKIE=false`. Never expose the HTTP preset to the Internet. See the [deployment guide](docs/deployment.md).
 
-**Updates and storage.** `latest` follows successful stable releases, and `up` pulls the selected image; it is not a background updater. For controlled upgrades, pin `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.4.0`, or an immutable index digest. The named volume persists `/data`. **Back up before upgrading, and do not use `docker compose down --volumes` for normal updates.** Read the deployment guide before switching an existing installation.
+**Updates and storage.** `latest` follows successful stable releases, and `up` pulls the selected image; it is not a background updater. For controlled upgrades, pin `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.5.0`, or an immutable index digest. The named volume persists `/data`. **Back up before upgrading, and do not use `docker compose down --volumes` for normal updates.** Read the deployment guide before switching an existing installation.
+
+**Upgrading to 1.5.0.** When an older database migrates to schema version 5, a private pre-migration database snapshot is created. It contains authentication state but not image assets and is not an off-volume backup. Before upgrading, export the configuration with images and take a complete data archive while the application is stopped. For rollback, restore the pre-upgrade archive using a compatible older version. See [backup and recovery](docs/backup-and-recovery.md#upgrade-protocol).
 
 ## Use the launcher
 
@@ -72,18 +77,18 @@ Open **http://127.0.0.1:8080/setup** on the same host. Read the one-time token *
 4. Search names, descriptions, categories, or tags from the homepage. Press `/` or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to focus search. With a search active, <kbd>Enter</kbd> opens the first result; use the up/down arrows to focus another result and <kbd>Enter</kbd> to open it. <kbd>Esc</kbd> returns focus to search, then clears it.
 5. In Manage, choose manual order with no text/tag/visibility filter to reorder. Explicit up/down controls support keyboard and mobile use. Editing a service also supports moving it to an empty category.
 6. Use the palette button to choose a color palette, homepage layout, glass effect and optional personal background independently. The sun/moon menu controls dark/light/system. Personal styles and images stay in your browser; **Manage → Appearance** sets shared defaults. These options require a build containing independent layouts/backgrounds; the earlier `1.0.1` image does not have them. See [themes and advanced CSS](docs/themes.md) for image limits, library/JSON/CSS workflows and `/?appearance=safe` recovery without bypassing sign-in.
-7. To monitor a service, edit it, enable **Monitor this service**, and enter a separate trusted HTTP(S) health-check URL and interval. Checks are off by default, start immediately, and repeat 30–86400 seconds after completion (default 60). Only 2xx responses are available; redirects are not followed. The homepage shows available, unavailable or unknown, not an uptime history.
+7. To monitor a service, edit it, enable **Monitor this service**, and enter a separate trusted HTTP(S) health-check URL and interval. Checks are off by default, start immediately, and repeat 30–86400 seconds after completion (default 60). Only 2xx responses are available; redirects are not followed. The homepage shows available, unavailable or unknown; administrators can review recent health events, but uptime is not calculated.
 8. In builds with protected alternatives, a signed-in administrator can choose a saved LAN or WAN link beneath a visible service card. The card itself still opens the primary URL, and each link follows the service's new-tab/same-tab setting. No automatic switching or server-side probing of saved links occurs. Visitors do not receive LAN/WAN links. Older builds may expose them in their public API.
 
-Select a category or Favorites heading to collapse or expand it. Public sites remember the choice in this browser; private sites keep it only in memory until reload. Neither choice enters the portable backup; searching still includes collapsed services.
+Since **v1.5.0**, select a category or Favorites heading to collapse or expand it. Public sites remember the choice in this browser; private sites keep it only in memory until reload. Neither choice enters the portable backup; searching still includes collapsed services.
 
-In builds with the install feature, choose **Install app** at the bottom of the page or use your browser's install menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. Installation does not provide offline access or bypass sign-in; remote devices still need HTTPS. Older releases such as `1.4.0` do not include this feature.
+In **v1.5.0 and later**, choose **Install app** at the bottom of the page or use your browser's install menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. Installation does not provide offline access or bypass sign-in; remote devices still need HTTPS. Older releases such as `1.4.0` do not include this feature.
 
-In **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
+In **v1.5.0 and later**, under **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
 
-In builds with health history, open a service in Manage and expand **Recent health events**. The administrator can review hidden services too. Events are retained for up to seven days and 10,000 events globally; the view shows at most the latest 100 per service. Monitoring restarts and disablement mark unknown boundaries; gaps are not measured uptime. History is excluded from portable backups and is cleared when configuration is restored; a complete stopped data archive includes it.
+In **v1.5.0 and later**, open a service in Manage and expand **Recent health events**. The administrator can review hidden services too. Events are retained for up to seven days and 10,000 events globally; the view shows at most the latest 100 per service. Monitoring restarts and disablement mark unknown boundaries; gaps are not measured uptime. History is excluded from portable backups and is cleared when configuration is restored; a complete stopped data archive includes it.
 
-In builds with outage notifications, the operator can configure a trusted webhook and use **Manage → Notifications** to check status or send a test. The receiver gets service names and IDs, including hidden ones. Delivery is best-effort with no retries; configure it and review its privacy and limits in [deployment](docs/deployment.md#optional-outage-notifications). Older releases such as `1.4.0` do not include this feature.
+In **v1.5.0 and later**, the operator can configure a trusted webhook and use **Manage → Notifications** to check status or send a test. The receiver gets service names and IDs, including hidden ones. Delivery is best-effort with no retries; configure it and review its privacy and limits in [deployment](docs/deployment.md#optional-outage-notifications). Older releases such as `1.4.0` do not include this feature.
 
 Checks originate from the server or container, not the browser; a container's loopback is not the host. Busy queues may delay checks and the homepage refreshes results approximately every 15 seconds. Only visible services in visible categories show their status publicly; hidden services can still be checked. The check URL is private but included in backups. In builds with administrator diagnostics, reopen a monitored service to see the last saved check, including for hidden services, its time and a sanitized failure reason or HTTP status. Editing the form does not change the saved check until you save it. Do not put secrets in URLs, and review [network and restore safety](SECURITY.md#content-and-network-boundaries).
 
@@ -133,9 +138,9 @@ The built-in interface uses system fonts on the **browser's device** and does no
 
 Use **Manage → Backup → Export backup**. Leave **Include icons and site background** enabled for a fully restorable copy. Backups contain private names and URLs; protect them and keep a separate copy outside the application data directory. Credentials, sessions, rate-limit state, and audit history are not exported.
 
-In builds with backup reminders, the dashboard and Backup page show when this browser last started an export with images and suggest a new one after 30 days. The local reminder does not verify that a file was saved, encrypted, restorable or kept off-site; other browsers have separate records. See [backup and recovery](docs/backup-and-recovery.md#portable-export-and-restore).
+In **v1.5.0 and later**, the dashboard and Backup page show when this browser last started an export with images and suggest a new one after 30 days. The local reminder does not verify that a file was saved, encrypted, restorable or kept off-site; other browsers have separate records. See [backup and recovery](docs/backup-and-recovery.md#portable-export-and-restore).
 
-Current builds export **backup version 4**, including health-check configuration, shared layout/background and custom tokens/CSS; versions 1–3 remain importable. Browser-only styles, personal backgrounds, theme libraries and health results are not exported. Restore only trusted backups: enabled health checks resume and contact their configured targets after a successful restore. Review imported CSS and keep a complete pre-upgrade backup for rollback; see [themes and compatibility](docs/themes.md).
+**v1.5.0** exports **backup version 4**, including health-check configuration, shared layout/background and custom tokens/CSS; versions 1–3 remain importable. Browser-only styles, personal backgrounds, theme libraries and health results are not exported. Restore only trusted backups: enabled health checks resume and contact their configured targets after a successful restore. Review imported CSS and keep a complete pre-upgrade backup for rollback; see [themes and compatibility](docs/themes.md).
 
 <details>
 <summary>Restore steps, size limits, and what is preserved</summary>

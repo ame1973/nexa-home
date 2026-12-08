@@ -97,6 +97,35 @@ test("Each README links to its localized custom-domain website", () => {
   }
 });
 
+test("Each README identifies the published 1.5.0 release and image", () => {
+  for (const name of [
+    "readme.md",
+    "readme.zh-Hant.md",
+    "readme.zh-Hans.md",
+    "readme.ja.md",
+  ]) {
+    const source = readFileSync(name, "utf8");
+    assert.ok(
+      source.includes(
+        "https://github.com/ame1973/nexa-home/releases/tag/v1.5.0",
+      ),
+      `${name}: missing release link`,
+    );
+    assert.ok(
+      source.includes("ghcr.io/ame1973/nexa-home:1.5.0"),
+      `${name}: missing version-pinned image`,
+    );
+  }
+});
+
+test("Deployment examples select the published 1.5.0 release", () => {
+  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"]) {
+    const source = readFileSync(name, "utf8");
+    assert.ok(source.includes("ghcr.io/ame1973/nexa-home:1.5.0"), name);
+    assert.match(source, /^VERSION=1\.5\.0$/m, name);
+  }
+});
+
 test("The supplied logo is used consistently across READMEs and SVG icons", () => {
   const original = readFileSync("site/images/nexa-home-logo.svg", "utf8");
   const icon = original.replace(
@@ -181,6 +210,7 @@ test("Changelog versions and published dates match in both languages", () => {
   const english = entries("CHANGELOG.md");
   assert.deepEqual(entries("CHANGELOG.zh-Hant.md"), english);
   const known = [
+    ["1.5.0", "2026-12-08"],
     ["1.4.0", "2026-12-07"],
     ["1.3.0", "2026-11-16"],
     ["1.2.0", "2026-11-11"],
@@ -192,6 +222,31 @@ test("Changelog versions and published dates match in both languages", () => {
     english.filter(([version]) => known.some(([name]) => name === version)),
     known,
   );
+});
+
+test("Published release documentation sync is not listed as unreleased", () => {
+  for (const [name, heading, bookkeeping, example] of [
+    [
+      "CHANGELOG.md",
+      "## Unreleased",
+      /(?:README|website|changelog).*(?:reflect|sync|align).*(?:v?\d+\.\d+\.\d+|published)/i,
+      "Updated the READMEs to reflect the published 1.6.0 release.",
+    ],
+    [
+      "CHANGELOG.zh-Hant.md",
+      "## 尚未發行",
+      /(?:README|介紹網站|更新紀錄|文件).*(?:反映|同步).*(?:已發布|已發佈|v?\d+\.\d+\.\d+)/i,
+      "更新 README 以反映已發布的 1.6.0 版本。",
+    ],
+  ]) {
+    assert.match(example, bookkeeping);
+    const source = readFileSync(name, "utf8");
+    const start = source.indexOf(`${heading}\n`);
+    if (start === -1) continue;
+    const end = source.indexOf("\n## ", start + heading.length);
+    const unreleased = source.slice(start, end === -1 ? undefined : end);
+    assert.doesNotMatch(unreleased, bookkeeping, name);
+  }
 });
 
 test("Translated documents retain language navigation, sections and exact operational examples", () => {
