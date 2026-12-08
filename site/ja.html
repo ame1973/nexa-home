@@ -350,8 +350,10 @@
               <div class="code-heading">ブラウザーと同じホストで実行</div>
               <pre
                 tabindex="0"
-              ><code>docker pull ghcr.io/ame1973/nexa-home:latest
-docker run --detach --name nexa-home --restart unless-stopped \
+              ><code>docker pull ghcr.io/ame1973/nexa-home:latest &amp;&amp;
+docker network create nexa-home-net &amp;&amp;
+docker run --pull never --detach --name nexa-home --restart unless-stopped \
+  --network nexa-home-net \
   --publish 127.0.0.1:8080:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
@@ -366,7 +368,11 @@ docker run --detach --name nexa-home --restart unless-stopped \
               <strong>ローカルアクセス専用：</strong
               >サンプル設定はループバックにバインドします。リモートアクセスには
               HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
-              が必要です。セットアップトークンを共有したり、HTTP
+              が必要です。専用ネットワークには Nexa Home
+              と信頼できるプロキシのみを
+              接続してください。接続されたコンテナーと Docker
+              管理者はバックエンドに
+              直接アクセスできます。セットアップトークンを共有したり、HTTP
               の既定設定をインターネットに公開したりしないでください。既存の環境を
               切り替える前にバックアップして停止してください。ボリューム名は異なる場合があります。
             </p>

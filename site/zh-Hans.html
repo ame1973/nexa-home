@@ -331,8 +331,10 @@
               <div class="code-heading">在浏览器所在的同一主机运行</div>
               <pre
                 tabindex="0"
-              ><code>docker pull ghcr.io/ame1973/nexa-home:latest
-docker run --detach --name nexa-home --restart unless-stopped \
+              ><code>docker pull ghcr.io/ame1973/nexa-home:latest &amp;&amp;
+docker network create nexa-home-net &amp;&amp;
+docker run --pull never --detach --name nexa-home --restart unless-stopped \
+  --network nexa-home-net \
   --publish 127.0.0.1:8080:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
@@ -345,9 +347,10 @@ docker run --detach --name nexa-home --restart unless-stopped \
             </div>
             <p class="security-note">
               <strong>仅供本地访问：</strong>示例配置绑定回环地址。远程访问需要
-              HTTPS 反向代理、精确的公开 Origin 与安全
-              Cookie。请勿分享设置令牌或将 HTTP 默认配置暴露到互联网。切换现有
-              安装前请先备份并停止服务；原有数据卷可能不同。
+              HTTPS 反向代理、精确的公开 Origin 与安全 Cookie。专用网络只可连接
+              Nexa Home 与可信代理；已连接的容器及 Docker
+              管理员可直接访问后端。请勿分享设置令牌或将 HTTP 默认配置暴露
+              到互联网。切换现有安装前请先备份并停止服务；原有数据卷可能不同。
             </p>
           </div>
         </div>

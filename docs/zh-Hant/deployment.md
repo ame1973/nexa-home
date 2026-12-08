@@ -16,8 +16,10 @@
 以下適用於瀏覽器與服務位於同一主機的**全新安裝**。先拉取已發布映像，再以私有持久儲存空間啟動。映像支援 Linux amd64 與 arm64，會自動選擇主機架構：
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest
-docker run --detach --name nexa-home --restart unless-stopped \
+docker pull ghcr.io/ame1973/nexa-home:latest &&
+docker network create nexa-home-net &&
+docker run --pull never --detach --name nexa-home --restart unless-stopped \
+  --network nexa-home-net \
   --publish 127.0.0.1:8080:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
@@ -28,6 +30,8 @@ docker run --detach --name nexa-home --restart unless-stopped \
   --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
   ghcr.io/ame1973/nexa-home:latest
 ```
+
+這些命令會串接執行：拉取映像或建立網路失敗時不會啟動容器；`--pull never` 使用剛拉取的映像，避免拉取失敗後默默啟動舊快取。`nexa-home-net` 是專用的 bridge 網路，只可連接 Nexa Home 與需要時使用的可信任代理；已連接的容器及 Docker／主機管理員都能直接存取後端。此網路不限制向外發送的健康檢查。若名稱已存在，建立網路會失敗；請先檢查網路成員，明確選擇或沿用可信任的專用網路，不要加入無關網路。
 
 容器啟動後，可用下列命令檢查是否就緒。若仍在啟動中，請稍候再試：
 
@@ -54,12 +58,12 @@ docker logs nexa-home
 更新前請匯出含圖片的可攜式備份、建立完整停機備份，並記錄既有映像與容器設定。請先閱讀[升級流程](backup-and-recovery.md#升級流程)。若容器名稱為 `nexa-home`，先拉取新映像、停止舊容器，並將它改為不同名稱，而非刪除：
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest
-docker stop nexa-home
+docker pull ghcr.io/ame1973/nexa-home:latest &&
+docker stop nexa-home &&
 docker rename nexa-home nexa-home-previous
 ```
 
-若 `nexa-home-previous` 已存在，請選擇其他未使用的名稱，不可覆寫。若命令失敗，舊服務會保持停止。使用快速開始的 `docker run` 設定啟動新容器，保留**相同且已確認的資料卷**，以及任何自訂 HTTPS、Origin、代理與資源設定。既有遠端部署不可使用回送 HTTP 預設設定。
+若 `nexa-home-previous` 已存在，請選擇其他未使用的名稱，不可覆寫。拉取失敗時舊服務會繼續執行；停止後發生的失敗則會使它保持停止。只使用快速開始的 `docker run` 命令啟動新容器，沿用既有專用網路，不要重新建立。保留**相同且已確認的資料卷**，以及任何自訂 HTTPS、Origin、代理與資源設定。既有遠端部署不可使用回送 HTTP 預設設定。
 
 接受更新前，請檢查健康狀態、登入、設定、圖片與新的匯出。確認可復原之前，請保留舊容器、映像及資料卷外備份。若資料庫結構已升級，回復舊版時必須將相容的升級前封存還原到獨立儲存空間；直接讓舊容器使用已遷移的資料卷不等於回復。
 

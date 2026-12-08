@@ -110,9 +110,14 @@ test("Each README links to its localized custom-domain website", () => {
 test("Every quick start uses the current published image with isolated Docker settings", () => {
   const image = "ghcr.io/ame1973/nexa-home:latest";
   const original = operationalExamples(readFileSync("readme.md", "utf8"))[0];
-  assert.ok(original.body.startsWith(`docker pull ${image}\ndocker run `));
+  assert.ok(
+    original.body.startsWith(
+      `docker pull ${image} &&\ndocker network create nexa-home-net &&\ndocker run --pull never `,
+    ),
+  );
   assert.ok(original.body.endsWith(image));
   for (const required of [
+    "--network nexa-home-net",
     "--publish 127.0.0.1:8080:8080",
     "--env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080",
     "--env NEXA_ALLOW_HTTP_COOKIE=true",
@@ -159,7 +164,7 @@ test("Every quick start uses the current published image with isolated Docker se
     const commands = source.match(
       /<pre\s+tabindex="0"\s*><code>([\s\S]*?)<\/code><\/pre>/,
     );
-    assert.equal(commands?.[1], original.body, name);
+    assert.equal(commands?.[1].replaceAll("&amp;", "&"), original.body, name);
     assert.doesNotMatch(source, /(?<![\d.])v?\d+\.\d+\.\d+(?![\d.])/, name);
   }
 });
@@ -188,7 +193,7 @@ test("Docker backups record and restore the exact image instead of floating late
   }
 });
 
-test("Docker backup and restore examples execute against an isolated Docker stub", () => {
+test("Docker quick start, backup and recovery examples run against an isolated stub", () => {
   const directory = mkdtempSync(join(tmpdir(), "nexa-doc-example-"));
   try {
     const bin = join(directory, "bin");
@@ -203,7 +208,10 @@ test("Docker backup and restore examples execute against an isolated Docker stub
 set -eu
 printf '%s\n' "$*" >> "$NEXA_DOCKER_LOG"
 case "$1:$2" in
-  stop:*|start:*|pull:*|run:--detach) ;;
+  stop:*|start:*) ;;
+  pull:*) test "$NEXA_FAIL_PULL" != 1 ;;
+  network:create) test "$NEXA_FAIL_NETWORK" != 1 ;;
+  run:--pull) test "$3" = never ;;
   inspect:--format)
     case "$3" in
       '{{.State.ExitCode}}') printf '0\n' ;;
@@ -228,12 +236,39 @@ esac
       NEXA_DOCKER_LOG: log,
       NEXA_EXPECTED_IMAGE: image,
       NEXA_EXPECTED_ARCHIVE: archive,
+      NEXA_FAIL_PULL: "0",
+      NEXA_FAIL_NETWORK: "0",
     };
     const run = (script, extra = {}) =>
       spawnSync("sh", ["-c", script], {
         env: { ...env, ...extra },
         encoding: "utf8",
       });
+    const quickStart = operationalExamples(readFileSync("readme.md", "utf8"))[0]
+      .body;
+    const pulled = run(quickStart);
+    assert.equal(pulled.status, 0, "the quick start succeeds with the stub");
+    writeFileSync(log, "");
+    const failedPull = run(quickStart, { NEXA_FAIL_PULL: "1" });
+    assert.notEqual(failedPull.status, 0, "a failed pull aborts startup");
+    assert.doesNotMatch(readFileSync(log, "utf8"), /^(?:network create|run )/m);
+    writeFileSync(log, "");
+    const failedNetwork = run(quickStart, { NEXA_FAIL_NETWORK: "1" });
+    assert.notEqual(
+      failedNetwork.status,
+      0,
+      "a failed network creation aborts startup",
+    );
+    assert.doesNotMatch(readFileSync(log, "utf8"), /^run /m);
+    const update = operationalExamples(
+      readFileSync("docs/deployment.md", "utf8"),
+    ).find(({ body }) => body.includes("docker rename nexa-home"));
+    assert.ok(update);
+    writeFileSync(log, "");
+    const failedUpdatePull = run(update.body, { NEXA_FAIL_PULL: "1" });
+    assert.notEqual(failedUpdatePull.status, 0);
+    assert.doesNotMatch(readFileSync(log, "utf8"), /^(?:stop|rename) /m);
+
     const blocks = operationalExamples(
       readFileSync("docs/backup-and-recovery.md", "utf8"),
     );
@@ -244,7 +279,9 @@ esac
       body.includes("recovery_doctor="),
     );
     const start = blocks.find(({ body }) =>
-      body.includes('docker run --detach --name "${recovery_volume}-app"'),
+      body.includes(
+        'docker run --pull never --detach --name "${recovery_volume}-app"',
+      ),
     );
     assert.ok(backup && restore && start);
     const created = run(backup.body);

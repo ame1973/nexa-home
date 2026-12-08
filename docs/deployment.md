@@ -16,8 +16,10 @@ Use the prebuilt quick start with a version that exists, or build from a reviewe
 For a **new installation** on the same host as the browser, pull the published image and start it with private persistent storage. The image supports Linux amd64 and arm64 and selects the host architecture automatically:
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest
-docker run --detach --name nexa-home --restart unless-stopped \
+docker pull ghcr.io/ame1973/nexa-home:latest &&
+docker network create nexa-home-net &&
+docker run --pull never --detach --name nexa-home --restart unless-stopped \
+  --network nexa-home-net \
   --publish 127.0.0.1:8080:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
@@ -28,6 +30,8 @@ docker run --detach --name nexa-home --restart unless-stopped \
   --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
   ghcr.io/ame1973/nexa-home:latest
 ```
+
+The commands are chained: a failed pull or network creation prevents startup, and `--pull never` uses the image just pulled instead of silently starting a cached image after a failed pull. `nexa-home-net` is a dedicated bridge network. Attach only Nexa Home and a trusted proxy if needed; any attached container and Docker/host administrators can reach the backend directly. This network does not restrict outbound health checks. If the name already exists, network creation fails; inspect its members and choose or reuse a trusted dedicated network deliberately rather than joining an unrelated one.
 
 Once the container has started, its readiness can be checked with the following command. If it is still starting, wait and retry:
 
@@ -54,12 +58,12 @@ This example explicitly enables HTTP cookies for **isolated loopback access only
 Before updating, export a portable backup with images, take a complete stopped backup and record the existing image and container settings. Review the [upgrade protocol](backup-and-recovery.md#upgrade-protocol). For the container named `nexa-home`, pull the new image, stop the old container and give it a distinct name without deleting it:
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest
-docker stop nexa-home
+docker pull ghcr.io/ame1973/nexa-home:latest &&
+docker stop nexa-home &&
 docker rename nexa-home nexa-home-previous
 ```
 
-If `nexa-home-previous` already exists, choose a different unused name; do not overwrite it. The old service remains stopped if a command fails. Start the new container using the quick-start `docker run` settings, preserving the **same verified data volume** and any customized HTTPS, origin, proxy and resource settings. Do not use the loopback HTTP preset for an existing remote deployment.
+If `nexa-home-previous` already exists, choose a different unused name; do not overwrite it. A failed pull leaves the old service running; failures after stopping leave it stopped. Start the new container with the quick-start `docker run` command only, reusing the existing dedicated network rather than creating it again. Preserve the **same verified data volume** and any customized HTTPS, origin, proxy and resource settings. Do not use the loopback HTTP preset for an existing remote deployment.
 
 Check health, sign-in, settings, images and a fresh export before accepting the update. Keep the old container, image and off-volume backup until recovery has been verified. If the database schema advanced, rollback requires restoring the compatible pre-upgrade archive into separate storage; simply starting the old container against the migrated volume is not a rollback.
 

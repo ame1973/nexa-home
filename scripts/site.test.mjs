@@ -10,8 +10,10 @@ const origin = "https://site.invalid";
 const policy =
   "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const quickStart = [
-  "docker pull ghcr.io/ame1973/nexa-home:latest",
-  "docker run --detach --name nexa-home --restart unless-stopped \\",
+  "docker pull ghcr.io/ame1973/nexa-home:latest &&",
+  "docker network create nexa-home-net &&",
+  "docker run --pull never --detach --name nexa-home --restart unless-stopped \\",
+  "  --network nexa-home-net \\",
   "  --publish 127.0.0.1:8080:8080 \\",
   "  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \\",
   "  --env NEXA_ALLOW_HTTP_COOKIE=true \\",

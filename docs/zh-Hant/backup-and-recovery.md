@@ -102,10 +102,12 @@ docker cp --archive - "$recovery_doctor:/data" < "$backup_dir/data.tar"
 docker start --attach "$recovery_doctor"
 ```
 
-Doctor 成功後，在未使用的回送位址連接埠啟動隔離的復原執行個體。還原資料中的已啟用健康檢查會恢復，並可能連線至其設定目標；啟動前請審查備份並限制網路存取：
+Doctor 成功後，建立專用 bridge 網路，並在未使用的回送位址連接埠啟動隔離的復原執行個體。不要連接無關容器；Docker／主機管理員與已連接的容器可直接存取後端。還原資料中的已啟用健康檢查會恢復，並可能連線至其設定目標；啟動前請審查備份並限制網路存取：
 
 ```sh
-docker run --detach --name "${recovery_volume}-app" \
+docker network create "${recovery_volume}-net" &&
+docker run --pull never --detach --name "${recovery_volume}-app" \
+  --network "${recovery_volume}-net" \
   --publish 127.0.0.1:18081:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:18081 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \

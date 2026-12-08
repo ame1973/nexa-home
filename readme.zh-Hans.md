@@ -34,8 +34,10 @@
 **全新安装**可使用 Docker Engine 28.0 或更新版本及已发布的 Linux amd64／arm64 镜像，无需 Compose、源代码工作目录、Node、Go 或本地构建。请在浏览器所在的同一主机运行：
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest
-docker run --detach --name nexa-home --restart unless-stopped \
+docker pull ghcr.io/ame1973/nexa-home:latest &&
+docker network create nexa-home-net &&
+docker run --pull never --detach --name nexa-home --restart unless-stopped \
+  --network nexa-home-net \
   --publish 127.0.0.1:8080:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
@@ -50,7 +52,7 @@ docker run --detach --name nexa-home --restart unless-stopped \
 待 `docker ps` 显示容器健康后，在该主机打开 **http://127.0.0.1:8080/setup**，通过 `docker logs nexa-home` 在本地读取一次性令牌并创建管理员。系统没有默认账户或密码。令牌 30 分钟后过期；请勿分享令牌或启动日志。
 
 > [!WARNING]
-> 此 HTTP 示例仅供隔离的回环地址访问。其他设备的浏览器无法使用主机的 `127.0.0.1`。远程访问须配置 HTTPS、精确的公开 Origin 与安全 Cookie；不可将此 HTTP 配置暴露到互联网。详见[部署指南（繁體中文）](docs/zh-Hant/deployment.md)。
+> 此 HTTP 示例仅供隔离的回环地址访问。其他设备的浏览器无法使用主机的 `127.0.0.1`。`nexa-home-net` 仅供 Nexa Home 与可信代理使用；加入该网络的容器及 Docker／主机管理员可直接连接后端。远程访问须配置 HTTPS、精确的公开 Origin 与安全 Cookie；不可将此 HTTP 配置暴露到互联网。详见[部署指南（繁體中文）](docs/zh-Hant/deployment.md)。
 
 `latest` 标签可能随发行版本变化；拉取新镜像不会自动更新现有容器。`nexa-home-data` 数据卷会持久保存数据，且与提供的 Compose 数据卷**不同**。切换或升级现有安装前，请先备份、停止旧服务，并按照[部署](docs/zh-Hant/deployment.md)与[备份指南（繁體中文）](docs/zh-Hant/backup-and-recovery.md)操作。不可让两个写入者共享一个数据卷。
 

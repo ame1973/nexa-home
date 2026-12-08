@@ -102,10 +102,12 @@ docker cp --archive - "$recovery_doctor:/data" < "$backup_dir/data.tar"
 docker start --attach "$recovery_doctor"
 ```
 
-After doctor succeeds, start an isolated recovery instance on an unused loopback port. Enabled health checks in the restored data resume and can contact their configured targets; review the backup and restrict network access before starting it:
+After doctor succeeds, create a dedicated bridge network and start an isolated recovery instance on an unused loopback port. Do not attach unrelated containers; Docker/host administrators and attached containers can reach the backend directly. Enabled health checks in the restored data resume and can contact their configured targets; review the backup and restrict network access before starting it:
 
 ```sh
-docker run --detach --name "${recovery_volume}-app" \
+docker network create "${recovery_volume}-net" &&
+docker run --pull never --detach --name "${recovery_volume}-app" \
+  --network "${recovery_volume}-net" \
   --publish 127.0.0.1:18081:8080 \
   --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:18081 \
   --env NEXA_ALLOW_HTTP_COOKIE=true \
