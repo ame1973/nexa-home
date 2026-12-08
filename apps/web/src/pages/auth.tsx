@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
-import { House } from "lucide-react";
 import { toast } from "sonner";
 import { useAppData, useMe } from "@/app/root";
 import { useI18n } from "@/app/preferences";
@@ -71,7 +70,7 @@ export function SetupPage() {
     <main id="main" className="auth-shell">
       <div className="auth-card">
         <span className="brand-symbol">
-          <House size={22} aria-hidden="true" />
+          <img src="/favicon.svg" width={28} height={28} alt="" />
         </span>
         <h1>{t("setup")}</h1>
         <p>{t("setupIntro")}</p>
@@ -212,7 +211,7 @@ export function LoginPage() {
     <main id="main" className="auth-shell">
       <div className="auth-card">
         <span className="brand-symbol">
-          <House size={22} aria-hidden="true" />
+          <img src="/favicon.svg" width={28} height={28} alt="" />
         </span>
         <h1>{t("signIn")}</h1>
         <p>{t("loginIntro")}</p>

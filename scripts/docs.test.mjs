@@ -97,6 +97,27 @@ test("Each README links to its localized custom-domain website", () => {
   }
 });
 
+test("The supplied logo is used consistently across READMEs and SVG icons", () => {
+  const original = readFileSync("site/images/nexa-home-logo.svg", "utf8");
+  const icon = original.replace(
+    'width="1024" height="1024" viewBox="0 0 1024 1024"',
+    'viewBox="180 200 660 660"',
+  );
+  assert.notEqual(icon, original, "The icon viewBox must crop the logo");
+  assert.equal(readFileSync("site/icon.svg", "utf8"), icon);
+  assert.equal(readFileSync("apps/web/public/favicon.svg", "utf8"), icon);
+  for (const name of [
+    "readme.md",
+    "readme.zh-Hant.md",
+    "readme.zh-Hans.md",
+    "readme.ja.md",
+  ]) {
+    const source = readFileSync(name, "utf8");
+    const logo = source.indexOf('src="site/images/nexa-home-logo.svg"');
+    assert.ok(logo >= 0 && logo < source.indexOf("# Nexa Home"), name);
+  }
+});
+
 test("Each README displays its own localized app screenshots", () => {
   for (const [name, locale] of [
     ["readme.md", "en"],

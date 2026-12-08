@@ -1,6 +1,6 @@
-<!-- Logo slot: add the supplied logo above the title. -->
-
 <div align="center">
+
+<img src="site/images/nexa-home-logo.svg" alt="" width="180" height="180">
 
 # Nexa Home
 

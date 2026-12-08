@@ -3,7 +3,6 @@ import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
   Globe,
-  House,
   LogOut,
   Menu,
   Moon,
@@ -182,7 +181,7 @@ function Chrome() {
             )}
             <Link to="/" className="brand">
               <span className="brand-symbol">
-                <House size={21} aria-hidden="true" />
+                <img src="/favicon.svg" width={28} height={28} alt="" />
               </span>
               <span className="brand-name" dir="auto">
                 {bootstrap.data?.settings.siteTitle ?? "Nexa Home"}

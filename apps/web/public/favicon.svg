@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#111A2A"/><path d="M10 19 20 11 30 19v11H23v-8h-6v8h-7Z" fill="none" stroke="#8B9FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 200 660 660">
+  <title>Nexa Home</title>
+  <path fill="#5868D8" d="M222 520 Q222 496 241 478 L462 263 Q504 222 546 263 L651 366 V349 Q651 303 697 303 H749 Q795 303 795 349 V760 Q795 808 747 808 H585 Q555 808 534 787 L370 630 V760 Q370 808 322 808 H270 Q222 808 222 760 V657 Q222 632 242 614 L351 522 Q396 484 438 525 L642 716 Q651 724 651 711 V505 L518 374 Q503 359 488 374 L264 577 Q222 615 222 553 Z"/>
+</svg>

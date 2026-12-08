@@ -162,6 +162,17 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await page.goto(`${base}${file}`);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("main h1")).toHaveCount(1);
+    const logos = page.locator('.brand img[src="icon.svg"]');
+    await expect(logos).toHaveCount(2);
+    for (const logo of await logos.all()) {
+      await expect
+        .poll(() =>
+          logo.evaluate(
+            (node: HTMLImageElement) => node.complete && node.naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+    }
     await expect(
       page.locator(`.hero-visual img[src="images/home-${locale}.png"]`),
     ).toBeVisible();
