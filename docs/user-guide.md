@@ -1,0 +1,63 @@
+# User guide
+
+**English** | [繁體中文](zh-Hant/user-guide.md)
+
+## Use the launcher
+
+1. Open **Manage** and add a service with a name and primary HTTP(S) URL.
+2. Choose a built-in icon or upload a local icon. Uploaded raster dimensions must not exceed 512 × 512; each upload is limited to 1 MiB. JPG/JPEG uploads apply EXIF orientation and are stored and backed up as PNG without metadata. JPEG support requires a build containing this feature; older images still reject these uploads.
+3. Optionally assign a category and up to 20 tags, mark a favorite, or hide a service/category.
+4. Search names, descriptions, categories, or tags from the homepage. Press `/` or <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to focus search. With a search active, <kbd>Enter</kbd> opens the first result; use the up/down arrows to focus another result and <kbd>Enter</kbd> to open it. <kbd>Esc</kbd> returns focus to search, then clears it.
+5. In Manage, choose manual order with no text/tag/visibility filter to reorder. Explicit up/down controls support keyboard and mobile use. Editing a service also supports moving it to an empty category.
+6. Use the palette button to choose a color palette, homepage layout, glass effect and optional personal background independently. The sun/moon menu controls dark/light/system. Personal styles and images stay in your browser; **Manage → Appearance** sets shared defaults. These options require a build containing independent layouts/backgrounds; the earlier `1.0.1` image does not have them. See [themes and advanced CSS](themes.md) for image limits, library/JSON/CSS workflows and `/?appearance=safe` recovery without bypassing sign-in.
+7. To monitor a service, edit it, enable **Monitor this service**, and enter a separate trusted HTTP(S) health-check URL and interval. Checks are off by default, start immediately, and repeat 30–86400 seconds after completion (default 60). Only 2xx responses are available; redirects are not followed. The homepage shows available, unavailable or unknown; administrators can review recent health events, but uptime is not calculated.
+8. In builds with protected alternatives, a signed-in administrator can choose a saved LAN or WAN link beneath a visible service card. The card itself still opens the primary URL, and each link follows the service's new-tab/same-tab setting. No automatic switching or server-side probing of saved links occurs. Visitors do not receive LAN/WAN links. Older builds may expose them in their public API.
+
+Since **v1.5.0**, select a category or Favorites heading to collapse or expand it. Public sites remember the choice in this browser; private sites keep it only in memory until reload. Neither choice enters the portable backup; searching still includes collapsed services.
+
+In **v1.5.0 and later**, choose **Install app** at the bottom of the page or use your browser's install menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. Installation does not provide offline access or bypass sign-in; remote devices still need HTTPS. Older releases such as `1.4.0` do not include this feature.
+
+In **v1.5.0 and later**, under **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
+
+In **v1.5.0 and later**, open a service in Manage and expand **Recent health events**. The administrator can review hidden services too. Events are retained for up to seven days and 10,000 events globally; the view shows at most the latest 100 per service. Monitoring restarts and disablement mark unknown boundaries; gaps are not measured uptime. History is excluded from portable backups and is cleared when configuration is restored; a complete stopped data archive includes it.
+
+In **v1.5.0 and later**, the operator can configure a trusted webhook and use **Manage → Notifications** to check status or send a test. The receiver gets service names and IDs, including hidden ones. Delivery is best-effort with no retries; configure it and review its privacy and limits in [deployment](deployment.md#optional-outage-notifications). Older releases such as `1.4.0` do not include this feature.
+
+Checks originate from the server or container, not the browser; a container's loopback is not the host. Busy queues may delay checks and the homepage refreshes results approximately every 15 seconds. Only visible services in visible categories show their status publicly; hidden services can still be checked. The check URL is private but included in backups. In builds with administrator diagnostics, reopen a monitored service to see the last saved check, including for hidden services, its time and a sanitized failure reason or HTTP status. Editing the form does not change the saved check until you save it. Do not put secrets in URLs, and review [network and restore safety](../SECURITY.md#content-and-network-boundaries).
+
+Service health checks require a build or release containing this feature. The earlier `1.0.1` image does not include it; a configuration change cannot add it to an older image.
+
+Public mode exposes only visible services in visible categories, plus the categories/tags actually needed by those services. Private mode requires authentication before service data or private icons are returned. Password changes revoke every session, including the current session. Settings use revision checks: a conflicting draft stays intact until you explicitly reload it.
+
+LAN and WAN links can be saved alongside the required primary URL. Recent health events are not an uptime calculation. Automatic network switching, offline mode, multiple users, and NAS/Docker control are not included.
+
+## Interface languages
+
+Switch immediately with the globe button in the header. Language and personal appearance preferences stay in your browser; product manuals are available in English and Traditional Chinese.
+
+Each language option uses its native name:
+
+| Language           | Locale    |
+| ------------------ | --------- |
+| 繁體中文           | `zh-Hant` |
+| 简体中文           | `zh-Hans` |
+| English            | `en`      |
+| 日本語             | `ja`      |
+| 한국어             | `ko`      |
+| Español            | `es`      |
+| Français           | `fr`      |
+| Deutsch            | `de`      |
+| Português (Brasil) | `pt-BR`   |
+| Русский            | `ru`      |
+| العربية            | `ar`      |
+| हिन्दी             | `hi`      |
+
+A saved browser preference takes priority. Otherwise the first supported browser language is selected; unmatched preferences fall back to Traditional Chinese. Explicit Chinese scripts take precedence over region: `zh-Hant` stays Traditional and `zh-Hans` stays Simplified. Taiwan, Hong Kong and Macao default to Traditional Chinese; generic Chinese, mainland China, Singapore and Malaysia default to Simplified Chinese. Portuguese preferences use the Brazilian Portuguese translation.
+
+Arabic switches layout and keyboard direction to right-to-left, including navigation, dialogs, menus and controls. URLs and hexadecimal colors remain left-to-right; user-entered names and descriptions are not translated. Switching back restores left-to-right layout. Language and personal appearance preferences are not shared site settings and do not enter portable backups. Administrator appearance defaults, custom tokens and CSS are shared settings and do enter backups.
+
+The built-in interface uses system fonts on the **browser's device** and does not download web fonts. Minimal Linux clients need fonts covering the scripts they display, including CJK, Arabic and Devanagari. Missing glyphs or square boxes require a suitable client-side system font, not a change to the server or scratch container.
+
+## Backup and restore
+
+Use **Manage → Backup → Export backup** and include icons and the site background for a fully restorable portable copy. Protect private names and URLs, store backups outside the application data directory, and restore only trusted backups. See [backup, upgrade and recovery](backup-and-recovery.md) for the full format, limits, restore procedure and complete stopped-data backups.

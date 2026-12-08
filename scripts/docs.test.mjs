@@ -13,6 +13,8 @@ const translations = [
   ["docs/deployment.md", "docs/zh-Hant/deployment.md"],
   ["docs/backup-and-recovery.md", "docs/zh-Hant/backup-and-recovery.md"],
   ["docs/themes.md", "docs/zh-Hant/themes.md"],
+  ["docs/user-guide.md", "docs/zh-Hant/user-guide.md"],
+  ["docs/development.md", "docs/zh-Hant/development.md"],
   ["docs/release-notes-1.0.0.md", "docs/zh-Hant/release-notes-1.0.0.md"],
   ["licenses/readme.md", "licenses/readme.zh-Hant.md"],
 ];
