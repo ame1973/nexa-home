@@ -176,8 +176,10 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(page.locator(".capability-grid article")).toHaveCount(6);
     await expect(page.locator(".capability-icon use")).toHaveCount(6);
     await expect(page.locator(".source-features li")).toHaveCount(3);
-    await expect(page.locator(".source-features h3")).toContainText("1.5.0");
-    await expect(page.locator(".source-features")).toContainText("v1.5.0");
+    await expect(page.locator(".source-features h3")).not.toBeEmpty();
+    await expect(page.locator(".source-features")).not.toContainText(
+      /v?\d+\.\d+\.\d+/,
+    );
     await expect(page.locator(".faq-list details")).toHaveCount(5);
     await expect(page.locator(".resource-links a")).toHaveCount(5);
     expect(
@@ -192,9 +194,11 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(
       page.locator(`.hero-visual img[src="images/home-${locale}.png"]`),
     ).toBeVisible();
-    expect(await page.locator("pre code").innerText()).toBe(
-      "cp .env.example .env\ndocker compose up --detach --wait\ndocker compose exec -T nexa-home /nexa-home healthcheck",
-    );
+    const quickStart = (await readFile(resolve("readme.md"), "utf8")).match(
+      /```sh\n([\s\S]*?)\n```/,
+    )?.[1];
+    expect(quickStart).toBeTruthy();
+    expect(await page.locator("pre code").innerText()).toBe(quickStart);
     for (const width of [320, 390, 768, 930, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await layoutAndTargets(page);

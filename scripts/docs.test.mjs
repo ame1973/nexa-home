@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, relative, resolve, sep } from "node:path";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import test from "node:test";
 
 const translations = [
@@ -99,7 +107,28 @@ test("Each README links to its localized custom-domain website", () => {
   }
 });
 
-test("Each README identifies the published 1.5.0 release and image", () => {
+test("Every quick start uses the current published image with isolated Docker settings", () => {
+  const image = "ghcr.io/ame1973/nexa-home:latest";
+  const original = operationalExamples(readFileSync("readme.md", "utf8"))[0];
+  assert.ok(original.body.startsWith(`docker pull ${image}\ndocker run `));
+  assert.ok(original.body.endsWith(image));
+  for (const required of [
+    "--publish 127.0.0.1:8080:8080",
+    "--env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080",
+    "--env NEXA_ALLOW_HTTP_COOKIE=true",
+    "--volume nexa-home-data:/data",
+    "--read-only",
+    "--tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777",
+    "--cap-drop ALL",
+    "--security-opt no-new-privileges",
+    "--pids-limit 128",
+    "--memory 512m",
+    "--stop-timeout 40",
+    "--log-driver json-file",
+    "--log-opt max-size=10m",
+    "--log-opt max-file=3",
+  ])
+    assert.ok(original.body.includes(required), required);
   for (const name of [
     "readme.md",
     "readme.zh-Hant.md",
@@ -108,23 +137,163 @@ test("Each README identifies the published 1.5.0 release and image", () => {
   ]) {
     const source = readFileSync(name, "utf8");
     assert.ok(
-      source.includes(
-        "https://github.com/ame1973/nexa-home/releases/tag/v1.5.0",
-      ),
-      `${name}: missing release link`,
+      source.includes("https://github.com/ame1973/nexa-home/releases/latest"),
+      `${name}: missing current release link`,
     );
-    assert.ok(
-      source.includes("ghcr.io/ame1973/nexa-home:1.5.0"),
-      `${name}: missing version-pinned image`,
+    assert.deepEqual(operationalExamples(source)[0], original, name);
+    assert.doesNotMatch(source, /ghcr\.io\/ame1973\/nexa-home:v?\d+\.\d+\.\d+/);
+  }
+  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"])
+    assert.deepEqual(
+      operationalExamples(readFileSync(name, "utf8"))[0],
+      original,
+      name,
     );
+  for (const name of [
+    "index.html",
+    "zh-Hant.html",
+    "zh-Hans.html",
+    "ja.html",
+  ]) {
+    const source = readFileSync(`site/${name}`, "utf8");
+    const commands = source.match(
+      /<pre\s+tabindex="0"\s*><code>([\s\S]*?)<\/code><\/pre>/,
+    );
+    assert.equal(commands?.[1], original.body, name);
+    assert.doesNotMatch(source, /(?<![\d.])v?\d+\.\d+\.\d+(?![\d.])/, name);
   }
 });
 
-test("Deployment examples select the published 1.5.0 release", () => {
-  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"]) {
-    const source = readFileSync(name, "utf8");
-    assert.ok(source.includes("ghcr.io/ame1973/nexa-home:1.5.0"), name);
-    assert.match(source, /^VERSION=1\.5\.0$/m, name);
+test("Docker backups record and restore the exact image instead of floating latest", () => {
+  for (const name of [
+    "docs/backup-and-recovery.md",
+    "docs/zh-Hant/backup-and-recovery.md",
+  ]) {
+    const examples = operationalExamples(readFileSync(name, "utf8"));
+    const backup = examples.find(({ body }) =>
+      body.includes("docker stop nexa-home"),
+    );
+    const restore = examples.find(({ body }) =>
+      body.includes("recovery_doctor="),
+    );
+    assert.ok(
+      backup?.body.includes("docker inspect --format '{{.Image}}' nexa-home"),
+    );
+    assert.ok(backup?.body.includes("sha256sum data.tar image-id.txt"));
+    assert.ok(
+      restore?.body.includes('IFS= read -r image < "$backup_dir/image-id.txt"'),
+    );
+    assert.ok(restore?.body.includes("docker create --pull never"));
+    assert.doesNotMatch(restore.body, /\blatest\b/);
+  }
+});
+
+test("Docker backup and restore examples execute against an isolated Docker stub", () => {
+  const directory = mkdtempSync(join(tmpdir(), "nexa-doc-example-"));
+  try {
+    const bin = join(directory, "bin");
+    const log = join(directory, "docker.log");
+    const archive = join(directory, "expected-archive");
+    const image = `sha256:${"a".repeat(64)}`;
+    mkdirSync(bin);
+    writeFileSync(archive, "synthetic archive\n");
+    writeFileSync(
+      join(bin, "docker"),
+      `#!/bin/sh
+set -eu
+printf '%s\n' "$*" >> "$NEXA_DOCKER_LOG"
+case "$1:$2" in
+  stop:*|start:*|pull:*|run:--detach) ;;
+  inspect:--format)
+    case "$3" in
+      '{{.State.ExitCode}}') printf '0\n' ;;
+      '{{.Image}}') printf '%s\n' "$NEXA_EXPECTED_IMAGE" ;;
+      *) exit 1 ;;
+    esac ;;
+  image:inspect) test "$3" = "$NEXA_EXPECTED_IMAGE" ;;
+  volume:inspect) exit 1 ;;
+  create:--pull)
+    case "$*" in *"$NEXA_EXPECTED_IMAGE doctor") ;; *) exit 1 ;; esac ;;
+  cp:--archive)
+    if [ "$3" = '-' ]; then cmp - "$NEXA_EXPECTED_ARCHIVE"; else printf 'synthetic archive\n'; fi ;;
+  *) exit 1 ;;
+esac
+`,
+      { mode: 0o700 },
+    );
+    const env = {
+      ...process.env,
+      HOME: directory,
+      PATH: `${bin}:${process.env.PATH}`,
+      NEXA_DOCKER_LOG: log,
+      NEXA_EXPECTED_IMAGE: image,
+      NEXA_EXPECTED_ARCHIVE: archive,
+    };
+    const run = (script, extra = {}) =>
+      spawnSync("sh", ["-c", script], {
+        env: { ...env, ...extra },
+        encoding: "utf8",
+      });
+    const blocks = operationalExamples(
+      readFileSync("docs/backup-and-recovery.md", "utf8"),
+    );
+    const backup = blocks.find(({ body }) =>
+      body.includes("docker stop nexa-home"),
+    );
+    const restore = blocks.find(({ body }) =>
+      body.includes("recovery_doctor="),
+    );
+    const start = blocks.find(({ body }) =>
+      body.includes('docker run --detach --name "${recovery_volume}-app"'),
+    );
+    assert.ok(backup && restore && start);
+    const created = run(backup.body);
+    assert.equal(
+      created.status,
+      0,
+      "the backup example succeeds with the stub",
+    );
+    const backupDir = /^Private backup directory: (.+)$/m.exec(
+      created.stdout,
+    )?.[1];
+    assert.ok(backupDir?.startsWith(`${directory}${sep}`));
+    assert.equal(
+      readFileSync(join(backupDir, "image-id.txt"), "utf8").trim(),
+      image,
+    );
+    const restoreScript = restore.body.replace(
+      "backup_dir=/absolute/private/backup-directory",
+      'backup_dir="$NEXA_BACKUP_DIR"',
+    );
+    assert.notEqual(restoreScript, restore.body);
+    const recovered = run(`${restoreScript}\n${start.body}`, {
+      NEXA_BACKUP_DIR: backupDir,
+    });
+    assert.equal(
+      recovered.status,
+      0,
+      "the recovery example uses the saved image",
+    );
+    assert.ok(readFileSync(log, "utf8").includes(`image inspect ${image}`));
+
+    writeFileSync(
+      join(backupDir, "image-id.txt"),
+      `sha256:${"b".repeat(64)}\n`,
+    );
+    writeFileSync(log, "");
+    const tampered = run(restoreScript, { NEXA_BACKUP_DIR: backupDir });
+    assert.notEqual(
+      tampered.status,
+      0,
+      "a changed image ID fails checksum validation",
+    );
+    assert.equal(
+      readFileSync(log, "utf8"),
+      "",
+      "a changed backup fails before Docker runs",
+    );
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 

@@ -38,7 +38,22 @@ New exports use backup version 4 and include health-check configuration, shared 
 
 **Never copy only a live `nexa.db`, or omit live WAL files.** Use portable export while running, or stop the application and copy the complete data directory. Do not delete the lock file: stopping releases its kernel lock without unlinking the inode.
 
-These examples use the standard project and local environment file. Run from the checkout root. `c` is only a shell convenience function, not an application command:
+For the `docker run` quick start, use the named container `nexa-home`. If you chose another name, substitute that exact container name. The examples require a POSIX shell and `sha256sum` (install GNU coreutils where it is not available):
+
+```sh
+set -eu
+umask 077
+backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
+docker stop nexa-home
+test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
+docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
+docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
+(cd "$backup_dir" && sha256sum data.tar image-id.txt > data.tar.sha256)
+docker start nexa-home
+printf 'Private backup directory: %s\n' "$backup_dir"
+```
+
+The restart is asynchronous; check readiness before returning the instance to use. The backup records the container's immutable local image ID. Separately retain the matching registry digest or image archive: the ID alone cannot retrieve a missing image, and `latest` may move. For a Compose-managed installation, use the standard project and local environment file instead. Run from the checkout root. `c` is only a shell convenience function, not an application command:
 
 ```sh
 set -eu
@@ -63,6 +78,48 @@ For native operation, stop the process gracefully and archive the **entire** pri
 ## Recover an archive into separate storage
 
 Do not experiment on the only production copy. Keep the source volume and archive untouched. Use the exact compatible image/source version recorded with the backup; an older executable refuses an unknown newer schema rather than downgrading it.
+
+### Recover a Docker run installation
+
+Set `backup_dir` to the absolute path of a backup made with the Docker run procedure above. Verify both checksums and use the recorded local image ID, not the potentially newer `latest` tag. If that image is missing, first recover it from the separately retained registry digest or image archive and verify its ID. Create a new uniquely named recovery volume and a stopped offline doctor container, and restore only into that fresh volume:
+
+```sh
+set -eu
+backup_dir=/absolute/private/backup-directory
+(cd "$backup_dir" && sha256sum -c data.tar.sha256)
+IFS= read -r image < "$backup_dir/image-id.txt"
+case "$image" in sha256:*) ;; *) printf 'Invalid recorded image ID.\n' >&2; exit 1 ;; esac
+docker image inspect "$image" >/dev/null
+recovery_volume="nexa-recovery-$(date -u +%Y%m%d%H%M%S)-$$"
+recovery_doctor="${recovery_volume}-doctor"
+if docker volume inspect "$recovery_volume" >/dev/null 2>&1; then
+  printf 'Recovery volume already exists; choose a new name.\n' >&2
+  exit 1
+fi
+docker create --pull never --name "$recovery_doctor" --network none \
+  --volume "$recovery_volume:/data" "$image" doctor
+docker cp --archive - "$recovery_doctor:/data" < "$backup_dir/data.tar"
+docker start --attach "$recovery_doctor"
+```
+
+After doctor succeeds, start an isolated recovery instance on an unused loopback port. Enabled health checks in the restored data resume and can contact their configured targets; review the backup and restrict network access before starting it:
+
+```sh
+docker run --detach --name "${recovery_volume}-app" \
+  --publish 127.0.0.1:18081:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:18081 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume "$recovery_volume:/data" \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  "$image"
+```
+
+Open `http://127.0.0.1:18081` on the same host and sign in with the **archived** administrator credentials. Verify the catalog, settings, images, a fresh export and a normal mutation. A complete archive preserves initialization and must not issue a new setup token. Before promoting the recovered data, stop both the recovery and production instances, restore the production HTTPS/origin/cookie settings, and preserve the old volume. Never run two writers against the same data. Keep the recovery volume and containers until independent backups and the new installation are verified; cleanup is a separate explicit decision.
+
+### Recover a Compose installation
 
 1. Verify the trusted archive checksum from its directory:
 

@@ -227,7 +227,7 @@
             </article>
           </div>
           <div class="source-features">
-            <h3>1.5.0 的新功能</h3>
+            <h3>更多實用功能</h3>
             <ul>
               <li>
                 <strong>收合與批次整理</strong
@@ -250,9 +250,9 @@
               </li>
             </ul>
             <p>
-              上述功能已包含於 v1.5.0；1.4.0 等舊版不提供。Webhook
-              接收端會取得服務名稱與 ID，包括隱藏服務。請參閱<a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md"
+              Webhook 接收端會取得服務名稱與 ID，包括隱藏服務。功能可能因版本
+              而異；請參閱<a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/user-guide.md"
                 >使用指南</a
               >與版本說明。
             </p>
@@ -309,17 +309,14 @@
           <div>
             <h2 id="start-title">在自己的設備上開始。</h2>
             <p class="section-intro">
-              只要在自己的機器上安裝 Docker 與 Compose，即可開始使用。
+              本機安裝只需要 Docker Engine 28.0 或更新版本。
             </p>
             <ol class="steps">
-              <li>
-                從同一個經審查的儲存庫 revision，將 <code>compose.yaml</code> 與
-                <code>.env.example</code> 下載至空目錄。
-              </li>
-              <li>啟動容器並檢查其健康狀態。</li>
+              <li>全新安裝時，拉取最新發布的映像。</li>
+              <li>啟動容器，等候 <code>docker ps</code> 顯示健康狀態。</li>
               <li>
                 在該機器開啟 <code>http://127.0.0.1:8080/setup</code>，透過
-                <code>docker compose logs nexa-home</code>
+                <code>docker logs nexa-home</code>
                 在本機讀取一次性權杖，再建立管理員。
               </li>
             </ol>
@@ -331,15 +328,26 @@
           </div>
           <div>
             <div class="code-panel">
-              <div class="code-heading">在存放下載檔案的目錄中執行</div>
-              <pre tabindex="0"><code>cp .env.example .env
-docker compose up --detach --wait
-docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+              <div class="code-heading">在瀏覽器所在的同一主機執行</div>
+              <pre
+                tabindex="0"
+              ><code>docker pull ghcr.io/ame1973/nexa-home:latest
+docker run --detach --name nexa-home --restart unless-stopped \
+  --publish 127.0.0.1:8080:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume nexa-home-data:/data \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  ghcr.io/ame1973/nexa-home:latest</code></pre>
             </div>
             <p class="security-note">
               <strong>僅供本機存取：</strong>範例設定綁定回送位址。遠端存取需要
               HTTPS 反向代理、精確的公開 Origin 與安全
-              Cookie。請勿分享設定權杖或將 HTTP 預設設定暴露至網際網路。
+              Cookie。請勿分享設定權杖或將 HTTP 預設設定暴露至網際網路。切換既有
+              安裝前請先備份並停止服務；原本的資料卷可能不同。
             </p>
           </div>
         </div>
@@ -405,8 +413,8 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
             <p>從安裝到備份，找到適合目前步驟的說明。</p>
             <nav class="resource-links" aria-label="文件與專案資訊">
               <a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md"
-                ><span>產品使用指南<small>功能、安裝與設定</small></span
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/user-guide.md"
+                ><span>產品使用指南<small>服務、語言與監控</small></span
                 ><span aria-hidden="true">↗</span></a
               >
               <a

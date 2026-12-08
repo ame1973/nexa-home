@@ -5,7 +5,7 @@
 ## 先決條件
 
 - Linux `amd64`（x86-64）或 `arm64`（AArch64）主機，或執行 Linux 容器的 Docker。
-- Docker 與 Compose v2.24.4 或更新版本，以使用本文件提供的命令／測試。預建置映像快速啟動不需要原始碼工作目錄、Node、Go 或 BuildKit；原始碼建置則會透過 BuildKit 自動取得固定版本的 Node／Go 建置器映像。
+- 隔離回送位址範例需要 Docker Engine 28.0 或更新版本。較舊的引擎可能讓同一網段存取發布至 localhost 的連接埠；請升級或另行確保網路隔離。Compose 範例／測試才需要 Docker Compose v2.24.4 或更新版本。預建置映像快速啟動不需要 Compose、原始碼工作目錄、Node、Go 或 BuildKit；原始碼建置則會透過 BuildKit 自動取得固定版本的 Node／Go 建置器映像。
 - 私有、可寫入且持久保存的**本機**儲存空間。請勿將使用中的 SQLite 放在 NFS／SMB、同步資料夾或多寫入者共用資料卷。
 - 遠端存取需要 HTTPS 反向代理與可信任憑證，並以防火牆防止繞過代理。
 
@@ -13,7 +13,59 @@
 
 ## 預建置映像快速啟動
 
-只需從同一個經審查的儲存庫 revision，將根目錄的 [compose.yaml](../../compose.yaml) 與 [.env.example](../../.env.example) 下載到空目錄。兩份檔案都不參照 Dockerfile、原始碼目錄或其他 Compose 檔案。
+以下適用於瀏覽器與服務位於同一主機的**全新安裝**。先拉取已發布映像，再以私有持久儲存空間啟動。映像支援 Linux amd64 與 arm64，會自動選擇主機架構：
+
+```sh
+docker pull ghcr.io/ame1973/nexa-home:latest
+docker run --detach --name nexa-home --restart unless-stopped \
+  --publish 127.0.0.1:8080:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume nexa-home-data:/data \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  ghcr.io/ame1973/nexa-home:latest
+```
+
+容器啟動後，可用下列命令檢查是否就緒。若仍在啟動中，請稍候再試：
+
+```sh
+docker exec nexa-home /nexa-home healthcheck
+```
+
+在**同一主機**開啟 `http://127.0.0.1:8080/setup`，並僅在自己的本機終端讀取一次性設定權杖：
+
+```sh
+docker logs nexa-home
+```
+
+請勿公開啟動日誌或權杖。系統沒有預設管理員／密碼。權杖 30 分鐘後到期；重新啟動尚未初始化的服務會產生新權杖。
+
+此範例僅為**隔離的回送位址存取**明確啟用 HTTP Cookie。其他裝置的瀏覽器無法連到伺服器的 `127.0.0.1`。遠端存取必須依下方說明設定 HTTPS 代理、精確的 HTTPS `NEXA_PUBLIC_ORIGIN` 及 `NEXA_ALLOW_HTTP_COOKIE=false`，並維持後端私有。不可將 HTTP 預設設定暴露至網際網路。
+
+`nexa-home-data` 是具名資料卷，替換容器後仍會保留 `/data`。容器使用 `--restart unless-stopped`，除非明確停止，否則 Docker 可以重新啟動它。`latest` 標籤可能隨穩定版本更新；拉取新映像不會自動更新既有容器。變更版本或部署方式前，請保留資料卷並建立[完整備份](backup-and-recovery.md)。若要控制升級，請選擇經審查的發行版本，或使用該版本已驗證 `image-digest.txt` 中的不可變參照。
+
+**既有安裝：** 此全新安裝的資料卷與提供的 Compose 資料卷 `nexa-home_nexa_data` 不同。切換前請建立可攜式及完整停機備份、停止既有服務，並確認其確切資料卷。若要沿用它，只需將範例的資料卷名稱換成已確認的名稱。不可讓兩個寫入者共用同一資料卷。若意外看到首次設定畫面，應停止並檢查掛載，而不是初始化空的安裝。
+
+## 更新 Docker run 安裝
+
+更新前請匯出含圖片的可攜式備份、建立完整停機備份，並記錄既有映像與容器設定。請先閱讀[升級流程](backup-and-recovery.md#升級流程)。若容器名稱為 `nexa-home`，先拉取新映像、停止舊容器，並將它改為不同名稱，而非刪除：
+
+```sh
+docker pull ghcr.io/ame1973/nexa-home:latest
+docker stop nexa-home
+docker rename nexa-home nexa-home-previous
+```
+
+若 `nexa-home-previous` 已存在，請選擇其他未使用的名稱，不可覆寫。若命令失敗，舊服務會保持停止。使用快速開始的 `docker run` 設定啟動新容器，保留**相同且已確認的資料卷**，以及任何自訂 HTTPS、Origin、代理與資源設定。既有遠端部署不可使用回送 HTTP 預設設定。
+
+接受更新前，請檢查健康狀態、登入、設定、圖片與新的匯出。確認可復原之前，請保留舊容器、映像及資料卷外備份。若資料庫結構已升級，回復舊版時必須將相容的升級前封存還原到獨立儲存空間；直接讓舊容器使用已遷移的資料卷不等於回復。
+
+## Compose 替代方案
+
+若要使用 Compose 管理，請從同一個經審查的儲存庫 revision，將根目錄的 [compose.yaml](../../compose.yaml) 與 [.env.example](../../.env.example) 下載到空目錄。兩份檔案都不參照 Dockerfile、原始碼目錄或其他 Compose 檔案。
 
 ```sh
 cp .env.example .env
@@ -29,16 +81,16 @@ docker compose logs nexa-home
 
 請勿公開啟動日誌。系統沒有預設管理員／密碼，遠端瀏覽器也無法使用主機的回送位址。遠端存取必須依下方說明設定 HTTPS 代理、精確的 HTTPS `NEXA_PUBLIC_ORIGIN` 及 `NEXA_ALLOW_HTTP_COOKIE=false`，並維持後端私有。不可將 HTTP 預設設定暴露至網際網路。
 
-映像預設為 `ghcr.io/ame1973/nexa-home:latest`，會選取主機的 Linux 架構。`pull_policy: always` 會在 `up` 時拉取所選參照，不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 固定為已存在的版本，例如 `ghcr.io/ame1973/nexa-home:1.5.0`，或使用 `image-digest.txt` 中的完整索引參照。Fork 可設定自己的 GHCR namespace；shell 環境變數會優先於 `.env`。
+映像預設為 `ghcr.io/ame1973/nexa-home:latest`，會選取主機的 Linux 架構。`pull_policy: always` 會在 `up` 時拉取所選參照，不是背景自動更新器。若要控制升級，可在 `.env` 將 `NEXA_IMAGE` 設為經審查的發行版本參照，或 `image-digest.txt` 中完整且不可變的索引參照。Fork 可設定自己的 GHCR namespace；shell 環境變數會優先於 `.env`。
 
 兩份 Compose 刻意使用相同的 `nexa-home` 專案名稱與 `nexa-home_nexa_data` 資料卷。切換既有安裝方式前，先備份並停止舊服務，再保留相同的專案／資料卷；不可讓兩個寫入者共用同一份資料。兩份檔案套用相同的非 root 使用者、健康檢查、資源上限與執行期保護。一般更新不可使用 `docker compose down --volumes`，本機 `.env` 設定也不可提交至 Git。
 
 ## 發行版本下載與驗證
 
-[GitHub Releases](https://github.com/ame1973/nexa-home/releases) 提供 Linux amd64／arm64 執行檔封存、`SHA256SUMS` 與 `image-digest.txt`。各封存檔包含執行檔與授權原文。請從預定版本將四個資產下載到空目錄。例如，選擇已存在的版本與架構，再驗證並解開：
+[GitHub Releases](https://github.com/ame1973/nexa-home/releases) 提供 Linux amd64／arm64 執行檔封存、`SHA256SUMS` 與 `image-digest.txt`。各封存檔包含執行檔與授權原文。請從預定版本將四個資產下載到空目錄，將 `VERSION` 設為下載的發行版本並選擇架構，再驗證並解開：
 
 ```sh
-VERSION=1.5.0
+VERSION=REPLACE_WITH_RELEASE_VERSION
 ARCH=amd64
 sha256sum --check SHA256SUMS
 mkdir "nexa-home_${VERSION}_${ARCH}"
@@ -47,7 +99,7 @@ tar -xzf "nexa-home_${VERSION}_linux_${ARCH}.tar.gz" \
 "./nexa-home_${VERSION}_${ARCH}/nexa-home" version
 ```
 
-AArch64 請使用 `ARCH=arm64`。校驗碼用來偵測損毀，並非獨立驗證發布者身分的簽章；請確認儲存庫與 HTTPS Origin。啟動執行檔前，請依 [README](../../readme.zh-Hant.md#在本機執行)設定私有資料目錄與傳輸選項。
+AArch64 請使用 `ARCH=arm64`。校驗碼用來偵測損毀，並非獨立驗證發布者身分的簽章；請確認儲存庫與 HTTPS Origin。啟動執行檔前，請依[原生執行檔](#原生執行檔)設定私有資料目錄與傳輸選項。
 
 若要搭配原始碼建置用的 Compose 使用已發布映像，請在已被 Git 忽略的 `deploy/.env` 將 `NEXA_IMAGE` 設為預定版本或 `image-digest.txt` 中的確切參照，再拉取並啟動，不要重新建置：
 
@@ -70,7 +122,7 @@ cp deploy/.env.example deploy/.env
 編輯 `deploy/.env`。正式 HTTPS 部署應設定瀏覽器實際使用的 Origin，並保持停用非安全 Cookie：
 
 ```dotenv
-NEXA_IMAGE=nexa-home:1.0.0
+NEXA_IMAGE=nexa-home:local
 NEXA_HOST_BIND=127.0.0.1
 NEXA_HOST_PORT=8080
 NEXA_PUBLIC_ORIGIN=https://home.example.com
@@ -126,7 +178,14 @@ services:
 Webhook 以 POST 接收 JSON，例如：
 
 ```json
-{"event":"down","serviceId":"00000000-0000-4000-8000-000000000001","serviceName":"Example service","reason":"http","httpStatus":503,"occurredAt":"2026-01-01T00:00:00Z"}
+{
+  "event": "down",
+  "serviceId": "00000000-0000-4000-8000-000000000001",
+  "serviceName": "Example service",
+  "reason": "http",
+  "httpStatus": 503,
+  "occurredAt": "2026-01-01T00:00:00Z"
+}
 ```
 
 事件為 `down`、`recovered` 或 `test`；測試事件的服務、原因與 HTTP 狀態欄位均為 null。原因限定為 `http`、`timeout`、`dns`、`tls` 或 `network`；HTTP 狀態可以是 null，復原事件沒有原因。不會傳送健康檢查網址、回應內容、瀏覽器 Cookie、Authorization 或 Referer。接收端必須接受此 JSON 格式；若服務需要其他格式，須另行使用可信任的轉接程式。
@@ -165,7 +224,7 @@ NEXA_ALLOW_HTTP_COOKIE=true
 
 ## 安裝至裝置
 
-使用包含安裝功能的建置時，請開啟已設定的 HTTPS Origin，並選擇頁面底部的「**安裝應用程式**」。若瀏覽器未提供安裝提示，請使用其安裝或加入主畫面的選單。iPhone／iPad 可在 Safari 開啟頁面，選擇分享 → 加入主畫面。瀏覽器支援與選單名稱可能不同；回送位址的開發環境也可能支援安裝。安裝捷徑不包含 service worker 或離線快取，也不會繞過登入。`1.4.0` 等舊版不包含此功能。
+使用包含安裝功能的建置時，請開啟已設定的 HTTPS Origin，並選擇頁面底部的「**安裝應用程式**」。若瀏覽器未提供安裝提示，請使用其安裝或加入主畫面的選單。iPhone／iPad 可在 Safari 開啟頁面，選擇分享 → 加入主畫面。瀏覽器支援與選單名稱可能不同；回送位址的開發環境也可能支援安裝。安裝捷徑不包含 service worker 或離線快取，也不會繞過登入。較舊的發行版本可能不包含此功能。
 
 ## 儲存與綁定掛載
 
@@ -188,18 +247,72 @@ services:
 
 ## 原生執行檔
 
-原始碼建置、環境變數與本機啟動方式請見根目錄 [README](../../readme.zh-Hant.md)。使用專用的非 root 使用者執行，並由該使用者擁有私有的絕對資料路徑。執行檔內嵌 SPA，只使用一條 SQLite 連線，不需要 Node 服務或獨立靜態網頁伺服器。
+使用專用的非 root 使用者執行，並由該使用者擁有私有的絕對資料路徑。執行檔內嵌 SPA，只使用一條 SQLite 連線，不需要 Node 服務或獨立靜態網頁伺服器。從原始碼建置請見[開發指南](development.md#從原始碼建置)。
+
+### 在本機執行
+
+以下為隔離的回送位址安裝方式，範例使用從原始碼建置、位於儲存庫根目錄的執行檔。若使用發行版封存檔，請將 `./bin/nexa-home` 換成解壓後的執行檔路徑：
+
+```sh
+NEXA_LISTEN=127.0.0.1:8080 \
+NEXA_DATA_DIR="$PWD/data" \
+NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+NEXA_ALLOW_HTTP_COOKIE=true \
+./bin/nexa-home
+```
+
+開啟 `http://127.0.0.1:8080/setup`。啟動日誌包含有效期為 30 分鐘的一次性設定權杖。將它貼入遮蔽顯示的設定欄位，選擇使用者名稱，並建立 12–128 個字元的專用密碼。設定流程不會建立預設帳戶或密碼。初始化後即可登入管理服務。
+
+HTTP 工作階段 Cookie 僅是隔離可信任 LAN 或回送測試的明確例外。請勿將此設定暴露至網際網路。遠端存取應在反向代理使用 HTTPS，設定精確的公開 Origin，並維持 `NEXA_ALLOW_HTTP_COOKIE=false`。Nexa Home 本身在代理後方以 HTTP 接聽。
+
+設定權杖只會輸出至本機啟動日誌，即使日誌層級設為 `error` 亦然。請將啟動日誌視為敏感資料。任何 HTTP 端點都不會回傳此權杖。重新啟動尚未初始化的執行個體會產生新權杖；已初始化的執行個體不會產生設定權杖。以 SIGTERM 或 Ctrl+C 停止程序。程式會先完成進行中的 HTTP 工作、關閉待處理的匯入與儲存資源，再釋放資料目錄的獨占權。
+
+### 設定
+
+| 變數                           | 預設值         | 說明                                                                         |
+| ------------------------------ | -------------- | ---------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP 接聽位址，必須包含 1 至 65535 的連接埠                                  |
+| `NEXA_DATA_DIR`                | `/data`        | 私有、持久性本機儲存空間的絕對路徑                                           |
+| `NEXA_PUBLIC_ORIGIN`           | 未設定         | 精確的瀏覽器 Origin，例如 `https://home.example.com`；設定可信任代理時為必填 |
+| `NEXA_TRUSTED_PROXY_CIDRS`     | 空白           | 以逗號分隔的代理端網段；僅信任實際的反向代理                                 |
+| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | 僅供明確隔離的 HTTP 使用情境允許非安全 Cookie                                |
+| `NEXA_NOTIFICATION_WEBHOOK`    | 空白           | 可選的可信任 HTTPS Webhook；網址可能包含機密                                 |
+| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | 僅在隔離的可信任網路允許 HTTP Webhook                                        |
+| `NEXA_LOG_LEVEL`               | `info`         | `debug`、`info`、`warn` 或 `error`                                           |
+| `TZ`                           | 主機設定       | 不影響日誌時間戳記；日誌一律使用 UTC                                         |
+
+公開 Origin 不可包含應用程式路徑或查詢字串。代理部署必須將應用程式發布在 Origin 根路徑。轉送的主機／通訊協定標頭不會改變應用程式信任的 Origin。只有經設定的可信任代理鏈尾段，才可提供轉送的用戶端 IP；信任所有位址的設定會被拒絕。程式不提供寬鬆的 CORS 設定。
+
+### 資料擁有權
+
+執行程序的使用者必須擁有資料目錄。請採用私有權限：目錄為 `0700`，資料庫與鎖定檔為 `0600`。既有路徑若允許群組／其他使用者存取、資料路徑是符號連結，或鎖定檔具有多重硬連結，程式會拒絕使用，而不是默默變更權限。
+
+目錄包含 `nexa.db` 與使用期間的 SQLite WAL／共用記憶體檔案、儲存經驗證且以內容定址圖片的 `assets/`，以及用於獨占程序擁有權的 `.nexa.lock`。同一資料目錄只允許一個應用程式或離線維護命令擁有。請勿刪除鎖定檔來繞過擁有權錯誤；程序離開時會自動釋放鎖定。請使用本機檔案系統，不要使用即時同步的 SQLite 檔案，或多寫入者共用的 NAS 掛載。
+
+### 健康檢查與維護
+
+```sh
+NEXA_LISTEN=127.0.0.1:8080 ./bin/nexa-home healthcheck
+```
 
 `/healthz` 回報程序是否存活；`/readyz` 檢查資料庫是否就緒。兩者都不會洩露組態或設定憑證。`healthcheck` 使用已設定的本機接聽位址、三秒逾時，不使用環境代理，也不跟隨重新導向；它不會探測已儲存的服務網址。
+
+檢查資料目錄前，請先停止伺服器：
+
+```sh
+NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
+```
+
+`doctor` 會檢查已知結構版本、SQLite 完整性、外鍵、儲存圖示及背景的雜湊／中繼資料與影像有效性。它不會建立管理員、初始化不存在的資料庫，或清理孤立檔案。
 
 ## 驗證與疑難排解
 
 ```sh
 # Build only the host's native architecture for the publication-format tests.
 docker buildx build --load --output type=docker,oci-mediatypes=true \
-  --provenance=false --file deploy/Dockerfile --tag nexa-home:1.0.0 .
-npm run test:container
-npm run scan:image
+  --provenance=false --file deploy/Dockerfile --tag nexa-home:local .
+NEXA_TEST_IMAGE=nexa-home:local npm run test:container
+NEXA_TEST_IMAGE=nexa-home:local npm run scan:image
 ```
 
 容器測試需要 Node 24、鎖定的 npm 相依套件、Docker／Compose、tar 與 OpenSSL。測試只建立隔離且名稱唯一的本機專案，在記憶體內使用啟動憑證，並移除自己的資源；涵蓋真實設定／登入、圖示／目錄、可攜式還原、替換容器、停機封存後復原至全新儲存空間、權限、健康檢查、工作階段與離線 doctor。HTTPS 驗證使用私人測試 CA，不會停用 TLS 驗證。第二個測試使用固定版本的官方 registry／Buildx 映像，在 daemon 的回送網路中，驗證實際映像儲存／載入／推送、OCI 發行註記及 `latest` 精確更新。它只會寫入暫存的本機登錄檔，不需要登錄檔憑證，也不會將 daemon socket 掛載給輔助容器。
@@ -209,10 +322,10 @@ npm run scan:image
 ```sh
 docker buildx build --platform linux/amd64,linux/arm64 --load \
   --output type=docker,oci-mediatypes=true --provenance=false \
-  --file deploy/Dockerfile --tag nexa-home:1.0.0 .
+  --file deploy/Dockerfile --tag nexa-home:local .
 ```
 
-發布格式的往返驗證，需要 Docker 的 containerd 映像儲存來保留 OCI media type；CI 會自動啟用。傳統儲存方式仍可用於一般的單平台執行期建置，但不適用於此 OCI 發布格式閘門。多平台 `--load` 同樣需要 containerd 儲存。只有交叉編譯不等於執行期驗收：請在支援 ARM64 的引擎執行 `NEXA_TEST_PLATFORM=linux/arm64 npm run test:container`。可選的 `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` 測試設定，會以唯讀方式掛載使用者模式直譯器，並將它加到測試進入點／健康檢查之前；不會啟用特權模式或註冊主機 binfmt。直譯器不會隨映像提供。CI 定義原生 amd64 與 arm64 工作，但存在工作流程檔案不代表已在託管環境實際執行。
+發布格式的往返驗證，需要 Docker 的 containerd 映像儲存來保留 OCI media type；CI 會自動啟用。傳統儲存方式仍可用於一般的單平台執行期建置，但不適用於此 OCI 發布格式閘門。多平台 `--load` 同樣需要 containerd 儲存。只有交叉編譯不等於執行期驗收：請在支援 ARM64 的引擎執行 `NEXA_TEST_IMAGE=nexa-home:local NEXA_TEST_PLATFORM=linux/arm64 npm run test:container`。可選的 `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` 測試設定，會以唯讀方式掛載使用者模式直譯器，並將它加到測試進入點／健康檢查之前；不會啟用特權模式或註冊主機 binfmt。直譯器不會隨映像提供。CI 定義原生 amd64 與 arm64 工作，但存在工作流程檔案不代表已在託管環境實際執行。
 
 常見問題：
 

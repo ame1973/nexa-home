@@ -250,7 +250,7 @@
             </article>
           </div>
           <div class="source-features">
-            <h3>What’s new in 1.5.0</h3>
+            <h3>More ways to use Nexa Home</h3>
             <ul>
               <li>
                 <strong>Collapse and batch-edit</strong
@@ -275,11 +275,10 @@
               </li>
             </ul>
             <p>
-              These features are included in v1.5.0; older releases such as
-              1.4.0 do not include them. Webhook receivers receive service names
-              and IDs, including hidden services. See the
+              Webhook receivers receive service names and IDs, including hidden
+              services. Availability varies by release; see the
               <a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.md"
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md"
                 >user guide</a
               >
               and release notes.
@@ -341,19 +340,18 @@
           <div>
             <h2 id="start-title">Make yourself at home.</h2>
             <p class="section-intro">
-              A machine with Docker and Compose is all you need to get started.
+              Docker Engine 28.0 or newer is all you need for this local setup.
             </p>
             <ol class="steps">
+              <li>For a new installation, pull the latest published image.</li>
               <li>
-                Download <code>compose.yaml</code> and
-                <code>.env.example</code> from the same reviewed repository
-                revision into an empty directory.
+                Start the container and wait for <code>docker ps</code> to show
+                it as healthy.
               </li>
-              <li>Start the container and check that it is healthy.</li>
               <li>
                 Open <code>http://127.0.0.1:8080/setup</code> on that machine.
                 Read the one-time token locally with
-                <code>docker compose logs nexa-home</code> and create your
+                <code>docker logs nexa-home</code> and create your
                 administrator.
               </li>
             </ol>
@@ -366,17 +364,28 @@
           <div>
             <div class="code-panel">
               <div class="code-heading">
-                Run in the directory containing the downloaded files
+                Run on the same host as your browser
               </div>
-              <pre tabindex="0"><code>cp .env.example .env
-docker compose up --detach --wait
-docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+              <pre
+                tabindex="0"
+              ><code>docker pull ghcr.io/ame1973/nexa-home:latest
+docker run --detach --name nexa-home --restart unless-stopped \
+  --publish 127.0.0.1:8080:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume nexa-home-data:/data \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  ghcr.io/ame1973/nexa-home:latest</code></pre>
             </div>
             <p class="security-note">
               <strong>For local access only:</strong> the example configuration
               binds to loopback. Remote access needs an HTTPS reverse proxy, the
               exact public origin and secure cookies. Never share setup tokens
-              or expose the HTTP preset to the Internet.
+              or expose the HTTP preset to the Internet. Back up and stop any
+              existing installation before switching; its volume may differ.
             </p>
           </div>
         </div>
@@ -457,10 +466,10 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
               aria-label="Documentation and project information"
             >
               <a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.md"
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md"
                 ><span
                   >User guide<small
-                    >Features, installation and settings</small
+                    >Services, languages and monitoring</small
                   ></span
                 ><span aria-hidden="true">↗</span></a
               >

@@ -38,7 +38,22 @@
 
 **請勿只複製使用中的 `nexa.db`，或漏掉使用中的 WAL 檔案。** 程式執行時使用可攜式匯出；否則先停止應用程式，再複製完整資料目錄。請勿刪除鎖定檔：停止程序會釋放核心鎖，而不移除 inode。
 
-以下範例使用標準專案與本機環境檔，請從原始碼工作目錄的根目錄執行。`c` 只是便利的 shell 函式，不是應用程式命令：
+若使用 `docker run` 快速開始，請使用具名容器 `nexa-home`。若自行選擇其他名稱，請替換為該確切容器名稱。範例需要 POSIX shell 與 `sha256sum`；若系統未提供，請安裝 GNU coreutils：
+
+```sh
+set -eu
+umask 077
+backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
+docker stop nexa-home
+test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
+docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
+docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
+(cd "$backup_dir" && sha256sum data.tar image-id.txt > data.tar.sha256)
+docker start nexa-home
+printf 'Private backup directory: %s\n' "$backup_dir"
+```
+
+重啟為非同步操作；恢復使用前請檢查是否就緒。備份會記錄容器不可變的本機映像 ID。請另行保存相符的登錄檔 digest 或映像封存：僅有 ID 無法取回已遺失的映像，而 `latest` 可能變動。若使用 Compose 管理，請改用標準專案與本機環境檔，並從原始碼工作目錄的根目錄執行。`c` 只是便利的 shell 函式，不是應用程式命令：
 
 ```sh
 set -eu
@@ -63,6 +78,48 @@ printf 'Private backup directory: %s\n' "$backup_dir"
 ## 將封存檔復原至獨立儲存空間
 
 不要在唯一的正式環境副本上實驗。保留來源資料卷與封存檔，不要變更。使用備份所記錄、精確相容的映像／原始碼版本；較舊執行檔遇到未知的新版結構會拒絕啟動，而不是降級它。
+
+### 復原 Docker run 安裝
+
+將 `backup_dir` 設為依照上述 Docker run 步驟建立的備份絕對路徑。驗證兩個校驗碼並使用記錄的本機映像 ID，不使用可能已更新的 `latest` 標籤。若該映像已遺失，請先從另行保存的登錄檔 digest 或映像封存復原，並確認 ID 相符。建立全新且名稱唯一的復原資料卷與已停止的離線 doctor 容器，並只還原至該新資料卷：
+
+```sh
+set -eu
+backup_dir=/absolute/private/backup-directory
+(cd "$backup_dir" && sha256sum -c data.tar.sha256)
+IFS= read -r image < "$backup_dir/image-id.txt"
+case "$image" in sha256:*) ;; *) printf 'Invalid recorded image ID.\n' >&2; exit 1 ;; esac
+docker image inspect "$image" >/dev/null
+recovery_volume="nexa-recovery-$(date -u +%Y%m%d%H%M%S)-$$"
+recovery_doctor="${recovery_volume}-doctor"
+if docker volume inspect "$recovery_volume" >/dev/null 2>&1; then
+  printf 'Recovery volume already exists; choose a new name.\n' >&2
+  exit 1
+fi
+docker create --pull never --name "$recovery_doctor" --network none \
+  --volume "$recovery_volume:/data" "$image" doctor
+docker cp --archive - "$recovery_doctor:/data" < "$backup_dir/data.tar"
+docker start --attach "$recovery_doctor"
+```
+
+Doctor 成功後，在未使用的回送位址連接埠啟動隔離的復原執行個體。還原資料中的已啟用健康檢查會恢復，並可能連線至其設定目標；啟動前請審查備份並限制網路存取：
+
+```sh
+docker run --detach --name "${recovery_volume}-app" \
+  --publish 127.0.0.1:18081:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:18081 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume "$recovery_volume:/data" \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  "$image"
+```
+
+在同一主機開啟 `http://127.0.0.1:18081`，使用**封存檔中的**管理員憑證登入。驗證服務目錄、設定、圖片、新的匯出及正常變更操作。完整封存檔會保留初始化，不應產生新設定權杖。切換至復原資料前，先停止復原及正式執行個體，恢復正式 HTTPS／Origin／Cookie 設定，並保留舊資料卷。不可讓兩個寫入者共用相同資料。確認獨立備份與新安裝前，請保留復原資料卷與容器；清理是另一項需要明確決定的操作。
+
+### 復原 Compose 安裝
 
 1. 在可信任備份所在目錄驗證校驗碼：
 

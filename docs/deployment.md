@@ -5,7 +5,7 @@
 ## Prerequisites
 
 - A Linux `amd64` (x86-64) or `arm64` (AArch64) host, or Docker running Linux containers.
-- Docker with Compose v2.24.4 or newer for the supplied commands/tests. The prebuilt-image quick start needs no source checkout, Node, Go or BuildKit. Source builds use BuildKit to obtain pinned Node/Go builder images automatically.
+- Docker Engine 28.0 or newer for the isolated loopback example. Older engines may expose localhost-published ports to the same network segment; upgrade or enforce network isolation independently. Docker Compose v2.24.4 or newer is needed only for the Compose examples/tests. The prebuilt-image quick start needs no Compose, source checkout, Node, Go or BuildKit. Source builds use BuildKit to obtain pinned Node/Go builder images automatically.
 - Private, writable, persistent **local** storage. Do not use live SQLite on NFS/SMB, a synchronized folder, or a shared multi-writer volume.
 - An HTTPS reverse proxy and a trusted certificate for remote access. A firewall must prevent bypassing that proxy.
 
@@ -13,7 +13,59 @@ Use the prebuilt quick start with a version that exists, or build from a reviewe
 
 ## Prebuilt image quick start
 
-Download only the root [compose.yaml](../compose.yaml) and [.env.example](../.env.example) from the same reviewed repository revision into an empty directory. Neither file references a Dockerfile, source directory or another Compose file.
+For a **new installation** on the same host as the browser, pull the published image and start it with private persistent storage. The image supports Linux amd64 and arm64 and selects the host architecture automatically:
+
+```sh
+docker pull ghcr.io/ame1973/nexa-home:latest
+docker run --detach --name nexa-home --restart unless-stopped \
+  --publish 127.0.0.1:8080:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume nexa-home-data:/data \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  ghcr.io/ame1973/nexa-home:latest
+```
+
+Once the container has started, its readiness can be checked with the following command. If it is still starting, wait and retry:
+
+```sh
+docker exec nexa-home /nexa-home healthcheck
+```
+
+Open `http://127.0.0.1:8080/setup` on the **same host**. Read the one-time setup token only in your local terminal:
+
+```sh
+docker logs nexa-home
+```
+
+Do not publish startup logs or tokens. There is no default administrator/password. The token expires after 30 minutes; restarting an uninitialized service issues a new token.
+
+This example explicitly enables HTTP cookies for **isolated loopback access only**. A browser on another device cannot reach the server's `127.0.0.1`. For remote access, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
+
+`nexa-home-data` is a named volume and persists `/data` when the container is replaced. The container uses `--restart unless-stopped`, so Docker can restart it unless it was explicitly stopped. The `latest` tag can move to a newer stable release; pulling it does not update an existing container automatically. Preserve the volume and take a [complete backup](backup-and-recovery.md) before changing versions or deployment methods. For controlled upgrades, select a reviewed release or an immutable reference from its verified `image-digest.txt`.
+
+**Existing installations:** this fresh-install volume is different from the supplied Compose volume `nexa-home_nexa_data`. Before switching, take portable and complete stopped backups, stop the existing service, and identify its exact data volume. To reuse it, replace only the example's volume name with that verified name. Never run two writers against one volume. If an unexpected setup screen appears, stop and check the mount rather than initializing an empty installation.
+
+## Updating a Docker run installation
+
+Before updating, export a portable backup with images, take a complete stopped backup and record the existing image and container settings. Review the [upgrade protocol](backup-and-recovery.md#upgrade-protocol). For the container named `nexa-home`, pull the new image, stop the old container and give it a distinct name without deleting it:
+
+```sh
+docker pull ghcr.io/ame1973/nexa-home:latest
+docker stop nexa-home
+docker rename nexa-home nexa-home-previous
+```
+
+If `nexa-home-previous` already exists, choose a different unused name; do not overwrite it. The old service remains stopped if a command fails. Start the new container using the quick-start `docker run` settings, preserving the **same verified data volume** and any customized HTTPS, origin, proxy and resource settings. Do not use the loopback HTTP preset for an existing remote deployment.
+
+Check health, sign-in, settings, images and a fresh export before accepting the update. Keep the old container, image and off-volume backup until recovery has been verified. If the database schema advanced, rollback requires restoring the compatible pre-upgrade archive into separate storage; simply starting the old container against the migrated volume is not a rollback.
+
+## Compose alternative
+
+For a Compose-managed installation, download only the root [compose.yaml](../compose.yaml) and [.env.example](../.env.example) from the same reviewed repository revision into an empty directory. Neither file references a Dockerfile, source directory or another Compose file.
 
 ```sh
 cp .env.example .env
@@ -29,16 +81,16 @@ docker compose logs nexa-home
 
 Do not publish startup logs. There is no default administrator/password. A remote browser cannot use the host's loopback address. For remote access, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
 
-The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to an existing version such as `ghcr.io/ame1973/nexa-home:1.5.0`, or the full index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
+The image defaults to `ghcr.io/ame1973/nexa-home:latest`, selecting the host's Linux architecture. `pull_policy: always` pulls the selected reference on `up`; it is not a background updater. For controlled upgrades, set `NEXA_IMAGE` in `.env` to a reviewed release reference or the full immutable index reference from `image-digest.txt`. Forks can set their own GHCR namespace. Shell variables take precedence over `.env`.
 
 Both Compose variants intentionally use project `nexa-home` and volume `nexa-home_nexa_data`. Before switching an existing installation, take a backup, stop the old service, and preserve that project/volume; never run two writers against the same data. The same nonroot user, healthcheck, resource limits and runtime protections apply to both files. Do not use `docker compose down --volumes` during normal updates. Keep local `.env` settings out of Git.
 
 ## Release downloads and verification
 
-[GitHub Releases](https://github.com/ame1973/nexa-home/releases) provides Linux amd64/arm64 executable archives, `SHA256SUMS` and `image-digest.txt`. Each archive includes the executable and original license notices. Download all four assets from the intended release into an empty directory. For example, select an existing version and architecture, then verify and extract it:
+[GitHub Releases](https://github.com/ame1973/nexa-home/releases) provides Linux amd64/arm64 executable archives, `SHA256SUMS` and `image-digest.txt`. Each archive includes the executable and original license notices. Download all four assets from the intended release into an empty directory. Set `VERSION` to the version of the downloaded release and choose the architecture, then verify and extract it:
 
 ```sh
-VERSION=1.5.0
+VERSION=REPLACE_WITH_RELEASE_VERSION
 ARCH=amd64
 sha256sum --check SHA256SUMS
 mkdir "nexa-home_${VERSION}_${ARCH}"
@@ -47,7 +99,7 @@ tar -xzf "nexa-home_${VERSION}_linux_${ARCH}.tar.gz" \
 "./nexa-home_${VERSION}_${ARCH}/nexa-home" version
 ```
 
-Use `ARCH=arm64` for AArch64. Checksums detect corruption, not publisher identity through an independent signature; verify the repository and HTTPS origin. Set private data-directory and transport options from the [README](../readme.md#run-locally) before starting the executable.
+Use `ARCH=arm64` for AArch64. Checksums detect corruption, not publisher identity through an independent signature; verify the repository and HTTPS origin. Set private data-directory and transport options from [native executable](#native-executable) before starting the executable.
 
 To use an already published image with the source-build Compose file, set `NEXA_IMAGE` in ignored `deploy/.env` to the intended version or the exact reference in `image-digest.txt`, then pull and start it without rebuilding:
 
@@ -70,7 +122,7 @@ cp deploy/.env.example deploy/.env
 Edit `deploy/.env`. For production HTTPS, set your actual browser origin and keep insecure cookies disabled:
 
 ```dotenv
-NEXA_IMAGE=nexa-home:1.0.0
+NEXA_IMAGE=nexa-home:local
 NEXA_HOST_BIND=127.0.0.1
 NEXA_HOST_PORT=8080
 NEXA_PUBLIC_ORIGIN=https://home.example.com
@@ -126,7 +178,14 @@ Enable health checks on the services to monitor, then open **Manage → Notifica
 The webhook receives JSON via POST; for example:
 
 ```json
-{"event":"down","serviceId":"00000000-0000-4000-8000-000000000001","serviceName":"Example service","reason":"http","httpStatus":503,"occurredAt":"2026-01-01T00:00:00Z"}
+{
+  "event": "down",
+  "serviceId": "00000000-0000-4000-8000-000000000001",
+  "serviceName": "Example service",
+  "reason": "http",
+  "httpStatus": 503,
+  "occurredAt": "2026-01-01T00:00:00Z"
+}
 ```
 
 The event is `down`, `recovered`, or `test`; a test has null service, reason and HTTP status fields. The bounded reason is `http`, `timeout`, `dns`, `tls`, or `network`; HTTP status may be null. A recovery has no reason. No health URL, response body, browser cookie, Authorization or Referer is sent. The receiver must accept this JSON format; a service expecting a different payload requires a separate trusted adapter.
@@ -165,7 +224,7 @@ Configure HTTP-to-HTTPS redirection and certificate renewal in your existing pro
 
 ## Install on a device
 
-In a build containing the installation feature, open the configured HTTPS origin and choose **Install app** at the bottom of the page. If the browser does not provide an installation prompt, use its install or add-to-home-screen menu. On iPhone/iPad, open the page in Safari and choose Share → Add to Home Screen. Browser support and menu labels vary; loopback development may also be installable. The installed shortcut does not include a service worker or offline cache and never bypasses authentication. Older releases such as `1.4.0` do not contain this feature.
+In a build containing the installation feature, open the configured HTTPS origin and choose **Install app** at the bottom of the page. If the browser does not provide an installation prompt, use its install or add-to-home-screen menu. On iPhone/iPad, open the page in Safari and choose Share → Add to Home Screen. Browser support and menu labels vary; loopback development may also be installable. The installed shortcut does not include a service worker or offline cache and never bypasses authentication. Older releases may not contain this feature.
 
 ## Storage and bind mounts
 
@@ -188,18 +247,72 @@ A missing directory should fail, not become an automatically created root-owned 
 
 ## Native executable
 
-See the root [readme](../readme.md) for source build, environment variables and local startup. Run as a dedicated nonroot user who owns the private absolute data path. The executable embeds the SPA and uses one SQLite connection; there is no Node service or separate static web server.
+Run as a dedicated nonroot user who owns the private absolute data path. The executable embeds the SPA and uses one SQLite connection; there is no Node service or separate static web server. See [development](development.md#build-from-source) to build it from source.
+
+### Run locally
+
+For an isolated loopback installation, this example uses the source-built executable from the repository root. If using a release archive, replace `./bin/nexa-home` with the path to its extracted executable:
+
+```sh
+NEXA_LISTEN=127.0.0.1:8080 \
+NEXA_DATA_DIR="$PWD/data" \
+NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+NEXA_ALLOW_HTTP_COOKIE=true \
+./bin/nexa-home
+```
+
+Open `http://127.0.0.1:8080/setup`. The startup log contains a one-time setup token, valid for 30 minutes. Paste it into the masked setup field, choose a username, and create a unique 12–128-character password. Setup never creates a default account or password. After initialization, sign in to manage services.
+
+HTTP session cookies are an explicit exception for an isolated trusted LAN or loopback testing. Do not expose this configuration to the Internet. For remote access, use HTTPS at a reverse proxy, set the exact public origin, and leave `NEXA_ALLOW_HTTP_COOKIE=false`. Nexa Home itself listens over HTTP behind that proxy.
+
+The setup token is printed only to local startup output, including when the configured log level is `error`. Treat startup logs as sensitive. It is never returned by an HTTP endpoint. Restarting an uninitialized instance issues a new token; initialized instances do not issue setup tokens. Stop the process with SIGTERM or Ctrl+C. It drains HTTP work, closes pending imports and storage, then releases exclusive ownership of its data directory.
+
+### Configuration
+
+| Variable                       | Default        | Meaning                                                                                 |
+| ------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP listen address, including a port from 1 to 65535                                   |
+| `NEXA_DATA_DIR`                | `/data`        | Absolute path to private, persistent local storage                                      |
+| `NEXA_PUBLIC_ORIGIN`           | unset          | Exact browser origin, such as `https://home.example.com`; required with trusted proxies |
+| `NEXA_TRUSTED_PROXY_CIDRS`     | empty          | Comma-separated proxy peer networks; trust only your actual reverse proxy               |
+| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
+| `NEXA_NOTIFICATION_WEBHOOK`    | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
+| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
+| `NEXA_LOG_LEVEL`               | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
+| `TZ`                           | host setting   | Does not change log timestamps; logs are always UTC                                     |
+
+Use the public origin without an application path or query. Proxy deployments must publish the application at the origin root. Forwarded host/protocol headers do not change the application's trusted origin. Client IP forwarding is honored only through the configured trusted proxy suffix; trusting every address is rejected. There is no permissive CORS configuration.
+
+### Data ownership
+
+The process user must own the data directory. Use private permissions: `0700` for directories and `0600` for database/lock files. Existing group/other-accessible paths, symlinks for application data paths, and multiply linked lock files are rejected rather than silently changing permissions.
+
+The directory contains `nexa.db` and its SQLite WAL/shared-memory files while in use, `assets/` containing validated, content-addressed images, and `.nexa.lock` for exclusive process ownership. Only one application or offline maintenance command may own a data directory. Do not delete the lock file to bypass an ownership error; the process lock is automatically released on exit. Use a local filesystem, not a live synchronized SQLite file or a shared multi-writer NAS mount.
+
+### Health and maintenance
+
+```sh
+NEXA_LISTEN=127.0.0.1:8080 ./bin/nexa-home healthcheck
+```
 
 `/healthz` is process liveness; `/readyz` checks database readiness. Neither exposes configuration or setup credentials. `healthcheck` calls the local configured listener with a three-second timeout, without environment proxies or redirect following. It does not probe stored service URLs.
+
+Stop the server before checking a data directory:
+
+```sh
+NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
+```
+
+Doctor checks the known schema, SQLite integrity, foreign keys, stored icon and background hashes/metadata, and image validity. It does not create an administrator, initialize a nonexistent database, or collect orphan files.
 
 ## Verification and troubleshooting
 
 ```sh
 # Build only the host's native architecture for the publication-format tests.
 docker buildx build --load --output type=docker,oci-mediatypes=true \
-  --provenance=false --file deploy/Dockerfile --tag nexa-home:1.0.0 .
-npm run test:container
-npm run scan:image
+  --provenance=false --file deploy/Dockerfile --tag nexa-home:local .
+NEXA_TEST_IMAGE=nexa-home:local npm run test:container
+NEXA_TEST_IMAGE=nexa-home:local npm run scan:image
 ```
 
 Container tests require Node 24, locked npm dependencies, Docker/Compose, tar and OpenSSL. They create only isolated, uniquely named local projects, consume startup credentials in memory, and remove their own resources. They test real setup/login, icons/catalog, portable restore, replacement containers, stopped archive recovery to fresh storage, permissions, health, sessions and offline doctor. HTTPS validation uses a private test CA, not disabled TLS verification. A second test uses pinned official registry/Buildx images on the daemon's loopback network to exercise actual image save/load/push, OCI release annotations and exact `latest` promotion. It writes only to a temporary local registry, needs no registry credentials and mounts no daemon socket into a helper.
@@ -209,10 +322,10 @@ To build a local dual-architecture index without publishing:
 ```sh
 docker buildx build --platform linux/amd64,linux/arm64 --load \
   --output type=docker,oci-mediatypes=true --provenance=false \
-  --file deploy/Dockerfile --tag nexa-home:1.0.0 .
+  --file deploy/Dockerfile --tag nexa-home:local .
 ```
 
-The publication-format roundtrip requires Docker's containerd image store to retain OCI media types; CI enables it automatically. Classic storage remains usable for ordinary single-platform runtime builds, but not this OCI publication-format gate. Multi-platform `--load` also requires containerd storage. Cross-compilation alone is not runtime acceptance: run `NEXA_TEST_PLATFORM=linux/arm64 npm run test:container` on an ARM64-capable engine. The optional `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` test setting mounts a user-mode interpreter read-only and prefixes the test entrypoint/healthcheck; it never enables privileged mode or registers host binfmt. The interpreter is not shipped in the image. CI defines native amd64 and arm64 jobs; merely having a workflow file does not mean a hosted run occurred.
+The publication-format roundtrip requires Docker's containerd image store to retain OCI media types; CI enables it automatically. Classic storage remains usable for ordinary single-platform runtime builds, but not this OCI publication-format gate. Multi-platform `--load` also requires containerd storage. Cross-compilation alone is not runtime acceptance: run `NEXA_TEST_IMAGE=nexa-home:local NEXA_TEST_PLATFORM=linux/arm64 npm run test:container` on an ARM64-capable engine. The optional `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` test setting mounts a user-mode interpreter read-only and prefixes the test entrypoint/healthcheck; it never enables privileged mode or registers host binfmt. The interpreter is not shipped in the image. CI defines native amd64 and arm64 jobs; merely having a workflow file does not mean a hosted run occurred.
 
 Common failures:
 

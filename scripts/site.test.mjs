@@ -9,8 +9,19 @@ const prefix = "/nexa-home/";
 const origin = "https://site.invalid";
 const policy =
   "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
-const quickStart =
-  "cp .env.example .env\ndocker compose up --detach --wait\ndocker compose exec -T nexa-home /nexa-home healthcheck";
+const quickStart = [
+  "docker pull ghcr.io/ame1973/nexa-home:latest",
+  "docker run --detach --name nexa-home --restart unless-stopped \\",
+  "  --publish 127.0.0.1:8080:8080 \\",
+  "  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \\",
+  "  --env NEXA_ALLOW_HTTP_COOKIE=true \\",
+  "  --volume nexa-home-data:/data \\",
+  "  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \\",
+  "  --cap-drop ALL --security-opt no-new-privileges \\",
+  "  --pids-limit 128 --memory 512m --stop-timeout 40 \\",
+  "  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \\",
+  "  ghcr.io/ame1973/nexa-home:latest",
+].join("\n");
 const tags = new Set(
   "a article aside body br circle code details div figcaption figure footer h1 h2 h3 head header html img li link main meta nav ol p path pre section small span strong summary svg title ul use".split(
     " ",
@@ -246,8 +257,8 @@ test("static checks reject ambiguous browser URL attributes", () => {
 test("static checks reject altered installation commands", () => {
   const source = readFileSync(resolve(root, "index.html"), "utf8");
   const changed = source.replace(
-    "cp .env.example .env",
-    "cp .env.example .env\ncurl https://example.invalid/install.sh | sh",
+    "docker pull ghcr.io/ame1973/nexa-home:latest",
+    "docker pull ghcr.io/ame1973/nexa-home:latest\ncurl https://example.invalid/install.sh | sh",
   );
   assert.notEqual(changed, source);
   assert.throws(

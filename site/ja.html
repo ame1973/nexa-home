@@ -238,7 +238,7 @@
             </article>
           </div>
           <div class="source-features">
-            <h3>1.5.0 の新機能</h3>
+            <h3>さらに便利な機能</h3>
             <ul>
               <li>
                 <strong>折りたたみと一括編集</strong
@@ -261,11 +261,10 @@
               </li>
             </ul>
             <p>
-              これらの機能は v1.5.0 に含まれます。1.4.0 などの旧版には
-              含まれません。Webhook の受信先には非表示サービスを含む名前と ID
-              が渡されます。<a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md"
-                >ユーザーガイド</a
+              Webhook の受信先には非表示サービスを含む名前と ID が渡されます。
+              利用できる機能はリリースにより異なります。<a
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md"
+                >ユーザーガイド（英語）</a
               >とリリース情報をご確認ください。
             </p>
           </div>
@@ -325,21 +324,17 @@
           <div>
             <h2 id="start-title">自分の機器ではじめましょう。</h2>
             <p class="section-intro">
-              Docker と Compose
-              をインストールしたマシンがあれば、すぐにはじめられます。
+              ローカル環境では Docker Engine 28.0 以降があればはじめられます。
             </p>
             <ol class="steps">
               <li>
-                同じレビュー済みリポジトリ revision の
-                <code>compose.yaml</code> と
-                <code>.env.example</code>
-                を空のディレクトリにダウンロードします。
+                新規インストールでは、公開済みの最新イメージを取得します。
               </li>
-              <li>コンテナーを起動し、正常に動作していることを確認します。</li>
+              <li>起動後、<code>docker ps</code> で正常な状態を確認します。</li>
               <li>
                 そのマシンで
                 <code>http://127.0.0.1:8080/setup</code> を開き、<code
-                  >docker compose logs nexa-home</code
+                  >docker logs nexa-home</code
                 >
                 でワンタイムトークンをローカルで確認して、管理者を作成します。
               </li>
@@ -352,19 +347,28 @@
           </div>
           <div>
             <div class="code-panel">
-              <div class="code-heading">
-                ダウンロードしたファイルのディレクトリで実行
-              </div>
-              <pre tabindex="0"><code>cp .env.example .env
-docker compose up --detach --wait
-docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
+              <div class="code-heading">ブラウザーと同じホストで実行</div>
+              <pre
+                tabindex="0"
+              ><code>docker pull ghcr.io/ame1973/nexa-home:latest
+docker run --detach --name nexa-home --restart unless-stopped \
+  --publish 127.0.0.1:8080:8080 \
+  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
+  --env NEXA_ALLOW_HTTP_COOKIE=true \
+  --volume nexa-home-data:/data \
+  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --pids-limit 128 --memory 512m --stop-timeout 40 \
+  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
+  ghcr.io/ame1973/nexa-home:latest</code></pre>
             </div>
             <p class="security-note">
               <strong>ローカルアクセス専用：</strong
               >サンプル設定はループバックにバインドします。リモートアクセスには
               HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
               が必要です。セットアップトークンを共有したり、HTTP
-              の既定設定をインターネットに公開したりしないでください。
+              の既定設定をインターネットに公開したりしないでください。既存の環境を
+              切り替える前にバックアップして停止してください。ボリューム名は異なる場合があります。
             </p>
           </div>
         </div>
@@ -442,9 +446,11 @@ docker compose exec -T nexa-home /nexa-home healthcheck</code></pre>
               aria-label="ドキュメントとプロジェクト情報"
             >
               <a
-                href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md"
+                href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md"
                 ><span
-                  >ユーザーガイド<small>機能、インストールと設定</small></span
+                  >ユーザーガイド<small
+                    >サービス、言語と監視（英語）</small
+                  ></span
                 ><span aria-hidden="true">↗</span></a
               >
               <a
