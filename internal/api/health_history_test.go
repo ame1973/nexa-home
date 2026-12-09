@@ -142,7 +142,7 @@ func TestHealthHistoryDoesNotDeadlockWithPublicReads(t *testing.T) {
 	h.server.health.mu.RUnlock()
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	done := make(chan bool, 2)
+	done := make(chan bool, 3)
 	go func() {
 		for i := range 40 {
 			status, reason, code := "up", "", 200
@@ -164,14 +164,27 @@ func TestHealthHistoryDoesNotDeadlockWithPublicReads(t *testing.T) {
 		}
 		done <- true
 	}()
-	for range 2 {
+	go func() {
+		for range 40 {
+			response := httptest.NewRecorder()
+			request := httptest.NewRequest("GET", origin+"/api/v1/admin/health", nil).WithContext(ctx)
+			request.AddCookie(h.cookie)
+			h.server.ServeHTTP(response, request)
+			if response.Code != 200 {
+				done <- false
+				return
+			}
+		}
+		done <- true
+	}()
+	for range 3 {
 		select {
 		case ok := <-done:
 			if !ok {
-				t.Fatal("concurrent public health read failed")
+				t.Fatal("concurrent health read failed")
 			}
 		case <-ctx.Done():
-			t.Fatal("health history and public reads did not complete")
+			t.Fatal("health history and reads did not complete")
 		}
 	}
 }

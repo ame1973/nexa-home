@@ -10,8 +10,8 @@ func TestContract(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Operations()) != 40 {
-		t.Fatalf("want 40 operations, got %d", len(c.Operations()))
+	if len(c.Operations()) != 41 {
+		t.Fatalf("want 41 operations, got %d", len(c.Operations()))
 	}
 	for _, test := range []struct {
 		name, body string

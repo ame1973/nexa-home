@@ -192,6 +192,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get the administrator health overview and recent events
+         * @description Passive authenticated read, including hidden services. Returns at most 100 recent events; no target URLs or response bodies are exposed.
+         */
+        get: operations["getApiV1AdminHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/notifications": {
         parameters: {
             query?: never;
@@ -603,6 +623,31 @@ export interface components {
             description: string;
             icon: string;
             isVisible: boolean;
+        };
+        HealthOverview: {
+            services: components["schemas"]["HealthOverviewService"][];
+            events: components["schemas"]["HealthOverviewEvent"][];
+        };
+        HealthOverviewService: {
+            serviceId: components["schemas"]["UUID"];
+            name: string;
+            /** @description Service and category visibility, independent of the site's access mode. */
+            isVisible: boolean;
+            /** @enum {string} */
+            status: "disabled" | "unknown" | "up" | "down";
+            checkedAt: string | null;
+            reason: ("http" | "timeout" | "dns" | "tls" | "network") | null;
+            httpStatus: number | null;
+        };
+        HealthOverviewEvent: {
+            serviceId: components["schemas"]["UUID"];
+            serviceName: string;
+            /** @enum {string} */
+            status: "unknown" | "up" | "down";
+            reason: ("started" | "disabled" | "http" | "timeout" | "dns" | "tls" | "network") | null;
+            httpStatus: number | null;
+            /** Format: date-time */
+            occurredAt: string;
         };
         /** @description Process-local delivery status. The webhook URL, raw errors and response bodies are never exposed. */
         NotificationStatus: {
@@ -1698,6 +1743,71 @@ export interface operations {
             };
             /** @description Not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Sanitized internal error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getApiV1AdminHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthOverview"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not permitted / CSRF failure */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

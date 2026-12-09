@@ -523,6 +523,32 @@ paths:
                 $ref: '#/components/schemas/Error'
       security: []
       operationId: getApiV1PublicBackground
+  /api/v1/admin/health:
+    get:
+      tags:
+      - services
+      summary: Get the administrator health overview and recent events
+      description: Passive authenticated read, including hidden services. Returns at most 100 recent events; no target URLs or response bodies are exposed.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthOverview'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      operationId: getApiV1AdminHealth
   /api/v1/admin/notifications:
     get:
       tags:
@@ -1809,6 +1835,82 @@ components:
           maxLength: 80
         isVisible:
           type: boolean
+    HealthOverview:
+      type: object
+      additionalProperties: false
+      required: [services, events]
+      properties:
+        services:
+          type: array
+          maxItems: 5000
+          items:
+            $ref: '#/components/schemas/HealthOverviewService'
+        events:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/HealthOverviewEvent'
+    HealthOverviewService:
+      type: object
+      additionalProperties: false
+      required: [serviceId, name, isVisible, status, checkedAt, reason, httpStatus]
+      properties:
+        serviceId:
+          $ref: '#/components/schemas/UUID'
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        isVisible:
+          type: boolean
+          description: Service and category visibility, independent of the site's access mode.
+        status:
+          type: string
+          enum: [disabled, unknown, up, down]
+        checkedAt:
+          oneOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        reason:
+          oneOf:
+          - type: string
+            enum: [http, timeout, dns, tls, network]
+          - type: 'null'
+        httpStatus:
+          oneOf:
+          - type: integer
+            minimum: 100
+            maximum: 999
+          - type: 'null'
+    HealthOverviewEvent:
+      type: object
+      additionalProperties: false
+      required: [serviceId, serviceName, status, reason, httpStatus, occurredAt]
+      properties:
+        serviceId:
+          $ref: '#/components/schemas/UUID'
+        serviceName:
+          type: string
+          minLength: 1
+          maxLength: 80
+        status:
+          type: string
+          enum: [unknown, up, down]
+        reason:
+          oneOf:
+          - type: string
+            enum: [started, disabled, http, timeout, dns, tls, network]
+          - type: 'null'
+        httpStatus:
+          oneOf:
+          - type: integer
+            minimum: 100
+            maximum: 999
+          - type: 'null'
+        occurredAt:
+          type: string
+          format: date-time
     NotificationStatus:
       type: object
       description: Process-local delivery status. The webhook URL, raw errors and response bodies are never exposed.

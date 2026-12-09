@@ -341,6 +341,8 @@ export const api = {
   },
   health: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/public/health", { signal })),
+  healthOverview: (signal?: AbortSignal) =>
+    take(client.GET("/api/v1/admin/health", { signal })),
   notifications: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/admin/notifications", { signal })),
   testNotification: () =>

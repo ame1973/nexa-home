@@ -21,6 +21,8 @@ Choose **Install app** at the bottom of the page or use your browser's install m
 
 Under **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
 
+In builds with the health overview, **Manage → Health overview** lists current statuses for all services, including hidden services and disabled monitors. Filter by status or open a service for details. The separate event list shows the newest 100 events across the site; it does not calculate uptime or turn monitoring gaps into successful checks.
+
 Open a service in Manage and expand **Recent health events**. The administrator can review hidden services too. Events are retained for up to seven days and 10,000 events globally; the view shows at most the latest 100 per service. Monitoring restarts and disablement mark unknown boundaries; gaps are not measured uptime. History is excluded from portable backups and is cleared when configuration is restored; a complete stopped data archive includes it.
 
 The operator can configure a trusted webhook and use **Manage → Notifications** to check status or send a test. The receiver gets service names and IDs, including hidden ones. Delivery is best-effort with no retries; configure it and review its privacy and limits in [deployment](deployment.md#optional-outage-notifications). Older releases may not include this feature.

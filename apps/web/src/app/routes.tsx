@@ -80,6 +80,13 @@ export const routes: RouteObject[] = [
             }),
           },
           {
+            path: "health",
+            lazy: async () => ({
+              Component: (await import("@/pages/health-overview"))
+                .HealthOverviewPage,
+            }),
+          },
+          {
             path: "notifications",
             lazy: async () => ({
               Component: (await import("@/pages/notifications"))

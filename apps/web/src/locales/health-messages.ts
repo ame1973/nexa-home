@@ -1,5 +1,12 @@
 export const healthEn = {
   healthTitle: "Health check",
+  healthOverview: "Health overview",
+  healthOverviewIntro:
+    "Latest health status for every service, including hidden services.",
+  healthFilter: "Filter by status",
+  healthAllStatuses: "All statuses",
+  healthOverviewHistoryHint:
+    "The newest 100 events across services. Monitoring gaps are unknown, not measured uptime.",
   healthEnable: "Monitor this service",
   healthDescription:
     "When enabled, Nexa Home sends an HTTP GET to this address. Only 2xx responses are available; redirects are not followed.",
@@ -39,6 +46,12 @@ type HealthMessages = Record<keyof typeof healthEn, string>;
 
 export const healthZhHant: HealthMessages = {
   healthTitle: "健康檢查",
+  healthOverview: "健康總覽",
+  healthOverviewIntro: "檢視所有服務的最新健康狀態，包括隱藏服務。",
+  healthFilter: "依狀態篩選",
+  healthAllStatuses: "所有狀態",
+  healthOverviewHistoryHint:
+    "顯示所有服務最新的 100 筆事件。未監控的期間為未知，不是已測量的 uptime。",
   healthEnable: "監控此服務",
   healthDescription:
     "啟用後，Nexa Home 會對指定網址傳送 HTTP GET；只有 2xx 回應視為可用，不會跟隨重新導向。",
@@ -74,6 +87,12 @@ export const healthZhHant: HealthMessages = {
 
 export const healthZhHans: HealthMessages = {
   healthTitle: "健康检查",
+  healthOverview: "健康总览",
+  healthOverviewIntro: "查看所有服务的最新健康状态，包括隐藏服务。",
+  healthFilter: "按状态筛选",
+  healthAllStatuses: "所有状态",
+  healthOverviewHistoryHint:
+    "显示所有服务最新的 100 条事件。未监控的时段为未知，不是已测量的运行时间。",
   healthEnable: "监控此服务",
   healthDescription:
     "启用后，Nexa Home 会向指定地址发送 HTTP GET；只有 2xx 响应视为可用，不会跟随重定向。",
@@ -109,6 +128,13 @@ export const healthZhHans: HealthMessages = {
 
 export const healthJa: HealthMessages = {
   healthTitle: "ヘルスチェック",
+  healthOverview: "状態の概要",
+  healthOverviewIntro:
+    "非表示のサービスを含む、すべてのサービスの最新状態を確認できます。",
+  healthFilter: "状態で絞り込み",
+  healthAllStatuses: "すべての状態",
+  healthOverviewHistoryHint:
+    "全サービスの最新 100 件を表示します。監視していない期間は不明であり、稼働時間には含まれません。",
   healthEnable: "このサービスを監視",
   healthDescription:
     "有効にすると、Nexa Home は指定先に HTTP GET を送信します。2xx 応答のみを稼働中とし、リダイレクトは追跡しません。",
@@ -147,6 +173,13 @@ export const healthJa: HealthMessages = {
 
 export const healthKo: HealthMessages = {
   healthTitle: "상태 확인",
+  healthOverview: "상태 개요",
+  healthOverviewIntro:
+    "숨겨진 서비스를 포함하여 모든 서비스의 최신 상태를 확인합니다.",
+  healthFilter: "상태별 필터",
+  healthAllStatuses: "모든 상태",
+  healthOverviewHistoryHint:
+    "전체 서비스의 최신 이벤트 100개를 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동 시간이 아닙니다.",
   healthEnable: "이 서비스 모니터링",
   healthDescription:
     "활성화하면 Nexa Home이 지정한 주소로 HTTP GET을 보냅니다. 2xx 응답만 사용 가능으로 표시하며 리디렉션은 따르지 않습니다.",
@@ -185,6 +218,13 @@ export const healthKo: HealthMessages = {
 
 export const healthEs: HealthMessages = {
   healthTitle: "Comprobación de estado",
+  healthOverview: "Resumen de estado",
+  healthOverviewIntro:
+    "Estado más reciente de todos los servicios, incluidos los ocultos.",
+  healthFilter: "Filtrar por estado",
+  healthAllStatuses: "Todos los estados",
+  healthOverviewHistoryHint:
+    "Los 100 eventos más recientes de todos los servicios. Los períodos sin supervisión son desconocidos y no son tiempo de actividad medido.",
   healthEnable: "Supervisar este servicio",
   healthDescription:
     "Al activarlo, Nexa Home envía una petición HTTP GET a esta dirección. Solo las respuestas 2xx indican disponibilidad; no se siguen redirecciones.",
@@ -223,6 +263,13 @@ export const healthEs: HealthMessages = {
 
 export const healthFr: HealthMessages = {
   healthTitle: "Contrôle de disponibilité",
+  healthOverview: "Vue d’ensemble de la disponibilité",
+  healthOverviewIntro:
+    "Dernier état de tous les services, y compris ceux qui sont masqués.",
+  healthFilter: "Filtrer par état",
+  healthAllStatuses: "Tous les états",
+  healthOverviewHistoryHint:
+    "Les 100 derniers événements de tous les services. Les périodes sans surveillance sont inconnues et ne constituent pas une disponibilité mesurée.",
   healthEnable: "Surveiller ce service",
   healthDescription:
     "Une fois activé, Nexa Home envoie une requête HTTP GET à cette adresse. Seules les réponses 2xx indiquent une disponibilité ; les redirections ne sont pas suivies.",
@@ -262,6 +309,13 @@ export const healthFr: HealthMessages = {
 
 export const healthDe: HealthMessages = {
   healthTitle: "Zustandsprüfung",
+  healthOverview: "Zustandsübersicht",
+  healthOverviewIntro:
+    "Aktueller Zustand aller Dienste, einschließlich ausgeblendeter Dienste.",
+  healthFilter: "Nach Zustand filtern",
+  healthAllStatuses: "Alle Zustände",
+  healthOverviewHistoryHint:
+    "Die neuesten 100 Ereignisse aller Dienste. Überwachungslücken sind unbekannt und keine gemessene Betriebszeit.",
   healthEnable: "Diesen Dienst überwachen",
   healthDescription:
     "Wenn aktiviert, sendet Nexa Home eine HTTP-GET-Anfrage an diese Adresse. Nur 2xx-Antworten gelten als verfügbar; Weiterleitungen werden nicht verfolgt.",
@@ -301,6 +355,13 @@ export const healthDe: HealthMessages = {
 
 export const healthPtBR: HealthMessages = {
   healthTitle: "Verificação de integridade",
+  healthOverview: "Visão geral de integridade",
+  healthOverviewIntro:
+    "Estado mais recente de todos os serviços, incluindo os ocultos.",
+  healthFilter: "Filtrar por estado",
+  healthAllStatuses: "Todos os estados",
+  healthOverviewHistoryHint:
+    "Os 100 eventos mais recentes de todos os serviços. Períodos sem monitoramento são desconhecidos e não são tempo de atividade medido.",
   healthEnable: "Monitorar este serviço",
   healthDescription:
     "Quando ativado, o Nexa Home envia uma solicitação HTTP GET para este endereço. Apenas respostas 2xx indicam disponibilidade; redirecionamentos não são seguidos.",
@@ -340,6 +401,12 @@ export const healthPtBR: HealthMessages = {
 
 export const healthRu: HealthMessages = {
   healthTitle: "Проверка состояния",
+  healthOverview: "Обзор состояния",
+  healthOverviewIntro: "Последнее состояние всех сервисов, включая скрытые.",
+  healthFilter: "Фильтр по состоянию",
+  healthAllStatuses: "Все состояния",
+  healthOverviewHistoryHint:
+    "Последние 100 событий всех сервисов. Периоды без мониторинга неизвестны и не являются измеренным временем работы.",
   healthEnable: "Отслеживать этот сервис",
   healthDescription:
     "После включения Nexa Home отправляет HTTP GET по указанному адресу. Доступность подтверждают только ответы 2xx; перенаправления не выполняются.",
@@ -379,6 +446,12 @@ export const healthRu: HealthMessages = {
 
 export const healthAr: HealthMessages = {
   healthTitle: "فحص الحالة",
+  healthOverview: "نظرة عامة على الحالة",
+  healthOverviewIntro: "أحدث حالة لجميع الخدمات، بما فيها الخدمات المخفية.",
+  healthFilter: "التصفية حسب الحالة",
+  healthAllStatuses: "كل الحالات",
+  healthOverviewHistoryHint:
+    "أحدث \u{2066}100\u{2069} حدث لجميع الخدمات. فترات انقطاع المراقبة مجهولة وليست وقت تشغيل مقاساً.",
   healthEnable: "مراقبة هذه الخدمة",
   healthDescription:
     "عند التفعيل، يرسل Nexa Home طلب \u{2066}HTTP GET\u{2069} إلى هذا العنوان. تشير استجابات \u{2066}2xx\u{2069} فقط إلى التوفر؛ ولا تُتبع إعادة التوجيه.",
@@ -418,6 +491,12 @@ export const healthAr: HealthMessages = {
 
 export const healthHi: HealthMessages = {
   healthTitle: "स्थिति जाँच",
+  healthOverview: "स्थिति का अवलोकन",
+  healthOverviewIntro: "छिपी सेवाओं सहित सभी सेवाओं की नवीनतम स्थिति देखें।",
+  healthFilter: "स्थिति के अनुसार फ़िल्टर करें",
+  healthAllStatuses: "सभी स्थितियाँ",
+  healthOverviewHistoryHint:
+    "सभी सेवाओं के नवीनतम 100 इवेंट। निगरानी के बिना अवधि अज्ञात है और मापा गया अपटाइम नहीं है।",
   healthEnable: "इस सेवा की निगरानी करें",
   healthDescription:
     "सक्षम होने पर Nexa Home इस पते पर HTTP GET भेजता है। केवल 2xx प्रतिक्रियाएँ उपलब्ध मानी जाती हैं; रीडायरेक्ट का पालन नहीं किया जाता।",

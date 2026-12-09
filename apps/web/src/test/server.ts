@@ -13,6 +13,7 @@ export const server = setupServer(
   http.get(apiURL('/admin/tags'), () => HttpResponse.json(bootstrap.tags)),
   http.get(apiURL('/admin/settings'), () => HttpResponse.json(bootstrap.settings)),
   http.get(apiURL('/admin/notifications'), () => HttpResponse.json({ enabled: false, pending: 0, dropped: 0, lastResult: 'none', lastAttempt: null, httpStatus: null })),
+  http.get(apiURL('/admin/health'), () => HttpResponse.json({ services: [], events: [] })),
   http.get(apiURL('/admin/backup/capacity'), () => HttpResponse.json({ usedBytes: 1024, limitBytes: 16 * 1024 * 1024 })),
   http.get(apiURL('/admin/services'), () => HttpResponse.json({ items: bootstrap.services, total: bootstrap.services.length, page: 1, pageSize: 200 })),
   http.get(apiURL('/admin/services/:id/health'), ({ params }) => HttpResponse.json({ serviceId: params.id, status: 'unknown', checkedAt: null, reason: null, httpStatus: null })),
