@@ -88,12 +88,10 @@ go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 \
 npm run scan:image
 ```
 
-映像掃描器使用已儲存的本機映像封存檔，不會掛載 Docker socket 或發布映像。JSON 報告保留在已被 Git 忽略的 `.local/security/reports/`。掃描涵蓋所有嚴重程度，會顯示經審查的抑制項目，並對每個未處理發現回傳非零狀態；掃描失敗不代表通過發行檢查。
+映像掃描器使用已儲存的本機映像封存檔，不會掛載 Docker socket 或發布映像。JSON 報告保留在已被 Git 忽略的 `.local/security/reports/`。掃描涵蓋所有嚴重程度，並對每個發現回傳非零狀態。失敗時若已產生有效報告，亦會輸出本次報告；若掃描在產生報告前失敗，不會將舊報告誤當成本次結果。
 
-鎖定的 `golang.org/x/crypto v0.58.0` 包含 [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932) 中繼資料，該公告針對不再維護的 OpenPGP 套件。Nexa Home 使用 Argon2id 與 BLAKE2b，不使用 OpenPGP。原始碼與保留符號的二進位分析會區分未使用模組公告、受影響的匯入套件，以及可達符號。CI 也會拒絕 OpenPGP 執行期依賴。
+先前審查過的 [GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932) 例外只適用於 `golang.org/x/crypto v0.58.0`。更新後的 `golang.org/x/crypto v0.60.0` 不再於該模組內包含 OpenPGP，因此已移除該例外。Nexa Home 使用 Argon2id 與 BLAKE2b，不使用獨立的 OpenPGP 模組。CI 仍會拒絕直接或轉移的 OpenPGP 執行期匯入。
 
-**經審查的條件式例外：**[.trivyignore.yaml](.trivyignore.yaml) 只涵蓋 `GO-2026-5932`、執行檔路徑 `nexa-home`，以及精確的套件 PURL `pkg:golang/golang.org/x/crypto@v0.58.0`，於 **2027-02-01** 到期。只有在應用程式與所有轉移執行期依賴都未匯入 OpenPGP 時才有效。兩種 Linux 架構的完整依賴集合與實際保留符號執行檔均經檢查；CI 會拒絕任何直接／轉移 OpenPGP 匯入。原始碼與二進位弱點掃描沒有此抑制規則。
-
-掃描器的 `--show-suppressed` 會在 JSON 中保留公告、理由與來源，而非假裝模組發現已消失。所有未處理發現仍會使檢查失敗。不同路徑、套件版本、公告或已到期政策均不相符；政策測試固定檢查單一規則與到期日。上游發布穩定修補、依賴變更或到期前，都必須重新評估。請勿改用依嚴重程度整批略過、全面 ignore-unfixed、移除建置中繼資料，或不相容的強制相依套件覆寫。
+[.trivyignore.yaml](.trivyignore.yaml) 現在不含弱點例外，政策測試會強制維持此狀態。掃描器保留 `--show-suppressed`，確保未來若有任何抑制仍會顯示。請勿為通過失敗的閘門而依嚴重程度整批略過、全面 ignore-unfixed、移除建置中繼資料，或使用不相容的強制相依套件覆寫。
 
 升級、遷移主機或進行憑證遺失復原前，請先閱讀[備份與復原](docs/zh-Hant/backup-and-recovery.md)。

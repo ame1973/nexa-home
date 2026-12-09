@@ -338,6 +338,6 @@ docker buildx build --platform linux/amd64,linux/arm64 --load \
 - **登入無法維持：** 檢查 HTTPS、Origin 與 Cookie 政策。不要在公開端點開啟非安全 Cookie。
 - **變更操作回傳 403：** 檢查精確外部 Origin、根路徑代理、有效工作階段／CSRF 與用戶端時鐘。請勿停用 Origin 檢查。
 - **不健康／未知結構版本：** 在本機檢查受限日誌、停止服務，再執行離線 doctor。請勿重設或覆寫資料庫。
-- **Trivy 以非零狀態結束：** 保留報告並評估實際發現。[安全說明](../../SECURITY.zh-Hant.md)中的未使用 OpenPGP 公告規則僅限特定版本／路徑，於 2027-02-01 到期，且從未允許實際的 OpenPGP 執行期匯入。請勿為了讓失敗消失而擴大例外。
+- **Trivy 以非零狀態結束：** 保留本次 JSON 報告並評估實際發現；若已產生報告，掃描失敗時也會輸出其內容。舊版特定版本的 OpenPGP 例外已移除，目前政策不含弱點例外。詳見[安全說明](../../SECURITY.zh-Hant.md)；請勿僅為通過閘門而抑制發現。
 
 變更資料路徑、映像或結構版本前，請先閱讀[備份、升級與復原](backup-and-recovery.md)。不要將全域 Docker prune 當成應用程式維護步驟。

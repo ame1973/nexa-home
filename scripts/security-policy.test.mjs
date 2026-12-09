@@ -140,29 +140,36 @@ exit "$FAKE_EXIT"
   assert.equal(readFileSync(report, "utf8"), '{"Results":[]}');
 });
 
-test("the reviewed scanner exception cannot silently broaden or outlive its review", () => {
-  const policy = YAML.parse(readFileSync(".trivyignore.yaml", "utf8"));
-  assert.deepEqual(Object.keys(policy), ["vulnerabilities"]);
-  assert.equal(policy.vulnerabilities.length, 1);
-  const rule = policy.vulnerabilities[0];
-  assert.deepEqual(Object.keys(rule).sort(), [
-    "expired_at",
-    "id",
-    "paths",
-    "purls",
-    "statement",
-  ]);
-  assert.equal(rule.id, "GO-2026-5932");
-  assert.deepEqual(rule.paths, ["nexa-home"]);
-  assert.deepEqual(rule.purls, ["pkg:golang/golang.org/x/crypto@v0.58.0"]);
-  assert.equal(rule.expired_at, "2027-02-01");
-  const expiry = Date.parse(`${rule.expired_at}T00:00:00Z`);
+test("the December 2026 Go and network fixes cannot silently regress", () => {
+  const mod = readFileSync("go.mod", "utf8");
+  const go = mod.match(/^go (\d+\.\d+\.\d+)$/m)?.[1];
+  const net = mod.match(/^\s+golang\.org\/x\/net v(\d+\.\d+\.\d+)$/m)?.[1];
+  const crypto = mod.match(
+    /^\s+golang\.org\/x\/crypto v(\d+\.\d+\.\d+)$/m,
+  )?.[1];
+  const atLeast = (actual, minimum) => {
+    assert.ok(actual, "Expected a stable locked version");
+    const a = actual.split(".").map(Number);
+    const b = minimum.split(".").map(Number);
+    return (a[0] - b[0] || a[1] - b[1] || a[2] - b[2]) >= 0;
+  };
+  assert.ok(atLeast(go, "1.27.5"), "Go must include the security fixes");
+  assert.ok(atLeast(net, "0.64.0"), "x/net must include the security fixes");
   assert.ok(
-    expiry > Date.now(),
-    "The exception expired; reassess rather than extending it silently",
+    atLeast(crypto, "0.60.0"),
+    "x/crypto must exclude the old module advisory",
   );
-  assert.ok(expiry - Date.parse("2026-11-05T00:00:00Z") <= 90 * 86400_000);
-  assert.match(rule.statement, /OpenPGP remains unused/);
-  assert.match(rule.statement, /transitive OpenPGP/);
-  assert.match(rule.statement, /suppressed finding remains visible/);
+  assert.ok(
+    readFileSync("deploy/Dockerfile", "utf8").includes(`golang:${go}-alpine`),
+    "The pinned container builder must match go.mod",
+  );
+});
+
+test("the image scanner has no vulnerability exceptions", () => {
+  const policy = YAML.parse(readFileSync(".trivyignore.yaml", "utf8"));
+  assert.deepEqual(policy, { vulnerabilities: [] });
+  const script = readFileSync("scripts/scan-image.sh", "utf8");
+  assert.match(script, /--ignorefile \/policy\/ignore\.yaml --show-suppressed/);
+  assert.match(script, /--exit-code 1/);
+  assert.doesNotMatch(script, /--ignore-unfixed|--severity\b/);
 });

@@ -74,7 +74,7 @@ The inventory includes the complete frontend production dependency closure, CSS/
 | @tanstack/react-query | 5.105.3 | [text](#license-19) |
 | @types/react | 19.3.0 | [text](#license-28) |
 | @types/react-dom | 19.3.0 | [text](#license-28) |
-| Alpine Mozilla CA certificate bundle (container only) | 1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf | [text](#license-43), [text](#license-44) |
+| Alpine Mozilla CA certificate bundle (container only) | 1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968 | [text](#license-43), [text](#license-44) |
 | aria-hidden | 1.2.6 | [text](#license-31) |
 | class-variance-authority | 0.7.1 | [text](#license-20) |
 | clsx | 2.1.1 | [text](#license-29) |
@@ -87,12 +87,12 @@ The inventory includes the complete frontend production dependency closure, CSS/
 | github.com/google/uuid | v1.6.0 | [text](#license-4) |
 | github.com/remyoudompheng/bigfft | v0.0.0-20230129092748-24d4a6f8daec | [text](#license-8) |
 | github.com/santhosh-tekuri/jsonschema/v6 | v6.0.3 | [text](#license-18) |
-| Go standard library and runtime | go1.27.4 | [text](#license-1), [text](#license-2) |
-| golang.org/x/crypto | v0.58.0 | [text](#license-1), [text](#license-2) |
+| Go standard library and runtime | go1.27.5 | [text](#license-1), [text](#license-2) |
+| golang.org/x/crypto | v0.60.0 | [text](#license-1), [text](#license-2) |
 | golang.org/x/image | v0.47.0 | [text](#license-1), [text](#license-2) |
-| golang.org/x/net | v0.62.0 | [text](#license-1), [text](#license-2) |
-| golang.org/x/sys | v0.49.0 | [text](#license-1), [text](#license-2) |
-| golang.org/x/text | v0.43.0 | [text](#license-1), [text](#license-2) |
+| golang.org/x/net | v0.64.0 | [text](#license-1), [text](#license-2) |
+| golang.org/x/sys | v0.50.0 | [text](#license-1), [text](#license-2) |
+| golang.org/x/text | v0.44.0 | [text](#license-1), [text](#license-2) |
 | lucide-react | 1.68.0 | [text](#license-22) |
 | modernc.org/libc | v1.79.0 | [text](#license-6), [text](#license-7) |
 | modernc.org/mathutil | v1.7.1 | [text](#license-9) |
@@ -5696,15 +5696,16 @@ SOFTWARE.
 ~~~~text
 Container CA certificate bundle
 
-Builder image: golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf
+Builder image: golang:1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968
 Package: ca-certificates-bundle 20261020-r0
 Runtime file: /etc/ssl/certs/ca-certificates.crt
 Bundle SHA-256: 5961c0a3c65459931c023e0075c09733f09aea4ca439cb85bc4a08bb4f3f568b
 
 The pinned official builder's amd64 and arm64 SBOMs both identify Alpine's
-ca-certificates-bundle 20261020-r0 and the above file hash. The same bundle
-hash was verified against Alpine's published package. Alpine's package recipe
-identifies the bundle as Mozilla certificates, generated from the source below:
+ca-certificates-bundle 20261020-r0. The runtime file extracted from each image
+has the above hash, which also matches Alpine's published package. Alpine's
+package recipe identifies the bundle as Mozilla certificates, generated from
+the source below:
 
 https://github.com/alpinelinux/aports/blob/e78f5987166c6ffbe23f6472e2e8f040298fe2da/main/ca-certificates/APKBUILD
 https://distfiles.alpinelinux.org/distfiles/v3.24/ca-certificates-20261020.tar.bz2

@@ -19,8 +19,8 @@ docker image save --platform "$platform" \
 report=".local/security/reports/trivy-$arch.json"
 temporary_report=$(mktemp ".local/security/reports/.trivy-$arch.XXXXXXXX")
 trap 'rm -f "$temporary_report"' EXIT
-# The reviewed exception is conditional and scope/expiry tested. Preserve its
-# record with --show-suppressed; every other finding still fails the gate.
+# No vulnerability exceptions are configured. Keep suppressed findings visible
+# and fail on every unhandled result, including UNKNOWN severity.
 status=0
 docker run --rm --user "$(id -u):$(id -g)" --read-only --cap-drop=ALL \
   --security-opt=no-new-privileges:true \
