@@ -71,6 +71,57 @@ test("backup reminder records only started image-inclusive exports in this brows
   await layoutAndTargets(page);
 });
 
+test("capacity matches the actual full export and remains administrator-only", async ({
+  page,
+  app,
+  browser,
+}, testInfo) => {
+  await loginAPI(page, app);
+  const capacityResponse = await page.request.get(
+    `${app.url}/api/v1/admin/backup/capacity`,
+  );
+  expect(capacityResponse.status()).toBe(200);
+  const capacity = (await capacityResponse.json()) as {
+    usedBytes: number;
+    limitBytes: number;
+  };
+  const exported = await page.request.get(
+    `${app.url}/api/v1/admin/backup/export`,
+  );
+  expect(capacity.usedBytes).toBe(
+    Buffer.byteLength(await exported.text(), "utf8"),
+  );
+  expect(capacity.limitBytes).toBe(16 * 1024 * 1024);
+  const visitor = await browser.newContext();
+  try {
+    expect(
+      (
+        await visitor.request.get(`${app.url}/api/v1/admin/backup/capacity`)
+      ).status(),
+    ).toBe(401);
+  } finally {
+    await visitor.close();
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${app.url}/admin/backup`);
+  const section = page.getByRole("region", {
+    name: "Portable backup capacity",
+  });
+  const formatted = new Intl.NumberFormat("en", {
+    style: "unit",
+    unit: "byte",
+    unitDisplay: "short",
+    maximumFractionDigits: 0,
+  }).format(capacity.usedBytes);
+  await expect(section).toContainText(formatted);
+  await accessibility(page);
+  await layoutAndTargets(page);
+  await page.screenshot({
+    path: testInfo.outputPath("backup-capacity.png"),
+    fullPage: true,
+  });
+});
+
 test.describe("Arabic backup reminder", () => {
   test.use({ locale: "ar-SA" });
   test("uses RTL and remains accessible on mobile", async ({ page, app }) => {
@@ -81,6 +132,14 @@ test.describe("Arabic backup reminder", () => {
     await expect(
       page.getByRole("complementary", {
         name: localeRegistry.ar.messages.backupReminderTitle,
+      }),
+    ).toBeVisible();
+    await accessibility(page);
+    await layoutAndTargets(page);
+    await page.goto(`${app.url}/admin/backup`);
+    await expect(
+      page.getByRole("region", {
+        name: localeRegistry.ar.messages.backupCapacityTitle,
       }),
     ).toBeVisible();
     await accessibility(page);

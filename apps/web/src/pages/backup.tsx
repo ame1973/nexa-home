@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Download, FileCheck2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "@/app/preferences";
@@ -28,7 +29,20 @@ import {
 type Preview = Awaited<ReturnType<typeof api.validate>> & { expiresAt: number };
 const maxBackupBytes = 16 * 1024 * 1024;
 export function BackupPage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const capacity = useQuery({
+    queryKey: ["admin", "backup", "capacity"],
+    queryFn: ({ signal }) => api.backupCapacity(signal),
+    staleTime: 0,
+    retry: false,
+  });
+  const bytes = (value: number) =>
+    new Intl.NumberFormat(locale, {
+      style: "unit",
+      unit: "byte",
+      unitDisplay: "short",
+      maximumFractionDigits: 0,
+    }).format(value);
   const [includeIcons, setIncludeIcons] = useState(true);
   const [exporting, setExporting] = useState(false);
   const [reminderVersion, setReminderVersion] = useState(0);
@@ -161,6 +175,51 @@ export function BackupPage() {
           key={reminderVersion}
           writeFailed={reminderWriteFailed}
         />
+        <section
+          className="form-section"
+          aria-labelledby="backup-capacity-heading"
+        >
+          <h2 id="backup-capacity-heading">{t("backupCapacityTitle")}</h2>
+          <p>{t("backupCapacityHint")}</p>
+          {capacity.isPending && <p>{t("loading")}</p>}
+          {capacity.isError && (
+            <ErrorState
+              error={capacity.error}
+              retry={() => void capacity.refetch()}
+            />
+          )}
+          {capacity.data && !capacity.isError && (
+            <>
+              <dl className="result-summary">
+                <div className="flex flex-wrap gap-2">
+                  <dt>{t("backupCapacityUsed")}:</dt>
+                  <dd>
+                    <bdi>{bytes(capacity.data.usedBytes)}</bdi> /{" "}
+                    <bdi>{bytes(capacity.data.limitBytes)}</bdi>
+                  </dd>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <dt>{t("backupCapacityRemaining")}:</dt>
+                  <dd>
+                    <bdi>
+                      {bytes(
+                        Math.max(
+                          0,
+                          capacity.data.limitBytes - capacity.data.usedBytes,
+                        ),
+                      )}
+                    </bdi>
+                  </dd>
+                </div>
+              </dl>
+              {capacity.data.usedBytes * 10 >= capacity.data.limitBytes * 9 && (
+                <p className="notice" role="status">
+                  {t("backupCapacityWarning")}
+                </p>
+              )}
+            </>
+          )}
+        </section>
         {restored && (
           <p role="status" className="notice">
             {t("restoreSuccess")}

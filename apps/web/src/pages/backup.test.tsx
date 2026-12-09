@@ -55,6 +55,61 @@ function renderBackup() {
   ]);
 }
 
+it("shows exact portable capacity and warns before the limit", async () => {
+  let usedBytes = 1024;
+  const limitBytes = 16 * 1024 * 1024;
+  server.use(
+    http.get(apiURL("/admin/backup/capacity"), () =>
+      HttpResponse.json({ usedBytes, limitBytes }),
+    ),
+  );
+  renderBackup();
+  const section = screen.getByRole("region", {
+    name: "Portable backup capacity",
+  });
+  const format = (value: number) =>
+    new Intl.NumberFormat("en", {
+      style: "unit",
+      unit: "byte",
+      unitDisplay: "short",
+      maximumFractionDigits: 0,
+    }).format(value);
+  await waitFor(() => expect(section).toHaveTextContent(format(usedBytes)));
+  expect(section).toHaveTextContent(format(limitBytes - usedBytes));
+  expect(section).not.toHaveTextContent("Capacity is nearly full");
+  usedBytes = 16_000_000;
+  await queryClient.invalidateQueries({
+    queryKey: ["admin", "backup", "capacity"],
+  });
+  expect(await within(section).findByRole("status")).toHaveTextContent(
+    "Capacity is nearly full",
+  );
+  expect(section).toHaveTextContent(format(limitBytes - usedBytes));
+});
+
+it("allows capacity failures to be retried without blocking backup export", async () => {
+  let failed = true;
+  server.use(
+    http.get(apiURL("/admin/backup/capacity"), () =>
+      failed
+        ? denied(500, "INTERNAL_ERROR")
+        : HttpResponse.json({ usedBytes: 1024, limitBytes: 16 * 1024 * 1024 }),
+    ),
+  );
+  const { user } = renderBackup();
+  const section = screen.getByRole("region", {
+    name: "Portable backup capacity",
+  });
+  expect(await within(section).findByRole("alert")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Export backup" })).toBeEnabled();
+  failed = false;
+  await user.click(within(section).getByRole("button", { name: "Retry" }));
+  await waitFor(() =>
+    expect(within(section).queryByRole("alert")).not.toBeInTheDocument(),
+  );
+  expect(section).toHaveTextContent("Used");
+});
+
 it("preserves duplicate source keys for strict server validation rather than normalizing JSON", async () => {
   const raw = '{"version":1,"version":2}';
   let received = "";

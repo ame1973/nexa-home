@@ -117,6 +117,18 @@ func portableSize(value Backup, sizes map[string]int, backgroundSize int) (int, 
 	return size, nil
 }
 
+func storedPortableSize(value Backup, icons []storedAsset, background *backgroundMetadata) (int, error) {
+	sizes := make(map[string]int, len(icons))
+	for _, icon := range icons {
+		sizes[icon.ID] = icon.ByteSize
+	}
+	backgroundSize := 0
+	if background != nil {
+		backgroundSize = background.Size
+	}
+	return portableSize(value, sizes, backgroundSize)
+}
+
 func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 	// ponytail: measure the bounded snapshot on writes; cache size deltas only if
 	// profiling shows a problem, rather than risking an unrestorable configuration.
@@ -127,15 +139,7 @@ func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 	if len(value.Services) > MaxServices || len(value.Categories) > MaxCatalogEntries || len(value.Tags) > MaxCatalogEntries || len(icons) > MaxAssets {
 		return &problem{status: 409, code: "LIMIT_EXCEEDED", message: "Configuration exceeds a catalog or icon count limit"}
 	}
-	sizes := make(map[string]int, len(icons))
-	for _, icon := range icons {
-		sizes[icon.ID] = icon.ByteSize
-	}
-	backgroundSize := 0
-	if background != nil {
-		backgroundSize = background.Size
-	}
-	size, err := portableSize(value, sizes, backgroundSize)
+	size, err := storedPortableSize(value, icons, background)
 	if err != nil {
 		return err
 	}
@@ -145,10 +149,35 @@ func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 	return nil
 }
 
+type backupCapacity struct {
+	UsedBytes  int `json:"usedBytes"`
+	LimitBytes int `json:"limitBytes"`
+}
+
 func (s *Server) backupRoutes() {
+	s.passiveAuthenticatedGet("/api/v1/admin/backup/capacity", s.backupCapacity)
 	s.route("GET", "/api/v1/admin/backup/export", true, s.exportBackup)
 	s.route("POST", "/api/v1/admin/backup/validate", true, s.validateBackup)
 	s.route("POST", "/api/v1/admin/backup/commit", true, s.commitBackup)
+}
+
+func (s *Server) backupCapacity(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
+	if _, err := queries(r); err != nil {
+		return err
+	}
+	result := backupCapacity{LimitBytes: MaxBackupBytes}
+	err := s.withTx(r.Context(), func(tx *sql.Tx) error {
+		value, icons, background, err := configuration(r.Context(), tx)
+		if err != nil {
+			return err
+		}
+		result.UsedBytes, err = storedPortableSize(value, icons, background)
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	return jsonResponse(w, http.StatusOK, result)
 }
 
 func (s *Server) exportBackup(w http.ResponseWriter, r *http.Request, _ auth.Session) error {

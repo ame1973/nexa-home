@@ -15,6 +15,30 @@ import (
 	"github.com/google/uuid"
 )
 
+func TestBackupCapacityMatchesFullExport(t *testing.T) {
+	h, _ := backupFixture(t)
+	check := func() backupCapacity {
+		t.Helper()
+		capacity := readResponse[backupCapacity](t, h.request("GET", "/api/v1/admin/backup/capacity", nil, 200))
+		export := h.request("GET", "/api/v1/admin/backup/export", nil, 200)
+		if capacity.LimitBytes != MaxBackupBytes || capacity.UsedBytes != export.Body.Len() {
+			t.Fatalf("capacity = %+v, export size = %d", capacity, export.Body.Len())
+		}
+		return capacity
+	}
+	before := check()
+	settings := h.settings()
+	input := SettingsInput{SettingsFields: settings.SettingsFields, ExpectedRevision: settings.Revision, BackgroundUpload: backgroundUpload(iconPNG(t, 800))}
+	h.request("PUT", "/api/v1/admin/settings", input, 200)
+	after := check()
+	if after.UsedBytes <= before.UsedBytes {
+		t.Fatal("background did not increase full portable backup capacity")
+	}
+	h.request("GET", "/api/v1/admin/backup/capacity?unexpected=true", nil, 400)
+	h.cookie, h.csrf = nil, ""
+	h.request("GET", "/api/v1/admin/backup/capacity", nil, 401)
+}
+
 func TestPortableCatalogCountsRollback(t *testing.T) {
 	for _, table := range []string{"categories", "tags"} {
 		t.Run(table, func(t *testing.T) {

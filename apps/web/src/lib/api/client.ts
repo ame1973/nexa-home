@@ -506,6 +506,8 @@ export const api = {
         params: { path: { id }, header: { "X-CSRF-Token": csrfToken } },
       }),
     ),
+  backupCapacity: (signal?: AbortSignal) =>
+    take(client.GET("/api/v1/admin/backup/capacity", { signal })),
   export: (includeAssets = true) =>
     take(
       client.GET("/api/v1/admin/backup/export", {

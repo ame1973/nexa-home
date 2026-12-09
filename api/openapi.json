@@ -4135,6 +4135,98 @@
         "operationId": "getAssetsById"
       }
     },
+    "/api/v1/admin/backup/capacity": {
+      "get": {
+        "tags": [
+          "backup"
+        ],
+        "summary": "Get the current full portable backup size and limit",
+        "description": "Administrator-only passive read. Includes all stored icons and the shared background after base64 encoding. It does not verify file integrity or reserve capacity.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "usedBytes",
+                    "limitBytes"
+                  ],
+                  "properties": {
+                    "usedBytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "limitBytes": {
+                      "type": "integer",
+                      "const": 16777216
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "operationId": "getApiV1AdminBackupCapacity"
+      }
+    },
     "/api/v1/admin/backup/export": {
       "get": {
         "tags": [

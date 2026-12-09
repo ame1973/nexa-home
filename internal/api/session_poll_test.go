@@ -30,6 +30,7 @@ func TestBackgroundHealthPollingDoesNotExtendIdleSession(t *testing.T) {
 		h.request("GET", "/api/v1/admin/services/"+service.ID+"/health", nil, 200)
 		h.request("GET", "/api/v1/admin/services/"+service.ID+"/health/history", nil, 200)
 		h.request("GET", "/api/v1/admin/notifications", nil, 200)
+		h.request("GET", "/api/v1/admin/backup/capacity", nil, 200)
 		h.request("GET", "/api/v1/auth/me", nil, 200)
 	}
 	var seen string
@@ -56,5 +57,6 @@ func TestBackgroundHealthPollingDoesNotExtendIdleSession(t *testing.T) {
 	h.request("GET", "/api/v1/admin/services/"+service.ID+"/health", nil, 401)
 	h.request("GET", "/api/v1/admin/services/"+service.ID+"/health/history", nil, 401)
 	h.request("GET", "/api/v1/admin/notifications", nil, 401)
+	h.request("GET", "/api/v1/admin/backup/capacity", nil, 401)
 	h.request("GET", "/api/v1/auth/me", nil, 401)
 }
