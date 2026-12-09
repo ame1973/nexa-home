@@ -9,16 +9,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nexa Home は、セルフホストのサービスや NAS、Homelab のためのシンプルなランチャーです。"
+      content="Nexa Home は NAS や Homelab のサービスをまとめるオープンソースのセルフホスト型ダッシュボード。分類、検索、テーマ、監視、バックアップに対応します。"
     />
     <meta name="theme-color" content="#0b1425" />
-    <title>Nexa Home — 自分のサービスに、ひとつの居場所を</title>
+    <title>Nexa Home — NAS とセルフホストのダッシュボード</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexa Home" />
+    <meta
+      property="og:title"
+      content="Nexa Home — NAS とセルフホストのダッシュボード"
+    />
+    <meta
+      property="og:description"
+      content="Nexa Home は NAS や Homelab のサービスをまとめるオープンソースのセルフホスト型ダッシュボード。分類、検索、テーマ、監視、バックアップに対応します。"
+    />
+    <meta property="og:url" content="https://nexa.huanxiang.io/ja.html" />
+    <meta
+      property="og:image"
+      content="https://nexa.huanxiang.io/images/share-ja.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="サンプルサービスを表示した Nexa Home のデスクトップ画面"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://nexa.huanxiang.io/ja.html" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="alternate" hreflang="en" href="index.html" />
-    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
-    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
-    <link rel="alternate" hreflang="ja" href="ja.html" />
+    <link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://nexa.huanxiang.io/zh-Hant.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://nexa.huanxiang.io/zh-Hans.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://nexa.huanxiang.io/ja.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nexa.huanxiang.io/"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">本文へ移動</a>
@@ -56,15 +97,23 @@
             <a href="ja.html" lang="ja" aria-current="page">日本語</a>
           </nav>
         </details>
+        <nav class="mobile-nav" aria-label="メインナビゲーション">
+          <a href="#features">主な機能</a>
+          <a href="#resources">ガイド</a>
+          <a href="#quick-start">はじめ方</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
       </header>
     </div>
     <main id="main">
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
+            <p class="hero-kicker">セルフホスト型ダッシュボード</p>
             <h1 id="hero-title">サービスに、<br />ひとつの<br />居場所を。</h1>
             <p>
-              NAS、Homelab、普段使いのリンクを、自分だけのシンプルなランチャーにまとめましょう。
+              Nexa Home で
+              NAS、Homelab、普段使いのサービスを、自分だけのシンプルなランチャーにまとめましょう。
             </p>
             <div class="actions">
               <a class="button button-primary" href="#quick-start">はじめる</a>
@@ -83,6 +132,7 @@
           <figure class="hero-visual">
             <img
               src="images/home-ja.png"
+              fetchpriority="high"
               alt="サンプルサービスをお気に入りとカテゴリに整理した Nexa Home のデスクトップ画面"
               width="1440"
               height="1000"

@@ -7,6 +7,7 @@ import { JSDOM } from "jsdom";
 const root = realpathSync("site");
 const prefix = "/nexa-home/";
 const origin = "https://site.invalid";
+const publicOrigin = "https://nexa.huanxiang.io";
 const policy =
   "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const quickStart = [
@@ -41,9 +42,9 @@ const common = new Set([
 const attributes = {
   a: ["href"],
   circle: ["cx", "cy", "r"],
-  img: ["src", "alt", "width", "height", "loading"],
+  img: ["src", "alt", "width", "height", "loading", "fetchpriority"],
   link: ["href", "hreflang", "rel", "type"],
-  meta: ["charset", "content", "name", "http-equiv"],
+  meta: ["charset", "content", "name", "http-equiv", "property"],
   path: ["d"],
   pre: ["tabindex"],
   svg: ["viewbox", "fill", "stroke", "stroke-width"],
@@ -72,6 +73,12 @@ const locales = [
   ["zh-Hans.html", "zh-Hans"],
   ["ja.html", "ja"],
 ];
+const publicPages = new Map(
+  locales.map(([file, locale]) => [
+    locale,
+    `${publicOrigin}/${file === "index.html" ? "" : file}`,
+  ]),
+);
 
 function verifySvg(source, id, file) {
   assert.doesNotMatch(
@@ -101,6 +108,59 @@ function verifySvg(source, id, file) {
   } finally {
     svg.window.close();
   }
+}
+
+function verifySearchMetadata(document, locale, file) {
+  const value = (selector) => {
+    const matches = document.querySelectorAll(selector);
+    assert.equal(matches.length, 1, `${file}: expected one ${selector}`);
+    assert.equal(matches[0].parentElement, document.head);
+    return matches[0].getAttribute("content");
+  };
+  const title = document.querySelectorAll("title");
+  assert.equal(title.length, 1);
+  assert.ok(title[0].textContent.trim());
+  const description = value('meta[name="description"]');
+  assert.ok(description?.trim());
+  assert.equal(value('meta[property="og:type"]'), "website");
+  assert.equal(value('meta[property="og:site_name"]'), "Nexa Home");
+  assert.equal(value('meta[property="og:title"]'), title[0].textContent);
+  assert.equal(value('meta[property="og:description"]'), description);
+  assert.equal(value('meta[property="og:url"]'), publicPages.get(locale));
+  assert.equal(value('meta[name="twitter:card"]'), "summary_large_image");
+
+  const canonical = document.querySelectorAll('link[rel="canonical"]');
+  assert.equal(canonical.length, 1);
+  assert.equal(canonical[0].parentElement, document.head);
+  assert.equal(canonical[0].getAttribute("href"), publicPages.get(locale));
+  const expected = new Map(publicPages);
+  expected.set("x-default", publicPages.get("en"));
+  const alternates = document.querySelectorAll('link[rel="alternate"]');
+  assert.equal(alternates.length, expected.size);
+  for (const link of alternates) {
+    const language = link.getAttribute("hreflang");
+    assert.equal(link.parentElement, document.head);
+    assert.ok(expected.has(language), `${file}: unknown or duplicate language`);
+    assert.equal(link.getAttribute("href"), expected.get(language));
+    expected.delete(language);
+  }
+
+  const imagePath = `images/share-${locale}.png`;
+  assert.equal(
+    value('meta[property="og:image"]'),
+    `${publicOrigin}/${imagePath}`,
+  );
+  assert.equal(value('meta[property="og:image:type"]'), "image/png");
+  assert.equal(value('meta[property="og:image:width"]'), "1200");
+  assert.equal(value('meta[property="og:image:height"]'), "630");
+  assert.ok(value('meta[property="og:image:alt"]')?.trim());
+  const image = readFileSync(resolve(root, imagePath));
+  assert.deepEqual(
+    image.subarray(0, 8),
+    Buffer.from("89504e470d0a1a0a", "hex"),
+  );
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
 }
 
 function verifyPage(file, locale, source) {
@@ -151,6 +211,7 @@ function verifyPage(file, locale, source) {
       "content-security-policy",
     );
     assert.equal(policies[0].getAttribute("content"), policy);
+    verifySearchMetadata(document, locale, file);
     const commands = document.querySelectorAll("#quick-start pre code");
     assert.equal(commands.length, 1);
     assert.equal(document.querySelectorAll("pre code").length, 1);
@@ -160,8 +221,25 @@ function verifyPage(file, locale, source) {
       `${file}: changed installation commands`,
     );
     assert.equal(document.querySelectorAll(".language-menu a").length, 4);
+    const navLinks = (selector) =>
+      [...document.querySelectorAll(selector)].map((link) => [
+        link.getAttribute("href"),
+        link.textContent.trim(),
+      ]);
+    assert.deepEqual(
+      navLinks(".mobile-nav a"),
+      navLinks(".header-nav a"),
+      `${file}: mobile and desktop navigation must match`,
+    );
     assert.equal(
       document.querySelectorAll('.language-menu a[aria-current="page"]').length,
+      1,
+    );
+    const heroImage = document.querySelector(".hero-visual img");
+    assert.equal(heroImage?.getAttribute("fetchpriority"), "high");
+    assert.notEqual(heroImage?.getAttribute("loading"), "lazy");
+    assert.equal(
+      document.querySelectorAll('img[fetchpriority="high"]').length,
       1,
     );
     for (const image of document.querySelectorAll("img"))
@@ -173,6 +251,11 @@ function verifyPage(file, locale, source) {
       assert.ok(value, `${file}: ${element.localName} needs ${attribute}`);
       const target = new URL(value, base);
       if (target.origin !== origin) {
+        if (
+          element.localName === "link" &&
+          ["canonical", "alternate"].includes(element.getAttribute("rel"))
+        )
+          continue;
         assert.equal(element.localName, "a", `${file}: external resource`);
         assert.equal(target.protocol, "https:", `${file}: non-HTTPS link`);
         continue;
@@ -210,6 +293,52 @@ for (const [file, locale] of locales) {
     verifyPage(file, locale, readFileSync(resolve(root, file), "utf8"));
   });
 }
+
+test("search metadata rejects inconsistent or unsafe canonical and sharing URLs", () => {
+  const source = readFileSync(resolve(root, "index.html"), "utf8");
+  for (const [original, broken] of [
+    ['href="https://nexa.huanxiang.io/"', 'href="https://example.invalid/"'],
+    ['hreflang="ja"', 'hreflang="en"'],
+    [
+      'content="https://nexa.huanxiang.io/images/share-en.png"',
+      'content="https://example.invalid/share.png"',
+    ],
+    ['content="1200"', 'content="1"'],
+    ["</head>", '<meta name="description" content="Duplicate" /></head>'],
+  ]) {
+    const changed = source.replace(original, broken);
+    assert.notEqual(changed, source);
+    assert.throws(() => verifyPage("index.html", "en", changed));
+  }
+});
+
+test("robots and sitemap advertise exactly the canonical language pages", () => {
+  const robots = readFileSync(resolve(root, "robots.txt"), "utf8");
+  assert.match(robots, /^User-agent:\s*\*$/im);
+  assert.match(robots, /^Allow:\s*\/$/im);
+  assert.doesNotMatch(robots, /^Disallow\s*:/im);
+  assert.match(
+    robots,
+    /^Sitemap:\s*https:\/\/nexa\.huanxiang\.io\/sitemap\.xml$/im,
+  );
+  const sitemap = new JSDOM(
+    readFileSync(resolve(root, "sitemap.xml"), "utf8"),
+    {
+      contentType: "application/xml",
+    },
+  );
+  try {
+    const locations = [
+      ...sitemap.window.document.getElementsByTagNameNS(
+        "http://www.sitemaps.org/schemas/sitemap/0.9",
+        "loc",
+      ),
+    ].map((node) => node.textContent);
+    assert.deepEqual(locations, [...publicPages.values()]);
+  } finally {
+    sitemap.window.close();
+  }
+});
 
 test("static checks reject broken or external resources and active content", () => {
   const source = readFileSync(resolve(root, "index.html"), "utf8");

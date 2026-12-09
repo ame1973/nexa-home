@@ -23,6 +23,8 @@ const prefix = "/nexa-home/";
 const mime: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
 };
@@ -123,6 +125,27 @@ test("localized website works at the custom-domain root", async ({ page }) => {
     );
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    const canonical = `https://nexa.huanxiang.io/${locale === "en" ? "" : file}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      canonical,
+    );
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+      "content",
+      canonical,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `https://nexa.huanxiang.io/images/share-${locale}.png`,
+    );
+    const share = await page.request.get(
+      `${rootURL}images/share-${locale}.png`,
+    );
+    expect(share.status()).toBe(200);
+    expect(share.headers()["content-type"]).toBe("image/png");
+    const imageData = await share.body();
+    expect(imageData.readUInt32BE(16)).toBe(1200);
+    expect(imageData.readUInt32BE(20)).toBe(630);
     for (const selector of [".hero-visual img", ".management", ".mobile"]) {
       const image = page.locator(selector);
       await image.scrollIntoViewIfNeeded();
@@ -140,6 +163,22 @@ test("localized website works at the custom-domain root", async ({ page }) => {
     await expect(page.locator("html")).toHaveAttribute("lang", nextLocale);
   }
   expect(failures).toEqual([]);
+});
+
+test("crawlers can retrieve robots and sitemap without relaxing the page CSP", async ({
+  request,
+}) => {
+  const rootURL = new URL("/", base).href;
+  const robots = await request.get(`${rootURL}robots.txt`);
+  expect(robots.status()).toBe(200);
+  expect(robots.headers()["content-type"]).toContain("text/plain");
+  expect(await robots.text()).toContain(
+    "Sitemap: https://nexa.huanxiang.io/sitemap.xml",
+  );
+  const sitemap = await request.get(`${rootURL}sitemap.xml`);
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()["content-type"]).toContain("application/xml");
+  expect(await sitemap.text()).toContain("https://nexa.huanxiang.io/ja.html");
 });
 
 for (const [file, locale, nextFile, nextLocale] of locales) {
@@ -202,6 +241,15 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     for (const width of [320, 390, 768, 930, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await layoutAndTargets(page);
+      if (width === 320) {
+        await expect(page.locator(".mobile-nav")).toBeVisible();
+        await expect(page.locator(".header-nav")).toBeHidden();
+        await expect(page.locator(".mobile-nav a")).toHaveCount(4);
+      }
+      if (width === 1440) {
+        await expect(page.locator(".header-nav")).toBeVisible();
+        await expect(page.locator(".mobile-nav")).toBeHidden();
+      }
       if (locale.startsWith("zh-") && [320, 390, 930, 1440].includes(width)) {
         const heading = await page.locator(".hero h1").evaluate((node) => ({
           height: node.getBoundingClientRect().height,
@@ -294,14 +342,34 @@ test("motion respects browser preferences without hiding content", async ({
     page
       .locator(".hero-visual")
       .evaluate((node) => getComputedStyle(node, "::before").animationName);
+  const animationOf = (selector: string) =>
+    page
+      .locator(selector)
+      .evaluate((node) => getComputedStyle(node).animationName);
   expect(await animation()).toBe("none");
+  for (const selector of [
+    ".hero-copy",
+    ".hero-visual img",
+    ".capability-grid",
+    ".showcase .mobile",
+  ])
+    expect(await animationOf(selector)).toBe("none");
   expect(
     await page
-      .locator(".capability-grid")
-      .evaluate((node) => getComputedStyle(node).animationName),
-  ).toBe("none");
+      .locator(".button-primary")
+      .evaluate((node) => getComputedStyle(node).transitionDuration),
+  ).toBe("0s");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect.poll(animation).toBe("orbit");
+  await expect.poll(() => animationOf(".hero-copy")).toBe("introduce");
+  await expect.poll(() => animationOf(".hero-visual img")).toBe("settle");
+  await page.locator(".language > summary").click();
+  await expect.poll(() => animationOf(".language-menu")).toBe("open-menu");
+  await expect(page.locator(".language-menu a").first()).toBeVisible();
+  if (await page.evaluate(() => CSS.supports("animation-timeline: view()"))) {
+    await expect.poll(() => animationOf(".capability-grid")).toBe("reveal");
+    await expect.poll(() => animationOf(".showcase .mobile")).toBe("reveal");
+  }
 });
 
 test("website CSP blocks injected scripts, handlers and off-origin requests", async ({
@@ -387,6 +455,18 @@ test("landscape and enlarged text keep the new content usable", async ({
       await question.locator("summary").click();
     await expect(question.locator("p")).toBeVisible();
     await layoutAndTargets(page);
+    if (viewport.width <= 600) {
+      const language = page.locator(".language > summary");
+      await language.scrollIntoViewIfNeeded();
+      await language.click();
+      const menu = await page.locator(".language-menu").boundingBox();
+      const navigation = await page.locator(".mobile-nav").boundingBox();
+      expect(menu).not.toBeNull();
+      expect(navigation).not.toBeNull();
+      expect(navigation!.y).toBeGreaterThanOrEqual(menu!.y + menu!.height - 1);
+      await layoutAndTargets(page);
+      await language.click();
+    }
   }
 });
 

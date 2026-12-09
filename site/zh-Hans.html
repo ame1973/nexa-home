@@ -9,16 +9,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nexa Home 是为自托管服务、NAS 与 Homelab 打造的简洁个人启动器。"
+      content="Nexa Home 是开源的自托管服务仪表盘，整合 NAS、Homelab 与日常链接，支持分类、搜索、主题、服务监控和备份。"
     />
     <meta name="theme-color" content="#0b1425" />
-    <title>Nexa Home — 让自托管服务有个共同的家</title>
+    <title>Nexa Home — 自托管服务与 NAS 仪表盘</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexa Home" />
+    <meta property="og:title" content="Nexa Home — 自托管服务与 NAS 仪表盘" />
+    <meta
+      property="og:description"
+      content="Nexa Home 是开源的自托管服务仪表盘，整合 NAS、Homelab 与日常链接，支持分类、搜索、主题、服务监控和备份。"
+    />
+    <meta property="og:url" content="https://nexa.huanxiang.io/zh-Hans.html" />
+    <meta
+      property="og:image"
+      content="https://nexa.huanxiang.io/images/share-zh-Hans.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Nexa Home 桌面启动页，显示示例服务"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://nexa.huanxiang.io/zh-Hans.html" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="alternate" hreflang="en" href="index.html" />
-    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
-    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
-    <link rel="alternate" hreflang="ja" href="ja.html" />
+    <link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://nexa.huanxiang.io/zh-Hant.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://nexa.huanxiang.io/zh-Hans.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://nexa.huanxiang.io/ja.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nexa.huanxiang.io/"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">跳至主要内容</a>
@@ -58,14 +96,23 @@
             <a href="ja.html" lang="ja">日本語</a>
           </nav>
         </details>
+        <nav class="mobile-nav" aria-label="主要导航">
+          <a href="#features">功能特色</a>
+          <a href="#resources">使用指南</a>
+          <a href="#quick-start">快速开始</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
       </header>
     </div>
     <main id="main">
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
+            <p class="hero-kicker">自托管服务仪表盘</p>
             <h1 id="hero-title">自托管服务，<br />有个共同的家。</h1>
-            <p>将 NAS、Homelab 与日常链接整合在一个简洁、专属于你的启动页。</p>
+            <p>
+              Nexa Home 将 NAS、Homelab 与日常服务整合在简洁、专属于你的启动页。
+            </p>
             <div class="actions">
               <a class="button button-primary" href="#quick-start">开始使用</a>
               <a
@@ -82,6 +129,7 @@
           <figure class="hero-visual">
             <img
               src="images/home-zh-Hans.png"
+              fetchpriority="high"
               alt="Nexa Home 桌面启动器，将示例服务整理为收藏与分类"
               width="1440"
               height="1000"

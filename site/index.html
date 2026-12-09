@@ -9,16 +9,57 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nexa Home is a simple, self-hosted launcher for your services, NAS and homelab."
+      content="An open-source, self-hosted dashboard for your NAS and homelab. Organize services, customize themes, monitor trusted endpoints and manage your own data."
     />
     <meta name="theme-color" content="#0b1425" />
-    <title>Nexa Home — one home for your services</title>
+    <title>Nexa Home — Self-hosted dashboard for NAS and homelab</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nexa Home" />
+    <meta
+      property="og:title"
+      content="Nexa Home — Self-hosted dashboard for NAS and homelab"
+    />
+    <meta
+      property="og:description"
+      content="An open-source, self-hosted dashboard for your NAS and homelab. Organize services, customize themes, monitor trusted endpoints and manage your own data."
+    />
+    <meta property="og:url" content="https://nexa.huanxiang.io/" />
+    <meta
+      property="og:image"
+      content="https://nexa.huanxiang.io/images/share-en.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Nexa Home desktop launcher with example services"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://nexa.huanxiang.io/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="alternate" hreflang="en" href="index.html" />
-    <link rel="alternate" hreflang="zh-Hant" href="zh-Hant.html" />
-    <link rel="alternate" hreflang="zh-Hans" href="zh-Hans.html" />
-    <link rel="alternate" hreflang="ja" href="ja.html" />
+    <link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <link
+      rel="alternate"
+      hreflang="zh-Hant"
+      href="https://nexa.huanxiang.io/zh-Hant.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-Hans"
+      href="https://nexa.huanxiang.io/zh-Hans.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="ja"
+      href="https://nexa.huanxiang.io/ja.html"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://nexa.huanxiang.io/"
+    />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,16 +97,23 @@
             <a href="ja.html" lang="ja">日本語</a>
           </nav>
         </details>
+        <nav class="mobile-nav" aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#resources">Guides</a>
+          <a href="#quick-start">Quick start</a>
+          <a href="https://github.com/ame1973/nexa-home">GitHub</a>
+        </nav>
       </header>
     </div>
     <main id="main">
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
+            <p class="hero-kicker">A self-hosted dashboard</p>
             <h1 id="hero-title">A home for<br />everything<br />you host.</h1>
             <p>
-              Bring your NAS, homelab and everyday links together in one quiet,
-              personal launcher.
+              Nexa Home brings your NAS, homelab and everyday services together
+              in one quiet, personal launcher.
             </p>
             <div class="actions">
               <a class="button button-primary" href="#quick-start"
@@ -85,6 +133,7 @@
           <figure class="hero-visual">
             <img
               src="images/home-en.png"
+              fetchpriority="high"
               alt="Nexa Home desktop launcher showing example services organized into favorites and categories"
               width="1440"
               height="1000"
