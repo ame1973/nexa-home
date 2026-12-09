@@ -211,6 +211,10 @@ test("preset layouts and interaction feedback differ without changing service or
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await search.focus();
     await page.keyboard.press("Tab");
+    await expect(
+      page.getByRole("combobox", { name: "Tags", exact: true }),
+    ).toBeFocused();
+    await page.keyboard.press("Tab");
     await expect(page.locator(".collection-toggle").first()).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(first).toBeFocused();
