@@ -23,6 +23,13 @@ import {
 import { Icon } from "@/lib/icons";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { EmptyState, ErrorState } from "@/components/common";
 import { ServiceTile } from "@/components/service-tile";
 
@@ -138,6 +145,10 @@ export function HomePage() {
   });
   const { t } = useI18n();
   const [query, setQuery] = useState("");
+  const [tag, setTag] = useState("all");
+  const selectedTag = bootstrap.data?.tags.some((item) => item.id === tag)
+    ? tag
+    : "all";
   const deferred = useDeferredValue(query);
   const input = useRef<HTMLInputElement>(null);
   const resultSection = useRef<HTMLElement>(null);
@@ -151,10 +162,12 @@ export function HomePage() {
     () => (bootstrap.data ? searchIndex(bootstrap.data) : []),
     [bootstrap.data],
   );
-  const results = useMemo(
-    () => filterServices(index, deferred),
-    [index, deferred],
-  );
+  const results = useMemo(() => {
+    const matches = filterServices(index, deferred);
+    return selectedTag === "all"
+      ? matches
+      : matches.filter((service) => service.tagIds.includes(selectedTag));
+  }, [index, deferred, selectedTag]);
   const services = bootstrap.data?.services;
   const categories = bootstrap.data?.categories;
   const collections = useMemo(() => {
@@ -259,7 +272,7 @@ export function HomePage() {
       </main>
     );
   const data = bootstrap.data;
-  const active = deferred.trim() !== "";
+  const active = deferred.trim() !== "" || selectedTag !== "all";
   const hour = new Date().getHours();
   const greeting =
     hour >= 5 && hour < 12
@@ -306,7 +319,7 @@ export function HomePage() {
                   event.preventDefault();
                   setQuery("");
                 } else if (
-                  query.trim() &&
+                  (query.trim() || selectedTag !== "all") &&
                   deferred === query &&
                   !event.ctrlKey &&
                   !event.metaKey &&
@@ -341,6 +354,24 @@ export function HomePage() {
               </kbd>
             )}
           </div>
+          {data.tags.length > 0 && (
+            <div className="home-tag-filter">
+              <span id="home-tag-label">{t("tags")}</span>
+              <Select value={selectedTag} onValueChange={setTag}>
+                <SelectTrigger aria-labelledby="home-tag-label">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">{t("allTags")}</SelectItem>
+                  {data.tags.map((item) => (
+                    <SelectItem key={item.id} value={item.id}>
+                      <bdi>{item.name}</bdi>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           <p
             role="status"
             aria-live="polite"
@@ -373,7 +404,14 @@ export function HomePage() {
         </EmptyState>
       ) : active && results.length === 0 ? (
         <EmptyState title={t("noResults")} description={t("noResultsHint")}>
-          <Button variant="outline" onClick={() => setQuery("")}>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setQuery("");
+              setTag("all");
+              input.current?.focus();
+            }}
+          >
             {t("clear")}
           </Button>
         </EmptyState>

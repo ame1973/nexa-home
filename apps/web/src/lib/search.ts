@@ -12,14 +12,17 @@ export function literalSearch(query: string): RegExp | null {
   const term = query.trim();
   return term ? new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu') : null;
 }
+function searchTerms(query: string): string[] {
+  return [...new Set(query.trim().split(/\s+/u).filter(Boolean))];
+}
 export function filterServices(index: ReturnType<typeof searchIndex>, query: string): Service[] {
-  const expression = literalSearch(query);
-  return index.filter(({ text }) => !expression || expression.test(text)).map(({ service }) => service);
+  const expressions = searchTerms(query).map((term) => literalSearch(term)!);
+  return index.filter(({ text }) => expressions.every((expression) => expression.test(text))).map(({ service }) => service);
 }
 export function highlightParts(value: string, query: string): { value: string; match: boolean }[] {
-  const expression = literalSearch(query);
-  if (!expression) return [{ value, match: false }];
-  const global = new RegExp(expression.source, 'giu');
+  const terms = searchTerms(query).sort((a, b) => b.length - a.length);
+  if (!terms.length) return [{ value, match: false }];
+  const global = new RegExp(terms.map((term) => literalSearch(term)!.source).join('|'), 'giu');
   const parts: { value: string; match: boolean }[] = [];
   let position = 0;
   for (const match of value.matchAll(global)) {

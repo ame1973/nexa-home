@@ -1,4 +1,5 @@
-import { test, expect, seed } from "./fixtures";
+import { test, expect, seed, post } from "./fixtures";
+import { accessibility, layoutAndTargets } from "./accessibility";
 import { fixtureId } from "../apps/web/src/test/fixtures";
 import { serviceInput } from "../apps/web/src/lib/forms";
 import type { Service } from "../apps/web/src/lib/api/client";
@@ -57,4 +58,48 @@ test("keyboard search opens selected primary links using their configured tab mo
   await expect(second).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(`${app.url}/readyz`);
+});
+
+test("tag and multi-term filters stay local, support keyboard use, and exclude hidden tags", async ({ page, app }) => {
+  const csrf = await seed(page, app, 6);
+  const visibleTag = await post(page.request, app, "/admin/tags", { name: "Photos" }, csrf);
+  const privateTag = await post(page.request, app, "/admin/tags", { name: "Hidden tag" }, csrf);
+  expect(visibleTag.status()).toBe(201);
+  expect(privateTag.status()).toBe(201);
+  const photoId = ((await visibleTag.json()) as { id: string }).id;
+  const hiddenId = ((await privateTag.json()) as { id: string }).id;
+  for (const [id, tagId, visible] of [
+    [fixtureId(100), photoId, true],
+    [fixtureId(101), hiddenId, false],
+  ] as const) {
+    const current = await page.request.get(`${app.url}/api/v1/admin/services/${id}`);
+    const input = serviceInput((await current.json()) as Service);
+    input.tagIds = [tagId];
+    input.isVisible = visible;
+    const saved = await page.request.put(`${app.url}/api/v1/admin/services/${id}`, {
+      data: input,
+      headers: { Origin: app.url, "X-CSRF-Token": csrf },
+    });
+    expect(saved.status()).toBe(200);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(app.url);
+  const filter = page.getByRole("combobox", { name: "Tags" });
+  await filter.click();
+  await expect(page.getByRole("option", { name: "Hidden tag" })).toHaveCount(0);
+  await page.getByRole("option", { name: "Photos", exact: true }).click();
+  const search = page.getByRole("searchbox");
+  await search.fill("MEDIA 相片");
+  await expect(page.getByRole("status")).toHaveText("1 results");
+  await search.press("ArrowDown");
+  await expect(page.getByRole("link", { name: /Synology Photos/ })).toBeFocused();
+  await accessibility(page);
+  await layoutAndTargets(page);
+  await search.fill("Workspace 相片");
+  const empty = page.locator(".empty-state");
+  await expect(empty.getByText("No matching services")).toBeVisible();
+  await empty.getByRole("button", { name: "Clear" }).click();
+  await expect(filter).toHaveText("All tags");
+  await expect(search).toBeFocused();
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toContain(photoId);
 });

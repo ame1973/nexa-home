@@ -54,12 +54,14 @@ test("1000-service search measures real input-to-paint p95 without per-keystroke
             const observer = new MutationObserver(() => {
               const status =
                 document.querySelector('[role="status"]')?.textContent;
-              const highlight = document
-                .querySelector("mark")
-                ?.textContent?.toLowerCase();
+              const highlights = Array.from(
+                document.querySelectorAll(".collection-results mark"),
+                (mark) => mark.textContent?.toLowerCase(),
+              );
+              const terms = term.toLowerCase().trim().split(/\s+/u);
               if (
                 status === `${count} results` &&
-                (count === 0 || highlight === term.toLowerCase())
+                (count === 0 || terms.every((word) => highlights.includes(word)))
               ) {
                 observer.disconnect();
                 requestAnimationFrame(() =>

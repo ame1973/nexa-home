@@ -142,6 +142,41 @@ it("filters local text with safe highlights and supports search shortcuts and Es
   expect(document.querySelector("script")).toBeNull();
   expect(requests).toBe(1);
 });
+it("combines a visible tag with multi-term search and clears both without persisting filters", async () => {
+  const photoTag = { id: fixtureId(11), name: "Photos", createdAt: bootstrap.tags[0]!.createdAt };
+  let requests = 0;
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () => {
+      requests++;
+      return HttpResponse.json({
+        ...bootstrap,
+        tags: [...bootstrap.tags, photoTag],
+        services: bootstrap.services.map((service, index) =>
+          index === 0 ? { ...service, tagIds: [...service.tagIds, photoTag.id] } : service,
+        ),
+      });
+    }),
+  );
+  const { user } = renderRoutes(routes);
+  const search = await screen.findByRole("searchbox");
+  await user.click(screen.getByRole("combobox", { name: "Tags" }));
+  await user.click(await screen.findByRole("option", { name: "Photos" }));
+  expect(await screen.findByText("1 results")).toBeVisible();
+  expect(screen.getByRole("link", { name: /Synology Photos/ })).toBeVisible();
+  await user.type(search, "MEDIA 家庭");
+  expect(await screen.findByText("1 results")).toBeVisible();
+  await user.clear(search);
+  await user.type(search, "Workspace 家庭");
+  const empty = (await screen.findByText("No matching services")).closest<HTMLElement>(".empty-state")!;
+  await user.click(within(empty).getByRole("button", { name: "Clear" }));
+  expect(await screen.findByText("6 services")).toBeVisible();
+  expect(search).toHaveFocus();
+  expect(screen.getByRole("combobox", { name: "Tags" })).toHaveTextContent("All tags");
+  expect(requests).toBe(1);
+  expect(JSON.stringify(localStorage)).not.toContain(photoTag.id);
+  expect(JSON.stringify(sessionStorage)).not.toContain(photoTag.id);
+});
+
 it("navigates matching links with arrow keys and opens the first result only on an intentional Enter", async () => {
   const click = vi
     .spyOn(HTMLAnchorElement.prototype, "click")
