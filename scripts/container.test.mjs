@@ -741,6 +741,36 @@ test(
       assert.equal((await api("/public/bootstrap")).services.length, 0);
       assert.deepEqual(await api("/public/health"), []);
 
+      phase = "CSV import and administrator overview";
+      const capacityBeforeImport = await api("/admin/backup/capacity");
+      const csv =
+        "name,url\nContainer import,https://import.example.test\nDuplicate,https://import.example.test\nInvalid,javascript:alert(1)\n";
+      const importPreview = await api("/admin/services/import/preview", {
+        method: "POST",
+        data: { csv },
+      });
+      assert.deepEqual(
+        importPreview.rows.map((row) => row.status),
+        ["ready", "duplicate", "invalid"],
+      );
+      assert.deepEqual(
+        await api("/admin/services/import/commit", {
+          method: "POST",
+          data: { csv, fingerprint: importPreview.fingerprint },
+        }),
+        { imported: 1 },
+      );
+      assert.equal((await api("/public/bootstrap")).services.length, 0);
+      const imported = (await api("/admin/health")).services.find(
+        (item) => item.name === "Container import",
+      );
+      assert.equal(imported?.isVisible, false);
+      assert.equal(imported?.status, "disabled");
+      assert.equal(imported?.notificationState, null);
+      const capacityAfterImport = await api("/admin/backup/capacity");
+      assert.equal(capacityAfterImport.limitBytes, 16 * 1024 * 1024);
+      assert.ok(capacityAfterImport.usedBytes > capacityBeforeImport.usedBytes);
+
       // Exercise the shipped proxy example with a per-test trusted certificate.
       // No system CA store changes or TLS verification bypass are used.
       phase = "TLS proxy startup";
@@ -856,6 +886,12 @@ test(
       csrf = (await api("/auth/login", { method: "POST", data: credentials }))
         .csrfToken;
       assert.equal((await api("/auth/me")).username, credentials.username);
+      assert.ok(
+        (await api("/admin/health")).services.some(
+          (item) => item.serviceId === imported.serviceId && !item.isVisible,
+        ),
+        "The imported hidden service survives the HTTPS container restart",
+      );
       const tlsHealth = await api("/admin/services", {
         method: "POST",
         data: {
@@ -952,7 +988,7 @@ test(
         "The deployment test never rebuilds or replaces the selected image",
       );
       t.diagnostic(
-        "Real setup/login, icon and catalog CRUD, portable restore, health, replacement-container persistence, cold archive recovery to a fresh volume, verified HTTPS/Secure cookies/Origin boundaries, retained session, exclusive lock and offline doctor passed; no credentials captured.",
+        "Real setup/login, icon and catalog CRUD, CSV import, capacity and health overview, portable restore, replacement-container persistence, cold archive recovery to a fresh volume, verified HTTPS/Secure cookies/Origin boundaries, retained session, exclusive lock and offline doctor passed; no credentials captured.",
       );
     } catch (error) {
       t.diagnostic(`Deployment phase: ${phase}`);
