@@ -37,6 +37,22 @@ Changing a service's category preserves the service and updates both complete or
 
 LAN and WAN links can be saved alongside the required primary URL. Recent health events are not an uptime calculation. Automatic network switching, offline mode, multiple users, and NAS/Docker control are not included.
 
+## Import services from CSV
+
+In builds containing CSV import, open **Manage → Services → Import services**. Choose a UTF-8 CSV file of at most 1 MiB and 5000 data rows. The header requires `name` and `url`; `category` and `tags` are optional, and columns may be reordered. Separate multiple tags with semicolons. Use CSV quoting for commas or quotes in a field. For example:
+
+```csv
+name,url,category,tags
+Photos,https://photos.example.test/,Media,"Family;Photos"
+"NAS, files",http://nas.example.test:5000/,Storage,Family
+```
+
+Choose **Preview import** and review every row, including validation errors and duplicate primary URLs. Matching uses the validated, normalized URL exactly, including existing hidden services and earlier valid rows in the same file. Invalid and duplicate rows are skipped. Only the remaining valid new rows are imported after confirmation; existing services are never overwritten.
+
+Missing categories and tags are created. New categories are visible by default, but **every imported service is hidden** until an administrator explicitly shows it; an existing hidden category stays hidden. Imported services use the default icon and a primary link opened in a new tab. They do not enable health checks or add LAN/WAN links. Neither preview nor import contacts the supplied URLs or downloads icons.
+
+Preview is a snapshot, not a reservation. If configuration changes before confirmation, preview the file again. The service, category, tag, position and complete portable-backup size limits remain enforced; all additions succeed in one transaction or none do. CSV contents are sent to the configured application server for preview and commit, not stored in browser storage; protect the file because it can contain private names and URLs. CSV import adds services and is different from a portable backup restore, which replaces configuration. Older releases do not gain this feature from configuration alone.
+
 ## Interface languages
 
 Switch immediately with the globe button in the header. Language and personal appearance preferences stay in your browser; product manuals are available in English and Traditional Chinese.

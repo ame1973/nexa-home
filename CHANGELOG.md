@@ -4,6 +4,19 @@
 
 Notable user-visible changes are recorded here. Dates for published releases are in UTC. See [GitHub Releases](https://github.com/ame1973/nexa-home/releases) for versioned downloads and complete notes.
 
+## Unreleased
+
+### Added
+
+- Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
+- View the encoded portable-backup capacity and an approaching-limit warning before a write is rejected.
+- Review current service health and recent events in an administrator-only overview, including hidden services.
+- Optionally require consecutive failures and recoveries before sending webhook notifications; the default remains one check for each.
+
+### Changed
+
+- Search for multiple terms across service fields and filter the homepage by tag. Tag selections stay in page memory.
+
 ## 1.5.0 — 2026-12-08
 
 ### Added

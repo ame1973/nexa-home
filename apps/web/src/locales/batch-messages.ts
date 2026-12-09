@@ -1,4 +1,20 @@
+import {
+  serviceImportEn,
+  serviceImportZhHant,
+  serviceImportZhHans,
+  serviceImportJa,
+  serviceImportKo,
+  serviceImportEs,
+  serviceImportFr,
+  serviceImportDe,
+  serviceImportPtBR,
+  serviceImportRu,
+  serviceImportAr,
+  serviceImportHi,
+} from "./service-import-messages";
+
 export const batchEn = {
+  ...serviceImportEn,
   batchSelectPage: "Select this page",
   batchSelectService: "Select {name}",
   batchSelected: "{count} selected",
@@ -17,6 +33,7 @@ export const batchEn = {
 
 type BatchMessages = Record<keyof typeof batchEn, string>;
 export const batchZhHant: BatchMessages = {
+  ...serviceImportZhHant,
   batchSelectPage: "選取此頁",
   batchSelectService: "選取 {name}",
   batchSelected: "已選取 {count} 項",
@@ -33,6 +50,7 @@ export const batchZhHant: BatchMessages = {
   batchDone: "已更新所選服務。",
 };
 export const batchZhHans: BatchMessages = {
+  ...serviceImportZhHans,
   batchSelectPage: "选择此页",
   batchSelectService: "选择 {name}",
   batchSelected: "已选择 {count} 项",
@@ -49,6 +67,7 @@ export const batchZhHans: BatchMessages = {
   batchDone: "已更新所选服务。",
 };
 export const batchJa: BatchMessages = {
+  ...serviceImportJa,
   batchSelectPage: "このページを選択",
   batchSelectService: "{name} を選択",
   batchSelected: "{count} 件選択中",
@@ -65,6 +84,7 @@ export const batchJa: BatchMessages = {
   batchDone: "選択したサービスを更新しました。",
 };
 export const batchKo: BatchMessages = {
+  ...serviceImportKo,
   batchSelectPage: "이 페이지 선택",
   batchSelectService: "{name} 선택",
   batchSelected: "{count}개 선택됨",
@@ -81,6 +101,7 @@ export const batchKo: BatchMessages = {
   batchDone: "선택한 서비스를 업데이트했습니다.",
 };
 export const batchEs: BatchMessages = {
+  ...serviceImportEs,
   batchSelectPage: "Seleccionar esta página",
   batchSelectService: "Seleccionar {name}",
   batchSelected: "{count} seleccionados",
@@ -97,6 +118,7 @@ export const batchEs: BatchMessages = {
   batchDone: "Servicios seleccionados actualizados.",
 };
 export const batchFr: BatchMessages = {
+  ...serviceImportFr,
   batchSelectPage: "Sélectionner cette page",
   batchSelectService: "Sélectionner {name}",
   batchSelected: "{count} sélectionnés",
@@ -113,6 +135,7 @@ export const batchFr: BatchMessages = {
   batchDone: "Services sélectionnés mis à jour.",
 };
 export const batchDe: BatchMessages = {
+  ...serviceImportDe,
   batchSelectPage: "Diese Seite auswählen",
   batchSelectService: "{name} auswählen",
   batchSelected: "{count} ausgewählt",
@@ -129,6 +152,7 @@ export const batchDe: BatchMessages = {
   batchDone: "Ausgewählte Dienste aktualisiert.",
 };
 export const batchPtBR: BatchMessages = {
+  ...serviceImportPtBR,
   batchSelectPage: "Selecionar esta página",
   batchSelectService: "Selecionar {name}",
   batchSelected: "{count} selecionados",
@@ -145,6 +169,7 @@ export const batchPtBR: BatchMessages = {
   batchDone: "Serviços selecionados atualizados.",
 };
 export const batchRu: BatchMessages = {
+  ...serviceImportRu,
   batchSelectPage: "Выбрать эту страницу",
   batchSelectService: "Выбрать {name}",
   batchSelected: "Выбрано: {count}",
@@ -161,6 +186,7 @@ export const batchRu: BatchMessages = {
   batchDone: "Выбранные сервисы обновлены.",
 };
 export const batchAr: BatchMessages = {
+  ...serviceImportAr,
   batchSelectPage: "تحديد هذه الصفحة",
   batchSelectService: "تحديد {name}",
   batchSelected: "المحدد: {count}",
@@ -177,6 +203,7 @@ export const batchAr: BatchMessages = {
   batchDone: "تم تحديث الخدمات المحددة.",
 };
 export const batchHi: BatchMessages = {
+  ...serviceImportHi,
   batchSelectPage: "यह पृष्ठ चुनें",
   batchSelectService: "{name} चुनें",
   batchSelected: "{count} चयनित",

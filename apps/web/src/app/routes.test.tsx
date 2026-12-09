@@ -13,6 +13,7 @@ it.each([
   ["/setup", "Set up your home"],
   ["/admin", "Dashboard"],
   ["/admin/services/new", "New service"],
+  ["/admin/services/import", "Import services"],
   ["/admin/categories", "Categories"],
   ["/admin/tags", "Tags"],
   ["/admin/appearance", "Appearance"],

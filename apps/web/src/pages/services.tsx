@@ -16,6 +16,7 @@ import {
   MoreHorizontal,
   Plus,
   Star,
+  Upload,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "@/app/preferences";
@@ -302,12 +303,20 @@ export function ServicesPage() {
         title={t(params.get("view") === "services" ? "services" : "dashboard")}
         description={t("servicesIntro")}
       >
-        <Button asChild>
-          <Link id="add-service" to="/admin/services/new">
-            <Plus size={18} aria-hidden="true" />
-            {t("addService")}
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild>
+            <Link to="/admin/services/import">
+              <Upload size={18} aria-hidden="true" />
+              {t("serviceImportTitle")}
+            </Link>
+          </Button>
+          <Button asChild>
+            <Link id="add-service" to="/admin/services/new">
+              <Plus size={18} aria-hidden="true" />
+              {t("addService")}
+            </Link>
+          </Button>
+        </div>
       </PageHeading>
       {params.get("view") !== "services" && <BackupReminder link />}
       {readError && <ErrorState error={readError} retry={retry} />}

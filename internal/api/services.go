@@ -52,6 +52,8 @@ func (s *Server) serviceRoutes() {
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health/history", s.adminHealthHistory)
 	s.route("PUT", "/api/v1/admin/services/reorder", true, s.reorderServices)
 	s.route("POST", "/api/v1/admin/services/batch", true, s.batchServices)
+	s.route("POST", "/api/v1/admin/services/import/preview", true, s.previewServiceCSV)
+	s.route("POST", "/api/v1/admin/services/import/commit", true, s.commitServiceCSV)
 }
 
 func queries(r *http.Request, allowed ...string) (url.Values, error) {

@@ -3236,6 +3236,251 @@
         "operationId": "postApiV1AdminServicesBatch"
       }
     },
+    "/api/v1/admin/services/import/preview": {
+      "post": {
+        "tags": [
+          "services"
+        ],
+        "summary": "Validate and preview a UTF-8 CSV service import",
+        "description": "No writes or outbound requests. Duplicate primary URLs and invalid rows are skipped; new services will be hidden. The fingerprint binds the CSV to the current configuration.",
+        "responses": {
+          "200": {
+            "description": "Validated import preview",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceCSVPreview"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceCSVInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "postApiV1AdminServicesImportPreview"
+      }
+    },
+    "/api/v1/admin/services/import/commit": {
+      "post": {
+        "tags": [
+          "services"
+        ],
+        "summary": "Atomically import the valid new services from a CSV preview",
+        "description": "The same CSV and unchanged configuration fingerprint are required. New services are hidden, and no URLs are contacted.",
+        "responses": {
+          "200": {
+            "description": "Number of services imported",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "imported"
+                  ],
+                  "properties": {
+                    "imported": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 5000
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServiceCSVCommitInput"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "operationId": "postApiV1AdminServicesImportCommit"
+      }
+    },
     "/api/v1/admin/services/reorder": {
       "put": {
         "tags": [
@@ -5346,6 +5591,138 @@
             "minLength": 8,
             "maxLength": 2048,
             "description": "Absolute http(s), no userinfo"
+          }
+        }
+      },
+      "ServiceCSVInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "csv"
+        ],
+        "properties": {
+          "csv": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6291456,
+            "description": "UTF-8 CSV; at most 1 MiB encoded, with required name and url headers and optional category and tags headers."
+          }
+        }
+      },
+      "ServiceCSVCommitInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "csv",
+          "fingerprint"
+        ],
+        "properties": {
+          "csv": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6291456
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "ServiceCSVPreview": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fingerprint",
+          "rows",
+          "ready",
+          "duplicates",
+          "invalid",
+          "limitExceeded"
+        ],
+        "properties": {
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "ready": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "invalid": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "limitExceeded": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 5000,
+            "items": {
+              "$ref": "#/components/schemas/ServiceCSVRow"
+            }
+          }
+        }
+      },
+      "ServiceCSVRow": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "line",
+          "name",
+          "url",
+          "category",
+          "tags",
+          "status",
+          "errorCode"
+        ],
+        "properties": {
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "duplicate",
+              "invalid"
+            ]
+          },
+          "errorCode": {
+            "type": "string",
+            "enum": [
+              "",
+              "fields",
+              "name",
+              "url",
+              "category",
+              "tags"
+            ]
           }
         }
       },

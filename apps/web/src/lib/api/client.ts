@@ -470,6 +470,20 @@ export const api = {
             body,
           }),
         ),
+  previewServiceImport: (csv: string) =>
+    take(
+      client.POST("/api/v1/admin/services/import/preview", {
+        params: { header: { "X-CSRF-Token": csrfToken } },
+        body: { csv },
+      }),
+    ),
+  commitServiceImport: (csv: string, fingerprint: string) =>
+    take(
+      client.POST("/api/v1/admin/services/import/commit", {
+        params: { header: { "X-CSRF-Token": csrfToken } },
+        body: { csv, fingerprint },
+      }),
+    ),
   batchServices: (body: components["schemas"]["BatchServicesInput"]) =>
     take(
       client.POST("/api/v1/admin/services/batch", {

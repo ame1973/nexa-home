@@ -49,6 +49,13 @@ export const routes: RouteObject[] = [
             }),
           },
           {
+            path: "services/import",
+            lazy: async () => ({
+              Component: (await import("@/pages/service-import"))
+                .ServiceImportPage,
+            }),
+          },
+          {
             path: "services/:id",
             lazy: async () => ({
               Component: (await import("@/pages/service-editor"))
