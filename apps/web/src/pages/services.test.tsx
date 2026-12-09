@@ -126,6 +126,7 @@ it("shows the saved health diagnostic for a hidden service without exposing raw 
         checkedAt: "2026-12-01T10:00:00Z",
         reason: "http",
         httpStatus: 503,
+        notificationState: "up",
       }),
     ),
   );
@@ -134,6 +135,14 @@ it("shows the saved health diagnostic for a hidden service without exposing raw 
   expect(await screen.findByText("Unavailable")).toBeVisible();
   expect(screen.getByText("Unexpected HTTP response")).toBeVisible();
   expect(screen.getByText("HTTP 503")).toBeVisible();
+  expect(
+    screen.getByText("Confirmed notification state: Available"),
+  ).toBeVisible();
+  expect(
+    screen.getByText(
+      "This is not confirmation that a notification was delivered.",
+    ),
+  ).toBeVisible();
   expect(screen.getByText(/Last checked:/)).toBeVisible();
   await user.clear(screen.getByLabelText("Health check URL"));
   await user.type(

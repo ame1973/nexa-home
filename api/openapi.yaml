@@ -1853,7 +1853,7 @@ components:
     HealthOverviewService:
       type: object
       additionalProperties: false
-      required: [serviceId, name, isVisible, status, checkedAt, reason, httpStatus]
+      required: [serviceId, name, isVisible, status, checkedAt, reason, httpStatus, notificationState]
       properties:
         serviceId:
           $ref: '#/components/schemas/UUID'
@@ -1882,6 +1882,12 @@ components:
           - type: integer
             minimum: 100
             maximum: 999
+          - type: 'null'
+        notificationState:
+          description: Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation.
+          oneOf:
+          - type: string
+            enum: [unknown, up, down]
           - type: 'null'
     HealthOverviewEvent:
       type: object
@@ -1915,7 +1921,7 @@ components:
       type: object
       description: Process-local delivery status. The webhook URL, raw errors and response bodies are never exposed.
       additionalProperties: false
-      required: [enabled, pending, dropped, lastResult, lastAttempt, httpStatus]
+      required: [enabled, pending, dropped, lastResult, lastAttempt, httpStatus, failureThreshold, recoveryThreshold]
       properties:
         enabled:
           type: boolean
@@ -1927,6 +1933,14 @@ components:
           type: integer
           minimum: 0
           maximum: 2147483647
+        failureThreshold:
+          type: integer
+          minimum: 1
+          maximum: 10
+        recoveryThreshold:
+          type: integer
+          minimum: 1
+          maximum: 10
         lastResult:
           type: string
           enum: [none, sent, failed]
@@ -1961,7 +1975,7 @@ components:
       type: object
       description: Administrator-only latest result. Stale results retain their timestamp but have unknown status and no reason or HTTP code. Target URLs, raw errors and response bodies are not included.
       additionalProperties: false
-      required: [serviceId, status, checkedAt, reason, httpStatus]
+      required: [serviceId, status, checkedAt, reason, httpStatus, notificationState]
       properties:
         serviceId:
           $ref: '#/components/schemas/UUID'
@@ -1984,6 +1998,12 @@ components:
           - type: integer
             minimum: 100
             maximum: 999
+          - type: 'null'
+        notificationState:
+          description: Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation.
+          oneOf:
+          - type: string
+            enum: [unknown, up, down]
           - type: 'null'
     HealthEvent:
       type: object

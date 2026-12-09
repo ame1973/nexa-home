@@ -2,6 +2,10 @@ export const notificationEn = {
   notificationIntro:
     "Send service outages and recoveries to a trusted webhook configured on the server.",
   notificationEnabled: "Webhook configured",
+  notificationThresholds:
+    "Confirm an outage after {failures} consecutive failures and recovery after {recoveries} consecutive successes.",
+  notificationThresholdHint:
+    "Set these server-wide values using the environment variables below and restart. Current status and history still show individual checks.",
   notificationDisabled: "Notifications are off",
   notificationConfigure:
     "Set NEXA_NOTIFICATION_WEBHOOK in the server environment and restart. HTTPS is required unless HTTP is explicitly allowed on a trusted network.",
@@ -26,6 +30,10 @@ type NotificationMessages = Record<keyof typeof notificationEn, string>;
 export const notificationZhHant: NotificationMessages = {
   notificationIntro: "將服務故障與復原事件傳送至伺服器設定的可信 Webhook。",
   notificationEnabled: "已設定 Webhook",
+  notificationThresholds:
+    "連續失敗 {failures} 次確認故障，連續成功 {recoveries} 次確認復原。",
+  notificationThresholdHint:
+    "以以下環境變數設定全站門檻並重新啟動。目前狀態與歷史仍顯示每次檢查的結果。",
   notificationDisabled: "通知已關閉",
   notificationConfigure:
     "在伺服器環境中設定 NEXA_NOTIFICATION_WEBHOOK 並重新啟動。除非在可信網路明確允許 HTTP，否則必須使用 HTTPS。",
@@ -48,6 +56,10 @@ export const notificationZhHant: NotificationMessages = {
 export const notificationZhHans: NotificationMessages = {
   notificationIntro: "将服务故障和恢复事件发送到服务器配置的可信 Webhook。",
   notificationEnabled: "已配置 Webhook",
+  notificationThresholds:
+    "连续失败 {failures} 次确认故障，连续成功 {recoveries} 次确认恢复。",
+  notificationThresholdHint:
+    "通过以下环境变量设置全站阈值并重启。当前状态和历史仍显示每次检查的结果。",
   notificationDisabled: "通知已关闭",
   notificationConfigure:
     "在服务器环境中设置 NEXA_NOTIFICATION_WEBHOOK 并重启。除非在可信网络明确允许 HTTP，否则必须使用 HTTPS。",
@@ -70,6 +82,10 @@ export const notificationJa: NotificationMessages = {
   notificationIntro:
     "サービスの障害と復旧を、サーバーに設定した信頼できる Webhook に送信します。",
   notificationEnabled: "Webhook 設定済み",
+  notificationThresholds:
+    "{failures} 回連続で失敗すると障害、{recoveries} 回連続で成功すると復旧を確定します。",
+  notificationThresholdHint:
+    "以下の環境変数で全体のしきい値を設定し、再起動してください。現在の状態と履歴には各チェックの結果を表示します。",
   notificationDisabled: "通知はオフです",
   notificationConfigure:
     "サーバー環境で NEXA_NOTIFICATION_WEBHOOK を設定し、再起動してください。信頼できるネットワークで明示的に HTTP を許可した場合を除き、HTTPS が必要です。",
@@ -94,6 +110,10 @@ export const notificationKo: NotificationMessages = {
   notificationIntro:
     "서비스 장애와 복구를 서버에 설정한 신뢰할 수 있는 Webhook으로 보냅니다.",
   notificationEnabled: "Webhook 설정됨",
+  notificationThresholds:
+    "연속 {failures}회 실패하면 장애, 연속 {recoveries}회 성공하면 복구로 확정합니다.",
+  notificationThresholdHint:
+    "아래 환경 변수로 전체 기준을 설정하고 다시 시작하세요. 현재 상태와 기록에는 각 확인 결과가 표시됩니다.",
   notificationDisabled: "알림이 꺼져 있습니다",
   notificationConfigure:
     "서버 환경에 NEXA_NOTIFICATION_WEBHOOK을 설정하고 다시 시작하세요. 신뢰할 수 있는 네트워크에서 HTTP를 명시적으로 허용한 경우가 아니면 HTTPS가 필요합니다.",
@@ -118,6 +138,10 @@ export const notificationEs: NotificationMessages = {
   notificationIntro:
     "Envía las caídas y recuperaciones de servicios a un webhook de confianza configurado en el servidor.",
   notificationEnabled: "Webhook configurado",
+  notificationThresholds:
+    "Confirma una caída tras {failures} fallos consecutivos y la recuperación tras {recoveries} aciertos consecutivos.",
+  notificationThresholdHint:
+    "Configura estos valores globales con las variables de entorno siguientes y reinicia. El estado actual y el historial muestran cada comprobación.",
   notificationDisabled: "Notificaciones desactivadas",
   notificationConfigure:
     "Configura NEXA_NOTIFICATION_WEBHOOK en el entorno del servidor y reinicia. Se requiere HTTPS salvo que HTTP se permita explícitamente en una red de confianza.",
@@ -141,6 +165,10 @@ export const notificationFr: NotificationMessages = {
   notificationIntro:
     "Envoyez les pannes et rétablissements des services à un webhook de confiance configuré sur le serveur.",
   notificationEnabled: "Webhook configuré",
+  notificationThresholds:
+    "Confirmer une panne après {failures} échecs consécutifs et un rétablissement après {recoveries} réussites consécutives.",
+  notificationThresholdHint:
+    "Définissez ces valeurs globales avec les variables d’environnement ci-dessous et redémarrez. L’état et l’historique affichent chaque contrôle.",
   notificationDisabled: "Notifications désactivées",
   notificationConfigure:
     "Définissez NEXA_NOTIFICATION_WEBHOOK dans l’environnement du serveur et redémarrez. HTTPS est requis, sauf autorisation explicite de HTTP sur un réseau de confiance.",
@@ -164,6 +192,10 @@ export const notificationDe: NotificationMessages = {
   notificationIntro:
     "Sende Ausfälle und Wiederherstellungen an einen vertrauenswürdigen, auf dem Server konfigurierten Webhook.",
   notificationEnabled: "Webhook konfiguriert",
+  notificationThresholds:
+    "Ein Ausfall wird nach {failures} aufeinanderfolgenden Fehlschlägen und die Wiederherstellung nach {recoveries} Erfolgen bestätigt.",
+  notificationThresholdHint:
+    "Setze diese globalen Werte mit den folgenden Umgebungsvariablen und starte neu. Aktueller Zustand und Verlauf zeigen weiterhin jede Prüfung.",
   notificationDisabled: "Benachrichtigungen sind aus",
   notificationConfigure:
     "Setze NEXA_NOTIFICATION_WEBHOOK in der Serverumgebung und starte neu. HTTPS ist erforderlich, außer HTTP wurde in einem vertrauenswürdigen Netz ausdrücklich erlaubt.",
@@ -187,6 +219,10 @@ export const notificationPtBR: NotificationMessages = {
   notificationIntro:
     "Envie falhas e recuperações dos serviços a um webhook confiável configurado no servidor.",
   notificationEnabled: "Webhook configurado",
+  notificationThresholds:
+    "Confirme uma falha após {failures} erros consecutivos e a recuperação após {recoveries} sucessos consecutivos.",
+  notificationThresholdHint:
+    "Defina esses valores globais com as variáveis de ambiente abaixo e reinicie. O estado atual e o histórico continuam exibindo cada verificação.",
   notificationDisabled: "Notificações desativadas",
   notificationConfigure:
     "Defina NEXA_NOTIFICATION_WEBHOOK no ambiente do servidor e reinicie. HTTPS é obrigatório, a menos que HTTP seja explicitamente permitido em uma rede confiável.",
@@ -210,6 +246,10 @@ export const notificationRu: NotificationMessages = {
   notificationIntro:
     "Отправляйте сообщения о сбоях и восстановлении служб на доверенный webhook, настроенный на сервере.",
   notificationEnabled: "Webhook настроен",
+  notificationThresholds:
+    "Сбой подтверждается после {failures} последовательных ошибок, восстановление — после {recoveries} успешных проверок подряд.",
+  notificationThresholdHint:
+    "Задайте общие значения через указанные ниже переменные окружения и перезапустите сервер. Текущее состояние и история показывают каждую проверку.",
   notificationDisabled: "Уведомления отключены",
   notificationConfigure:
     "Задайте NEXA_NOTIFICATION_WEBHOOK в окружении сервера и перезапустите его. Требуется HTTPS, если HTTP явно не разрешён в доверенной сети.",
@@ -234,6 +274,10 @@ export const notificationAr: NotificationMessages = {
   notificationIntro:
     "أرسل أحداث تعطل الخدمات وتعافيها إلى Webhook موثوق مُعدّ على الخادم.",
   notificationEnabled: "تم إعداد Webhook",
+  notificationThresholds:
+    "يُؤكَّد التعطل بعد {failures} حالات فشل متتالية، والتعافي بعد {recoveries} حالات نجاح متتالية.",
+  notificationThresholdHint:
+    "اضبط هذه القيم العامة بمتغيرات البيئة أدناه وأعد التشغيل. تظل الحالة الحالية والسجل يعرضان كل فحص.",
   notificationDisabled: "الإشعارات متوقفة",
   notificationConfigure:
     "اضبط ⁦NEXA_NOTIFICATION_WEBHOOK⁩ في بيئة الخادم وأعد تشغيله. يلزم ⁦HTTPS⁩ ما لم يُسمح بـ ⁦HTTP⁩ صراحةً على شبكة موثوقة.",
@@ -258,6 +302,10 @@ export const notificationHi: NotificationMessages = {
   notificationIntro:
     "सेवा की विफलता और बहाली की सूचना सर्वर पर कॉन्फ़िगर किए गए विश्वसनीय Webhook को भेजें।",
   notificationEnabled: "Webhook कॉन्फ़िगर है",
+  notificationThresholds:
+    "लगातार {failures} विफलताओं पर खराबी और लगातार {recoveries} सफलताओं पर बहाली की पुष्टि करें।",
+  notificationThresholdHint:
+    "नीचे दिए परिवेश चर से पूरे सर्वर की सीमा तय करें और पुनः आरंभ करें। वर्तमान स्थिति और इतिहास में हर जाँच दिखती है।",
   notificationDisabled: "सूचनाएँ बंद हैं",
   notificationConfigure:
     "सर्वर परिवेश में NEXA_NOTIFICATION_WEBHOOK सेट करें और पुनः आरंभ करें। विश्वसनीय नेटवर्क पर HTTP को स्पष्ट अनुमति न हो तो HTTPS आवश्यक है।",

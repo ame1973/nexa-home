@@ -34,25 +34,29 @@ type notificationEvent struct {
 }
 
 type notificationStatus struct {
-	Enabled     bool    `json:"enabled"`
-	Pending     int     `json:"pending"`
-	Dropped     int     `json:"dropped"`
-	LastResult  string  `json:"lastResult"`
-	LastAttempt *string `json:"lastAttempt"`
-	HTTPStatus  *int    `json:"httpStatus"`
+	Enabled           bool    `json:"enabled"`
+	Pending           int     `json:"pending"`
+	Dropped           int     `json:"dropped"`
+	LastResult        string  `json:"lastResult"`
+	LastAttempt       *string `json:"lastAttempt"`
+	HTTPStatus        *int    `json:"httpStatus"`
+	FailureThreshold  int     `json:"failureThreshold"`
+	RecoveryThreshold int     `json:"recoveryThreshold"`
 }
 
 type notificationDispatcher struct {
-	ctx       context.Context
-	cancel    context.CancelFunc
-	url       string
-	transport *http.Transport
-	client    *http.Client
-	queue     chan notificationEvent
-	workers   sync.WaitGroup
-	mu        sync.Mutex
-	lastTest  time.Time
-	status    notificationStatus
+	ctx               context.Context
+	cancel            context.CancelFunc
+	url               string
+	failureThreshold  int
+	recoveryThreshold int
+	transport         *http.Transport
+	client            *http.Client
+	queue             chan notificationEvent
+	workers           sync.WaitGroup
+	mu                sync.Mutex
+	lastTest          time.Time
+	status            notificationStatus
 }
 
 func notificationURL(c config.Config) (string, error) {
@@ -70,9 +74,25 @@ func notificationURL(c config.Config) (string, error) {
 	return value, nil
 }
 
+func notificationThreshold(value int) (int, error) {
+	if value == 0 {
+		return 1, nil
+	}
+	if value < 1 || value > 10 {
+		return 0, errors.New("notification thresholds must be from 1 to 10")
+	}
+	return value, nil
+}
+
 // ValidateNotificationConfig never returns the configured endpoint or its contents.
 func ValidateNotificationConfig(c config.Config) error {
-	_, err := notificationURL(c)
+	if _, err := notificationURL(c); err != nil {
+		return err
+	}
+	if _, err := notificationThreshold(c.NotificationFailureThreshold); err != nil {
+		return err
+	}
+	_, err := notificationThreshold(c.NotificationRecoveryThreshold)
 	return err
 }
 
@@ -81,10 +101,18 @@ func newNotificationDispatcher(ctx context.Context, c config.Config) (*notificat
 	if err != nil {
 		return nil, err
 	}
+	failure, err := notificationThreshold(c.NotificationFailureThreshold)
+	if err != nil {
+		return nil, err
+	}
+	recovery, err := notificationThreshold(c.NotificationRecoveryThreshold)
+	if err != nil {
+		return nil, err
+	}
 	workerContext, cancel := context.WithCancel(ctx)
 	n := &notificationDispatcher{
-		ctx: workerContext, cancel: cancel, url: destination,
-		status: notificationStatus{Enabled: destination != "", LastResult: "none"},
+		ctx: workerContext, cancel: cancel, url: destination, failureThreshold: failure, recoveryThreshold: recovery,
+		status: notificationStatus{Enabled: destination != "", LastResult: "none", FailureThreshold: failure, RecoveryThreshold: recovery},
 	}
 	if destination == "" {
 		return n, nil

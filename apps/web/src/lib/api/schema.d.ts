@@ -638,6 +638,8 @@ export interface components {
             checkedAt: string | null;
             reason: ("http" | "timeout" | "dns" | "tls" | "network") | null;
             httpStatus: number | null;
+            /** @description Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation. */
+            notificationState: ("unknown" | "up" | "down") | null;
         };
         HealthOverviewEvent: {
             serviceId: components["schemas"]["UUID"];
@@ -654,6 +656,8 @@ export interface components {
             enabled: boolean;
             pending: number;
             dropped: number;
+            failureThreshold: number;
+            recoveryThreshold: number;
             /** @enum {string} */
             lastResult: "none" | "sent" | "failed";
             lastAttempt: string | null;
@@ -675,6 +679,8 @@ export interface components {
             /** @description TLS denotes certificate verification errors; other TLS failures may be classified as network errors. */
             reason: ("http" | "timeout" | "dns" | "tls" | "network") | null;
             httpStatus: number | null;
+            /** @description Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation. */
+            notificationState: ("unknown" | "up" | "down") | null;
         };
         /** @description Sanitized transition or monitoring boundary; never includes endpoint URLs or response bodies. */
         HealthEvent: {

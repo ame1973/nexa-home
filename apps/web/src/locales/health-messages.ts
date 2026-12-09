@@ -1,6 +1,9 @@
 export const healthEn = {
   healthTitle: "Health check",
   healthOverview: "Health overview",
+  healthNotificationState: "Confirmed notification state: {state}",
+  healthNotificationHint:
+    "This is not confirmation that a notification was delivered.",
   healthOverviewIntro:
     "Latest health status for every service, including hidden services.",
   healthFilter: "Filter by status",
@@ -47,6 +50,8 @@ type HealthMessages = Record<keyof typeof healthEn, string>;
 export const healthZhHant: HealthMessages = {
   healthTitle: "健康檢查",
   healthOverview: "健康總覽",
+  healthNotificationState: "已確認的通知狀態：{state}",
+  healthNotificationHint: "此狀態不代表通知已送達。",
   healthOverviewIntro: "檢視所有服務的最新健康狀態，包括隱藏服務。",
   healthFilter: "依狀態篩選",
   healthAllStatuses: "所有狀態",
@@ -88,6 +93,8 @@ export const healthZhHant: HealthMessages = {
 export const healthZhHans: HealthMessages = {
   healthTitle: "健康检查",
   healthOverview: "健康总览",
+  healthNotificationState: "已确认的通知状态：{state}",
+  healthNotificationHint: "此状态不代表通知已送达。",
   healthOverviewIntro: "查看所有服务的最新健康状态，包括隐藏服务。",
   healthFilter: "按状态筛选",
   healthAllStatuses: "所有状态",
@@ -129,6 +136,8 @@ export const healthZhHans: HealthMessages = {
 export const healthJa: HealthMessages = {
   healthTitle: "ヘルスチェック",
   healthOverview: "状態の概要",
+  healthNotificationState: "確定した通知状態：{state}",
+  healthNotificationHint: "この状態は通知が配信されたことを意味しません。",
   healthOverviewIntro:
     "非表示のサービスを含む、すべてのサービスの最新状態を確認できます。",
   healthFilter: "状態で絞り込み",
@@ -174,6 +183,8 @@ export const healthJa: HealthMessages = {
 export const healthKo: HealthMessages = {
   healthTitle: "상태 확인",
   healthOverview: "상태 개요",
+  healthNotificationState: "확정된 알림 상태: {state}",
+  healthNotificationHint: "이 상태가 알림 전달을 보장하지는 않습니다.",
   healthOverviewIntro:
     "숨겨진 서비스를 포함하여 모든 서비스의 최신 상태를 확인합니다.",
   healthFilter: "상태별 필터",
@@ -219,6 +230,9 @@ export const healthKo: HealthMessages = {
 export const healthEs: HealthMessages = {
   healthTitle: "Comprobación de estado",
   healthOverview: "Resumen de estado",
+  healthNotificationState: "Estado de notificación confirmado: {state}",
+  healthNotificationHint:
+    "Este estado no confirma la entrega de una notificación.",
   healthOverviewIntro:
     "Estado más reciente de todos los servicios, incluidos los ocultos.",
   healthFilter: "Filtrar por estado",
@@ -264,6 +278,9 @@ export const healthEs: HealthMessages = {
 export const healthFr: HealthMessages = {
   healthTitle: "Contrôle de disponibilité",
   healthOverview: "Vue d’ensemble de la disponibilité",
+  healthNotificationState: "État de notification confirmé : {state}",
+  healthNotificationHint:
+    "Cet état ne confirme pas la distribution d’une notification.",
   healthOverviewIntro:
     "Dernier état de tous les services, y compris ceux qui sont masqués.",
   healthFilter: "Filtrer par état",
@@ -310,6 +327,9 @@ export const healthFr: HealthMessages = {
 export const healthDe: HealthMessages = {
   healthTitle: "Zustandsprüfung",
   healthOverview: "Zustandsübersicht",
+  healthNotificationState: "Bestätigter Benachrichtigungszustand: {state}",
+  healthNotificationHint:
+    "Dieser Zustand bestätigt keine Zustellung einer Benachrichtigung.",
   healthOverviewIntro:
     "Aktueller Zustand aller Dienste, einschließlich ausgeblendeter Dienste.",
   healthFilter: "Nach Zustand filtern",
@@ -356,6 +376,9 @@ export const healthDe: HealthMessages = {
 export const healthPtBR: HealthMessages = {
   healthTitle: "Verificação de integridade",
   healthOverview: "Visão geral de integridade",
+  healthNotificationState: "Estado de notificação confirmado: {state}",
+  healthNotificationHint:
+    "Este estado não confirma a entrega de uma notificação.",
   healthOverviewIntro:
     "Estado mais recente de todos os serviços, incluindo os ocultos.",
   healthFilter: "Filtrar por estado",
@@ -402,6 +425,8 @@ export const healthPtBR: HealthMessages = {
 export const healthRu: HealthMessages = {
   healthTitle: "Проверка состояния",
   healthOverview: "Обзор состояния",
+  healthNotificationState: "Подтверждённое состояние уведомления: {state}",
+  healthNotificationHint: "Это состояние не подтверждает доставку уведомления.",
   healthOverviewIntro: "Последнее состояние всех сервисов, включая скрытые.",
   healthFilter: "Фильтр по состоянию",
   healthAllStatuses: "Все состояния",
@@ -447,6 +472,8 @@ export const healthRu: HealthMessages = {
 export const healthAr: HealthMessages = {
   healthTitle: "فحص الحالة",
   healthOverview: "نظرة عامة على الحالة",
+  healthNotificationState: "حالة الإشعار المؤكدة: {state}",
+  healthNotificationHint: "هذه الحالة لا تؤكد تسليم الإشعار.",
   healthOverviewIntro: "أحدث حالة لجميع الخدمات، بما فيها الخدمات المخفية.",
   healthFilter: "التصفية حسب الحالة",
   healthAllStatuses: "كل الحالات",
@@ -492,6 +519,8 @@ export const healthAr: HealthMessages = {
 export const healthHi: HealthMessages = {
   healthTitle: "स्थिति जाँच",
   healthOverview: "स्थिति का अवलोकन",
+  healthNotificationState: "पुष्ट सूचना स्थिति: {state}",
+  healthNotificationHint: "यह स्थिति सूचना की डिलीवरी की पुष्टि नहीं करती।",
   healthOverviewIntro: "छिपी सेवाओं सहित सभी सेवाओं की नवीनतम स्थिति देखें।",
   healthFilter: "स्थिति के अनुसार फ़िल्टर करें",
   healthAllStatuses: "सभी स्थितियाँ",

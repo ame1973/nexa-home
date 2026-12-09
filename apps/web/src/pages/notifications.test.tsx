@@ -38,6 +38,8 @@ it("confirms test delivery and refreshes sanitized status", async () => {
         lastResult: "none",
         lastAttempt: null,
         httpStatus: null,
+        failureThreshold: 2,
+        recoveryThreshold: 3,
       }),
     ),
     http.post(apiURL("/admin/notifications/test"), ({ request }) => {
@@ -51,6 +53,10 @@ it("confirms test delivery and refreshes sanitized status", async () => {
     name: "Send test notification",
   });
   expect(screen.getByText(/including hidden services/)).toBeVisible();
+  expect(
+    screen.getByText(/2.*consecutive failures.*3.*consecutive successes/),
+  ).toBeVisible();
+  expect(screen.getByText("NEXA_NOTIFICATION_FAILURE_THRESHOLD")).toBeVisible();
   await user.click(testButton);
   let dialog = screen.getByRole("alertdialog");
   await user.click(within(dialog).getByRole("button", { name: "Cancel" }));

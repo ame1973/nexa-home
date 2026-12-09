@@ -423,6 +423,23 @@ function ServiceForm({
                                   : "healthUnknown",
                           )}
                         </strong>
+                        {diagnostic.data.notificationState != null && (
+                          <>
+                            <p>
+                              {t("healthNotificationState", {
+                                state: t(
+                                  diagnostic.data.notificationState === "up"
+                                    ? "healthUp"
+                                    : diagnostic.data.notificationState ===
+                                        "down"
+                                      ? "healthDown"
+                                      : "healthUnknown",
+                                ),
+                              })}
+                            </p>
+                            <p>{t("healthNotificationHint")}</p>
+                          </>
+                        )}
                         {diagnostic.data.reason && (
                           <p>{t(healthReasons[diagnostic.data.reason])}</p>
                         )}

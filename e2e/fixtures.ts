@@ -38,9 +38,13 @@ export const test = base.extend<{
   app: App;
   browserErrors: string[];
   notificationWebhook: boolean;
+  notificationFailureThreshold: number;
+  notificationRecoveryThreshold: number;
   webhook: Webhook | null;
 }>({
   notificationWebhook: [false, { option: true }],
+  notificationFailureThreshold: [1, { option: true }],
+  notificationRecoveryThreshold: [1, { option: true }],
   webhook: async ({ notificationWebhook }, use) => {
     if (!notificationWebhook) {
       await use(null);
@@ -78,7 +82,10 @@ export const test = base.extend<{
       await closed;
     }
   },
-  app: async ({ webhook }, use) => {
+  app: async (
+    { webhook, notificationFailureThreshold, notificationRecoveryThreshold },
+    use,
+  ) => {
     const directory = await mkdtemp(join(tmpdir(), "nexa-e2e-"));
     await chmod(directory, 0o700);
     const probe = createServer();
@@ -102,6 +109,12 @@ export const test = base.extend<{
         NEXA_TRUSTED_PROXY_CIDRS: "",
         NEXA_NOTIFICATION_WEBHOOK: webhook?.url ?? "",
         NEXA_NOTIFICATION_ALLOW_HTTP: webhook ? "true" : "false",
+        NEXA_NOTIFICATION_FAILURE_THRESHOLD: String(
+          notificationFailureThreshold,
+        ),
+        NEXA_NOTIFICATION_RECOVERY_THRESHOLD: String(
+          notificationRecoveryThreshold,
+        ),
         NEXA_LOG_LEVEL: "info",
         TZ: "UTC",
       },

@@ -177,7 +177,9 @@ In a build containing this feature, set `NEXA_NOTIFICATION_WEBHOOK` to a trusted
 
 Treat the URL as a credential if its path or query contains a token. Keep `.env` private and out of Git; Docker administrators can inspect container environments, and rendered Compose configuration may disclose its values. Single-quote a value containing `$` in the Compose environment file. The webhook is not in the database, public API or portable backup. The complete URL, including path and query tokens, is sent to the configured receiver and may be recorded by its access logs or reverse proxy; restrict those logs and redact URLs in diagnostics. If header-only authentication is required, use a trusted adapter that holds the credential separately: Nexa Home does not add an authentication header. Never expose the URL in logs or screenshots.
 
-Enable health checks on the services to monitor, then open **Manage → Notifications** to inspect delivery status and send a confirmed test. An outage is sent on the first observed down state (including after a restart); recovery is sent only after a previously observed down state. Repeated checks in the same state do not send repeated events. The receiver gets names and IDs of monitored services, including hidden ones. Use a trusted receiver and network egress controls; normal service links are never used as notification destinations.
+Enable health checks on the services to monitor, then open **Manage → Notifications** to inspect delivery status and send a confirmed test. The receiver gets names and IDs of monitored services, including hidden ones. Use a trusted receiver and network egress controls; normal service links are never used as notification destinations.
+
+In builds with notification debounce, set `NEXA_NOTIFICATION_FAILURE_THRESHOLD` and `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` to whole numbers from 1 to 10 in the environment, then recreate the container or restart the binary. Both default to 1 and apply to every monitored service. An outage is confirmed after the configured consecutive failures; recovery is confirmed only after a confirmed outage and the configured consecutive successes. After the first observation, a threshold of 2 requires at least one more check interval; larger values add intervals and possible queue delays. A successful check resets a pending failure streak, and a failure resets a pending recovery streak. Monitoring restarts, configuration replacement and stale gaps reset pending streaks. Confirmation state is kept in memory; after restart, a continuing outage can produce another notification once confirmed. The homepage and health history still show individual checks. The administrator's confirmed notification state is not proof of delivery. Thresholds are environment settings and are not included in portable backups.
 
 The webhook receives JSON via POST; for example:
 
@@ -273,17 +275,19 @@ The setup token is printed only to local startup output, including when the conf
 
 ### Configuration
 
-| Variable                       | Default        | Meaning                                                                                 |
-| ------------------------------ | -------------- | --------------------------------------------------------------------------------------- |
-| `NEXA_LISTEN`                  | `0.0.0.0:8080` | HTTP listen address, including a port from 1 to 65535                                   |
-| `NEXA_DATA_DIR`                | `/data`        | Absolute path to private, persistent local storage                                      |
-| `NEXA_PUBLIC_ORIGIN`           | unset          | Exact browser origin, such as `https://home.example.com`; required with trusted proxies |
-| `NEXA_TRUSTED_PROXY_CIDRS`     | empty          | Comma-separated proxy peer networks; trust only your actual reverse proxy               |
-| `NEXA_ALLOW_HTTP_COOKIE`       | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
-| `NEXA_NOTIFICATION_WEBHOOK`    | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
-| `NEXA_NOTIFICATION_ALLOW_HTTP` | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
-| `NEXA_LOG_LEVEL`               | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
-| `TZ`                           | host setting   | Does not change log timestamps; logs are always UTC                                     |
+| Variable                               | Default        | Meaning                                                                                 |
+| -------------------------------------- | -------------- | --------------------------------------------------------------------------------------- |
+| `NEXA_LISTEN`                          | `0.0.0.0:8080` | HTTP listen address, including a port from 1 to 65535                                   |
+| `NEXA_DATA_DIR`                        | `/data`        | Absolute path to private, persistent local storage                                      |
+| `NEXA_PUBLIC_ORIGIN`                   | unset          | Exact browser origin, such as `https://home.example.com`; required with trusted proxies |
+| `NEXA_TRUSTED_PROXY_CIDRS`             | empty          | Comma-separated proxy peer networks; trust only your actual reverse proxy               |
+| `NEXA_ALLOW_HTTP_COOKIE`               | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
+| `NEXA_NOTIFICATION_WEBHOOK`            | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
+| `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
+| `NEXA_NOTIFICATION_FAILURE_THRESHOLD`  | `1`            | Consecutive failures required to confirm an outage, from 1 to 10                        |
+| `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1`            | Consecutive successes required to confirm recovery, from 1 to 10                        |
+| `NEXA_LOG_LEVEL`                       | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
+| `TZ`                                   | host setting   | Does not change log timestamps; logs are always UTC                                     |
 
 Use the public origin without an application path or query. Proxy deployments must publish the application at the origin root. Forwarded host/protocol headers do not change the application's trusted origin. Client IP forwarding is honored only through the configured trusted proxy suffix; trusting every address is rejected. There is no permissive CORS configuration.
 

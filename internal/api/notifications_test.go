@@ -40,12 +40,18 @@ func TestNotificationConfigurationDoesNotDiscloseDestination(t *testing.T) {
 
 func configuredNotificationHarness(t *testing.T, destination string) *harness {
 	t.Helper()
+	return configuredNotificationHarnessWithThresholds(t, destination, 1, 1)
+}
+
+func configuredNotificationHarnessWithThresholds(t *testing.T, destination string, failure, recovery int) *harness {
+	t.Helper()
 	h := adminHarness(t)
 	if err := h.server.Close(); err != nil {
 		t.Fatal(err)
 	}
 	c := h.server.config
 	c.NotificationWebhook, c.NotificationAllowHTTP = destination, true
+	c.NotificationFailureThreshold, c.NotificationRecoveryThreshold = failure, recovery
 	server, _, err := New(context.Background(), c, h.database, slog.New(slog.NewJSONHandler(h.logs, nil)), nil)
 	if err != nil {
 		t.Fatal(err)

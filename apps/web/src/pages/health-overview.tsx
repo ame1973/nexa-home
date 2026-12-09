@@ -65,7 +65,10 @@ export function HealthOverviewPage() {
       )}
       {data && !overview.isError && overview.fetchStatus !== "paused" && (
         <div className="form-stack">
-          <section className="form-section health-overview" aria-label={t("healthOverview")}>
+          <section
+            className="form-section health-overview"
+            aria-label={t("healthOverview")}
+          >
             <div className="table-tools">
               <Select
                 value={filter}
@@ -92,6 +95,9 @@ export function HealthOverviewPage() {
                 {t("totalServices", { count: rows.length })}
               </p>
             </div>
+            {data.services.some(
+              (service) => service.notificationState != null,
+            ) && <p>{t("healthNotificationHint")}</p>}
             {visible.length === 0 ? (
               <p>{t("noResults")}</p>
             ) : (
@@ -119,6 +125,13 @@ export function HealthOverviewPage() {
                         {t(statusKeys[service.status])}
                       </span>
                     </div>
+                    {service.notificationState != null && (
+                      <p className="muted">
+                        {t("healthNotificationState", {
+                          state: t(statusKeys[service.notificationState]),
+                        })}
+                      </p>
+                    )}
                     {service.checkedAt && (
                       <p className="muted">
                         {t("healthLastChecked", {

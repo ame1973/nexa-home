@@ -14,18 +14,20 @@ import (
 )
 
 type Config struct {
-	Listen                string
-	DataDir               string
-	PublicOrigin          string
-	TrustedProxies        []netip.Prefix
-	AllowHTTPCookie       bool
-	NotificationWebhook   string
-	NotificationAllowHTTP bool
-	LogLevel              slog.Level
+	Listen                        string
+	DataDir                       string
+	PublicOrigin                  string
+	TrustedProxies                []netip.Prefix
+	AllowHTTPCookie               bool
+	NotificationWebhook           string
+	NotificationAllowHTTP         bool
+	NotificationFailureThreshold  int
+	NotificationRecoveryThreshold int
+	LogLevel                      slog.Level
 }
 
 func Load(getenv func(string) string) (Config, error) {
-	c := Config{Listen: "0.0.0.0:8080", DataDir: "/data", LogLevel: slog.LevelInfo}
+	c := Config{Listen: "0.0.0.0:8080", DataDir: "/data", LogLevel: slog.LevelInfo, NotificationFailureThreshold: 1, NotificationRecoveryThreshold: 1}
 	if value := getenv("NEXA_LISTEN"); value != "" {
 		c.Listen = value
 	}
@@ -79,6 +81,21 @@ func Load(getenv func(string) string) (Config, error) {
 			return c, errors.New("NEXA_NOTIFICATION_ALLOW_HTTP must be true or false")
 		}
 		c.NotificationAllowHTTP = value == "true"
+	}
+	for _, threshold := range []struct {
+		name  string
+		value *int
+	}{
+		{"NEXA_NOTIFICATION_FAILURE_THRESHOLD", &c.NotificationFailureThreshold},
+		{"NEXA_NOTIFICATION_RECOVERY_THRESHOLD", &c.NotificationRecoveryThreshold},
+	} {
+		if value := getenv(threshold.name); value != "" {
+			number, err := strconv.Atoi(value)
+			if err != nil || number < 1 || number > 10 {
+				return c, fmt.Errorf("%s must be an integer from 1 to 10", threshold.name)
+			}
+			*threshold.value = number
+		}
 	}
 	if value := getenv("NEXA_LOG_LEVEL"); value != "" {
 		switch value {

@@ -4,8 +4,14 @@ import "testing"
 
 func TestLoad(t *testing.T) {
 	defaults, err := Load(func(string) string { return "" })
-	if err != nil || defaults.Listen != "0.0.0.0:8080" || defaults.AllowHTTPCookie || defaults.DataDir != "/data" {
+	if err != nil || defaults.Listen != "0.0.0.0:8080" || defaults.AllowHTTPCookie || defaults.DataDir != "/data" || defaults.NotificationFailureThreshold != 1 || defaults.NotificationRecoveryThreshold != 1 {
 		t.Fatalf("unsafe defaults: %+v, %v", defaults, err)
+	}
+	thresholds, err := Load(func(key string) string {
+		return map[string]string{"NEXA_NOTIFICATION_FAILURE_THRESHOLD": "2", "NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "10"}[key]
+	})
+	if err != nil || thresholds.NotificationFailureThreshold != 2 || thresholds.NotificationRecoveryThreshold != 10 {
+		t.Fatal("explicit notification thresholds were not preserved")
 	}
 	for _, test := range []struct {
 		name  string
@@ -28,6 +34,11 @@ func TestLoad(t *testing.T) {
 		{"invalid bool", map[string]string{"NEXA_ALLOW_HTTP_COOKIE": "yes"}, false},
 		{"invalid notification bool", map[string]string{"NEXA_NOTIFICATION_ALLOW_HTTP": "yes"}, false},
 		{"explicit notification HTTP", map[string]string{"NEXA_NOTIFICATION_ALLOW_HTTP": "true"}, true},
+		{"notification thresholds", map[string]string{"NEXA_NOTIFICATION_FAILURE_THRESHOLD": "2", "NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "10"}, true},
+		{"zero notification failures", map[string]string{"NEXA_NOTIFICATION_FAILURE_THRESHOLD": "0"}, false},
+		{"negative notification recoveries", map[string]string{"NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "-1"}, false},
+		{"too many notification failures", map[string]string{"NEXA_NOTIFICATION_FAILURE_THRESHOLD": "11"}, false},
+		{"nonnumeric notification recoveries", map[string]string{"NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "yes"}, false},
 		{"invalid log", map[string]string{"NEXA_LOG_LEVEL": "trace"}, false},
 		{"debug", map[string]string{"NEXA_LOG_LEVEL": "debug"}, true},
 		{"warn", map[string]string{"NEXA_LOG_LEVEL": "warn"}, true},

@@ -143,6 +143,8 @@ test(
       // The fixture sends test notifications only to its own app container.
       NEXA_NOTIFICATION_WEBHOOK: "http://127.0.0.1:8080/",
       NEXA_NOTIFICATION_ALLOW_HTTP: "true",
+      NEXA_NOTIFICATION_FAILURE_THRESHOLD: "2",
+      NEXA_NOTIFICATION_RECOVERY_THRESHOLD: "3",
       NEXA_LOG_LEVEL: "info",
     };
     const compose = (args, options) =>
@@ -307,6 +309,8 @@ test(
       // A 405 confirms the configured webhook was contacted without an external receiver.
       const notification = await api("/admin/notifications");
       assert.equal(notification.enabled, true);
+      assert.equal(notification.failureThreshold, 2);
+      assert.equal(notification.recoveryThreshold, 3);
       assert.equal(
         JSON.stringify(notification).includes(env.NEXA_NOTIFICATION_WEBHOOK),
         false,

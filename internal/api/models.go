@@ -118,8 +118,9 @@ type HealthStatus struct {
 }
 type HealthDiagnostic struct {
 	HealthStatus
-	Reason     *string `json:"reason"`
-	HTTPStatus *int    `json:"httpStatus"`
+	Reason            *string `json:"reason"`
+	HTTPStatus        *int    `json:"httpStatus"`
+	NotificationState *string `json:"notificationState"`
 }
 
 type Bootstrap struct {

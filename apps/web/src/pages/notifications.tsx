@@ -44,6 +44,21 @@ export function NotificationsPage() {
             {!data.enabled && <p>{t("notificationConfigure")}</p>}
             <p>{t("notificationPrivacy")}</p>
             <p>{t("notificationDelivery")}</p>
+            <p>
+              {t("notificationThresholds", {
+                failures: `\u{2068}${data.failureThreshold.toLocaleString(locale)}\u{2069}`,
+                recoveries: `\u{2068}${data.recoveryThreshold.toLocaleString(locale)}\u{2069}`,
+              })}
+            </p>
+            <p>{t("notificationThresholdHint")}</p>
+            <div className="grid gap-1">
+              <code className="break-all" dir="ltr">
+                NEXA_NOTIFICATION_FAILURE_THRESHOLD
+              </code>
+              <code className="break-all" dir="ltr">
+                NEXA_NOTIFICATION_RECOVERY_THRESHOLD
+              </code>
+            </div>
             {data.enabled && (
               <>
                 <div>

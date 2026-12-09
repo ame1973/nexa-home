@@ -16,6 +16,7 @@ const entries = [
     checkedAt: stamp,
     reason: "http",
     httpStatus: 503,
+    notificationState: "up",
   },
   {
     serviceId: fixtureId(101),
@@ -25,6 +26,7 @@ const entries = [
     checkedAt: stamp,
     reason: null,
     httpStatus: 204,
+    notificationState: "up",
   },
   {
     serviceId: fixtureId(102),
@@ -34,6 +36,7 @@ const entries = [
     checkedAt: null,
     reason: null,
     httpStatus: null,
+    notificationState: null,
   },
 ] as const;
 const events = [
@@ -63,11 +66,17 @@ it("shows private diagnostics and recent events and filters statuses", async () 
   );
   const { user } = renderRoutes(routes, "/admin/health");
   await screen.findByRole("heading", { name: "Health overview" });
-  const services = await screen.findByRole("region", { name: "Health overview" });
+  const services = await screen.findByRole("region", {
+    name: "Health overview",
+  });
   expect(await within(services).findByText("Private NAS")).toBeVisible();
   expect(services).toHaveTextContent("Hidden");
   expect(services).toHaveTextContent("Unavailable");
   expect(services).toHaveTextContent("HTTP 503");
+  expect(services).toHaveTextContent("Confirmed notification state: Available");
+  expect(services).toHaveTextContent(
+    "not confirmation that a notification was delivered",
+  );
   const history = screen.getByRole("region", { name: "Recent health events" });
   expect(within(history).getByText("Private NAS")).toBeVisible();
   expect(history).toHaveTextContent("not measured uptime");

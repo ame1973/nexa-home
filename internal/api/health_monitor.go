@@ -21,13 +21,16 @@ const (
 )
 
 type monitoredService struct {
-	config         HealthCheck
-	cancel         context.CancelFunc
-	status         string
-	recordedStatus string
-	checkedAt      time.Time
-	reason         string
-	httpStatus     int
+	config            HealthCheck
+	cancel            context.CancelFunc
+	status            string
+	recordedStatus    string
+	notificationState string
+	failureStreak     int
+	recoveryStreak    int
+	checkedAt         time.Time
+	reason            string
+	httpStatus        int
 }
 
 type healthMonitor struct {
@@ -115,7 +118,7 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck) {
 		return
 	}
 	ctx, cancel := context.WithCancel(m.ctx)
-	entry := &monitoredService{config: check, cancel: cancel, status: "unknown"}
+	entry := &monitoredService{config: check, cancel: cancel, status: "unknown", notificationState: "unknown"}
 	m.services[id] = entry
 	m.workers.Add(1)
 	go m.run(ctx, id, entry)
@@ -166,6 +169,34 @@ func healthFailureReason(err error) string {
 	return "network"
 }
 
+func (entry *monitoredService) notificationTransition(status string, failureThreshold, recoveryThreshold int) string {
+	if status == "down" {
+		entry.recoveryStreak = 0
+		if entry.notificationState == "down" {
+			return ""
+		}
+		entry.failureStreak++
+		if entry.failureStreak >= failureThreshold {
+			entry.failureStreak = 0
+			entry.notificationState = "down"
+			return "down"
+		}
+	} else if status == "up" {
+		entry.failureStreak = 0
+		if entry.notificationState != "down" {
+			entry.notificationState = "up"
+			return ""
+		}
+		entry.recoveryStreak++
+		if entry.recoveryStreak >= recoveryThreshold {
+			entry.recoveryStreak = 0
+			entry.notificationState = "up"
+			return "recovered"
+		}
+	}
+	return ""
+}
+
 // observe serializes against configuration replacement without holding the monitor
 // mutex while waiting for SQLite. Public reads acquire the database before that mutex.
 func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool) {
@@ -195,15 +226,19 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 		m.mu.Unlock()
 		return
 	}
-	previous := entry.status
+	notification := ""
 	if stored {
 		entry.recordedStatus = status
 	}
 	if !started {
+		if !entry.checkedAt.IsZero() && now.Sub(entry.checkedAt) > max(2*time.Duration(entry.config.IntervalSeconds)*time.Second, 2*time.Minute) {
+			entry.failureStreak, entry.recoveryStreak = 0, 0
+		}
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
+		notification = entry.notificationTransition(status, m.notifications.failureThreshold, m.notifications.recoveryThreshold)
 	}
 	m.mu.Unlock()
-	if !started && m.notifications.url != "" && ((status == "down" && previous != "down") || (status == "up" && previous == "down")) {
+	if notification != "" && m.notifications.url != "" {
 		var name string
 		err := m.database.QueryRowContext(ctx, "SELECT name FROM services WHERE id=?", id).Scan(&name)
 		if err != nil {
@@ -212,10 +247,8 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 			}
 			return
 		}
-		event := notificationEvent{Event: "down", ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
-		if status == "up" {
-			event.Event = "recovered"
-		} else if reason != "" {
+		event := notificationEvent{Event: notification, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
+		if notification == "down" && reason != "" {
 			event.Reason = &reason
 		}
 		if httpStatus != 0 {
@@ -289,13 +322,13 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 }
 
 func (m *healthMonitor) status(id string, check HealthCheck) HealthStatus {
-	status, _, _ := m.snapshot(id, check)
+	status, _, _, _ := m.snapshot(id, check)
 	return status
 }
 
 func (m *healthMonitor) diagnostic(id string, check HealthCheck) HealthDiagnostic {
-	status, reason, httpStatus := m.snapshot(id, check)
-	result := HealthDiagnostic{HealthStatus: status}
+	status, reason, httpStatus, notificationState := m.snapshot(id, check)
+	result := HealthDiagnostic{HealthStatus: status, NotificationState: notificationState}
 	if reason != "" {
 		result.Reason = &reason
 	}
@@ -305,21 +338,30 @@ func (m *healthMonitor) diagnostic(id string, check HealthCheck) HealthDiagnosti
 	return result
 }
 
-func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, string, int) {
+func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, string, int, *string) {
 	result := HealthStatus{ServiceID: id, Status: "unknown"}
+	var notificationState *string
+	if m.notifications.url != "" {
+		unknown := "unknown"
+		notificationState = &unknown
+	}
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	entry := m.services[id]
 	if entry == nil || entry.config != check || entry.checkedAt.IsZero() {
-		return result, "", 0
+		return result, "", 0, notificationState
 	}
 	stamp := db.Timestamp(entry.checkedAt)
 	result.CheckedAt = &stamp
 	if time.Since(entry.checkedAt) <= max(2*time.Duration(check.IntervalSeconds)*time.Second, 2*time.Minute) {
 		result.Status = entry.status
-		return result, entry.reason, entry.httpStatus
+		if notificationState != nil {
+			state := entry.notificationState
+			notificationState = &state
+		}
+		return result, entry.reason, entry.httpStatus, notificationState
 	}
-	return result, "", 0
+	return result, "", 0, notificationState
 }
 
 func (m *healthMonitor) close() {

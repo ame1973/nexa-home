@@ -4910,7 +4910,8 @@
           "status",
           "checkedAt",
           "reason",
-          "httpStatus"
+          "httpStatus",
+          "notificationState"
         ],
         "properties": {
           "serviceId": {
@@ -4968,6 +4969,22 @@
                 "type": "integer",
                 "minimum": 100,
                 "maximum": 999
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notificationState": {
+            "description": "Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation.",
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "up",
+                  "down"
+                ]
               },
               {
                 "type": "null"
@@ -5051,7 +5068,9 @@
           "dropped",
           "lastResult",
           "lastAttempt",
-          "httpStatus"
+          "httpStatus",
+          "failureThreshold",
+          "recoveryThreshold"
         ],
         "properties": {
           "enabled": {
@@ -5066,6 +5085,16 @@
             "type": "integer",
             "minimum": 0,
             "maximum": 2147483647
+          },
+          "failureThreshold": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "recoveryThreshold": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
           },
           "lastResult": {
             "type": "string",
@@ -5143,7 +5172,8 @@
           "status",
           "checkedAt",
           "reason",
-          "httpStatus"
+          "httpStatus",
+          "notificationState"
         ],
         "properties": {
           "serviceId": {
@@ -5193,6 +5223,22 @@
                 "type": "integer",
                 "minimum": 100,
                 "maximum": 999
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notificationState": {
+            "description": "Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation.",
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "unknown",
+                  "up",
+                  "down"
+                ]
               },
               {
                 "type": "null"

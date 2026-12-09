@@ -76,6 +76,14 @@ test("pull-only Compose is standalone and retains the source deployment's securi
     notificationEnv.NEXA_NOTIFICATION_ALLOW_HTTP,
     "${NEXA_NOTIFICATION_ALLOW_HTTP:-false}",
   );
+  assert.equal(
+    notificationEnv.NEXA_NOTIFICATION_FAILURE_THRESHOLD,
+    "${NEXA_NOTIFICATION_FAILURE_THRESHOLD:-1}",
+  );
+  assert.equal(
+    notificationEnv.NEXA_NOTIFICATION_RECOVERY_THRESHOLD,
+    "${NEXA_NOTIFICATION_RECOVERY_THRESHOLD:-1}",
+  );
   assert.deepEqual(
     quick,
     expected,
@@ -93,6 +101,8 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
     NEXA_ALLOW_HTTP_COOKIE: "true",
     NEXA_NOTIFICATION_WEBHOOK: "",
     NEXA_NOTIFICATION_ALLOW_HTTP: "false",
+    NEXA_NOTIFICATION_FAILURE_THRESHOLD: "1",
+    NEXA_NOTIFICATION_RECOVERY_THRESHOLD: "1",
     NEXA_LOG_LEVEL: "info",
   });
 });
