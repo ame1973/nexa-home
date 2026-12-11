@@ -70,8 +70,8 @@ func validateService(value *ServiceInput) error {
 	}
 	switch value.IconKind {
 	case "lucide":
-		if value.IconAssetID != nil || !contract.IsIcon(value.IconValue) {
-			return invalid("iconValue", "Choose a registry icon without an asset ID")
+		if value.IconAssetID != nil || (!contract.IsIcon(value.IconValue) && !contract.IsServiceCatalogIcon(value.IconValue)) {
+			return invalid("iconValue", "Choose a built-in icon or a catalog logo without an asset ID")
 		}
 	case "asset", "favicon":
 		if value.IconAssetID == nil {

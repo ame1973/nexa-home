@@ -170,6 +170,20 @@ func TestBackupRoundtripPreservesCredentialsAndHashes(t *testing.T) {
 	}
 }
 
+func TestBackupRoundtripPreservesCatalogLogo(t *testing.T) {
+	h := adminHarness(t)
+	input := serviceInput("Jellyfin")
+	input.IconValue = "catalog-jellyfin"
+	h.service(input)
+	backup := h.export()
+	token := h.stage(backup)
+	h.restore(token, 200)
+	restored := h.export()
+	if len(restored.Services) != 1 || restored.Services[0].IconKind != "lucide" || restored.Services[0].IconValue != "catalog-jellyfin" {
+		t.Fatalf("catalog logo did not survive portable restore: %#v", restored.Services)
+	}
+}
+
 func TestBackupInvalidInputsDoNotMutateConfiguration(t *testing.T) {
 	h, baseline := backupFixture(t)
 	for _, test := range []struct {

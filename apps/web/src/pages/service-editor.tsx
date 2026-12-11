@@ -36,6 +36,8 @@ import {
   useUnsaved,
 } from "@/components/common";
 import { IconPicker } from "@/components/icon-picker";
+import { ServicePresetPicker } from "@/components/service-preset-picker";
+import { type ServicePreset, serviceDescription } from "@/lib/service-presets";
 import { ServiceTile } from "@/components/service-tile";
 
 const healthReasons = {
@@ -173,6 +175,19 @@ function ServiceForm({
   };
   const touch = (name: string) =>
     setTouched((current) => ({ ...current, [name]: true }));
+  const applyPreset = (preset: ServicePreset) => {
+    draft.update({
+      ...value,
+      name: preset.name,
+      description: serviceDescription(preset, locale, (key) => t(key)),
+      iconKind: "lucide",
+      iconValue: preset.icon,
+      iconAssetId: null,
+    });
+    setTouched((current) => ({ ...current, name: false, description: false }));
+    setSubmitted(false);
+    mutation.reset();
+  };
   const update = <K extends keyof ServiceInput>(
     name: K,
     next: ServiceInput[K],
@@ -250,6 +265,7 @@ function ServiceForm({
           >
             <section className="form-section">
               <h2>{t("basics")}</h2>
+              {!original && <ServicePresetPicker onSelect={applyPreset} />}
               <Field
                 name="name"
                 label={t("name")}

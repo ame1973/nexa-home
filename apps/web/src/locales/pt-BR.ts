@@ -4,6 +4,7 @@ import { batchPtBR } from "./batch-messages";
 import { installPtBR } from "./install-messages";
 import { notificationPtBR } from "./notification-messages";
 import { backupReminderPtBR } from "./backup-reminder-messages";
+import { servicePresetMessagesPtBR } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
@@ -13,6 +14,7 @@ export const ptBR: Record<MessageKey, string> = {
   ...installPtBR,
   ...notificationPtBR,
   ...backupReminderPtBR,
+  ...servicePresetMessagesPtBR,
   subtitleHint: "Até 160 caracteres.",
   accentHint:
     "O texto e os controles são ajustados para manter um contraste acessível.",

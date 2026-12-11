@@ -4,6 +4,8 @@ import { useI18n } from '@/app/preferences';
 import type { HealthStatus, ServiceInput } from '@/lib/api/client';
 import { isColor, validURL } from '@/lib/forms';
 import { Icon } from '@/lib/icons';
+import { isCatalogIcon } from '@/lib/service-presets';
+import { ServiceCatalogLogo } from '@/components/service-catalog-logo';
 import { highlightParts } from '@/lib/search';
 import { Card } from './ui/card';
 
@@ -12,7 +14,8 @@ export function ServiceIcon({ service }: { service: Pick<ServiceInput, 'iconKind
   const color = isColor(service.color) ? service.color : '#405B82';
   const style = { '--service-color': color, '--service-foreground': window.NexaTheme.foreground(color) } as CSSProperties;
   const asset = service.iconKind !== 'lucide' && service.iconAssetId;
-  return <span className="service-icon" style={style}>{asset && failed !== asset ? <img src={`/assets/${asset}`} alt="" loading="lazy" onError={() => setFailed(asset)} /> : <Icon name={service.iconKind === 'lucide' ? service.iconValue : 'app-window'} size={24} />}</span>;
+  const catalog = service.iconKind === 'lucide' && isCatalogIcon(service.iconValue);
+  return <span className="service-icon" style={style}>{catalog ? <ServiceCatalogLogo name={service.iconValue} size={32} /> : asset && failed !== asset ? <img src={`/assets/${asset}`} alt="" loading="lazy" onError={() => setFailed(asset)} /> : <Icon name={service.iconKind === 'lucide' ? service.iconValue : 'app-window'} size={24} />}</span>;
 }
 function Highlight({ value, query }: { value: string; query: string }) {
   return <>{highlightParts(value, query).map((part, index) => part.match ? <mark key={index}>{part.value}</mark> : part.value)}</>;

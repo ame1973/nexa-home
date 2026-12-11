@@ -10,6 +10,8 @@ import {
   type ServiceInput,
 } from "@/lib/api/client";
 import { Icon, iconNames } from "@/lib/icons";
+import { isCatalogIcon, serviceDescription, sortServicePresets } from "@/lib/service-presets";
+import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Dialog, DialogTrigger } from "./ui/dialog";
@@ -32,7 +34,7 @@ export function IconPicker({
   value: Choice & { color: string };
   onChange(value: Choice): void;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const libraryHeading = useId();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState("lucide");
@@ -44,7 +46,7 @@ export function IconPicker({
   const library = useQuery({
     queryKey: ["admin", "icons"],
     queryFn: api.icons,
-    enabled: open && browse && tab !== "lucide",
+    enabled: open && browse && (tab === "upload" || tab === "favicon"),
   });
   const upload = useMutation({
     mutationFn: api.upload,
@@ -63,6 +65,13 @@ export function IconPicker({
   const matches = iconNames.filter((name) =>
     name.includes(search.trim().toLowerCase()),
   );
+  const catalogMatches = sortServicePresets(locale)
+    .filter((preset) =>
+      `${preset.name} ${serviceDescription(preset, locale, (key) => t(key))} ${preset.license}`
+        .toLocaleLowerCase(locale)
+        .includes(search.trim().toLocaleLowerCase(locale)),
+    )
+    .slice(0, 100);
   const pick = (choice: Choice) => {
     onChange(choice);
     setOpen(false);
@@ -196,7 +205,9 @@ export function IconPicker({
                 upload.reset();
                 setTab(
                   value.iconKind === "lucide"
-                    ? "lucide"
+                    ? isCatalogIcon(value.iconValue)
+                      ? "catalog"
+                      : "lucide"
                     : value.iconKind === "favicon"
                       ? "favicon"
                       : "upload",
@@ -225,6 +236,9 @@ export function IconPicker({
             <TabsList className="mb-4 w-full">
               <TabsTrigger disabled={upload.isPending} value="lucide">
                 {t("lucide")}
+              </TabsTrigger>
+              <TabsTrigger disabled={upload.isPending} value="catalog">
+                {t("serviceCatalogTab")}
               </TabsTrigger>
               <TabsTrigger disabled={upload.isPending} value="upload">
                 {t("upload")}
@@ -269,6 +283,54 @@ export function IconPicker({
                   </button>
                 ))}
               </div>
+            </TabsContent>
+            <TabsContent value="catalog">
+              <Input
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                placeholder={t("search")}
+                aria-label={t("search")}
+                className="mb-2"
+              />
+              <p className="field-hint mb-3">{t("serviceCatalogSearchHint")}</p>
+              {catalogMatches.length === 0 ? (
+                <p role="status" className="muted">
+                  {t("noIcons")}
+                </p>
+              ) : (
+                <div className="max-h-72 overflow-y-auto">
+                  {catalogMatches.map((preset) => (
+                    <div key={preset.id} className="icon-library-row">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="min-w-0 justify-start"
+                        aria-pressed={
+                          value.iconKind === "lucide" &&
+                          value.iconValue === preset.icon
+                        }
+                        onClick={() =>
+                          pick({
+                            iconKind: "lucide",
+                            iconValue: preset.icon,
+                            iconAssetId: null,
+                          })
+                        }
+                      >
+                        <ServiceCatalogLogo name={preset.icon} size={30} />
+                        <span className="grid min-w-0 text-start">
+                          <span className="truncate text-xs font-medium">
+                            {preset.name}
+                          </span>
+                          <span className="truncate text-xs text-muted-foreground">
+                            {serviceDescription(preset, locale, (key) => t(key))}
+                          </span>
+                        </span>
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
             </TabsContent>
             <TabsContent value="upload">{uploaded}</TabsContent>
             <TabsContent value="favicon">{uploaded}</TabsContent>

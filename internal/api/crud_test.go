@@ -208,6 +208,18 @@ func TestServiceValidationRollback(t *testing.T) {
 	h.request("POST", "/api/v1/admin/services", raw, 400)
 }
 
+func TestServiceAcceptsBundledCatalogLogo(t *testing.T) {
+	h := adminHarness(t)
+	input := serviceInput("Jellyfin")
+	input.IconValue = "catalog-jellyfin"
+	created := h.service(input)
+	if created.IconValue != input.IconValue || created.IconKind != "lucide" {
+		t.Fatalf("catalog logo was not preserved: %#v", created.ServiceFields)
+	}
+	input.IconValue = "catalog-not-in-catalog"
+	h.request("POST", "/api/v1/admin/services", input, 400)
+}
+
 func TestCatalogUniquenessAndReorder(t *testing.T) {
 	h := adminHarness(t)
 	first := h.category("Media", true)

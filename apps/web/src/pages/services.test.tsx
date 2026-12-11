@@ -60,6 +60,44 @@ it("creates a complete typed service from valid fields and a live non-navigating
   });
   expect(saved).not.toHaveProperty("id");
 });
+it("applies a common-service preset and leaves the service URL for the administrator", async () => {
+  let saved: ServiceInput | undefined;
+  server.use(
+    http.post(apiURL("/admin/services"), async ({ request }) => {
+      saved = (await request.json()) as ServiceInput;
+      return HttpResponse.json(savedService(saved), { status: 201 });
+    }),
+  );
+  const { user, router } = renderRoutes(routes, "/admin/services/new");
+  await user.click(
+    await screen.findByRole("button", { name: "Browse self-hosted apps" }),
+  );
+  const dialog = screen.getByRole("dialog");
+  await user.type(within(dialog).getByRole("searchbox", { name: "Search" }), "jelly");
+  await user.click(
+    within(dialog).getByRole("button", { name: /Jellyfin/ }),
+  );
+
+  expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Jellyfin");
+  expect(screen.getByRole("textbox", { name: "Description" })).toHaveValue(
+    "Organize and stream your own movies, shows and music without a cloud account or paid features.",
+  );
+  expect(screen.getByLabelText("Primary URL")).toHaveValue("");
+  await user.type(
+    screen.getByLabelText("Primary URL"),
+    "https://media.example.test",
+  );
+  await user.click(screen.getByRole("button", { name: "Save changes" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/admin"));
+  expect(saved).toMatchObject({
+    name: "Jellyfin",
+    description: "Self-hosted media server",
+    iconKind: "lucide",
+    iconValue: "catalog-jellyfin",
+    links: [{ label: "primary", url: "https://media.example.test" }],
+  });
+});
+
 it("enables a health check only with a valid endpoint and interval", async () => {
   let saved: ServiceInput | undefined;
   server.use(

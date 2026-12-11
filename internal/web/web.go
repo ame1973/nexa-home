@@ -53,10 +53,14 @@ func newHandler(source fs.FS) (*Handler, error) {
 			return nil
 		}
 		name = strings.TrimPrefix(name, "dist/")
+		if strings.HasPrefix(name, "service-catalog/") && !serviceCatalogLogoPath(name) {
+			return nil
+		}
 		switch name {
 		case "theme-init.js", "install-init.js", "favicon.svg", "manifest.webmanifest", "apple-touch-icon.png", "pwa-192.png", "pwa-512.png":
 		default:
-			if !(strings.HasPrefix(name, "static/") && (path.Ext(name) == ".js" || path.Ext(name) == ".css")) {
+			if !(strings.HasPrefix(name, "static/") && (path.Ext(name) == ".js" || path.Ext(name) == ".css")) &&
+				!serviceCatalogLogoPath(name) {
 				return nil
 			}
 		}
@@ -92,6 +96,22 @@ func newHandler(source fs.FS) (*Handler, error) {
 	return h, nil
 }
 
+func serviceCatalogLogoPath(name string) bool {
+	parts := strings.Split(name, "/")
+	if len(parts) != 3 || parts[0] != "service-catalog" || (parts[2] != "logo.svg" && parts[2] != "logo.png") {
+		return false
+	}
+	if parts[1] == "" || strings.HasPrefix(parts[1], "-") || strings.HasSuffix(parts[1], "-") {
+		return false
+	}
+	for _, char := range parts[1] {
+		if !((char >= 'a' && char <= 'z') || (char >= '0' && char <= '9') || char == '-') {
+			return false
+		}
+	}
+	return true
+}
+
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	security.Headers(w)
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -117,7 +137,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	first, _, _ := strings.Cut(name, "/")
-	if first == "api" || first == "assets" || first == "static" || first == "healthz" || first == "readyz" {
+	if first == "api" || first == "assets" || first == "static" || first == "service-catalog" || first == "healthz" || first == "readyz" {
 		r.Pattern = "GET /{missing-file}"
 		http.NotFound(w, r)
 		return

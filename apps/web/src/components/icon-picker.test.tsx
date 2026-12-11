@@ -47,6 +47,24 @@ it("searches the finite local registry and returns a built-in icon without fetch
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
 });
+it("chooses a bundled self-hosted app logo without making a network request", async () => {
+  const { user, onChange } = renderPicker();
+  await user.click(screen.getByRole("button", { name: "Choose icon" }));
+  await user.click(
+    screen.getByRole("tab", { name: "Browse self-hosted apps" }),
+  );
+  await user.type(screen.getByRole("textbox", { name: "Search" }), "jellyfin");
+  await user.click(screen.getByRole("button", { name: /Jellyfin/ }));
+  expect(onChange).toHaveBeenCalledWith({
+    iconKind: "lucide",
+    iconValue: "catalog-jellyfin",
+    iconAssetId: null,
+  });
+  await waitFor(() =>
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+  );
+});
+
 it("clears the selected file across tabs and rejects oversized icons before uploading", async () => {
   let uploads = 0;
   server.use(

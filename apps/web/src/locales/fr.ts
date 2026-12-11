@@ -4,6 +4,7 @@ import { batchFr } from "./batch-messages";
 import { installFr } from "./install-messages";
 import { notificationFr } from "./notification-messages";
 import { backupReminderFr } from "./backup-reminder-messages";
+import { servicePresetMessagesFr } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const fr: Record<MessageKey, string> = {
@@ -13,6 +14,7 @@ export const fr: Record<MessageKey, string> = {
   ...installFr,
   ...notificationFr,
   ...backupReminderFr,
+  ...servicePresetMessagesFr,
   subtitleHint: "160 caractères maximum.",
   accentHint:
     "Le texte et les commandes sont ajustés pour garantir un contraste accessible.",

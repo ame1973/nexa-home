@@ -4,6 +4,7 @@ import { batchEn } from "./batch-messages";
 import { installEn } from "./install-messages";
 import { notificationEn } from "./notification-messages";
 import { backupReminderEn } from "./backup-reminder-messages";
+import { servicePresetMessagesEn } from "./service-preset-messages";
 
 export const en = {
   ...themeEn,
@@ -12,6 +13,7 @@ export const en = {
   ...installEn,
   ...notificationEn,
   ...backupReminderEn,
+  ...servicePresetMessagesEn,
   subtitleHint: "Up to 160 characters.",
   accentHint: "Text and controls are adjusted for accessible contrast.",
   reloadSettingsHint:

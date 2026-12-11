@@ -1,0 +1,42 @@
+import { existsSync } from "node:fs";
+import { expect, it } from "vitest";
+import catalogEntries from "./service-catalog.json";
+import { localeRegistry, type Locale } from "@/locales";
+import { servicePresets, type ServiceCategoryDescriptionKey } from "./service-presets";
+
+it("keeps the full catalog searchable with unique IDs and bundled logo records", () => {
+  expect(servicePresets.length).toBeGreaterThan(650);
+  expect(servicePresets.filter((preset) => preset.description.startsWith("serviceDesc"))).toHaveLength(22);
+  expect(new Set(servicePresets.map((preset) => preset.id)).size).toBe(
+    servicePresets.length,
+  );
+  const iconNames = new Set(catalogEntries.apps.map((entry) => entry.icon));
+  for (const preset of servicePresets) {
+    expect(iconNames.has(preset.icon), preset.id).toBe(true);
+    expect(preset.name.trim(), preset.id).not.toBe("");
+    expect(preset.website, preset.id).toMatch(/^https?:\/\//);
+    expect(["open-source", "commercial", "unverified"]).toContain(
+      preset.licenseKind,
+    );
+    expect(preset.iconFile, preset.id).not.toBeNull();
+  }
+  for (const preset of servicePresets) {
+    const iconURL = new URL(`../../public/service-catalog/${preset.id}/${preset.iconFile}`, import.meta.url);
+    expect(existsSync(iconURL), preset.id).toBe(true);
+  }
+});
+
+it.each(Object.entries(localeRegistry))(
+  "%s provides localized descriptions for all catalog entries",
+  (locale, definition) => {
+    for (const preset of servicePresets) {
+      const description =
+        preset.descriptions[locale as Locale] ??
+        (preset.description.startsWith("preset")
+          ? definition.messages[preset.description as ServiceCategoryDescriptionKey]
+          : undefined);
+      expect(description, preset.id).toBeTruthy();
+      expect(description, preset.id).not.toMatch(/serviceDesc[A-Z]/);
+    }
+  },
+);

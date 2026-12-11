@@ -23,6 +23,9 @@ func fixture() fstest.MapFS {
 		"dist/pwa-512.png":             {Data: []byte("icon")},
 		"dist/static/app-01234567.js":  {Data: []byte("export const loaded=true;")},
 		"dist/static/app-01234567.css": {Data: []byte("body{color:white}")},
+		"dist/service-catalog/jellyfin/logo.svg": {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>`)},
+		"dist/service-catalog/jellyfin/logo.png": {Data: []byte("bundled-logo")},
+		"dist/service-catalog/jellyfin/metadata.json": {Data: []byte("private build metadata")},
 		"dist/.env":                    {Data: []byte("never-public")},
 		"dist/static/app.js.map":       {Data: []byte("never-public")},
 	}
@@ -74,14 +77,19 @@ func TestStaticCachingMethodsAndNoPrivateFallback(t *testing.T) {
 	if notModified.Code != 304 || notModified.Body.Len() != 0 {
 		t.Fatal(notModified.Code)
 	}
-	for _, name := range []string{"/", "/static/app-01234567.js"} {
+	for _, name := range []string{"/", "/static/app-01234567.js", "/service-catalog/jellyfin/logo.svg", "/service-catalog/jellyfin/logo.png"} {
 		head := httptest.NewRecorder()
 		h.ServeHTTP(head, httptest.NewRequest("HEAD", name, nil))
 		if head.Code != 200 || head.Body.Len() != 0 || head.Header().Get("Content-Length") == "" {
 			t.Fatal("HEAD", name, head.Code, head.Header())
 		}
 	}
-	for _, name := range []string{"/static/missing.js", "/api/v1/private", "/assets/private", "/readyz/missing", "/healthz/missing", "/static/../index.html"} {
+	logo := httptest.NewRecorder()
+	h.ServeHTTP(logo, httptest.NewRequest("GET", "/service-catalog/jellyfin/logo.svg", nil))
+	if logo.Code != 200 || logo.Header().Get("Content-Type") != "image/svg+xml" || !strings.Contains(logo.Body.String(), "<svg") || strings.Contains(logo.Header().Get("Cache-Control"), "immutable") {
+		t.Fatal("logo delivery", logo.Code, logo.Header())
+	}
+	for _, name := range []string{"/static/missing.js", "/service-catalog/missing/logo.svg", "/service-catalog/jellyfin/page.html", "/service-catalog/jellyfin/metadata.json", "/api/v1/private", "/assets/private", "/readyz/missing", "/healthz/missing", "/static/../index.html"} {
 		missing := httptest.NewRecorder()
 		h.ServeHTTP(missing, httptest.NewRequest("GET", name, nil))
 		if missing.Code != 404 || strings.Contains(missing.Body.String(), "Application") {

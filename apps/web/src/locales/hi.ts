@@ -4,6 +4,7 @@ import { batchHi } from "./batch-messages";
 import { installHi } from "./install-messages";
 import { notificationHi } from "./notification-messages";
 import { backupReminderHi } from "./backup-reminder-messages";
+import { servicePresetMessagesHi } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
@@ -13,6 +14,7 @@ export const hi: Record<MessageKey, string> = {
   ...installHi,
   ...notificationHi,
   ...backupReminderHi,
+  ...servicePresetMessagesHi,
   subtitleHint: "अधिकतम 160 अक्षर।",
   accentHint:
     "पाठ और नियंत्रणों को पढ़ने योग्य कंट्रास्ट के लिए समायोजित किया जाता है।",

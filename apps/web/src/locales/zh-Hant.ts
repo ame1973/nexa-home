@@ -4,6 +4,7 @@ import { batchZhHant } from "./batch-messages";
 import { installZhHant } from "./install-messages";
 import { notificationZhHant } from "./notification-messages";
 import { backupReminderZhHant } from "./backup-reminder-messages";
+import { servicePresetMessagesZhHant } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const zhHant: Record<MessageKey, string> = {
@@ -13,6 +14,7 @@ export const zhHant: Record<MessageKey, string> = {
   ...installZhHant,
   ...notificationZhHant,
   ...backupReminderZhHant,
+  ...servicePresetMessagesZhHant,
   subtitleHint: "最多 160 個字元。",
   accentHint: "文字與控制項會自動調整，以維持易讀的對比。",
   reloadSettingsHint: "捨棄尚未儲存的共用設定，並載入最新版本。",

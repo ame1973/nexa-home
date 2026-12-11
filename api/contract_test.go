@@ -52,6 +52,25 @@ func TestContract(t *testing.T) {
 	}
 }
 
+func TestServiceCatalogIconRegistry(t *testing.T) {
+	if len(serviceCatalogIconNames) < 650 {
+		t.Fatalf("service catalog unexpectedly has only %d logos", len(serviceCatalogIconNames))
+	}
+	seen := make(map[string]bool, len(serviceCatalogIconNames))
+	for _, name := range serviceCatalogIconNames {
+		if !strings.HasPrefix(name, "catalog-") || seen[name] {
+			t.Fatalf("invalid or duplicate catalog logo %q", name)
+		}
+		seen[name] = true
+	}
+	if !IsServiceCatalogIcon("catalog-jellyfin") || IsServiceCatalogIcon("catalog-not-in-catalog") {
+		t.Fatal("catalog logo membership check is incorrect")
+	}
+	if IsIcon("catalog-jellyfin") {
+		t.Fatal("service logos must remain separate from Lucide icons")
+	}
+}
+
 func TestStrictJSON(t *testing.T) {
 	for _, invalid := range []string{
 		`{"nested":{"x":1,"x":2}}`, `{"x":1} {"y":2}`, ``, `{`, `[] true`,

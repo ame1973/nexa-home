@@ -4,6 +4,7 @@ import { batchJa } from "./batch-messages";
 import { installJa } from "./install-messages";
 import { notificationJa } from "./notification-messages";
 import { backupReminderJa } from "./backup-reminder-messages";
+import { servicePresetMessagesJa } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
@@ -13,6 +14,7 @@ export const ja: Record<MessageKey, string> = {
   ...installJa,
   ...notificationJa,
   ...backupReminderJa,
+  ...servicePresetMessagesJa,
   subtitleHint: "160 文字以内。",
   accentHint: "読みやすいコントラストになるよう文字と操作部品を調整します。",
   reloadSettingsHint:
