@@ -1,0 +1,13 @@
+{
+  "id": "uisp",
+  "name": "UISP",
+  "website": "https://uisp.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://uisp.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

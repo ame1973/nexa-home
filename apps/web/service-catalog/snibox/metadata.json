@@ -1,0 +1,13 @@
+{
+  "id": "snibox",
+  "name": "Snibox",
+  "website": "https://github.com/snibox/snibox",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/snibox/snibox",
+  "descriptionCheckedOn": "2026-12-11"
+}

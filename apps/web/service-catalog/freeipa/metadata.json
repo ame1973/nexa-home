@@ -1,0 +1,13 @@
+{
+  "id": "freeipa",
+  "name": "FreeIPA",
+  "website": "https://www.freeipa.org/",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://www.freeipa.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

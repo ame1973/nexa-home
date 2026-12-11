@@ -1,0 +1,13 @@
+{
+  "id": "rstudioserver",
+  "name": "RStudio Server",
+  "website": "https://rstudio.com/products/rstudio/download-server",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://docs.posit.co/ide/user/?ref=rstudio-legacy#rstudio-server-oss-downloads",
+  "descriptionCheckedOn": "2026-12-11"
+}

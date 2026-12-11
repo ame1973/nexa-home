@@ -1,0 +1,13 @@
+{
+  "id": "overleaf",
+  "name": "Overleaf",
+  "website": "https://github.com/overleaf/overleaf",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/overleaf/overleaf",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "petio",
+  "name": "Petio",
+  "website": "https://petio.tv/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://petio.tv/",
+  "descriptionCheckedOn": "2026-12-11"
+}

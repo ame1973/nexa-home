@@ -1,0 +1,13 @@
+{
+  "id": "readeck",
+  "name": "Readeck",
+  "website": "https://readeck.org/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://readeck.org/en/",
+  "descriptionCheckedOn": "2026-12-11"
+}

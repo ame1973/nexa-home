@@ -1,0 +1,13 @@
+{
+  "id": "jaeger",
+  "name": "Jaeger",
+  "website": "https://www.jaegertracing.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.jaegertracing.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

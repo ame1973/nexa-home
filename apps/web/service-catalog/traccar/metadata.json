@@ -1,0 +1,13 @@
+{
+  "id": "traccar",
+  "name": "Traccar",
+  "website": "https://www.traccar.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.traccar.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

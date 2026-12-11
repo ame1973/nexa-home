@@ -1,0 +1,13 @@
+{
+  "id": "hyperion",
+  "name": "Hyperion",
+  "website": "https://hyperion-project.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://hyperion-project.org/forum/",
+  "descriptionCheckedOn": "2026-12-11"
+}

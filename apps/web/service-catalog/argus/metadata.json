@@ -1,0 +1,13 @@
+{
+  "id": "argus",
+  "name": "Argus",
+  "website": "https://github.com/release-argus/Argus",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/release-argus/Argus",
+  "descriptionCheckedOn": "2026-12-11"
+}

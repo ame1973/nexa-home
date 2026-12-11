@@ -1,0 +1,13 @@
+{
+  "id": "spotweb",
+  "name": "Spotweb",
+  "website": "https://github.com/spotweb/spotweb",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/spotweb/spotweb",
+  "descriptionCheckedOn": "2026-12-11"
+}

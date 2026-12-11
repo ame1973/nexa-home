@@ -1,0 +1,13 @@
+{
+  "id": "directus",
+  "name": "Directus",
+  "website": "https://directus.io",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://directus.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mediatracker",
+  "name": "MediaTracker",
+  "website": "https://github.com/bonukai/MediaTracker",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/bonukai/MediaTracker",
+  "descriptionCheckedOn": "2026-12-11"
+}

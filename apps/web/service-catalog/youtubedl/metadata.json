@@ -1,0 +1,13 @@
+{
+  "id": "youtubedl",
+  "name": "youtube-dl",
+  "website": "https://youtube-dl.org",
+  "license": "The Unlicense",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/yt-dlp/yt-dlp",
+  "descriptionCheckedOn": "2026-12-11"
+}

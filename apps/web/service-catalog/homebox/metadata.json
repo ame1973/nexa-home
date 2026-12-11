@@ -1,0 +1,13 @@
+{
+  "id": "homebox",
+  "name": "Homebox",
+  "website": "https://hay-kot.github.io/homebox/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://hay-kot.github.io/homebox/",
+  "descriptionCheckedOn": "2026-12-11"
+}

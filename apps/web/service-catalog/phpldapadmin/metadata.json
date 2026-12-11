@@ -1,0 +1,13 @@
+{
+  "id": "phpldapadmin",
+  "name": "phpLDAPadmin",
+  "website": "http://phpldapadmin.sourceforge.net/wiki/index.php/Main_Page",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://sourceforge.net/projects/phpldapadmin/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "omadasdncontroller",
+  "name": "Omada SDN Controller",
+  "website": "https://www.tp-link.com/us/omada-sdn",
+  "license": "No Limit Public License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetReverseProxy",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.omadanetworks.com/us/omada-sdn/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,3 @@
+{
+  "description": "Complément de Prometheus qui déduplique, regroupe, achemine et met en sourdine les alertes, avec des intégrations comme le courriel et PagerDuty."
+}

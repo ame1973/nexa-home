@@ -1,0 +1,13 @@
+{
+  "id": "threetwo",
+  "name": "ThreeTwo",
+  "website": "https://github.com/rishighan/threetwo",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/rishighan/threetwo",
+  "descriptionCheckedOn": "2026-12-11"
+}

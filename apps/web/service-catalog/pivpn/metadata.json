@@ -1,0 +1,13 @@
+{
+  "id": "pivpn",
+  "name": "PiVPN",
+  "website": "https://www.pivpn.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.pivpn.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "confluence",
+  "name": "Confluence",
+  "website": "https://www.atlassian.com/software/confluence",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.atlassian.com/software/confluence",
+  "descriptionCheckedOn": "2026-12-11"
+}

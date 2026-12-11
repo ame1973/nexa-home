@@ -1,0 +1,13 @@
+{
+  "id": "crontabui",
+  "name": "Crontab UI",
+  "website": "https://github.com/alseambusher/crontab-ui",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/alseambusher/crontab-ui",
+  "descriptionCheckedOn": "2026-12-11"
+}

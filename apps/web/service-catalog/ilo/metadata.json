@@ -1,0 +1,13 @@
+{
+  "id": "ilo",
+  "name": "iLO",
+  "website": "https://www.hpe.com/us/en/servers/integrated-lights-out-ilo.html",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.hpe.com/us/en/products/compute/integrated-lights-out-ilo.html",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "windowsserveressentials2016",
+  "name": "Windows Server Essentials 2016",
+  "website": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2016-essentials",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2016-essentials",
+  "descriptionCheckedOn": "2026-12-11"
+}

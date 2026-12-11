@@ -1,0 +1,11 @@
+{
+  "id": "portainer",
+  "name": "Portainer",
+  "website": "https://portainer.io",
+  "license": "zlib License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescPortainer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

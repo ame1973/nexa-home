@@ -1,0 +1,13 @@
+{
+  "id": "yourspotify",
+  "name": "Your Spotify",
+  "website": "https://github.com/Yooooomi/your_spotify",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Yooooomi/your_spotify",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "synologysurveillancestation",
+  "name": "Synology Surveillance Station",
+  "website": "https://www.synology.com/en-global/surveillance",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.synology.com/en-global/surveillance",
+  "descriptionCheckedOn": "2026-12-11"
+}

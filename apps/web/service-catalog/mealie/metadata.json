@@ -1,0 +1,11 @@
+{
+  "id": "mealie",
+  "name": "Mealie",
+  "website": "https://github.com/hay-kot/mealie",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescMealie",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

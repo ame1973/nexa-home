@@ -1,0 +1,13 @@
+{
+  "id": "drone",
+  "name": "Drone",
+  "website": "https://github.com/drone/drone",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/harness/harness",
+  "descriptionCheckedOn": "2026-12-11"
+}

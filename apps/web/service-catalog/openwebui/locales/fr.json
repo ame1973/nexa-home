@@ -1,0 +1,3 @@
+{
+  "description": "Interface extensible et auto-hébergée pour utiliser des modèles de langage via Ollama et des API compatibles avec OpenAI, avec des fonctions utilisables hors ligne."
+}

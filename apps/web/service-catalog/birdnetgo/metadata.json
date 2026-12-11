@@ -1,0 +1,13 @@
+{
+  "id": "birdnetgo",
+  "name": "BirdNET-Go",
+  "website": "https://github.com/tphakala/birdnet-go",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/tphakala/birdnet-go",
+  "descriptionCheckedOn": "2026-12-11"
+}

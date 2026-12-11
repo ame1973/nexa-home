@@ -1,0 +1,13 @@
+{
+  "id": "unmanic",
+  "name": "Unmanic",
+  "website": "https://docs.unmanic.app/",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://docs.unmanic.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "unraid",
+  "name": "Unraid",
+  "website": "https://unraid.net",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://unraid.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

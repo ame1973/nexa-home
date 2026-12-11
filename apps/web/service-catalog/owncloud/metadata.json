@@ -1,0 +1,13 @@
+{
+  "id": "owncloud",
+  "name": "ownCloud",
+  "website": "https://owncloud.org",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://owncloud.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

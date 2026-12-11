@@ -1,0 +1,13 @@
+{
+  "id": "wizarr",
+  "name": "Wizarr",
+  "website": "https://github.com/wizarrrr/wizarr",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/wizarrrr/wizarr",
+  "descriptionCheckedOn": "2026-12-11"
+}

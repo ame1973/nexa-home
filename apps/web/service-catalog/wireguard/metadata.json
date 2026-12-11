@@ -1,0 +1,13 @@
+{
+  "id": "wireguard",
+  "name": "WireGuard",
+  "website": "https://www.wireguard.com",
+  "license": "CNRI Python Open Source GPL Compatible License Agreement",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.wireguard.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

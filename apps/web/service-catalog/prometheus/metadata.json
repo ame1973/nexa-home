@@ -1,0 +1,13 @@
+{
+  "id": "prometheus",
+  "name": "Prometheus",
+  "website": "https://prometheus.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://prometheus.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

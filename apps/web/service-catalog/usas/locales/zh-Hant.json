@@ -1,0 +1,4 @@
+{
+  "description": "USAS（無人值守伺服器自動設定）：Ansible 劇本和 Web UI，可在 Proxmox VE 虛擬機器上安裝 Ubuntu Server LTS，載入 GitHub SSH 金鑰，並強化 Ubuntu、Debian、CentOS Stream、Rocky Linux 和 AlmaLinux 伺服器（UFW…",
+  "translation": "machine-translated"
+}

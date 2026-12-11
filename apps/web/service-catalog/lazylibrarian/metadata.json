@@ -1,0 +1,13 @@
+{
+  "id": "lazylibrarian",
+  "name": "LazyLibrarian",
+  "website": "https://lazylibrarian.gitlab.io",
+  "license": "CNRI Python Open Source GPL Compatible License Agreement",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://lazylibrarian.gitlab.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

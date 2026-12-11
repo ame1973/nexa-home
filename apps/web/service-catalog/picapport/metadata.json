@@ -1,0 +1,13 @@
+{
+  "id": "picapport",
+  "name": "PicApport",
+  "website": "https://www.picapport.de/",
+  "license": "Creative Commons Attribution Non Commercial 4.0 International",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.picapport.de/de/index.php",
+  "descriptionCheckedOn": "2026-12-11"
+}

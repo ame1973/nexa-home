@@ -1,0 +1,13 @@
+{
+  "id": "openspeedtest",
+  "name": "OpenSpeedTest",
+  "website": "https://openspeedtest.com",
+  "license": "Creative Commons Attribution No Derivatives 3.0 Unported",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://openspeedtest.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

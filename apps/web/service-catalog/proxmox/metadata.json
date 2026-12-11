@@ -1,0 +1,11 @@
+{
+  "id": "proxmox",
+  "name": "Proxmox",
+  "website": "https://www.proxmox.com/en/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescProxmox",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

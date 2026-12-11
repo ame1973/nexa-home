@@ -1,0 +1,13 @@
+{
+  "id": "directadmin",
+  "name": "DirectAdmin",
+  "website": "https://www.directadmin.com/",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://www.directadmin.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

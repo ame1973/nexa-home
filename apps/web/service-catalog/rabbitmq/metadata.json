@@ -1,0 +1,13 @@
+{
+  "id": "rabbitmq",
+  "name": "RabbitMQ",
+  "website": "https://www.rabbitmq.com/",
+  "license": "Mozilla Public License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.rabbitmq.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

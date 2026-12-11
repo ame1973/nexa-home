@@ -1,0 +1,13 @@
+{
+  "id": "authelia",
+  "name": "Authelia",
+  "website": "https://www.authelia.com/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.authelia.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

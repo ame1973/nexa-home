@@ -1,0 +1,13 @@
+{
+  "id": "jupyter",
+  "name": "Jupyter",
+  "website": "https://jupyter.org",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://jupyter.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

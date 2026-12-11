@@ -1,0 +1,13 @@
+{
+  "id": "shlink",
+  "name": "Shlink",
+  "website": "https://shlink.io/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://getshlink.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

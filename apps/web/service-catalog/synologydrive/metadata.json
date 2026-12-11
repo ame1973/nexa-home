@@ -1,0 +1,13 @@
+{
+  "id": "synologydrive",
+  "name": "Synology Drive",
+  "website": "https://www.synology.com/dsm/feature/drive",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.synology.com/en-global/dsm/feature/drive",
+  "descriptionCheckedOn": "2026-12-11"
+}

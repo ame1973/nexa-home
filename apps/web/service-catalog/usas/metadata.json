@@ -1,0 +1,13 @@
+{
+  "id": "usas",
+  "name": "USAS",
+  "website": "https://github.com/HoneyBearTech/ubuntu-server-auto-setup",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/HoneyBearTech/usas",
+  "descriptionCheckedOn": "2026-12-11"
+}

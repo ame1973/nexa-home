@@ -1,0 +1,13 @@
+{
+  "id": "huginn",
+  "name": "Huginn",
+  "website": "https://github.com/huginn/huginn",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/huginn/huginn",
+  "descriptionCheckedOn": "2026-12-11"
+}

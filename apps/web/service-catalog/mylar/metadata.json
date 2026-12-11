@@ -1,0 +1,13 @@
+{
+  "id": "mylar",
+  "name": "Mylar",
+  "website": "https://github.com/evilhero/mylar",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/evilhero/mylar",
+  "descriptionCheckedOn": "2026-12-11"
+}

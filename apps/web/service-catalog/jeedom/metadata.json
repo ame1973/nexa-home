@@ -1,0 +1,13 @@
+{
+  "id": "jeedom",
+  "name": "Jeedom",
+  "website": "https://www.jeedom.com/site/fr",
+  "license": "Open Source",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 404"
+}

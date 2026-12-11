@@ -1,0 +1,13 @@
+{
+  "id": "openclaw",
+  "name": "OpenClaw",
+  "website": "https://github.com/openclaw/openclaw",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetReverseProxy",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/openclaw/openclaw",
+  "descriptionCheckedOn": "2026-12-11"
+}

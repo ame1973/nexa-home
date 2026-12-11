@@ -1,0 +1,13 @@
+{
+  "id": "pterodactyl",
+  "name": "Pterodactyl",
+  "website": "https://pterodactyl.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://pterodactyl.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

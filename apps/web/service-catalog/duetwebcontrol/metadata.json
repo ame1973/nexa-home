@@ -1,0 +1,13 @@
+{
+  "id": "duetwebcontrol",
+  "name": "Duet Web Control",
+  "website": "https://www.duet3d.com",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.duet3d.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

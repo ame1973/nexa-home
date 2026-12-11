@@ -1,0 +1,13 @@
+{
+  "id": "dockhand",
+  "name": "Dockhand",
+  "website": "https://dockhand.pro",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://dockhand.pro/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "zerobyte",
+  "name": "zerobyte",
+  "website": "https://zerobyte.app/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://zerobyte.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cncjs",
+  "name": "CNCjs",
+  "website": "https://cnc.js.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://cnc.js.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

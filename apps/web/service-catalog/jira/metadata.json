@@ -1,0 +1,13 @@
+{
+  "id": "jira",
+  "name": "Jira",
+  "website": "https://www.atlassian.com/software/jira",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.atlassian.com/software/jira",
+  "descriptionCheckedOn": "2026-12-11"
+}

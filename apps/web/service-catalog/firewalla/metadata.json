@@ -1,0 +1,13 @@
+{
+  "id": "firewalla",
+  "name": "Firewalla",
+  "website": "https://firewalla.com/",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://firewalla.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

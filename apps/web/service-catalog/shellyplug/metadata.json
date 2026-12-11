@@ -1,0 +1,13 @@
+{
+  "id": "shellyplug",
+  "name": "Shelly Plug",
+  "website": "https://www.shelly.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.shelly.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

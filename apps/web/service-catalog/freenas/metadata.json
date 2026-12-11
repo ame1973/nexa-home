@@ -1,0 +1,13 @@
+{
+  "id": "freenas",
+  "name": "Freenas",
+  "website": "https://www.freenas.org",
+  "license": "BSD-2-Clause",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.truenas.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

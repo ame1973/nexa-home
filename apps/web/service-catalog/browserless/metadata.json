@@ -1,0 +1,13 @@
+{
+  "id": "browserless",
+  "name": "Browserless",
+  "website": "https://www.browserless.io/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.browserless.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

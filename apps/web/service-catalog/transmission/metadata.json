@@ -1,0 +1,13 @@
+{
+  "id": "transmission",
+  "name": "Transmission",
+  "website": "https://transmissionbt.com",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://transmissionbt.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

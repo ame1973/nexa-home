@@ -1,0 +1,13 @@
+{
+  "id": "healthchecks",
+  "name": "Healthchecks",
+  "website": "https://healthchecks.io",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://healthchecks.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

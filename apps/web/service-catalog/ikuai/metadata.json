@@ -1,0 +1,13 @@
+{
+  "id": "ikuai",
+  "name": "iKuai",
+  "website": "https://www.ikuai8.com/",
+  "license": "Noweb License",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.ikuai8.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,4 @@
+{
+  "description": "USAS (無人サーバー自動セットアップ): Proxmox VE VM に Ubuntu Server LTS を手動でインストールし、GitHub SSH キーをロードし、Ubuntu、Debian、CentOS Stream、Rocky Linux、AlmaLinux サーバー (UFW…) を強化する Ansible プレイブックと Web UI",
+  "translation": "machine-translated"
+}

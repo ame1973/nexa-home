@@ -1,0 +1,13 @@
+{
+  "id": "bludit",
+  "name": "Bludit",
+  "website": "https://www.bludit.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.bludit.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

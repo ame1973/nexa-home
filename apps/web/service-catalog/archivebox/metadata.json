@@ -1,0 +1,13 @@
+{
+  "id": "archivebox",
+  "name": "ArchiveBox",
+  "website": "https://github.com/pirate/ArchiveBox",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
+  "descriptionCheckedOn": "2026-12-11"
+}

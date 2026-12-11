@@ -1,0 +1,13 @@
+{
+  "id": "rssbridge",
+  "name": "RSS-Bridge",
+  "website": "https://rss-bridge.github.io/rss-bridge/",
+  "license": "The Unlicense",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://rss-bridge.github.io/rss-bridge/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "bookorbit",
+  "name": "BookOrbit",
+  "website": "https://bookorbit.app/",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://bookorbit.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

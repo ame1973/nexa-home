@@ -1,0 +1,11 @@
+{
+  "id": "syncthing",
+  "name": "Syncthing",
+  "website": "https://syncthing.net",
+  "license": "Mozilla Public License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescSyncthing",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

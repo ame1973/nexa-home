@@ -1,0 +1,13 @@
+{
+  "id": "pfsense",
+  "name": "pfSense",
+  "website": "https://www.pfsense.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.pfsense.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

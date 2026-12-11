@@ -1,0 +1,13 @@
+{
+  "id": "embystat",
+  "name": "EmbyStat",
+  "website": "https://github.com/mregni/EmbyStat",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/mregni/EmbyStat",
+  "descriptionCheckedOn": "2026-12-11"
+}

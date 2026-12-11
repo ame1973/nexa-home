@@ -1,0 +1,13 @@
+{
+  "id": "fleetstack",
+  "name": "Fleet Stack",
+  "website": "https://fleetstackglobal.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "fetch failed"
+}

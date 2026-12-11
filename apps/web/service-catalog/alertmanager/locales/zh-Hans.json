@@ -1,0 +1,3 @@
+{
+  "description": "Prometheus 的告警管理工具，可对告警去重、分组、路由和静默，并集成电子邮件、PagerDuty 等通知接收端。"
+}

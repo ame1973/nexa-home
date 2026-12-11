@@ -1,0 +1,13 @@
+{
+  "id": "storjnode",
+  "name": "STORJ Node",
+  "website": "https://www.storj.io/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.storj.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

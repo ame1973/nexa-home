@@ -1,0 +1,13 @@
+{
+  "id": "flaresolverr",
+  "name": "FlareSolverr",
+  "website": "https://github.com/FlareSolverr/FlareSolverr",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/FlareSolverr/FlareSolverr",
+  "descriptionCheckedOn": "2026-12-11"
+}

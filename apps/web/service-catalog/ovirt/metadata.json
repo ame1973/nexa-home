@@ -1,0 +1,13 @@
+{
+  "id": "ovirt",
+  "name": "oVirt",
+  "website": "https://ovirt.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ovirt.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

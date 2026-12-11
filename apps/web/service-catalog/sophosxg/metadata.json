@@ -1,0 +1,13 @@
+{
+  "id": "sophosxg",
+  "name": "Sophos XG",
+  "website": "https://www.sophos.com/en-us/products/next-gen-firewall",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.sophos.com/en-us/products/next-gen-firewall",
+  "descriptionCheckedOn": "2026-12-11"
+}

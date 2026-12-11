@@ -1,0 +1,13 @@
+{
+  "id": "pgadmin",
+  "name": "pgAdmin",
+  "website": "https://www.pgadmin.org",
+  "license": "PostgreSQL License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.pgadmin.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

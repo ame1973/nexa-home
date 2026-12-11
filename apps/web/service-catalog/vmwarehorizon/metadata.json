@@ -1,0 +1,13 @@
+{
+  "id": "vmwarehorizon",
+  "name": "vmware horizon",
+  "website": "https://www.vmware.com/products/horizon.html",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 404"
+}

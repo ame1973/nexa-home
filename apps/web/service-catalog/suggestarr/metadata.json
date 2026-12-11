@@ -1,0 +1,13 @@
+{
+  "id": "suggestarr",
+  "name": "SuggestArr",
+  "website": "https://giuseppe99barchetta.github.io/SuggestArr/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://giuseppe99barchetta.github.io/SuggestArr/",
+  "descriptionCheckedOn": "2026-12-11"
+}

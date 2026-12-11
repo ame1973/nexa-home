@@ -1,0 +1,13 @@
+{
+  "id": "openvscodeserver",
+  "name": "openvscode-server",
+  "website": "https://github.com/gitpod-io/openvscode-server",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/gitpod-io/openvscode-server",
+  "descriptionCheckedOn": "2026-12-11"
+}

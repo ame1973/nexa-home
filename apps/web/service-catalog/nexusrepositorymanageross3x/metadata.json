@@ -1,0 +1,13 @@
+{
+  "id": "nexusrepositorymanageross3x",
+  "name": "Nexus Repository Manager OSS 3.x",
+  "website": "https://www.sonatype.com/download-oss-sonatype",
+  "license": "Eclipse Public License 1.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.sonatype.com/products/sonatype-nexus-oss-download",
+  "descriptionCheckedOn": "2026-12-11"
+}

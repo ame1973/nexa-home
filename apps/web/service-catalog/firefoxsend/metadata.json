@@ -1,0 +1,13 @@
+{
+  "id": "firefoxsend",
+  "name": "Firefox Send",
+  "website": "https://send.firefox.com",
+  "license": "Mozilla Public License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.mozilla.org/en-US/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "hoppscotch",
+  "name": "Hoppscotch",
+  "website": "https://github.com/hoppscotch/hoppscotch/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/hoppscotch/hoppscotch/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "bluemap",
+  "name": "Bluemap",
+  "website": "https://github.com/BlueMap-Minecraft/BlueMap",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/BlueMap-Minecraft/BlueMap",
+  "descriptionCheckedOn": "2026-12-11"
+}

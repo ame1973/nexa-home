@@ -1,0 +1,13 @@
+{
+  "id": "papermerge",
+  "name": "Papermerge",
+  "website": "https://www.papermerge.com/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://papermerge.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "maintainerr",
+  "name": "Maintainerr",
+  "website": "https://maintainerr.info",
+  "license": "MIT license",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://maintainerr.info/",
+  "descriptionCheckedOn": "2026-12-11"
+}

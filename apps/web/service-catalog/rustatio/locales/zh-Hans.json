@@ -1,0 +1,4 @@
+{
+  "description": "Rustatio 模拟五个 torrent 客户端，塑造真实的传输速率，并将每个会话保持在一个密集的自托管界面中。",
+  "translation": "machine-translated"
+}

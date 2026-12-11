@@ -1,0 +1,13 @@
+{
+  "id": "lidarr",
+  "name": "Lidarr",
+  "website": "https://lidarr.audio",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://lidarr.audio/",
+  "descriptionCheckedOn": "2026-12-11"
+}

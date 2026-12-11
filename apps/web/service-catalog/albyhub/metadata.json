@@ -1,0 +1,13 @@
+{
+  "id": "albyhub",
+  "name": "Alby Hub",
+  "website": "https://albyhub.com/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://getalby.com/alby-hub",
+  "descriptionCheckedOn": "2026-12-11"
+}

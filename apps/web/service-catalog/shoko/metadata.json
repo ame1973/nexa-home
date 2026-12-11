@@ -1,0 +1,13 @@
+{
+  "id": "shoko",
+  "name": "Shoko",
+  "website": "https://shokoanime.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://shokoanime.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

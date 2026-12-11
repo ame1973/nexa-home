@@ -1,0 +1,13 @@
+{
+  "id": "argocd",
+  "name": "Argo CD",
+  "website": "https://argoproj.github.io/cd/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://argoproj.github.io/cd/",
+  "descriptionCheckedOn": "2026-12-11"
+}

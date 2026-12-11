@@ -1,0 +1,13 @@
+{
+  "id": "jackett",
+  "name": "Jackett",
+  "website": "https://github.com/Jackett/Jackett",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Jackett/Jackett",
+  "descriptionCheckedOn": "2026-12-11"
+}

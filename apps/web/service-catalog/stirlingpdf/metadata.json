@@ -1,0 +1,13 @@
+{
+  "id": "stirlingpdf",
+  "name": "Stirling-PDF",
+  "website": "https://github.com/Frooodle/Stirling-PDF",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "descriptionCheckedOn": "2026-12-11"
+}

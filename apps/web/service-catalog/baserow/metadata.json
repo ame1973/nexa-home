@@ -1,0 +1,13 @@
+{
+  "id": "baserow",
+  "name": "Baserow",
+  "website": "https://baserow.io/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://baserow.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

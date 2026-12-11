@@ -1,0 +1,13 @@
+{
+  "id": "router",
+  "name": "Router",
+  "website": "https://en.wikipedia.org/wiki/Router_(computing)",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://en.wikipedia.org/wiki/Router_(computing)",
+  "descriptionCheckedOn": "2026-12-11"
+}

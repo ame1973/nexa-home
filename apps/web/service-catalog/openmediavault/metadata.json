@@ -1,0 +1,13 @@
+{
+  "id": "openmediavault",
+  "name": "openmediavault",
+  "website": "https://www.openmediavault.org",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.openmediavault.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

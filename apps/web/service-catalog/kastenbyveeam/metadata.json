@@ -1,0 +1,13 @@
+{
+  "id": "kastenbyveeam",
+  "name": "Kasten by Veeam",
+  "website": "https://www.kasten.io/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.veeam.com/environments/containers/kubernetes-backup",
+  "descriptionCheckedOn": "2026-12-11"
+}

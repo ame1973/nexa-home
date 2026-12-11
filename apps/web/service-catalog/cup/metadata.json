@@ -1,0 +1,13 @@
+{
+  "id": "cup",
+  "name": "Cup",
+  "website": "https://github.com/sergi0g/cup",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/sergi0g/cup",
+  "descriptionCheckedOn": "2026-12-11"
+}

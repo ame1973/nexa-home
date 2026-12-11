@@ -1,0 +1,13 @@
+{
+  "id": "mikrotik",
+  "name": "Mikrotik",
+  "website": "https://mikrotik.com/",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mikrotik.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

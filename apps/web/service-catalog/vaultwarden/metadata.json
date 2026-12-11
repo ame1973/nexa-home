@@ -1,0 +1,11 @@
+{
+  "id": "vaultwarden",
+  "name": "Vaultwarden",
+  "website": "https://github.com/dani-garcia/vaultwarden",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescVaultwarden",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

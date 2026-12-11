@@ -1,0 +1,13 @@
+{
+  "id": "oscarr",
+  "name": "Oscarr",
+  "website": "https://github.com/morpheus65535/oscarr",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/morpheus65535/oscarr",
+  "descriptionCheckedOn": "2026-12-11"
+}

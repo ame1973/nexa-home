@@ -1,0 +1,13 @@
+{
+  "id": "ersatztv",
+  "name": "ErsatzTV",
+  "website": "https://ersatztv.org/",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ersatztv.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

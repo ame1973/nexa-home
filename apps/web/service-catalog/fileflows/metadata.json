@@ -1,0 +1,13 @@
+{
+  "id": "fileflows",
+  "name": "FileFlows",
+  "website": "https://fileflows.com",
+  "license": "Freemium",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://fileflows.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

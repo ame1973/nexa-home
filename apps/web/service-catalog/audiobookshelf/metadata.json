@@ -1,0 +1,11 @@
+{
+  "id": "audiobookshelf",
+  "name": "Audiobookshelf",
+  "website": "https://audiobookshelf.org",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescAudiobookshelf",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

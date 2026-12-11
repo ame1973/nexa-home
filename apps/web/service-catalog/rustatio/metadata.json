@@ -1,0 +1,13 @@
+{
+  "id": "rustatio",
+  "name": "Rustatio",
+  "website": "https://takitsu21.github.io/rustatio-website/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://takitsu21.github.io/rustatio-website/",
+  "descriptionCheckedOn": "2026-12-11"
+}

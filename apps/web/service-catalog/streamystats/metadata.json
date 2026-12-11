@@ -1,0 +1,13 @@
+{
+  "id": "streamystats",
+  "name": "Streamystats",
+  "website": "https://github.com/fredrikburmester/streamystats",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/fredrikburmester/streamystats",
+  "descriptionCheckedOn": "2026-12-11"
+}

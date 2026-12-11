@@ -1,0 +1,11 @@
+{
+  "id": "gitea",
+  "name": "Gitea",
+  "website": "https://gitea.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescGitea",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

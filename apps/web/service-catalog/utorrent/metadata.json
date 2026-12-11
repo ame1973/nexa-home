@@ -1,0 +1,13 @@
+{
+  "id": "utorrent",
+  "name": "uTorrent",
+  "website": "https://www.utorrent.com/",
+  "license": "GNU Lesser General Public License v2.1 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.utorrent.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

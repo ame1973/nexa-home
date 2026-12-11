@@ -1,0 +1,13 @@
+{
+  "id": "watchyourlan",
+  "name": "WatchYourLAN",
+  "website": "https://github.com/aceberg/WatchYourLAN",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/aceberg/WatchYourLAN",
+  "descriptionCheckedOn": "2026-12-11"
+}

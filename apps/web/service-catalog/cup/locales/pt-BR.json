@@ -1,0 +1,3 @@
+{
+  "description": "Monitor de atualizações de contêineres que verifica novas versões de imagens Docker e exibe atualizações disponíveis."
+}

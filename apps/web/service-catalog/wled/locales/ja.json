@@ -1,0 +1,4 @@
+{
+  "description": "Wi-Fi 経由で ESP32 を使用して、WS2812B およびその他の種類のデジタル RGB LED を制御します。",
+  "translation": "machine-translated"
+}

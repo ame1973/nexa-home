@@ -1,0 +1,11 @@
+{
+  "id": "nginxproxymanager",
+  "name": "Nginx Proxy Manager",
+  "website": "https://nginxproxymanager.jc21.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescNginxProxyManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

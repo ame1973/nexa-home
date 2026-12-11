@@ -1,0 +1,13 @@
+{
+  "id": "fortinet",
+  "name": "Fortinet",
+  "website": "https://www.fortinet.com/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.fortinet.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

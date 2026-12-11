@@ -1,0 +1,13 @@
+{
+  "id": "influxdb",
+  "name": "InfluxDB",
+  "website": "https://www.influxdata.com/products/influxdb",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.influxdata.com/products/influxdb/",
+  "descriptionCheckedOn": "2026-12-11"
+}

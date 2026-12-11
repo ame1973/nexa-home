@@ -1,0 +1,13 @@
+{
+  "id": "openwebui",
+  "name": "Open WebUI",
+  "website": "https://github.com/open-webui/open-webui",
+  "license": "Modified BSD 3-Clause License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/open-webui/open-webui",
+  "descriptionCheckedOn": "2026-12-11"
+}

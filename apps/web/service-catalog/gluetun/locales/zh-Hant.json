@@ -1,0 +1,4 @@
+{
+  "description": "VPN 用戶端位於適用於多個 VPN 提供者的瘦 Docker 容器中，以 Go 編寫，並使用 OpenVPN 或 Wireguard、基於 TLS 的 DNS，內建一些代理伺服器。",
+  "translation": "machine-translated"
+}

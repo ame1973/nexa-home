@@ -1,0 +1,4 @@
+{
+  "description": "基于 ESP8266 和 ESP32 的设备的替代固件，可使用 WebUI 轻松配置、OTA 更新、使用计时器或规则的自动化、可扩展性以及对 MQTT、HTTP、串行或 KNX 的完全本地控制。",
+  "translation": "machine-translated"
+}

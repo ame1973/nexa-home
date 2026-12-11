@@ -1,0 +1,13 @@
+{
+  "id": "linkding",
+  "name": "Linkding",
+  "website": "https://linkding.link/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://linkding.link/",
+  "descriptionCheckedOn": "2026-12-11"
+}

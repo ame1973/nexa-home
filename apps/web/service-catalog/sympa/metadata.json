@@ -1,0 +1,13 @@
+{
+  "id": "sympa",
+  "name": "Sympa",
+  "website": "https://www.sympa.org",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "fetch failed"
+}

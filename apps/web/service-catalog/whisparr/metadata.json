@@ -1,0 +1,13 @@
+{
+  "id": "whisparr",
+  "name": "Whisparr",
+  "website": "https://github.com/whisparr/whisparr",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/whisparr/whisparr",
+  "descriptionCheckedOn": "2026-12-11"
+}

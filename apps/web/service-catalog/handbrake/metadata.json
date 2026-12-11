@@ -1,0 +1,13 @@
+{
+  "id": "handbrake",
+  "name": "Handbrake",
+  "website": "https://handbrake.fr",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://handbrake.fr/",
+  "descriptionCheckedOn": "2026-12-11"
+}

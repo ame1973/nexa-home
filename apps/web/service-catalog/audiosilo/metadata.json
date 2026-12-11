@@ -1,0 +1,13 @@
+{
+  "id": "audiosilo",
+  "name": "AudioSilo",
+  "website": "https://audiosilo.app",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://audiosilo.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

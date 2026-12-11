@@ -1,0 +1,11 @@
+{
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "website": "https://jellyfin.github.io",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescJellyfin",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

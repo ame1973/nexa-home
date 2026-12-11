@@ -1,0 +1,13 @@
+{
+  "id": "pigallery2",
+  "name": "PiGallery2",
+  "website": "https://bpatrik.github.io/pigallery2/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://bpatrik.github.io/pigallery2/",
+  "descriptionCheckedOn": "2026-12-11"
+}

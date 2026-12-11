@@ -1,0 +1,13 @@
+{
+  "id": "keycloak",
+  "name": "Keycloak",
+  "website": "https://www.keycloak.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.keycloak.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

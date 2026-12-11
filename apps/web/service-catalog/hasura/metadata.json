@@ -1,0 +1,13 @@
+{
+  "id": "hasura",
+  "name": "Hasura",
+  "website": "https://hasura.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hasura.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

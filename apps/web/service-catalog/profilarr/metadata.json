@@ -1,0 +1,14 @@
+{
+  "id": "profilarr",
+  "name": "Profilarr",
+  "website": "https://dictionarry.dev/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckedUrl": "https://v2.dictionarry.dev/",
+  "descriptionSourceUrl": "https://v2.dictionarry.dev/"
+}

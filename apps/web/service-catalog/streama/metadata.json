@@ -1,0 +1,13 @@
+{
+  "id": "streama",
+  "name": "Streama",
+  "website": "https://github.com/streamaserver/streama",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/streamaserver/streama",
+  "descriptionCheckedOn": "2026-12-11"
+}

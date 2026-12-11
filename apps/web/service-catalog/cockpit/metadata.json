@@ -1,0 +1,13 @@
+{
+  "id": "cockpit",
+  "name": "Cockpit",
+  "website": "https://cockpit-project.org",
+  "license": "GNU Lesser General Public License v2.1 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://cockpit-project.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

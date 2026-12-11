@@ -1,0 +1,13 @@
+{
+  "id": "memos",
+  "name": "Memos",
+  "website": "https://github.com/usememos/memos",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/usememos/memos",
+  "descriptionCheckedOn": "2026-12-11"
+}

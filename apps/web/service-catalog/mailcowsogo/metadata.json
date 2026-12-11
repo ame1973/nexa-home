@@ -1,0 +1,13 @@
+{
+  "id": "mailcowsogo",
+  "name": "Mailcow - SOGo",
+  "website": "https://sogo.nu",
+  "license": "GNU GPL/LGPL v2 and above",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.sogo.nu/",
+  "descriptionCheckedOn": "2026-12-11"
+}

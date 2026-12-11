@@ -1,0 +1,13 @@
+{
+  "id": "sepiaopenassistant",
+  "name": "S.E.P.I.A. Open Assistant",
+  "website": "https://github.com/SEPIA-Framework",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/SEPIA-Framework",
+  "descriptionCheckedOn": "2026-12-11"
+}

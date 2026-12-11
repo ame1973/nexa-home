@@ -1,0 +1,13 @@
+{
+  "id": "traefik",
+  "name": "Traefik",
+  "website": "https://traefik.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetReverseProxy",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://traefik.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

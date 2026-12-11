@@ -1,0 +1,13 @@
+{
+  "id": "foldinghome",
+  "name": "Folding@Home",
+  "website": "https://foldingathome.org",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://foldingathome.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wavelog",
+  "name": "Wavelog",
+  "website": "https://www.wavelog.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.wavelog.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

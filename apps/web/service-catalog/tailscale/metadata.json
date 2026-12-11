@@ -1,0 +1,13 @@
+{
+  "id": "tailscale",
+  "name": "Tailscale",
+  "website": "https://tailscale.com/",
+  "license": "BSD 3-Clause Clear License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://tailscale.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "joplinserver",
+  "name": "Joplin Server",
+  "website": "https://github.com/laurent22/joplin",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/laurent22/joplin",
+  "descriptionCheckedOn": "2026-12-11"
+}

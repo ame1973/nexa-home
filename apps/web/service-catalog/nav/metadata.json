@@ -1,0 +1,13 @@
+{
+  "id": "nav",
+  "name": "NAV",
+  "website": "https://nav.uninett.no",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nav.uninett.no/",
+  "descriptionCheckedOn": "2026-12-11"
+}

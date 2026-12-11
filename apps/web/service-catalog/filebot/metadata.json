@@ -1,0 +1,13 @@
+{
+  "id": "filebot",
+  "name": "FileBot",
+  "website": "https://www.filebot.net",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.filebot.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

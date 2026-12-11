@@ -1,0 +1,13 @@
+{
+  "id": "concourse",
+  "name": "Concourse",
+  "website": "https://concourse-ci.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://concourse-ci.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

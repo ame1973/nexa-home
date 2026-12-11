@@ -1,0 +1,4 @@
+{
+  "description": "cron ジョブ、バックグラウンド ワーカー、スケジュールされたタスクが時間通りに実行されない場合、即時にアラートを受け取ります。",
+  "translation": "machine-translated"
+}

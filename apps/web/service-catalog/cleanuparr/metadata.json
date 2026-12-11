@@ -1,0 +1,13 @@
+{
+  "id": "cleanuparr",
+  "name": "Cleanuparr",
+  "website": "https://github.com/cleanuparr/cleanuparr",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/cleanuparr/cleanuparr",
+  "descriptionCheckedOn": "2026-12-11"
+}

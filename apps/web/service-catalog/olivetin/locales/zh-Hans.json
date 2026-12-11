@@ -1,0 +1,4 @@
+{
+  "description": "当直接 SSH 访问困难、不可能或使用起来很痛苦时，对于重启服务、启动备份脚本或发送 ping 等日常工作非常有用。",
+  "translation": "machine-translated"
+}

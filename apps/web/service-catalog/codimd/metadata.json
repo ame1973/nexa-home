@@ -1,0 +1,13 @@
+{
+  "id": "codimd",
+  "name": "CodiMD",
+  "website": "https://codimd.org",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hedgedoc.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

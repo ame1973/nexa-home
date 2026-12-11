@@ -1,0 +1,13 @@
+{
+  "id": "raneto",
+  "name": "Raneto",
+  "website": "https://github.com/gilbitron/Raneto",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ryanlelek/Raneto",
+  "descriptionCheckedOn": "2026-12-11"
+}

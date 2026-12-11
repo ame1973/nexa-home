@@ -1,0 +1,13 @@
+{
+  "id": "shellinabox",
+  "name": "Shell in a Box",
+  "website": "https://github.com/shellinabox/shellinabox",
+  "license": "GNU General Public License version 2",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/shellinabox/shellinabox",
+  "descriptionCheckedOn": "2026-12-11"
+}

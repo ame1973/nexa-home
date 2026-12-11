@@ -1,0 +1,13 @@
+{
+  "id": "arcane",
+  "name": "Arcane",
+  "website": "https://getarcane.app/",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://getarcane.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

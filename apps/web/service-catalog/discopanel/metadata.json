@@ -1,0 +1,13 @@
+{
+  "id": "discopanel",
+  "name": "DiscoPanel",
+  "website": "https://discopanel.app/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://discopanel.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

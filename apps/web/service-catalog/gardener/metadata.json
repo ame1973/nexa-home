@@ -1,0 +1,13 @@
+{
+  "id": "gardener",
+  "name": "Gardener",
+  "website": "https://gardener.cloud",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://gardener.cloud/",
+  "descriptionCheckedOn": "2026-12-11"
+}

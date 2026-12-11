@@ -1,0 +1,13 @@
+{
+  "id": "speedtesttracker",
+  "name": "Speedtest Tracker",
+  "website": "https://github.com/alexjustesen/speedtest-tracker",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/alexjustesen/speedtest-tracker",
+  "descriptionCheckedOn": "2026-12-11"
+}

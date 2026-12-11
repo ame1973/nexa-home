@@ -1,0 +1,3 @@
+{
+  "description": "Panel autoalojado que sigue las versiones de imágenes Docker y avisa cuando hay actualizaciones disponibles para los contenedores."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "avmfritzbox",
+  "name": "AVM Fritzbox",
+  "website": "https://avm.de",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetReverseProxy",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://fritz.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

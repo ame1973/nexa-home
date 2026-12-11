@@ -1,0 +1,13 @@
+{
+  "id": "piaware",
+  "name": "PiAware",
+  "website": "https://github.com/flightaware/piaware",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/flightaware/piaware",
+  "descriptionCheckedOn": "2026-12-11"
+}

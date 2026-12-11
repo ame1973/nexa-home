@@ -1,0 +1,13 @@
+{
+  "id": "cloudbeaver",
+  "name": "CloudBeaver",
+  "website": "https://cloudbeaver.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://dbeaver.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

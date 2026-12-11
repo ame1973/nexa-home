@@ -1,0 +1,3 @@
+{
+  "description": "IRC-Bouncer, der mit IRC-Netzwerken verbunden bleibt, Nachrichten puffert und Clients ohne Aktivitätsverlust erneut verbinden lässt."
+}

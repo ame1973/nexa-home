@@ -1,0 +1,13 @@
+{
+  "id": "netgearorbi",
+  "name": "Netgear Orbi",
+  "website": "https://www.netgear.com/de/home/wifi/mesh/orbi/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.netgear.com/de/home/wifi/mesh/orbi/",
+  "descriptionCheckedOn": "2026-12-11"
+}

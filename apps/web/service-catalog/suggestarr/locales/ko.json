@@ -1,0 +1,4 @@
+{
+  "description": "SuggestArr는 Jellyfin, Plex 또는 Emby에서 시청 기록을 읽고 TMDb 또는 AI로 유사한 타이틀을 찾은 다음 Seer 또는 Radarr 및 Sonarr를 통해 요청합니다.",
+  "translation": "machine-translated"
+}

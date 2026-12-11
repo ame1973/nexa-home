@@ -1,0 +1,13 @@
+{
+  "id": "sparkyfitness",
+  "name": "SparkyFitness",
+  "website": "https://codewithcj.github.io/SparkyFitness/",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://codewithcj.github.io/SparkyFitness/",
+  "descriptionCheckedOn": "2026-12-11"
+}

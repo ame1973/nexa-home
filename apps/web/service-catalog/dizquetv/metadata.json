@@ -1,0 +1,13 @@
+{
+  "id": "dizquetv",
+  "name": "dizqueTV",
+  "website": "https://github.com/vexorian/dizquetv",
+  "license": "zlib License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/vexorian/dizquetv",
+  "descriptionCheckedOn": "2026-12-11"
+}

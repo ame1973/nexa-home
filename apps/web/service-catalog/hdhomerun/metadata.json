@@ -1,0 +1,13 @@
+{
+  "id": "hdhomerun",
+  "name": "HDHomeRun",
+  "website": "https://www.silicondust.com",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.silicondust.com/hdhomerun.html",
+  "descriptionCheckedOn": "2026-12-11"
+}

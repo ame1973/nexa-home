@@ -1,0 +1,13 @@
+{
+  "id": "cabot",
+  "name": "Cabot",
+  "website": "https://cabotapp.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://cabotapp.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ddnsupdater",
+  "name": "DDNS Updater",
+  "website": "https://github.com/qdm12/ddns-updater",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/qdm12/ddns-updater",
+  "descriptionCheckedOn": "2026-12-11"
+}

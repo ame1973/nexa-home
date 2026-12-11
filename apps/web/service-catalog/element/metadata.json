@@ -1,0 +1,13 @@
+{
+  "id": "element",
+  "name": "Element",
+  "website": "https://element.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://element.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

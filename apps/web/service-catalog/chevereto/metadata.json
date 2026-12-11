@@ -1,0 +1,13 @@
+{
+  "id": "chevereto",
+  "name": "Chevereto",
+  "website": "https://chevereto.com",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://chevereto.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

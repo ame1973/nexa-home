@@ -1,0 +1,13 @@
+{
+  "id": "rundeck",
+  "name": "Rundeck",
+  "website": "https://www.rundeck.com/open-source",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.rundeck.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mongoexpress",
+  "name": "Mongo Express",
+  "website": "https://github.com/mongo-express/mongo-express",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/mongo-express/mongo-express",
+  "descriptionCheckedOn": "2026-12-11"
+}

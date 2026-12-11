@@ -1,0 +1,14 @@
+{
+  "id": "revolt",
+  "name": "Revolt",
+  "website": "https://revolt.chat/",
+  "license": "CNRI Python Open Source GPL Compatible License Agreement",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://stoat.chat/",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "getaddrinfo EAI_AGAIN stoat.chat"
+}

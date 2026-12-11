@@ -1,0 +1,13 @@
+{
+  "id": "netboot",
+  "name": "Netboot",
+  "website": "https://netboot.xyz",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://netboot.xyz/",
+  "descriptionCheckedOn": "2026-12-11"
+}

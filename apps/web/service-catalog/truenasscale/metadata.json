@@ -1,0 +1,13 @@
+{
+  "id": "truenasscale",
+  "name": "TrueNAS SCALE",
+  "website": "https://www.truenas.com/truenas-scale",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.truenas.com/truenas-community-edition/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "maltrail",
+  "name": "maltrail",
+  "website": "https://github.com/stamparm/maltrail",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/stamparm/maltrail",
+  "descriptionCheckedOn": "2026-12-11"
+}

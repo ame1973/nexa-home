@@ -1,0 +1,3 @@
+{
+  "description": "Automatise les mises à jour des conteneurs Docker en vérifiant les nouvelles images et en les recréant avec leurs paramètres existants."
+}

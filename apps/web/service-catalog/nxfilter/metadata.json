@@ -1,0 +1,13 @@
+{
+  "id": "nxfilter",
+  "name": "NxFilter",
+  "website": "https://nxfilter.org",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nxfilter.org/p4/",
+  "descriptionCheckedOn": "2026-12-11"
+}

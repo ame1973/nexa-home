@@ -1,0 +1,13 @@
+{
+  "id": "plex",
+  "name": "Plex",
+  "website": "https://www.plex.tv",
+  "license": "Freemium",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://watch.plex.tv/",
+  "descriptionCheckedOn": "2026-12-11"
+}

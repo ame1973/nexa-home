@@ -1,0 +1,3 @@
+{
+  "description": "Bouncer de IRC que mantiene la conexión a las redes, almacena mensajes y permite que los clientes se reconecten sin perder actividad."
+}

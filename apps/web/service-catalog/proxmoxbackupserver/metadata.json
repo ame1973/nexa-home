@@ -1,0 +1,13 @@
+{
+  "id": "proxmoxbackupserver",
+  "name": "Proxmox Backup Server",
+  "website": "https://www.proxmox.com/en/proxmox-backup-server",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.proxmox.com/en/products/proxmox-backup-server/overview",
+  "descriptionCheckedOn": "2026-12-11"
+}

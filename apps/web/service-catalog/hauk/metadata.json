@@ -1,0 +1,13 @@
+{
+  "id": "hauk",
+  "name": "Hauk",
+  "website": "https://github.com/bilde2910/Hauk",
+  "license": "BSD Zero Clause License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/bilde2910/Hauk",
+  "descriptionCheckedOn": "2026-12-11"
+}

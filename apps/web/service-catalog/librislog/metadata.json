@@ -1,0 +1,13 @@
+{
+  "id": "librislog",
+  "name": "LibrisLog",
+  "website": "https://github.com/codebude/librislog",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/codebude/librislog",
+  "descriptionCheckedOn": "2026-12-11"
+}

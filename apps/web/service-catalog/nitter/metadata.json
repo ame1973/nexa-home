@@ -1,0 +1,13 @@
+{
+  "id": "nitter",
+  "name": "Nitter",
+  "website": "https://github.com/zedeus/nitter",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/zedeus/nitter",
+  "descriptionCheckedOn": "2026-12-11"
+}

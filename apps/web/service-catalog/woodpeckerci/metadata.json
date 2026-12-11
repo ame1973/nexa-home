@@ -1,0 +1,13 @@
+{
+  "id": "woodpeckerci",
+  "name": "Woodpecker CI",
+  "website": "https://woodpecker-ci.org/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://woodpecker-ci.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

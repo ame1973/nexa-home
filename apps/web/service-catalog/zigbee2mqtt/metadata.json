@@ -1,0 +1,13 @@
+{
+  "id": "zigbee2mqtt",
+  "name": "Zigbee2MQTT",
+  "website": "https://www.zigbee2mqtt.io/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.zigbee2mqtt.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

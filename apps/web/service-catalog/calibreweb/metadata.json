@@ -1,0 +1,13 @@
+{
+  "id": "calibreweb",
+  "name": "CalibreWeb",
+  "website": "https://github.com/janeczku/calibre-web",
+  "license": "GNU General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/janeczku/calibre-web",
+  "descriptionCheckedOn": "2026-12-11"
+}

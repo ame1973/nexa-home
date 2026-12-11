@@ -1,0 +1,13 @@
+{
+  "id": "aura",
+  "name": "aura",
+  "website": "https://github.com/mediux-team/AURA",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/mediux-team/AURA",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "vmwarevcenter",
+  "name": "VMware vCenter",
+  "website": "https://www.vmware.com/products/vcenter-server.html",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.vmware.com/products/cloud-infrastructure/vsphere",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "diaspora",
+  "name": "Diaspora",
+  "website": "https://diasporafoundation.org/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://diasporafoundation.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

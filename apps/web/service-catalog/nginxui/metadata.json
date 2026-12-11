@@ -1,0 +1,13 @@
+{
+  "id": "nginxui",
+  "name": "Nginx UI",
+  "website": "https://nginxui.com/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nginxui.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

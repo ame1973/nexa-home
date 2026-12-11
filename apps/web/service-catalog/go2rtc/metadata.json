@@ -1,0 +1,13 @@
+{
+  "id": "go2rtc",
+  "name": "Go2rtc",
+  "website": "https://go2rtc.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://go2rtc.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

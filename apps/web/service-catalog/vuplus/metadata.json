@@ -1,0 +1,14 @@
+{
+  "id": "vuplus",
+  "name": "VuPlus",
+  "website": "http://vuplus.com",
+  "license": "commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckedUrl": "http://vuplus.com/",
+  "descriptionSourceUrl": "http://vuplus.com/"
+}

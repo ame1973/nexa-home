@@ -1,0 +1,13 @@
+{
+  "id": "droppy",
+  "name": "Droppy",
+  "website": "https://github.com/silverwind/droppy",
+  "license": "BSD Source Code Attribution",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/silverwind/droppy",
+  "descriptionCheckedOn": "2026-12-11"
+}

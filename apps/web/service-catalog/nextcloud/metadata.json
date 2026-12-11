@@ -1,0 +1,11 @@
+{
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "website": "https://nextcloud.com",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescNextcloud",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

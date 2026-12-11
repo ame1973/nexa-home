@@ -1,0 +1,13 @@
+{
+  "id": "openobserve",
+  "name": "OpenObserve",
+  "website": "https://openobserve.ai/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://openobserve.ai/",
+  "descriptionCheckedOn": "2026-12-11"
+}

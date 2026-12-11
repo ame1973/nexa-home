@@ -1,0 +1,13 @@
+{
+  "id": "cloudcmd",
+  "name": "Cloud CMD",
+  "website": "http://cloudcmd.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "http://cloudcmd.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

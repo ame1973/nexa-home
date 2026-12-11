@@ -1,0 +1,13 @@
+{
+  "id": "trex",
+  "name": "T-Rex",
+  "website": "https://trex-miner.com/",
+  "license": "Open Software License 1.0",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "fetch failed"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "limesurvey",
+  "name": "LimeSurvey",
+  "website": "https://community.limesurvey.org/",
+  "license": "Community Data License Agreement Permissive 1.0",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://community.limesurvey.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

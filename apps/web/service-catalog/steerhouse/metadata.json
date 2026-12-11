@@ -1,0 +1,13 @@
+{
+  "id": "steerhouse",
+  "name": "Steerhouse",
+  "website": "https://github.com/HoneyBearTech/Steerhouse",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/HoneyBearTech/Steerhouse",
+  "descriptionCheckedOn": "2026-12-11"
+}

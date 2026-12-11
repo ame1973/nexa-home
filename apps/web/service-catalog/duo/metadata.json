@@ -1,0 +1,13 @@
+{
+  "id": "duo",
+  "name": "Duo",
+  "website": "https://duo.com/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://duo.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

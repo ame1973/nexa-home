@@ -1,0 +1,13 @@
+{
+  "id": "phoscon",
+  "name": "Phoscon",
+  "website": "https://phoscon.de/en/app/doc",
+  "license": "BSD 4-Clause \"Original\" or \"Old\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://phoscon.de/en/app/doc",
+  "descriptionCheckedOn": "2026-12-11"
+}

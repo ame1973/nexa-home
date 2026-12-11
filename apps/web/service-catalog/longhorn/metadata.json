@@ -1,0 +1,13 @@
+{
+  "id": "longhorn",
+  "name": "Longhorn",
+  "website": "https://longhorn.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://longhorn.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

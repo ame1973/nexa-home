@@ -1,0 +1,14 @@
+{
+  "id": "channelsdvr",
+  "name": "Channels DVR",
+  "website": "https://getchannels.com/dvr/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckedUrl": "https://getchannels.com/dvr/",
+  "descriptionSourceUrl": "https://getchannels.com/dvr/"
+}

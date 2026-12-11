@@ -1,0 +1,3 @@
+{
+  "description": "Proxy de base de données pour MariaDB offrant le routage des requêtes, l’équilibrage de charge, la supervision et la haute disponibilité."
+}

@@ -1,0 +1,3 @@
+{
+  "description": "Ergänzung zu Prometheus, die Alarme dedupliziert, gruppiert, weiterleitet und stummschaltet und etwa E-Mail und PagerDuty unterstützt."
+}

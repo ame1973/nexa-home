@@ -1,0 +1,13 @@
+{
+  "id": "vikunja",
+  "name": "Vikunja",
+  "website": "https://vikunja.io/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://vikunja.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

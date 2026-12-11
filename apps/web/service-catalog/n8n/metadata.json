@@ -1,0 +1,13 @@
+{
+  "id": "n8n",
+  "name": "N8n",
+  "website": "https://n8n.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://n8n.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

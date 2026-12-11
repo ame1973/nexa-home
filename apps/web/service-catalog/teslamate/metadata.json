@@ -1,0 +1,13 @@
+{
+  "id": "teslamate",
+  "name": "Teslamate",
+  "website": "https://github.com/adriankumpf/teslamate",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/teslamate-org/teslamate",
+  "descriptionCheckedOn": "2026-12-11"
+}

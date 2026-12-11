@@ -1,0 +1,3 @@
+{
+  "description": "Proxy de banco de dados para MariaDB com roteamento de consultas, balanceamento de carga, monitoramento e alta disponibilidade."
+}

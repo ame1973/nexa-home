@@ -1,0 +1,13 @@
+{
+  "id": "seafile",
+  "name": "Seafile",
+  "website": "https://www.seafile.com",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.seafile.com/en/home/",
+  "descriptionCheckedOn": "2026-12-11"
+}

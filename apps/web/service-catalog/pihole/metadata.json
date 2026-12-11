@@ -1,0 +1,11 @@
+{
+  "id": "pihole",
+  "name": "Pi-hole",
+  "website": "https://pi-hole.net",
+  "license": "European Union Public License 1.2",
+  "licenseKind": "unverified",
+  "descriptionKey": "serviceDescPiHole",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

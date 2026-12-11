@@ -1,0 +1,13 @@
+{
+  "id": "robonect",
+  "name": "Robonect",
+  "website": "https://www.robonect-shop.de",
+  "license": "No Limit Public License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.robonect24.de/",
+  "descriptionCheckedOn": "2026-12-11"
+}

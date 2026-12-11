@@ -1,0 +1,13 @@
+{
+  "id": "homer",
+  "name": "Homer",
+  "website": "https://github.com/bastienwirtz/homer",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/homer-dashboard/homer",
+  "descriptionCheckedOn": "2026-12-11"
+}

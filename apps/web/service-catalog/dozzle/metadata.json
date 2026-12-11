@@ -1,0 +1,13 @@
+{
+  "id": "dozzle",
+  "name": "Dozzle",
+  "website": "https://dozzle.dev",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://dozzle.dev/",
+  "descriptionCheckedOn": "2026-12-11"
+}

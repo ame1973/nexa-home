@@ -1,0 +1,13 @@
+{
+  "id": "ntfy",
+  "name": "ntfy",
+  "website": "https://ntfy.sh/",
+  "license": "Apache-2.0, GPL-2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ntfy.sh/",
+  "descriptionCheckedOn": "2026-12-11"
+}

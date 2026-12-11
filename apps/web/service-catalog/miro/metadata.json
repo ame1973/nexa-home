@@ -1,0 +1,13 @@
+{
+  "id": "miro",
+  "name": "Miro",
+  "website": "https://miro.com/",
+  "license": "Commercial/Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://miro.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pocketid",
+  "name": "Pocket ID",
+  "website": "https://pocket-id.org/",
+  "license": "BSD 2-Clause \"Simplified\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://pocket-id.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

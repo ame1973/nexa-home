@@ -1,0 +1,13 @@
+{
+  "id": "mcserversoft",
+  "name": "MC Server Soft",
+  "website": "https://mcserversoft.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mcserversoft.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "bricktracker",
+  "name": "Bricktracker",
+  "website": "https://gitea.baerentsen.space/FrederikBaerentsen/BrickTracker",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://gitea.baerentsen.space/FrederikBaerentsen/BrickTracker",
+  "descriptionCheckedOn": "2026-12-11"
+}

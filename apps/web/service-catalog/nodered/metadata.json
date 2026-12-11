@@ -1,0 +1,13 @@
+{
+  "id": "nodered",
+  "name": "Node-Red",
+  "website": "https://nodered.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nodered.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

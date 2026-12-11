@@ -1,0 +1,13 @@
+{
+  "id": "beszel",
+  "name": "Beszel",
+  "website": "https://github.com/henrygd/beszel",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/henrygd/beszel",
+  "descriptionCheckedOn": "2026-12-11"
+}

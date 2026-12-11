@@ -1,0 +1,13 @@
+{
+  "id": "infisical",
+  "name": "Infisical",
+  "website": "https://infisical.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://infisical.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "firefly3",
+  "name": "Firefly 3",
+  "website": "https://www.firefly-iii.org",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 403"
+}

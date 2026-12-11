@@ -1,0 +1,13 @@
+{
+  "id": "netatmo",
+  "name": "Netatmo",
+  "website": "https://www.netatmo.com/en-us/weather",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 404"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ariang",
+  "name": "AriaNg",
+  "website": "https://github.com/mayswind/AriaNg",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/mayswind/AriaNg",
+  "descriptionCheckedOn": "2026-12-11"
+}

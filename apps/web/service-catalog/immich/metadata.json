@@ -1,0 +1,11 @@
+{
+  "id": "immich",
+  "name": "Immich",
+  "website": "https://immich.app/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescImmich",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

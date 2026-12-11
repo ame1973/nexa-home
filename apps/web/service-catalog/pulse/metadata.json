@@ -1,0 +1,13 @@
+{
+  "id": "pulse",
+  "name": "Pulse",
+  "website": "https://github.com/rcourtman/Pulse",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/rcourtman/Pulse",
+  "descriptionCheckedOn": "2026-12-11"
+}

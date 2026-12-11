@@ -1,0 +1,13 @@
+{
+  "id": "cronicle",
+  "name": "Cronicle",
+  "website": "https://cronicle.net/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://cronicle.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

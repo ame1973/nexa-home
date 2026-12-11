@@ -1,0 +1,13 @@
+{
+  "id": "servas",
+  "name": "Servas",
+  "website": "https://servas.app/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://servas.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

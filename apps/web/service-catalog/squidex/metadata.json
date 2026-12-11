@@ -1,0 +1,13 @@
+{
+  "id": "squidex",
+  "name": "Squidex",
+  "website": "https://squidex.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://squidex.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

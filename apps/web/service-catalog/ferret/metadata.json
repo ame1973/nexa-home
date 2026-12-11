@@ -1,0 +1,13 @@
+{
+  "id": "ferret",
+  "name": "Ferret",
+  "website": "https://github.com/ferret-project/ferret",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ferret-project/ferret",
+  "descriptionCheckedOn": "2026-12-11"
+}

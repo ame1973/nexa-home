@@ -1,0 +1,13 @@
+{
+  "id": "sonarr",
+  "name": "Sonarr",
+  "website": "https://sonarr.tv",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://sonarr.tv/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "privatebin",
+  "name": "Privatebin",
+  "website": "https://privatebin.info",
+  "license": "zlib/libpng License with Acknowledgement",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://privatebin.info/",
+  "descriptionCheckedOn": "2026-12-11"
+}

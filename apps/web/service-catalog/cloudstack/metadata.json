@@ -1,0 +1,13 @@
+{
+  "id": "cloudstack",
+  "name": "CloudStack",
+  "website": "https://cloudstack.apache.org/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://cloudstack.apache.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

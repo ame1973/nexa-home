@@ -1,0 +1,13 @@
+{
+  "id": "hermesagent",
+  "name": "Hermes Agent",
+  "website": "https://hermes-agent.nousresearch.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hermesagent.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "archiveteamwarrior",
+  "name": "ArchiveTeam Warrior",
+  "website": "https://www.archiveteam.org/index.php?title=ArchiveTeam_Warrior",
+  "license": "The Unlicense",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://wiki.archiveteam.org/index.php?title=ArchiveTeam_Warrior",
+  "descriptionCheckedOn": "2026-12-11"
+}

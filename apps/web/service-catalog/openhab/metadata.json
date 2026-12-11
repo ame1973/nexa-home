@@ -1,0 +1,13 @@
+{
+  "id": "openhab",
+  "name": "openHAB",
+  "website": "https://www.openhab.org",
+  "license": "Eclipse Public License 1.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.openhab.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

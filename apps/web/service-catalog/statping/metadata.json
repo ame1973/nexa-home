@@ -1,0 +1,13 @@
+{
+  "id": "statping",
+  "name": "Statping",
+  "website": "https://github.com/hunterlong/statping",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetAvailabilityMonitoring",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/statping/statping",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "miniflux",
+  "name": "Miniflux",
+  "website": "https://miniflux.app",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://miniflux.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

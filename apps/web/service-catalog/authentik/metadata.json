@@ -1,0 +1,13 @@
+{
+  "id": "authentik",
+  "name": "Authentik",
+  "website": "https://goauthentik.io",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://goauthentik.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

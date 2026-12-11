@@ -1,0 +1,13 @@
+{
+  "id": "wazuh",
+  "name": "Wazuh",
+  "website": "https://wazuh.com/",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://wazuh.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

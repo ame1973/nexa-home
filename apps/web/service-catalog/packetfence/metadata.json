@@ -1,0 +1,13 @@
+{
+  "id": "packetfence",
+  "name": "PacketFence",
+  "website": "https://www.packetfence.org/",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.packetfence.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

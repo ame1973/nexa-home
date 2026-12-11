@@ -1,0 +1,13 @@
+{
+  "id": "inventree",
+  "name": "InvenTree",
+  "website": "https://inventree.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://inventree.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

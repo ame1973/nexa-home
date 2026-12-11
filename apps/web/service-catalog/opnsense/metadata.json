@@ -1,0 +1,13 @@
+{
+  "id": "opnsense",
+  "name": "OPNsense",
+  "website": "https://opnsense.org",
+  "license": "BSD 2-Clause \"Simplified\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://opnsense.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

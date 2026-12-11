@@ -1,0 +1,13 @@
+{
+  "id": "sourcegraph",
+  "name": "Sourcegraph",
+  "website": "https://sourcegraph.com",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://sourcegraph.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

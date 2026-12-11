@@ -1,0 +1,3 @@
+{
+  "description": "USAS (Unattended Server Auto-Setup): Ansible playbooks and a web UI that install Ubuntu Server LTS on Proxmox VE VMs hands-off, load your GitHub SSH keys, and harden Ubuntu, Debian, CentOS Stream, Rocky Linux and AlmaLinux servers (UFW…"
+}

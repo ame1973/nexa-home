@@ -1,0 +1,13 @@
+{
+  "id": "bind9",
+  "name": "Bind9",
+  "website": "https://www.isc.org/bind/",
+  "license": "Code Project Open License 1.02",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.isc.org/bind/",
+  "descriptionCheckedOn": "2026-12-11"
+}

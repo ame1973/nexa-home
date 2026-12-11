@@ -1,0 +1,3 @@
+{
+  "description": "Service de surveillance de disponibilité qui vérifie les sites Web, les API et les services réseau et envoie des alertes en cas d’indisponibilité."
+}

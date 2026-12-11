@@ -1,0 +1,13 @@
+{
+  "id": "tasmoadmin",
+  "name": "TasmoAdmin",
+  "website": "https://github.com/reloxx13/TasmoAdmin",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/TasmoAdmin/TasmoAdmin",
+  "descriptionCheckedOn": "2026-12-11"
+}

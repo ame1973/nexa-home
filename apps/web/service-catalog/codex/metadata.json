@@ -1,0 +1,13 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "website": "https://github.com/ajslater/codex",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ajslater/codex",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "homeassistant",
+  "name": "HomeAssistant",
+  "website": "https://www.home-assistant.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescHomeAssistant",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ownphotos",
+  "name": "OwnPhotos",
+  "website": "https://github.com/hooram/ownphotos",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/hooram/ownphotos",
+  "descriptionCheckedOn": "2026-12-11"
+}

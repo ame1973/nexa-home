@@ -1,0 +1,13 @@
+{
+  "id": "keptn",
+  "name": "Keptn",
+  "website": "https://keptn.sh/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://keptn.sh/stable/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "overseerr",
+  "name": "Overseerr",
+  "website": "https://github.com/sct/overseerr",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/sct/overseerr",
+  "descriptionCheckedOn": "2026-12-11"
+}

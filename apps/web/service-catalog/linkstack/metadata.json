@@ -1,0 +1,13 @@
+{
+  "id": "linkstack",
+  "name": "LinkStack",
+  "website": "https://linkstack.org/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://linkstack.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

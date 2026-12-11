@@ -1,0 +1,13 @@
+{
+  "id": "mailpit",
+  "name": "Mailpit",
+  "website": "https://mailpit.axllent.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mailpit.axllent.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

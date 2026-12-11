@@ -1,0 +1,13 @@
+{
+  "id": "krusader",
+  "name": "Krusader",
+  "website": "https://krusader.org",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://krusader.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pinepods",
+  "name": "Pinepods",
+  "website": "https://www.pinepods.online/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.pinepods.online/",
+  "descriptionCheckedOn": "2026-12-11"
+}

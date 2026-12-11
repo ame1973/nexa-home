@@ -1,0 +1,13 @@
+{
+  "id": "synology",
+  "name": "Synology",
+  "website": "http://synology.com",
+  "license": "commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.synology.com/en-global",
+  "descriptionCheckedOn": "2026-12-11"
+}

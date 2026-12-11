@@ -1,0 +1,13 @@
+{
+  "id": "mailarchiver",
+  "name": "Mail-Archiver",
+  "website": "https://mail-archiver.org/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mail-archiver.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "box",
+  "name": "Box",
+  "website": "https://box.com",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.box.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

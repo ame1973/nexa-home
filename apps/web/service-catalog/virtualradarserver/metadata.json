@@ -1,0 +1,13 @@
+{
+  "id": "virtualradarserver",
+  "name": "Virtual Radar Server",
+  "website": "https://www.virtualradarserver.co.uk",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.virtualradarserver.co.uk/",
+  "descriptionCheckedOn": "2026-12-11"
+}

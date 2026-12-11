@@ -1,0 +1,13 @@
+{
+  "id": "kaizoku",
+  "name": "Kaizoku",
+  "website": "https://github.com/oae/kaizoku",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/oae/kaizoku",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ackee",
+  "name": "Ackee",
+  "website": "https://github.com/electerious/Ackee",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/electerious/Ackee",
+  "descriptionCheckedOn": "2026-12-11"
+}

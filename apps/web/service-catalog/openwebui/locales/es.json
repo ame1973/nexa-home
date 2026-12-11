@@ -1,0 +1,3 @@
+{
+  "description": "Interfaz extensible y autoalojada para usar modelos de lenguaje mediante Ollama y API compatibles con OpenAI, con funciones que pueden operar sin conexión."
+}

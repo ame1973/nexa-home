@@ -1,0 +1,13 @@
+{
+  "id": "peanut",
+  "name": "PeaNUT",
+  "website": "https://github.com/Brandawg93/PeaNUT",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Brandawg93/PeaNUT",
+  "descriptionCheckedOn": "2026-12-11"
+}

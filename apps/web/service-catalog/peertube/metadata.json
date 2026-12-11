@@ -1,0 +1,13 @@
+{
+  "id": "peertube",
+  "name": "PeerTube",
+  "website": "https://joinpeertube.org",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://joinpeertube.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

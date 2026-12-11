@@ -1,0 +1,13 @@
+{
+  "id": "snapdrop",
+  "name": "Snapdrop",
+  "website": "https://snapdrop.net",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://snapdrop.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

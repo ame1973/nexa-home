@@ -1,0 +1,13 @@
+{
+  "id": "matomo",
+  "name": "Matomo",
+  "website": "https://matomo.org/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://matomo.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "rclone",
+  "name": "Rclone",
+  "website": "https://rclone.org",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://rclone.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

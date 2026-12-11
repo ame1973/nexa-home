@@ -1,0 +1,13 @@
+{
+  "id": "rspamd",
+  "name": "Rspamd",
+  "website": "https://rspamd.com",
+  "license": "Apache 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://rspamd.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

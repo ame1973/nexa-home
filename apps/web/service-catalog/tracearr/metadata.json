@@ -1,0 +1,13 @@
+{
+  "id": "tracearr",
+  "name": "Tracearr",
+  "website": "https://tracearr.com",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://tracearr.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

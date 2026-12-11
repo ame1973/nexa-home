@@ -1,0 +1,13 @@
+{
+  "id": "nextcloudtalk",
+  "name": "Nextcloud Talk",
+  "website": "https://nextcloud.com/talk/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nextcloud.com/talk/",
+  "descriptionCheckedOn": "2026-12-11"
+}

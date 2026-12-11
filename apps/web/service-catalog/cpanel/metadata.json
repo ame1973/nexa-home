@@ -1,0 +1,13 @@
+{
+  "id": "cpanel",
+  "name": "cPanel",
+  "website": "https://www.cpanel.net",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.cpanel.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

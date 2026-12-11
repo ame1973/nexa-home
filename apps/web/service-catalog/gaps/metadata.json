@@ -1,0 +1,13 @@
+{
+  "id": "gaps",
+  "name": "Gaps",
+  "website": "https://github.com/JasonHHouse/gaps",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/JasonHHouse/gaps",
+  "descriptionCheckedOn": "2026-12-11"
+}

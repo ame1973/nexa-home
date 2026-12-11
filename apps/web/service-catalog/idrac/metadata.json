@@ -1,0 +1,13 @@
+{
+  "id": "idrac",
+  "name": "iDRAC",
+  "website": "https://dell.com",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://www.dell.com/zh-hk",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "kitchenowl",
+  "name": "KitchenOwl",
+  "website": "https://kitchenowl.org/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRecipeManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://kitchenowl.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

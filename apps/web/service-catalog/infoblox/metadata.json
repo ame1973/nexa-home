@@ -1,0 +1,13 @@
+{
+  "id": "infoblox",
+  "name": "Infoblox",
+  "website": "https://infoblox.com",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.infoblox.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

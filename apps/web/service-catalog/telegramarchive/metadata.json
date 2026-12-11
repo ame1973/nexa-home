@@ -1,0 +1,13 @@
+{
+  "id": "telegramarchive",
+  "name": "Telegram Archive",
+  "website": "https://geiserx.github.io/Telegram-Archive/",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://geiserx.github.io/Telegram-Archive/",
+  "descriptionCheckedOn": "2026-12-11"
+}

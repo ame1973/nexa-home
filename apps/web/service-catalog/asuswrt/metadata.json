@@ -1,0 +1,13 @@
+{
+  "id": "asuswrt",
+  "name": "Asuswrt",
+  "website": "https://www.asus.com/Networking-IoT-Servers/WiFi-Routers/All-series/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://www.asus.com/networking-iot-servers/wifi-routers/all-series/",
+  "descriptionCheckedOn": "2026-12-11"
+}

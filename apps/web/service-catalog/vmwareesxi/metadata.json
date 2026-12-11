@@ -1,0 +1,13 @@
+{
+  "id": "vmwareesxi",
+  "name": "VMware ESXi",
+  "website": "https://www.vmware.com/products/esxi-and-esx.html",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.vmware.com/products/cloud-infrastructure/vsphere",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "kanboard",
+  "name": "Kanboard",
+  "website": "https://kanboard.org",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://kanboard.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

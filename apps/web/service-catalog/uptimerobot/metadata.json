@@ -1,0 +1,13 @@
+{
+  "id": "uptimerobot",
+  "name": "UptimeRobot",
+  "website": "https://uptimerobot.com/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetAvailabilityMonitoring",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://uptimerobot.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

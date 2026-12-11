@@ -1,0 +1,13 @@
+{
+  "id": "remmina",
+  "name": "Remmina",
+  "website": "https://remmina.org",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://remmina.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

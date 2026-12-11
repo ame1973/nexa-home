@@ -1,0 +1,13 @@
+{
+  "id": "readarr",
+  "name": "Readarr",
+  "website": "https://readarr.com",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://readarr.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wgdashboard",
+  "name": "WGDashboard",
+  "website": "https://github.com/donaldzou/WGDashboard",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/WGDashboard/WGDashboard",
+  "descriptionCheckedOn": "2026-12-11"
+}

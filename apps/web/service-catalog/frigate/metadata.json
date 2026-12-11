@@ -1,0 +1,11 @@
+{
+  "id": "frigate",
+  "name": "Frigate",
+  "website": "https://frigate.video/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescFrigate",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

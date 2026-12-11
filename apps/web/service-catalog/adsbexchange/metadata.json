@@ -1,0 +1,13 @@
+{
+  "id": "adsbexchange",
+  "name": "ADS-B Exchange",
+  "website": "https://www.adsbexchange.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.adsbexchange.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

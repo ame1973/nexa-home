@@ -1,0 +1,4 @@
+{
+  "description": "ターゲット システムに対して Ansible Playbook を実行するための自己ホスト型 Web UI。Docker にパッケージ化されています。",
+  "translation": "machine-translated"
+}

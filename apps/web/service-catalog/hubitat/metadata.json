@@ -1,0 +1,13 @@
+{
+  "id": "hubitat",
+  "name": "Hubitat",
+  "website": "https://hubitat.com",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hubitat.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

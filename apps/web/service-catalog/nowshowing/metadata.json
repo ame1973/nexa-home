@@ -1,0 +1,13 @@
+{
+  "id": "nowshowing",
+  "name": "NowShowing",
+  "website": "https://github.com/ninthwalker/NowShowing",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ninthwalker/NowShowing",
+  "descriptionCheckedOn": "2026-12-11"
+}

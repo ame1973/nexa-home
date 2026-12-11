@@ -1,0 +1,13 @@
+{
+  "id": "printer",
+  "name": "Printer",
+  "website": "https://en.wikipedia.org/wiki/Printer_(computing)",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://en.wikipedia.org/wiki/Printer_(computing)",
+  "descriptionCheckedOn": "2026-12-11"
+}

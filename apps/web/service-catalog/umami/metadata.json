@@ -1,0 +1,13 @@
+{
+  "id": "umami",
+  "name": "umami",
+  "website": "https://umami.is/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://umami.is/",
+  "descriptionCheckedOn": "2026-12-11"
+}

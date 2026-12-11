@@ -1,0 +1,13 @@
+{
+  "id": "amp",
+  "name": "AMP",
+  "website": "https://cubecoders.com/AMP",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://cubecoders.com/AMP",
+  "descriptionCheckedOn": "2026-12-11"
+}

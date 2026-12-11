@@ -1,0 +1,13 @@
+{
+  "id": "infcloud",
+  "name": "InfCloud",
+  "website": "https://inf-it.com/open-source/clients/infcloud/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://inf-it.com/open-source/clients/infcloud/",
+  "descriptionCheckedOn": "2026-12-11"
+}

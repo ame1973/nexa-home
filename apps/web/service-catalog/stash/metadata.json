@@ -1,0 +1,13 @@
+{
+  "id": "stash",
+  "name": "Stash",
+  "website": "https://github.com/stashapp/stash",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/stashapp/stash",
+  "descriptionCheckedOn": "2026-12-11"
+}

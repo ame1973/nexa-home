@@ -1,0 +1,13 @@
+{
+  "id": "romm",
+  "name": "RomM",
+  "website": "https://romm.app",
+  "license": "Affero General Public License v3.0",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://romm.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

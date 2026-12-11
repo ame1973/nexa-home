@@ -1,0 +1,13 @@
+{
+  "id": "babybuddy",
+  "name": "Baby Buddy",
+  "website": "https://github.com/babybuddy/babybuddy",
+  "license": "BSD-2-Clause Plus Patent License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/babybuddy/babybuddy",
+  "descriptionCheckedOn": "2026-12-11"
+}

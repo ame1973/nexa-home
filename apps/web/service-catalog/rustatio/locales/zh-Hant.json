@@ -1,0 +1,4 @@
+{
+  "description": "Rustatio 模擬五個 torrent 用戶端，塑造真實的傳輸速率，並將每個會話保持在一個密集的自託管介面中。",
+  "translation": "machine-translated"
+}

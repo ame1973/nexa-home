@@ -1,0 +1,13 @@
+{
+  "id": "tar1090",
+  "name": "Tar1090",
+  "website": "https://github.com/wiedehopf/tar1090",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/wiedehopf/tar1090",
+  "descriptionCheckedOn": "2026-12-11"
+}

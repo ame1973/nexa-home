@@ -1,0 +1,13 @@
+{
+  "id": "requestrr",
+  "name": "Requestrr",
+  "website": "https://github.com/darkalfx/requestrr",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/darkalfx/requestrr",
+  "descriptionCheckedOn": "2026-12-11"
+}

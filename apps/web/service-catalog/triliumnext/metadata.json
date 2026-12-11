@@ -1,0 +1,13 @@
+{
+  "id": "triliumnext",
+  "name": "TriliumNext",
+  "website": "https://triliumnext.github.io/Docs/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://triliumnext.github.io/Docs/",
+  "descriptionCheckedOn": "2026-12-11"
+}

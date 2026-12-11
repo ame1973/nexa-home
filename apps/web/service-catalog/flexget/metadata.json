@@ -1,0 +1,14 @@
+{
+  "id": "flexget",
+  "name": "FlexGet",
+  "website": "https://www.flexget.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckedUrl": "https://www.flexget.com/",
+  "descriptionSourceUrl": "https://www.flexget.com/"
+}

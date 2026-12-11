@@ -1,0 +1,13 @@
+{
+  "id": "selfoss",
+  "name": "Selfoss",
+  "website": "https://www.selfoss.aditu.de/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "getaddrinfo ENOTFOUND www.selfoss.aditu.de"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "searxmetasearchengine",
+  "name": "Searx Metasearch Engine",
+  "website": "https://searx.me",
+  "license": "https://github.com/asciimoo/searx/blob/master/LICENSE",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "fetch failed"
+}

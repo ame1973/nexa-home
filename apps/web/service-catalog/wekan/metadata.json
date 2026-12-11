@@ -1,0 +1,13 @@
+{
+  "id": "wekan",
+  "name": "Wekan",
+  "website": "https://wekan.github.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://wekan.github.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

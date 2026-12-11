@@ -1,0 +1,11 @@
+{
+  "id": "uptimekuma",
+  "name": "Uptime Kuma",
+  "website": "https://uptime.kuma.pet",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescUptimeKuma",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

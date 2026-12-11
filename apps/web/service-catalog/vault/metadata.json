@@ -1,0 +1,13 @@
+{
+  "id": "vault",
+  "name": "Vault",
+  "website": "https://github.com/hashicorp/vault",
+  "license": "Business Source License 1.1",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/hashicorp/vault",
+  "descriptionCheckedOn": "2026-12-11"
+}

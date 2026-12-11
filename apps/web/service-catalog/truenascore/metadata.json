@@ -1,0 +1,13 @@
+{
+  "id": "truenascore",
+  "name": "TrueNAS CORE",
+  "website": "https://www.truenas.com/truenas-core",
+  "license": "BSD 2-Clause FreeBSD License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.truenas.com/truenas-community-edition/",
+  "descriptionCheckedOn": "2026-12-11"
+}

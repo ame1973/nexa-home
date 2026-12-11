@@ -1,0 +1,13 @@
+{
+  "id": "longevilab",
+  "name": "Longevilab",
+  "website": "https://github.com/GeiserX/longevilab",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetAvailabilityMonitoring",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/GeiserX/longevilab",
+  "descriptionCheckedOn": "2026-12-11"
+}

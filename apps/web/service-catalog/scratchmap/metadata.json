@@ -1,0 +1,13 @@
+{
+  "id": "scratchmap",
+  "name": "Scratch Map",
+  "website": "https://github.com/ad3m3r5/scratch-map",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ad3m3r5/scratch-map",
+  "descriptionCheckedOn": "2026-12-11"
+}

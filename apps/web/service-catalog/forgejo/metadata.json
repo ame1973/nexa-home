@@ -1,0 +1,11 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "website": "https://forgejo.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescForgejo",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

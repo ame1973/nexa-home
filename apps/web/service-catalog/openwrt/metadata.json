@@ -1,0 +1,13 @@
+{
+  "id": "openwrt",
+  "name": "OpenWrt",
+  "website": "https://openwrt.org",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://openwrt.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

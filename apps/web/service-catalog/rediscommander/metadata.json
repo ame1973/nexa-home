@@ -1,0 +1,13 @@
+{
+  "id": "rediscommander",
+  "name": "Redis-Commander",
+  "website": "https://joeferner.github.io/redis-commander/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://joeferner.github.io/redis-commander/",
+  "descriptionCheckedOn": "2026-12-11"
+}

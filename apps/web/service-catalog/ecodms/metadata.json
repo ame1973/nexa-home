@@ -1,0 +1,13 @@
+{
+  "id": "ecodms",
+  "name": "EcoDMS",
+  "website": "https://www.ecodms.de/de/ecodms-archiv",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.ecodms.de/de/ecodms-archiv",
+  "descriptionCheckedOn": "2026-12-11"
+}

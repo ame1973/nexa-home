@@ -1,0 +1,13 @@
+{
+  "id": "nextdns",
+  "name": "NextDNS",
+  "website": "https://www.nextdns.io/",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nextdns.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

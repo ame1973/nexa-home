@@ -1,0 +1,13 @@
+{
+  "id": "octoprint",
+  "name": "Octoprint",
+  "website": "https://octoprint.org",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://octoprint.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "shiori",
+  "name": "Shiori",
+  "website": "https://github.com/go-shiori/shiori",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/go-shiori/shiori",
+  "descriptionCheckedOn": "2026-12-11"
+}

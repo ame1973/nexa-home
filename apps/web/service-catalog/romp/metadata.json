@@ -1,0 +1,13 @@
+{
+  "id": "romp",
+  "name": "RompЯ",
+  "website": "https://fatg3erman.github.io/RompR",
+  "license": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://fatg3erman.github.io/RompR/",
+  "descriptionCheckedOn": "2026-12-11"
+}

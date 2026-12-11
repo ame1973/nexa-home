@@ -1,0 +1,13 @@
+{
+  "id": "plausible",
+  "name": "Plausible",
+  "website": "https://plausible.io/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://plausible.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

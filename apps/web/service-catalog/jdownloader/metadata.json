@@ -1,0 +1,13 @@
+{
+  "id": "jdownloader",
+  "name": "JDownloader",
+  "website": "http://jdownloader.org",
+  "license": "Creative Commons Attribution Non Commercial Share Alike 2.0 Generic",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://jdownloader.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

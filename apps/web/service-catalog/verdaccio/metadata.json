@@ -1,0 +1,13 @@
+{
+  "id": "verdaccio",
+  "name": "Verdaccio",
+  "website": "https://verdaccio.org/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.verdaccio.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

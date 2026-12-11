@@ -1,0 +1,13 @@
+{
+  "id": "bastillion",
+  "name": "Bastillion",
+  "website": "https://www.bastillion.io",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://loophole.company/",
+  "descriptionCheckedOn": "2026-12-11"
+}

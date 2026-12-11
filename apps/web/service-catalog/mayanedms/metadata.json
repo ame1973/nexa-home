@@ -1,0 +1,13 @@
+{
+  "id": "mayanedms",
+  "name": "Mayan EDMS",
+  "website": "https://gitlab.com/mayan-edms/mayan-edms",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPasswordManager",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://gitlab.com/mayan-edms/mayan-edms",
+  "descriptionCheckedOn": "2026-12-11"
+}

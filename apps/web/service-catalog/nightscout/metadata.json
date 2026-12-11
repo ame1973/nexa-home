@@ -1,0 +1,13 @@
+{
+  "id": "nightscout",
+  "name": "Nightscout",
+  "website": "https://nightscout.github.io",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://nightscout.github.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

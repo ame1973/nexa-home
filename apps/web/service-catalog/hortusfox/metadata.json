@@ -1,0 +1,13 @@
+{
+  "id": "hortusfox",
+  "name": "HortusFox",
+  "website": "https://www.hortusfox.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.hortusfox.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

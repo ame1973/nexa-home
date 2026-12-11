@@ -1,0 +1,13 @@
+{
+  "id": "cashpilot",
+  "name": "CashPilot",
+  "website": "https://github.com/GeiserX/CashPilot",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/GeiserX/CashPilot",
+  "descriptionCheckedOn": "2026-12-11"
+}

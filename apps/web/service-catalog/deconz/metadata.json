@@ -1,0 +1,13 @@
+{
+  "id": "deconz",
+  "name": "deCONZ",
+  "website": "https://github.com/dresden-elektronik/deconz-rest-plugin",
+  "license": "BSD 3-Clause Clear License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/dresden-elektronik/deconz-rest-plugin",
+  "descriptionCheckedOn": "2026-12-11"
+}

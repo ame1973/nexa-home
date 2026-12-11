@@ -1,0 +1,13 @@
+{
+  "id": "axigenmailserver",
+  "name": "Axigen Mail Server",
+  "website": "https://www.axigen.com/mail-server/download/",
+  "license": "Academic Free License v1.1",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.axigen.com/mail-server/download/",
+  "descriptionCheckedOn": "2026-12-11"
+}

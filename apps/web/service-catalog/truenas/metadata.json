@@ -1,0 +1,11 @@
+{
+  "id": "truenas",
+  "name": "TrueNAS",
+  "website": "https://www.truenas.com",
+  "license": "BSD-2-Clause",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescTrueNAS",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

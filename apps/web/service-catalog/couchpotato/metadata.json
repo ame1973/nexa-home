@@ -1,0 +1,13 @@
+{
+  "id": "couchpotato",
+  "name": "CouchPotato",
+  "website": "https://couchpota.to",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "fetch failed"
+}

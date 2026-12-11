@@ -1,0 +1,13 @@
+{
+  "id": "nas",
+  "name": "NAS",
+  "website": "https://en.wikipedia.org/wiki/Network-attached_storage",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetNAS",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://en.wikipedia.org/wiki/Network-attached_storage",
+  "descriptionCheckedOn": "2026-12-11"
+}

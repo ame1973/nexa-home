@@ -1,0 +1,13 @@
+{
+  "id": "librespeed",
+  "name": "LibreSpeed",
+  "website": "https://github.com/librespeed/speedtest",
+  "license": "GNU Lesser General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/librespeed/speedtest",
+  "descriptionCheckedOn": "2026-12-11"
+}

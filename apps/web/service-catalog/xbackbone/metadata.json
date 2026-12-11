@@ -1,0 +1,13 @@
+{
+  "id": "xbackbone",
+  "name": "Xbackbone",
+  "website": "https://github.com/SergiX44/XBackBone",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/SergiX44/XBackBone",
+  "descriptionCheckedOn": "2026-12-11"
+}

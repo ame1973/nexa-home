@@ -1,0 +1,13 @@
+{
+  "id": "asmarr",
+  "name": "ASMarr",
+  "website": "https://github.com/StonyTark1117/ASMarr",
+  "license": "Other",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/StonyTark1117/ASMarr",
+  "descriptionCheckedOn": "2026-12-11"
+}

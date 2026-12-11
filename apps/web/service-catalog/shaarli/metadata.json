@@ -1,0 +1,13 @@
+{
+  "id": "shaarli",
+  "name": "Shaarli",
+  "website": "https://github.com/shaarli/Shaarli",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/shaarli/Shaarli",
+  "descriptionCheckedOn": "2026-12-11"
+}

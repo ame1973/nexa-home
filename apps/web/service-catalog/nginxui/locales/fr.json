@@ -1,0 +1,3 @@
+{
+  "description": "Interface Web pour gérer les serveurs NGINX, modifier leur configuration et consulter les journaux et l’état d’exécution."
+}

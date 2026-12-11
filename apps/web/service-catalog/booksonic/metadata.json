@@ -1,0 +1,13 @@
+{
+  "id": "booksonic",
+  "name": "Booksonic",
+  "website": "https://booksonic.org",
+  "license": "GPL",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://booksonic.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,3 @@
+{
+  "description": "SuggestArr reads watch history from Jellyfin, Plex or Emby, finds similar titles with TMDb or AI, and requests them through Seer or Radarr and Sonarr."
+}

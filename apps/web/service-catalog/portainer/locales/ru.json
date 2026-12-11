@@ -1,0 +1,3 @@
+{
+  "description": "Управляет средами Docker, Swarm и Kubernetes через веб-интерфейс."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "teslalogger",
+  "name": "TeslaLogger",
+  "website": "https://github.com/bassmaster187/TeslaLogger",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/bassmaster187/TeslaLogger",
+  "descriptionCheckedOn": "2026-12-11"
+}

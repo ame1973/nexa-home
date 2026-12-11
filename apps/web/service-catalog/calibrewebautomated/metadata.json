@@ -1,0 +1,13 @@
+{
+  "id": "calibrewebautomated",
+  "name": "Calibre Web Automated",
+  "website": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/crocodilestick/Calibre-Web-Automated",
+  "descriptionCheckedOn": "2026-12-11"
+}

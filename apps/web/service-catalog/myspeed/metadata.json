@@ -1,0 +1,13 @@
+{
+  "id": "myspeed",
+  "name": "MySpeed",
+  "website": "https://myspeed.dev",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://myspeed.dev/",
+  "descriptionCheckedOn": "2026-12-11"
+}

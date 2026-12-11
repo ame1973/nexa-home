@@ -1,0 +1,13 @@
+{
+  "id": "zipline",
+  "name": "Zipline",
+  "website": "https://zipline.diced.sh/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://zipline.diced.sh/",
+  "descriptionCheckedOn": "2026-12-11"
+}

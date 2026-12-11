@@ -1,0 +1,13 @@
+{
+  "id": "blinko",
+  "name": "Blinko",
+  "website": "https://blinko.mintlify.app/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://blinko.mintlify.app/en/introduction",
+  "descriptionCheckedOn": "2026-12-11"
+}

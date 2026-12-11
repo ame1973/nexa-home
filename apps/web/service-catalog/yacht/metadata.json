@@ -1,0 +1,13 @@
+{
+  "id": "yacht",
+  "name": "Yacht",
+  "website": "https://github.com/SelfhostedPro/Yacht",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/SelfhostedPro/Yacht",
+  "descriptionCheckedOn": "2026-12-11"
+}

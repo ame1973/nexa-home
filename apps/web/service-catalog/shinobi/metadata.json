@@ -1,0 +1,13 @@
+{
+  "id": "shinobi",
+  "name": "Shinobi",
+  "website": "https://shinobi.video",
+  "license": "GNU Public License 3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://shinobi.video/",
+  "descriptionCheckedOn": "2026-12-11"
+}

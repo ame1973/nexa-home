@@ -1,0 +1,4 @@
+{
+  "description": "VPN 客户端位于适用于多个 VPN 提供商的瘦 Docker 容器中，用 Go 编写，并使用 OpenVPN 或 Wireguard、基于 TLS 的 DNS，内置一些代理服务器。",
+  "translation": "machine-translated"
+}

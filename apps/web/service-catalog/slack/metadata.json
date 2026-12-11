@@ -1,0 +1,13 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "website": "https://slack.com",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://slack.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

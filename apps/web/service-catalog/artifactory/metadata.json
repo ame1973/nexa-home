@@ -1,0 +1,13 @@
+{
+  "id": "artifactory",
+  "name": "Artifactory",
+  "website": "https://jfrog.com/open-source",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGitHosting",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://jfrog.com/community/open-source/",
+  "descriptionCheckedOn": "2026-12-11"
+}

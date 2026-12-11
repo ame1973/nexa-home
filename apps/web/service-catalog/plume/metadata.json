@@ -1,0 +1,13 @@
+{
+  "id": "plume",
+  "name": "Plume",
+  "website": "https://joinplu.me",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://joinplu.me/",
+  "descriptionCheckedOn": "2026-12-11"
+}

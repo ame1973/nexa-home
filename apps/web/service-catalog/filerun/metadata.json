@@ -1,0 +1,13 @@
+{
+  "id": "filerun",
+  "name": "FileRun",
+  "website": "https://filerun.com",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://filerun.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "qinglong",
+  "name": "Qinglong",
+  "website": "https://github.com/whyour/qinglong",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/whyour/qinglong",
+  "descriptionCheckedOn": "2026-12-11"
+}

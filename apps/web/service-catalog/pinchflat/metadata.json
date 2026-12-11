@@ -1,0 +1,13 @@
+{
+  "id": "pinchflat",
+  "name": "Pinchflat",
+  "website": "https://github.com/kieraneglin/pinchflat",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/kieraneglin/pinchflat",
+  "descriptionCheckedOn": "2026-12-11"
+}

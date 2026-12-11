@@ -1,0 +1,13 @@
+{
+  "id": "unifi",
+  "name": "UniFi",
+  "website": "https://ui.com",
+  "license": "Unknown",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetAvailabilityMonitoring",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ui.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "invoiceninja",
+  "name": "Invoice Ninja",
+  "website": "https://www.invoiceninja.com",
+  "license": "Attribution Assurance License",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://invoiceninja.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

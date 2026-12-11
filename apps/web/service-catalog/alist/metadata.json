@@ -1,0 +1,13 @@
+{
+  "id": "alist",
+  "name": "alist",
+  "website": "https://alist.nn.ci/",
+  "license": "CNRI Python Open Source GPL Compatible License Agreement",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://alistgo.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

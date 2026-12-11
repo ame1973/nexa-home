@@ -1,0 +1,13 @@
+{
+  "id": "cockpitcms",
+  "name": "Cockpit CMS",
+  "website": "https://getcockpit.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://getcockpit.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "filebrowserquantum",
+  "name": "FileBrowser Quantum",
+  "website": "https://github.com/gtsteffaniak/filebrowser",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/gtsteffaniak/filebrowser",
+  "descriptionCheckedOn": "2026-12-11"
+}

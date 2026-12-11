@@ -1,0 +1,4 @@
+{
+  "description": "Go로 작성되고 OpenVPN 또는 Wireguard를 사용하고 TLS를 통한 DNS를 사용하며 몇 개의 프록시 서버가 내장된 여러 VPN 공급자를 위한 얇은 Docker 컨테이너의 VPN 클라이언트입니다.",
+  "translation": "machine-translated"
+}

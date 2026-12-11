@@ -1,0 +1,13 @@
+{
+  "id": "radiogarden",
+  "name": "Radio Garden",
+  "website": "https://radio.garden/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://radio.garden/",
+  "descriptionCheckedOn": "2026-12-11"
+}

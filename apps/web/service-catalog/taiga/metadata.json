@@ -1,0 +1,13 @@
+{
+  "id": "taiga",
+  "name": "Taiga",
+  "website": "https://taiga.io",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://taiga.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

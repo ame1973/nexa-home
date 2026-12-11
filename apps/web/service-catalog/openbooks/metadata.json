@@ -1,0 +1,13 @@
+{
+  "id": "openbooks",
+  "name": "Openbooks",
+  "website": "https://github.com/evan-buss/openbooks",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/evan-buss/openbooks",
+  "descriptionCheckedOn": "2026-12-11"
+}

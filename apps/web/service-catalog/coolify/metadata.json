@@ -1,0 +1,13 @@
+{
+  "id": "coolify",
+  "name": "Coolify",
+  "website": "https://coolify.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://coolify.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

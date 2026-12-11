@@ -1,0 +1,13 @@
+{
+  "id": "kasmworkspace",
+  "name": "Kasm Workspace",
+  "website": "https://www.kasmweb.com/",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://kasm.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

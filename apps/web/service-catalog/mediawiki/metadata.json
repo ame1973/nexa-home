@@ -1,0 +1,13 @@
+{
+  "id": "mediawiki",
+  "name": "MediaWiki",
+  "website": "https://www.mediawiki.org/wiki/MediaWiki",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.mediawiki.org/wiki/MediaWiki",
+  "descriptionCheckedOn": "2026-12-11"
+}

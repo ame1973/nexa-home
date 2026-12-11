@@ -1,0 +1,13 @@
+{
+  "id": "twofauth",
+  "name": "TwoFAuth",
+  "website": "https://github.com/Bubka/2FAuth",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Bubka/2FAuth",
+  "descriptionCheckedOn": "2026-12-11"
+}

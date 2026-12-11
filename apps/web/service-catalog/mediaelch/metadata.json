@@ -1,0 +1,13 @@
+{
+  "id": "mediaelch",
+  "name": "MediaElch",
+  "website": "https://www.kvibes.de/mediaelch/",
+  "license": "GNU Lesser General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.kvibes.de/mediaelch/",
+  "descriptionCheckedOn": "2026-12-11"
+}

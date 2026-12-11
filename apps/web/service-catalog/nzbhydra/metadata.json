@@ -1,0 +1,13 @@
+{
+  "id": "nzbhydra",
+  "name": "NZBHydra",
+  "website": "https://github.com/theotherp/nzbhydra2",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/theotherp/nzbhydra2",
+  "descriptionCheckedOn": "2026-12-11"
+}

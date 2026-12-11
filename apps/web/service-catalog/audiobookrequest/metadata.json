@@ -1,0 +1,13 @@
+{
+  "id": "audiobookrequest",
+  "name": "AudioBookRequest",
+  "website": "https://github.com/markbeep/AudioBookRequest",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/markbeep/AudioBookRequest",
+  "descriptionCheckedOn": "2026-12-11"
+}

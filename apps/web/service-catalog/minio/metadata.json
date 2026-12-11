@@ -1,0 +1,13 @@
+{
+  "id": "minio",
+  "name": "Minio",
+  "website": "https://www.minio.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.min.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

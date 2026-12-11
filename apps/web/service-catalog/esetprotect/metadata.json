@@ -1,0 +1,13 @@
+{
+  "id": "esetprotect",
+  "name": "ESET PROTECT",
+  "website": "https://protect.eset.com/",
+  "license": "GNU General Public License v1.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionSourceUrl": "https://protect.eset.com/"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "wled",
+  "name": "WLED",
+  "website": "https://wled.me",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/wled/WLED",
+  "descriptionCheckedOn": "2026-12-11"
+}

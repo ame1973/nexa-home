@@ -1,0 +1,13 @@
+{
+  "id": "freshtomato",
+  "name": "FreshTomato",
+  "website": "https://freshtomato.org/",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://freshtomato.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

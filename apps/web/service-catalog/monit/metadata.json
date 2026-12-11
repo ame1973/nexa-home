@@ -1,0 +1,13 @@
+{
+  "id": "monit",
+  "name": "Monit",
+  "website": "https://mmonit.com/monit",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mmonit.com/monit/",
+  "descriptionCheckedOn": "2026-12-11"
+}

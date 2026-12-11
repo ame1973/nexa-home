@@ -1,0 +1,13 @@
+{
+  "id": "netalertx",
+  "name": "NetAlertX",
+  "website": "https://netalertx.com/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://netalertx.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

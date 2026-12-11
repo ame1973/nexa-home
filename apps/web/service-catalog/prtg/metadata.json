@@ -1,0 +1,13 @@
+{
+  "id": "prtg",
+  "name": "PRTG",
+  "website": "https://www.paessler.com/prtg",
+  "license": "100 sensors free",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.paessler.com/prtg",
+  "descriptionCheckedOn": "2026-12-11"
+}

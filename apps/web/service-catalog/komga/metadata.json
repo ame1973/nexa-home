@@ -1,0 +1,13 @@
+{
+  "id": "komga",
+  "name": "Komga",
+  "website": "https://komga.org",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://komga.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

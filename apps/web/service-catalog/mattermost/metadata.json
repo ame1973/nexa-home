@@ -1,0 +1,13 @@
+{
+  "id": "mattermost",
+  "name": "Mattermost",
+  "website": "https://mattermost.com",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://mattermost.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

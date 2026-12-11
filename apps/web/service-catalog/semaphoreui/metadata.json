@@ -1,0 +1,13 @@
+{
+  "id": "semaphoreui",
+  "name": "Semaphore UI",
+  "website": "https://semaphoreui.com/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://semaphoreui.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "openccu",
+  "name": "OpenCCU",
+  "website": "https://openccu.de/de/start/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://openccu.de/de/start/",
+  "descriptionCheckedOn": "2026-12-11"
+}

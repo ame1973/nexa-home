@@ -1,0 +1,13 @@
+{
+  "id": "funkwhale",
+  "name": "Funkwhale",
+  "website": "https://funkwhale.audio",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.funkwhale.audio/",
+  "descriptionCheckedOn": "2026-12-11"
+}

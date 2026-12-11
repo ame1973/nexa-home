@@ -1,0 +1,13 @@
+{
+  "id": "casaos",
+  "name": "CasaOS",
+  "website": "https://www.casaos.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://casaos.zimaspace.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

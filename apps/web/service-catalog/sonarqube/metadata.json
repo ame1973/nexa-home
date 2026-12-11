@@ -1,0 +1,13 @@
+{
+  "id": "sonarqube",
+  "name": "SonarQube",
+  "website": "https://www.sonarqube.org",
+  "license": "GNU Lesser General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.sonarsource.com/products/sonarqube/",
+  "descriptionCheckedOn": "2026-12-11"
+}

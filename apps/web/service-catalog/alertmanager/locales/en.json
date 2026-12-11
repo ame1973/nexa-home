@@ -1,0 +1,3 @@
+{
+  "description": "Prometheus companion that deduplicates, groups, routes, and silences alerts, with integrations for email, PagerDuty, and other receivers."
+}

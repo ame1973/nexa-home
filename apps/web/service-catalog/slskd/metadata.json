@@ -1,0 +1,13 @@
+{
+  "id": "slskd",
+  "name": "Slskd",
+  "website": "https://github.com/slskd/slskd",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/slskd/slskd",
+  "descriptionCheckedOn": "2026-12-11"
+}

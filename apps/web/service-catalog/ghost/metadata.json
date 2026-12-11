@@ -1,0 +1,13 @@
+{
+  "id": "ghost",
+  "name": "Ghost",
+  "website": "https://ghost.org",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ghost.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

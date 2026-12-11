@@ -1,0 +1,3 @@
+{
+  "description": "A full-featured Z-Wave to MQTT Gateway that exposes Z-Wave devices to an MQTT broker in a fully configurable manner."
+}

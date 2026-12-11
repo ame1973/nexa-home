@@ -1,0 +1,13 @@
+{
+  "id": "plexrequests",
+  "name": "PlexRequests",
+  "website": "http://plexrequests.8bits.ca",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "getaddrinfo ENOTFOUND plexrequests.8bits.ca"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ynab",
+  "name": "YNAB",
+  "website": "https://www.youneedabudget.com",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.ynab.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

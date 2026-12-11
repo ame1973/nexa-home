@@ -1,0 +1,13 @@
+{
+  "id": "baikal",
+  "name": "Baikal",
+  "website": "https://sabre.io/baikal",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://sabre.io/baikal/",
+  "descriptionCheckedOn": "2026-12-11"
+}

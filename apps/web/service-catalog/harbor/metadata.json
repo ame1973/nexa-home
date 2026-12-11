@@ -1,0 +1,13 @@
+{
+  "id": "harbor",
+  "name": "Harbor",
+  "website": "https://goharbor.io",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://goharbor.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

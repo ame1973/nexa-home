@@ -1,0 +1,13 @@
+{
+  "id": "rsshub",
+  "name": "RSSHub",
+  "website": "https://github.com/DIYgod/RSSHub",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRSSReader",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/DIYgod/RSSHub",
+  "descriptionCheckedOn": "2026-12-11"
+}

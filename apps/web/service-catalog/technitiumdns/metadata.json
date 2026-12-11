@@ -1,0 +1,13 @@
+{
+  "id": "technitiumdns",
+  "name": "Technitium DNS",
+  "website": "https://technitium.com/dns",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDNSFiltering",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://technitium.com/dns/",
+  "descriptionCheckedOn": "2026-12-11"
+}

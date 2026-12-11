@@ -1,0 +1,3 @@
+{
+  "description": "Complemento do Prometheus que remove duplicatas, agrupa, encaminha e silencia alertas, com integrações para e-mail, PagerDuty e outros destinos."
+}

@@ -1,0 +1,13 @@
+{
+  "id": "affine",
+  "name": "AFFiNE",
+  "website": "https://affine.pro/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://affine.pro/",
+  "descriptionCheckedOn": "2026-12-11"
+}

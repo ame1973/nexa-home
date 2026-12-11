@@ -1,0 +1,4 @@
+{
+  "description": "一個自架的 BitTorrent 索引器、DHT 爬蟲、內容分類器和 torrent 搜尋引擎，具有 Web UI、GraphQL API 和 Servarr 堆疊整合。",
+  "translation": "machine-translated"
+}

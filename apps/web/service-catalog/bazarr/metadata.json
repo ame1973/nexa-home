@@ -1,0 +1,13 @@
+{
+  "id": "bazarr",
+  "name": "Bazarr",
+  "website": "https://github.com/morpheus65535/bazarr",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/morpheus65535/bazarr",
+  "descriptionCheckedOn": "2026-12-11"
+}

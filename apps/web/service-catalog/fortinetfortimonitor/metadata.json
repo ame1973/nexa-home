@@ -1,0 +1,13 @@
+{
+  "id": "fortinetfortimonitor",
+  "name": "Fortinet FortiMonitor",
+  "website": "https://fortimonitor.forticloud.com",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionSourceUrl": "https://fortimonitor.forticloud.com/login"
+}

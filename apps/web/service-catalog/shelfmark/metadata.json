@@ -1,0 +1,13 @@
+{
+  "id": "shelfmark",
+  "name": "Shelfmark",
+  "website": "https://github.com/calibrain/shelfmark",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/calibrain/shelfmark",
+  "descriptionCheckedOn": "2026-12-11"
+}

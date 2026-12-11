@@ -1,0 +1,13 @@
+{
+  "id": "openweathermap",
+  "name": "OpenWeatherMap",
+  "website": "https://openweathermap.org/",
+  "license": "Creative Commons Attribution Non Commercial 4.0 International",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://openweathermap.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

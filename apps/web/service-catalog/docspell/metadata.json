@@ -1,0 +1,13 @@
+{
+  "id": "docspell",
+  "name": "Docspell",
+  "website": "https://docspell.org/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://docspell.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

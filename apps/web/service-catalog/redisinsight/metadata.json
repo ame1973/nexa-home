@@ -1,0 +1,13 @@
+{
+  "id": "redisinsight",
+  "name": "RedisInsight",
+  "website": "https://redis.com/redis-enterprise/redis-insight/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://redis.io/insight/",
+  "descriptionCheckedOn": "2026-12-11"
+}

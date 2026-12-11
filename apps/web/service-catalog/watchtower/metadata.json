@@ -1,0 +1,13 @@
+{
+  "id": "watchtower",
+  "name": "Watchtower",
+  "website": "https://watchtower.nickfedor.com/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://watchtower.nickfedor.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

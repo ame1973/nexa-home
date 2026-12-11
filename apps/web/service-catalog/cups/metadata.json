@@ -1,0 +1,13 @@
+{
+  "id": "cups",
+  "name": "CUPS",
+  "website": "https://www.cups.org",
+  "license": "GNU General Public License v1.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.cups.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,3 @@
+{
+  "description": "Datenbank-Proxy für MariaDB mit Abfrage-Routing, Lastverteilung, Überwachung und Hochverfügbarkeitsfunktionen."
+}

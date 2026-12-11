@@ -1,0 +1,13 @@
+{
+  "id": "owntone",
+  "name": "OwnTone",
+  "website": "https://owntone.github.io/owntone-server/",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://owntone.github.io/owntone-server/",
+  "descriptionCheckedOn": "2026-12-11"
+}

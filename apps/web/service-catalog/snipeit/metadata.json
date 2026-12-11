@@ -1,0 +1,13 @@
+{
+  "id": "snipeit",
+  "name": "Snipe-IT",
+  "website": "https://github.com/snipe/snipe-it",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/grokability/snipe-it",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scrypted",
+  "name": "Scrypted",
+  "website": "https://www.scrypted.app/",
+  "license": "W3C Software Notice and License (2002-12-31)",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.scrypted.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

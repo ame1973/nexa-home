@@ -1,0 +1,3 @@
+{
+  "description": "Self-hosted dashboard that tracks Docker image versions and notifies you when container updates are available."
+}

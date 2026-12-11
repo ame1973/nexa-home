@@ -1,0 +1,13 @@
+{
+  "id": "sabnzbd",
+  "name": "SABnzbd",
+  "website": "https://sabnzbd.org",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://sabnzbd.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "konomitv",
+  "name": "KonomiTV",
+  "website": "https://github.com/tsukumijima/KonomiTV",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/tsukumijima/KonomiTV",
+  "descriptionCheckedOn": "2026-12-11"
+}

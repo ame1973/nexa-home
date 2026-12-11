@@ -1,0 +1,3 @@
+{
+  "description": "Database proxy for MariaDB that provides query routing, load balancing, monitoring, and high-availability features."
+}

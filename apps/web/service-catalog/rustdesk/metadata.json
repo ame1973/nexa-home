@@ -1,0 +1,13 @@
+{
+  "id": "rustdesk",
+  "name": "Rustdesk",
+  "website": "https://rustdesk.com/",
+  "license": "GNU Affero General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://rustdesk.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

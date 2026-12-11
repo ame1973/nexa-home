@@ -1,0 +1,13 @@
+{
+  "id": "psitransfer",
+  "name": "PsiTransfer",
+  "website": "https://hub.docker.com/r/psitrax/psitransfer",
+  "license": "BSD with attribution",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetFileSync",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hub.docker.com/r/psitrax/psitransfer",
+  "descriptionCheckedOn": "2026-12-11"
+}

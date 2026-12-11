@@ -1,0 +1,13 @@
+{
+  "id": "networkupstools",
+  "name": "Network UPS Tools",
+  "website": "https://networkupstools.org/",
+  "license": "GNU General Public License v2.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://networkupstools.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

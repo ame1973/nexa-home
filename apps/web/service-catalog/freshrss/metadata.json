@@ -1,0 +1,11 @@
+{
+  "id": "freshrss",
+  "name": "FreshRSS",
+  "website": "https://freshrss.org",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescFreshRSS",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

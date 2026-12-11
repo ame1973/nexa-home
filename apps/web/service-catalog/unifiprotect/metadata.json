@@ -1,0 +1,13 @@
+{
+  "id": "unifiprotect",
+  "name": "UniFi Protect",
+  "website": "https://ui.com/camera-security",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://ui.com/physical-security",
+  "descriptionCheckedOn": "2026-12-11"
+}

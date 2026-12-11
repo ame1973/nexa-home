@@ -1,0 +1,13 @@
+{
+  "id": "trek",
+  "name": "Trek",
+  "website": "https://github.com/liketrek/TREK",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/liketrek/TREK",
+  "descriptionCheckedOn": "2026-12-11"
+}

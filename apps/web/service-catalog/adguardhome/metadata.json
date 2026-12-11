@@ -1,0 +1,11 @@
+{
+  "id": "adguardhome",
+  "name": "AdGuard Home",
+  "website": "https://github.com/AdguardTeam/AdGuardHome",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescAdGuardHome",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

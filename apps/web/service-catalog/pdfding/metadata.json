@@ -1,0 +1,13 @@
+{
+  "id": "pdfding",
+  "name": "PdfDing",
+  "website": "https://www.pdfding.com",
+  "license": "GNU Affero General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.pdfding.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

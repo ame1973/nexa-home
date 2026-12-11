@@ -1,0 +1,3 @@
+{
+  "description": "IRC bouncer that stays connected to IRC networks, buffers messages, and lets clients reconnect without losing activity."
+}

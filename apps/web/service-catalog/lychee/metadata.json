@@ -1,0 +1,13 @@
+{
+  "id": "lychee",
+  "name": "Lychee",
+  "website": "https://lycheeorg.github.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://lycheeorg.github.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

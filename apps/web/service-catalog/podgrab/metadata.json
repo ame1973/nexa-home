@@ -1,0 +1,13 @@
+{
+  "id": "podgrab",
+  "name": "Podgrab",
+  "website": "https://github.com/akhilrex/podgrab",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/akhilrex/podgrab",
+  "descriptionCheckedOn": "2026-12-11"
+}

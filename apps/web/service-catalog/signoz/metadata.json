@@ -1,0 +1,13 @@
+{
+  "id": "signoz",
+  "name": "SigNoz",
+  "website": "https://signoz.io/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://signoz.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "phantombot",
+  "name": "PhantomBot",
+  "website": "https://phantombot.dev/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://phantombot.dev/",
+  "descriptionCheckedOn": "2026-12-11"
+}

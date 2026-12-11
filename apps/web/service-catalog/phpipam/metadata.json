@@ -1,0 +1,13 @@
+{
+  "id": "phpipam",
+  "name": "phpIPAM",
+  "website": "https://phpipam.net",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://phpipam.net/",
+  "descriptionCheckedOn": "2026-12-11"
+}

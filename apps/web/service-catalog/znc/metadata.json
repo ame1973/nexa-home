@@ -1,0 +1,13 @@
+{
+  "id": "znc",
+  "name": "ZNC",
+  "website": "https://wiki.znc.in/ZNC",
+  "license": "Apache License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://wiki.znc.in/ZNC",
+  "descriptionCheckedOn": "2026-12-11"
+}

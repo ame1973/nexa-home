@@ -1,0 +1,13 @@
+{
+  "id": "tautulli",
+  "name": "Tautulli",
+  "website": "https://tautulli.com",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://tautulli.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

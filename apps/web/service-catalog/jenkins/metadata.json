@@ -1,0 +1,13 @@
+{
+  "id": "jenkins",
+  "name": "Jenkins",
+  "website": "https://jenkins.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.jenkins.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "duplicati",
+  "name": "Duplicati",
+  "website": "https://www.duplicati.com",
+  "license": "GNU Lesser General Public License v2.1 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetBackupRecovery",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://duplicati.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

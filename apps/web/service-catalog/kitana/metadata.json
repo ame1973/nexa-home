@@ -1,0 +1,13 @@
+{
+  "id": "kitana",
+  "name": "Kitana",
+  "website": "https://github.com/pannal/Kitana",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/pannal/Kitana",
+  "descriptionCheckedOn": "2026-12-11"
+}

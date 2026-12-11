@@ -1,0 +1,13 @@
+{
+  "id": "searxng",
+  "name": "SearXNG",
+  "website": "https://searxng.org/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://searxng.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,4 @@
+{
+  "description": "SuggestArr 從 Jellyfin、Plex 或 Emby 讀取觀看歷史記錄，使用 TMDb 或 AI 尋找類似的標題，並透過 Seer 或 Radarr 和 Sonarr 請求它們。",
+  "translation": "machine-translated"
+}

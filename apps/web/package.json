@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node ../../scripts/build-service-catalog.mjs",
+    "prebuild": "node ../../scripts/build-service-catalog.mjs",
+    "pretypecheck": "node ../../scripts/build-service-catalog.mjs",
+    "pretest": "node ../../scripts/build-service-catalog.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",

@@ -1,0 +1,13 @@
+{
+  "id": "webmin",
+  "name": "Webmin",
+  "website": "http://www.webmin.com",
+  "license": "BSD 3-Clause \"New\" or \"Revised\" License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://webmin.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

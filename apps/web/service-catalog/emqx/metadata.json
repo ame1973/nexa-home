@@ -1,0 +1,13 @@
+{
+  "id": "emqx",
+  "name": "EMQX",
+  "website": "https://www.emqx.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.emqx.com/en",
+  "descriptionCheckedOn": "2026-12-11"
+}

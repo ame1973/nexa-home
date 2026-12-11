@@ -1,0 +1,13 @@
+{
+  "id": "zulip",
+  "name": "Zulip",
+  "website": "https://zulipchat.com",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCollaboration",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://zulip.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

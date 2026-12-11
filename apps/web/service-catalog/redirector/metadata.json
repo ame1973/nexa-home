@@ -1,0 +1,13 @@
+{
+  "id": "redirector",
+  "name": "re:Director",
+  "website": "https://re-director.github.io/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://re-director.github.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

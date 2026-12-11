@@ -1,0 +1,13 @@
+{
+  "id": "qnap",
+  "name": "QNAP",
+  "website": "https://www.qnap.com",
+  "license": "commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetVirtualization",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.qnap.com/zh-hk",
+  "descriptionCheckedOn": "2026-12-11"
+}

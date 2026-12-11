@@ -1,0 +1,11 @@
+{
+  "id": "grafana",
+  "name": "Grafana",
+  "website": "https://grafana.com",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "serviceDescGrafana",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "curated"
+}

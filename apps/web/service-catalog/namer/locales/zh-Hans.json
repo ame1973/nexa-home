@@ -1,0 +1,4 @@
+{
+  "description": "重命名成人视频文件，以便 plex/jellyfin 插件和存储脚本无需用户输入即可匹配。",
+  "translation": "machine-translated"
+}

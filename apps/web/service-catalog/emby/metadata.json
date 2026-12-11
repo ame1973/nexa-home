@@ -1,0 +1,13 @@
+{
+  "id": "emby",
+  "name": "Emby",
+  "website": "https://emby.media",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://emby.media/",
+  "descriptionCheckedOn": "2026-12-11"
+}

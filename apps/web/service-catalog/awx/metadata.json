@@ -1,0 +1,13 @@
+{
+  "id": "awx",
+  "name": "AWX",
+  "website": "https://github.com/ansible/awx",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/ansible/awx",
+  "descriptionCheckedOn": "2026-12-11"
+}

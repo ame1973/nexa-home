@@ -1,0 +1,13 @@
+{
+  "id": "kuvaszuptime",
+  "name": "Kuvasz Uptime",
+  "website": "https://kuvasz-uptime.dev/",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetAvailabilityMonitoring",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://kuvasz-uptime.dev/",
+  "descriptionCheckedOn": "2026-12-11"
+}

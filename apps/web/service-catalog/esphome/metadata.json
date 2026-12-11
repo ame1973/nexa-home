@@ -1,0 +1,13 @@
+{
+  "id": "esphome",
+  "name": "ESPHome",
+  "website": "https://esphome.io",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://esphome.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

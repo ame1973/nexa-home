@@ -1,0 +1,13 @@
+{
+  "id": "podfetch",
+  "name": "PodFetch",
+  "website": "https://github.com/SamTV12345/PodFetch",
+  "license": "GPL-3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/SamTV12345/PodFetch",
+  "descriptionCheckedOn": "2026-12-11"
+}

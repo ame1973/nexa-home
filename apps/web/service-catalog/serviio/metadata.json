@@ -1,0 +1,13 @@
+{
+  "id": "serviio",
+  "name": "Serviio",
+  "website": "http://serviio.org",
+  "license": "Free",
+  "licenseKind": "unverified",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://serviio.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

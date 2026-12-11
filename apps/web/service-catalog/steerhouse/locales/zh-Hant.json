@@ -1,0 +1,4 @@
+{
+  "description": "自寄 Web UI，用於針對目標系統執行 Ansible playbook，打包在 Docker 中。",
+  "translation": "machine-translated"
+}

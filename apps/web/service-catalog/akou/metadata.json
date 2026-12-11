@@ -1,0 +1,13 @@
+{
+  "id": "akou",
+  "name": "akou",
+  "website": "https://geiserx.github.io/akou/",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://geiserx.github.io/akou/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "mastodon",
+  "name": "Mastodon",
+  "website": "https://joinmastodon.org",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetPhotoLibrary",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://joinmastodon.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

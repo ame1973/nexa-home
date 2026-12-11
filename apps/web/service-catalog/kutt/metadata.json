@@ -1,0 +1,13 @@
+{
+  "id": "kutt",
+  "name": "Kutt",
+  "website": "https://hub.docker.com/r/kutt/kutt",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://hub.docker.com/r/kutt/kutt",
+  "descriptionCheckedOn": "2026-12-11"
+}

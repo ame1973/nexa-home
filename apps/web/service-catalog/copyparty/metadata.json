@@ -1,0 +1,13 @@
+{
+  "id": "copyparty",
+  "name": "copyparty",
+  "website": "https://github.com/9001/copyparty",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetCloudFiles",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/9001/copyparty",
+  "descriptionCheckedOn": "2026-12-11"
+}

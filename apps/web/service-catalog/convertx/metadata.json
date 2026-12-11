@@ -1,0 +1,13 @@
+{
+  "id": "convertx",
+  "name": "ConvertX",
+  "website": "https://github.com/c4illin/ConvertX",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/c4illin/ConvertX",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "olivetin",
+  "name": "OliveTin",
+  "website": "http://olivetin.app",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "http://www.olivetin.app/",
+  "descriptionCheckedOn": "2026-12-11"
+}

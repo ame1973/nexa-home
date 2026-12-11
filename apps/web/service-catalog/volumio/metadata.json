@@ -1,0 +1,13 @@
+{
+  "id": "volumio",
+  "name": "Volumio",
+  "website": "https://volumio.org",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://volumio.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

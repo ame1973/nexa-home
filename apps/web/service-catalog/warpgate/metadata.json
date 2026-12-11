@@ -1,0 +1,13 @@
+{
+  "id": "warpgate",
+  "name": "warpgate",
+  "website": "https://github.com/warp-tech/warpgate",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/warp-tech/warpgate",
+  "descriptionCheckedOn": "2026-12-11"
+}

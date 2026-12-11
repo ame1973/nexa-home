@@ -1,0 +1,13 @@
+{
+  "id": "adminer",
+  "name": "Adminer",
+  "website": "https://www.adminer.org",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDatabaseManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.adminer.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

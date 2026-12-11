@@ -1,0 +1,13 @@
+{
+  "id": "riotweb",
+  "name": "Riot Web",
+  "website": "https://about.riot.im",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://element.io/",
+  "descriptionCheckedOn": "2026-12-11"
+}

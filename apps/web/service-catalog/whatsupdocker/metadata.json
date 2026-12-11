@@ -1,0 +1,13 @@
+{
+  "id": "whatsupdocker",
+  "name": "What's up Docker",
+  "website": "https://github.com/getwud/wud",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetContainerManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/getwud/wud",
+  "descriptionCheckedOn": "2026-12-11"
+}

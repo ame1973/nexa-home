@@ -1,0 +1,13 @@
+{
+  "id": "windowsadmincenter",
+  "name": "Windows Admin Center",
+  "website": "https://www.microsoft.com/en-us/windows-server/windows-admin-center",
+  "license": "Proprietary",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.microsoft.com/en-us/windows-server/windows-admin-center",
+  "descriptionCheckedOn": "2026-12-11"
+}

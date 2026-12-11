@@ -1,0 +1,13 @@
+{
+  "id": "librenms",
+  "name": "LibreNMS",
+  "website": "https://www.librenms.org",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.librenms.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

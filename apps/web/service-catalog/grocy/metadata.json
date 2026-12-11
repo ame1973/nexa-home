@@ -1,0 +1,13 @@
+{
+  "id": "grocy",
+  "name": "Grocy",
+  "website": "https://grocy.info",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://grocy.info/",
+  "descriptionCheckedOn": "2026-12-11"
+}

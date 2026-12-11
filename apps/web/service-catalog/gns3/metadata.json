@@ -1,0 +1,13 @@
+{
+  "id": "gns3",
+  "name": "GNS3",
+  "website": "https://www.gns3.com/",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetNetworkManagement",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://www.gns3.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

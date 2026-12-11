@@ -1,0 +1,13 @@
+{
+  "id": "invidious",
+  "name": "Invidious",
+  "website": "https://github.com/omarroth/invidious",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/iv-org/invidious",
+  "descriptionCheckedOn": "2026-12-11"
+}

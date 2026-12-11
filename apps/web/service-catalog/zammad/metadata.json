@@ -1,0 +1,13 @@
+{
+  "id": "zammad",
+  "name": "Zammad",
+  "website": "https://zammad.org",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://zammad.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

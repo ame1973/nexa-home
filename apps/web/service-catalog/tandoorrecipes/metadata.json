@@ -1,0 +1,13 @@
+{
+  "id": "tandoorrecipes",
+  "name": "Tandoor Recipes",
+  "website": "https://docs.tandoor.dev",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetRecipeManager",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://docs.tandoor.dev/",
+  "descriptionCheckedOn": "2026-12-11"
+}

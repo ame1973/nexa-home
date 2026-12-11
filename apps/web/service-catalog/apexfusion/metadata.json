@@ -1,0 +1,13 @@
+{
+  "id": "apexfusion",
+  "name": "Apex Fusion",
+  "website": "https://apexfusion.com/apex/",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 401"
+}

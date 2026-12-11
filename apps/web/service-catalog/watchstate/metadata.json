@@ -1,0 +1,13 @@
+{
+  "id": "watchstate",
+  "name": "WatchState",
+  "website": "https://github.com/arabcoders/watchstate",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/arabcoders/watchstate",
+  "descriptionCheckedOn": "2026-12-11"
+}

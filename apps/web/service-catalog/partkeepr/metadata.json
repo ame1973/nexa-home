@@ -1,0 +1,13 @@
+{
+  "id": "partkeepr",
+  "name": "PartKeepr",
+  "website": "https://partkeepr.org",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://partkeepr.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

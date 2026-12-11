@@ -1,0 +1,13 @@
+{
+  "id": "esp3d",
+  "name": "ESP3D",
+  "website": "https://github.com/luc-github/ESP3D",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/luc-github/ESP3D",
+  "descriptionCheckedOn": "2026-12-11"
+}

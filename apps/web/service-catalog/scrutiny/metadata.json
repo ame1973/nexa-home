@@ -1,0 +1,13 @@
+{
+  "id": "scrutiny",
+  "name": "Scrutiny",
+  "website": "https://github.com/AnalogJ/scrutiny",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/AnalogJ/scrutiny",
+  "descriptionCheckedOn": "2026-12-11"
+}

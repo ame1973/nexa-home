@@ -1,0 +1,13 @@
+{
+  "id": "siyuan",
+  "name": "SiYuan",
+  "website": "https://b3log.org/siyuan/",
+  "license": "GNU Affero General Public License v3.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://b3log.org/siyuan/",
+  "descriptionCheckedOn": "2026-12-11"
+}

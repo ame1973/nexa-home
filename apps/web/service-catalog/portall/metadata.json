@@ -1,0 +1,13 @@
+{
+  "id": "portall",
+  "name": "Portall",
+  "website": "https://github.com/need4swede/portall/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/need4swede/portall/",
+  "descriptionCheckedOn": "2026-12-11"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "nessus",
+  "name": "Nessus",
+  "website": "https://www.tenable.com/products/nessus",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.tenable.com/products/nessus",
+  "descriptionCheckedOn": "2026-12-11"
+}

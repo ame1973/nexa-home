@@ -1,0 +1,13 @@
+{
+  "id": "biblicalatlas",
+  "name": "biblical-atlas",
+  "website": "https://biblical-atlas.geiser.cloud",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://biblical-atlas.geiser.cloud/",
+  "descriptionCheckedOn": "2026-12-11"
+}

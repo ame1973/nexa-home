@@ -1,0 +1,13 @@
+{
+  "id": "mailhog",
+  "name": "Mailhog",
+  "website": "https://github.com/mailhog/MailHog",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/mailhog/MailHog",
+  "descriptionCheckedOn": "2026-12-11"
+}

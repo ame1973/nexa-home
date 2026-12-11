@@ -1,0 +1,13 @@
+{
+  "id": "focalboard",
+  "name": "Focalboard",
+  "website": "https://www.focalboard.com",
+  "license": "Apache License 2.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDocumentManagement",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionCheckedOn": "2026-12-11",
+  "descriptionCheckError": "HTTP 530"
+}

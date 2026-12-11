@@ -1,0 +1,13 @@
+{
+  "id": "zabbix",
+  "name": "Zabbix",
+  "website": "https://www.zabbix.com",
+  "license": "GNU General Public License v2.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://www.zabbix.com/",
+  "descriptionCheckedOn": "2026-12-11"
+}

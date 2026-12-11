@@ -1,0 +1,13 @@
+{
+  "id": "rutorrent",
+  "name": "ruTorrent",
+  "website": "https://github.com/Novik/ruTorrent",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetDownloadTools",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Novik/ruTorrent",
+  "descriptionCheckedOn": "2026-12-11"
+}

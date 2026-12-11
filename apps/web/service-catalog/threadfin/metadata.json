@@ -1,0 +1,13 @@
+{
+  "id": "threadfin",
+  "name": "Threadfin",
+  "website": "https://github.com/Threadfin/Threadfin",
+  "license": "MIT license",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/Threadfin/Threadfin",
+  "descriptionCheckedOn": "2026-12-11"
+}

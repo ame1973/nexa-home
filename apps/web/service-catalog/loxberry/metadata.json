@@ -1,0 +1,13 @@
+{
+  "id": "loxberry",
+  "name": "Loxberry",
+  "website": "https://wiki.loxberry.de/",
+  "license": "ODC Public Domain Dedication & License 1.0",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetHomeAutomation",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://wiki.loxberry.de/",
+  "descriptionCheckedOn": "2026-12-11"
+}

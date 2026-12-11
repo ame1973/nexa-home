@@ -1,0 +1,13 @@
+{
+  "id": "certimate",
+  "name": "Certimate",
+  "website": "https://github.com/certimate-go/certimate",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMetricsDashboard",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/certimate-go/certimate",
+  "descriptionCheckedOn": "2026-12-11"
+}

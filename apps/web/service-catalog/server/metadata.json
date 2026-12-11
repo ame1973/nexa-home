@@ -1,0 +1,13 @@
+{
+  "id": "server",
+  "name": "Server",
+  "website": "https://en.wikipedia.org/wiki/Server_(computing)",
+  "license": "Commercial",
+  "licenseKind": "commercial",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://en.wikipedia.org/wiki/Server_(computing)",
+  "descriptionCheckedOn": "2026-12-11"
+}

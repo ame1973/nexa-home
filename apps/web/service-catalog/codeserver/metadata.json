@@ -1,0 +1,13 @@
+{
+  "id": "codeserver",
+  "name": "Code server",
+  "website": "https://github.com/cdr/code-server",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "service-manifest",
+  "descriptionSourceUrl": "https://github.com/coder/code-server",
+  "descriptionCheckedOn": "2026-12-11"
+}

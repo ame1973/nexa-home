@@ -1,0 +1,13 @@
+{
+  "id": "silverbullet",
+  "name": "Silverbullet",
+  "website": "https://silverbullet.md/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://silverbullet.md/",
+  "descriptionCheckedOn": "2026-12-11"
+}

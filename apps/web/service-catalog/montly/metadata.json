@@ -1,0 +1,13 @@
+{
+  "id": "montly",
+  "name": "Montly",
+  "website": "https://azurecoder.dev/Montly/",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.svg",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://azurecoder.dev/Montly/",
+  "descriptionCheckedOn": "2026-12-11"
+}

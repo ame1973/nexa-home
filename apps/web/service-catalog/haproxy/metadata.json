@@ -1,0 +1,13 @@
+{
+  "id": "haproxy",
+  "name": "HAProxy",
+  "website": "http://www.haproxy.org",
+  "license": "GNU General Public License v3.0 or later",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetReverseProxy",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "http://www.haproxy.org/",
+  "descriptionCheckedOn": "2026-12-11"
+}

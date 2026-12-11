@@ -1,0 +1,13 @@
+{
+  "id": "ittools",
+  "name": "IT-Tools",
+  "website": "https://it-tools.tech/",
+  "license": "GNU General Public License v3.0 only",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetGeneralSelfHosted",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://it-tools.tech/",
+  "descriptionCheckedOn": "2026-12-11"
+}

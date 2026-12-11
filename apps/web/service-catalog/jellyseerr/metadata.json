@@ -1,0 +1,13 @@
+{
+  "id": "jellyseerr",
+  "name": "Jellyseerr",
+  "website": "https://github.com/Fallenbagel/jellyseerr",
+  "license": "MIT License",
+  "licenseKind": "open-source",
+  "descriptionKey": "presetMediaServer",
+  "logo": "logo.png",
+  "deprecated": false,
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/seerr-team/seerr",
+  "descriptionCheckedOn": "2026-12-11"
+}
