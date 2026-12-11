@@ -21,13 +21,13 @@ One Go process, local SQLite, and no separate database service.
 
 ## Features
 
-- Organize services with favorites, categories, tags, batch changes and keyboard-friendly search.
+- Organize services with favorites, categories, tags, batch changes and keyboard-friendly search; add from a searchable self-hosted app catalog with localized category descriptions and bundled logos.
 - Choose from five layouts and palettes, backgrounds, glass effects and advanced CSS with safe recovery.
 - Optionally monitor trusted HTTP(S) endpoints, inspect recent health events and configure notifications.
 - Choose a public or private homepage, upload validated icons and export portable backups with images.
 - Use 12 interface languages, including Arabic right-to-left, and install a home-screen shortcut without offline access or bypassing sign-in.
 
-See the [user guide](docs/user-guide.md) for details and limitations.
+See the [user guide](docs/user-guide.md) for details and limitations. The [self-hosted service catalog guide](docs/service-catalog.md) explains its presets, source and maintenance.
 
 ## Quick start
 
@@ -67,6 +67,7 @@ Screenshots show the real application with example services.
 ## Documentation
 
 - [User guide](docs/user-guide.md) — services, languages, monitoring and usage limits.
+- [Self-hosted service catalog](docs/service-catalog.md) — preset source, license labels and localized descriptions.
 - [Deployment](docs/deployment.md) — Docker Compose, remote HTTPS, configuration and native executables.
 - [Backup and recovery](docs/backup-and-recovery.md) — portable exports, stopped archives, upgrades and rollback.
 - [Themes and advanced CSS](docs/themes.md) — appearance, custom styles and safe recovery.

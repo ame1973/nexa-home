@@ -21,13 +21,13 @@
 
 ## 核心功能
 
-- 使用我的最愛、分類、標籤、批次變更及支援鍵盤的搜尋整理服務。
+- 使用我的最愛、分類、標籤、批次變更及支援鍵盤的搜尋整理服務；新增服務時可搜尋自架服務目錄並套用本地化分類描述與內建標誌。
 - 選擇五種版面與色盤、背景、玻璃效果，以及可安全復原的進階 CSS。
 - 可選擇監控可信任的 HTTP(S) 端點、查看近期健康事件及設定通知。
 - 選擇公開或私人首頁、上傳經驗證的圖示，並匯出含圖片的可攜式備份。
 - 支援 12 種介面語言，包含阿拉伯文由右至左排版；可安裝主畫面捷徑，但不提供離線存取或繞過登入。
 
-詳細操作與限制請見[使用指南](docs/zh-Hant/user-guide.md)。
+詳細操作與限制請見[使用指南](docs/zh-Hant/user-guide.md)；新增服務範本與目錄來源請見[自架服務目錄說明](docs/zh-Hant/service-catalog.md)。
 
 ## 快速開始
 
@@ -67,6 +67,7 @@ docker run --pull never --detach --name nexa-home --restart unless-stopped \
 ## 文件導覽
 
 - [使用指南](docs/zh-Hant/user-guide.md) — 服務、語言、監控及使用限制。
+- [自架服務目錄](docs/zh-Hant/service-catalog.md) — 範本來源、授權標示與本地化描述維護方式。
 - [部署](docs/zh-Hant/deployment.md) — Docker Compose、遠端 HTTPS、設定及原生執行檔。
 - [備份與復原](docs/zh-Hant/backup-and-recovery.md) — 可攜式匯出、停機封存、升級與版本回復。
 - [主題與進階 CSS](docs/zh-Hant/themes.md) — 外觀、自訂樣式及安全復原。

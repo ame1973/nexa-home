@@ -9,6 +9,7 @@ Notable user-visible changes are recorded here. Dates for published releases are
 ### Added
 
 - Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
+- Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. Twenty-two frequently used apps have app-specific descriptions in all 12 interface languages, and other entries include per-app English summaries.
 - View the encoded portable-backup capacity and an approaching-limit warning before a write is rejected.
 - Review current service health and recent events in an administrator-only overview, including hidden services.
 - Optionally require consecutive failures and recoveries before sending webhook notifications; the default remains one check for each.
