@@ -20,6 +20,7 @@ let base: string;
 let directory = "";
 let root = "";
 const prefix = "/nexa-home/";
+const analyticsSource = "https://static.cloudflareinsights.com/beacon.min.js";
 const mime: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -65,6 +66,24 @@ test.beforeAll(async () => {
   if (!address || typeof address === "string")
     throw new Error("No local website port");
   base = `http://127.0.0.1:${address.port}${prefix}`;
+});
+
+// Keep browser tests local while matching the page's deliberately allowed analytics script.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === "127.0.0.1") {
+      await route.continue();
+    } else if (url.href === analyticsSource) {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/javascript",
+        body: "",
+      });
+    } else {
+      await route.abort();
+    }
+  });
 });
 
 test.afterAll(async () => {
@@ -190,7 +209,8 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     page.on("request", (request) => {
       if (
         ["http:", "https:"].includes(new URL(request.url()).protocol) &&
-        !request.url().startsWith(base)
+        !request.url().startsWith(base) &&
+        request.url() !== analyticsSource
       )
         failures.push("Unexpected non-local request");
     });
@@ -214,7 +234,10 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     }
     await expect(page.locator(".capability-grid article")).toHaveCount(6);
     await expect(page.locator(".capability-icon use")).toHaveCount(6);
-    await expect(page.locator(".source-features li")).toHaveCount(3);
+    await expect(page.locator(".source-features li")).toHaveCount(4);
+    await expect(page.locator(".source-features .catalog-feature")).toContainText(
+      "700",
+    );
     await expect(page.locator(".source-features h3")).not.toBeEmpty();
     await expect(page.locator(".source-features")).not.toContainText(
       /v?\d+\.\d+\.\d+/,
@@ -241,6 +264,13 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     for (const width of [320, 390, 768, 930, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await layoutAndTargets(page);
+      const featureColumns = await page
+        .locator(".source-features ul")
+        .evaluate(
+          (node) =>
+            getComputedStyle(node).gridTemplateColumns.trim().split(/\s+/).length,
+        );
+      expect(featureColumns).toBe(width > 900 ? 2 : 1);
       if (width === 320) {
         await expect(page.locator(".mobile-nav")).toBeVisible();
         await expect(page.locator(".header-nav")).toBeHidden();
@@ -476,7 +506,8 @@ test.describe("without JavaScript", () => {
   test("language switching and quick start remain usable", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(base);
-    await expect(page.locator("script")).toHaveCount(0);
+    await expect(page.locator("script")).toHaveCount(1);
+    await expect(page.locator("script")).toHaveAttribute("src", analyticsSource);
     const question = page.locator(".faq-list details").first();
     await question.locator("summary").click();
     await expect(question.locator("p")).toBeVisible();

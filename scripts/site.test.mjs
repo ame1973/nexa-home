@@ -335,6 +335,44 @@ for (const [file, locale] of locales) {
   });
 }
 
+test("all localized pages explain the built-in service catalog", () => {
+  const catalog = JSON.parse(
+    readFileSync("apps/web/src/lib/service-catalog.json", "utf8"),
+  );
+  assert.ok(catalog.apps.filter((app) => !app.deprecated).length > 700);
+  const copy = [
+    ["index.html", "Built-in service catalog", [
+      /700\+ services/, /localized description/, /Enter your own URL/,
+      /does not install the service/,
+    ]],
+    ["zh-Hant.html", "內建服務目錄", [
+      /700 多項服務/, /本地化描述/, /網址自行填寫/, /不會自動安裝服務/,
+    ]],
+    ["zh-Hans.html", "内置服务目录", [
+      /700 多项服务/, /本地化描述/, /网址由你填写/, /不会自动安装服务/,
+    ]],
+    ["ja.html", "組み込みサービスカタログ", [
+      /700以上のサービス/, /各言語の説明/, /URLは自分で設定/,
+      /自動インストールされません/,
+    ]],
+  ];
+  for (const [file, heading, patterns] of copy) {
+    const dom = new JSDOM(readFileSync(resolve(root, file), "utf8"));
+    try {
+      const entries = dom.window.document.querySelectorAll(
+        ".source-features .catalog-feature",
+      );
+      assert.equal(entries.length, 1, `${file}: expected one catalog feature`);
+      assert.equal(entries[0].querySelector("strong")?.textContent.trim(), heading);
+      const text = entries[0].textContent.replace(/\s+/g, " ").trim();
+      for (const pattern of patterns)
+        assert.match(text, pattern, `${file}: catalog copy`);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
 test("search metadata rejects inconsistent or unsafe canonical and sharing URLs", () => {
   const source = readFileSync(resolve(root, "index.html"), "utf8");
   for (const [original, broken] of [
