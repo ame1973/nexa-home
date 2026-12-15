@@ -1,4 +1,3 @@
 {
-  "description": "A self-hosted BitTorrent indexer, DHT crawler, content classifier and torrent search engine with web UI, GraphQL API and Servarr stack integration.",
-  "translation": "machine-translated"
+  "description": "Indexador BitTorrent y rastreador DHT autoalojado con clasificación de contenido, búsqueda de torrents, interfaz web e integración con Servarr."
 }

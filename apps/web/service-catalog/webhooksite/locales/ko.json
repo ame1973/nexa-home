@@ -1,4 +1,4 @@
 {
-  "description": "무료 고유 URL 및 이메일 주소를 즉시 생성하여 수신 HTTP 요청 및 이메일을 테스트, 검사 및 자동화(시각적 워크플로 편집기 및 스크립트 사용)",
+  "description": "고유 URL과 이메일 주소로 HTTP 요청과 이메일을 수신하고 살펴보며 테스트하는 도구입니다.",
   "translation": "machine-translated"
 }

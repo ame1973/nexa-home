@@ -1,4 +1,3 @@
 {
-  "description": "autobrr は、最新の autodl-irssi の代替品です。IRC アナウンス チャネルとフィードを監視し、リリースをフィルタリングして、それらを数秒でダウンロード クライアントにプッシュします。",
-  "translation": "machine-translated"
+  "description": "IRCのアナウンスチャンネルやフィードを監視し、新着リリースを条件で絞り込んでダウンロードクライアントへ送る自動化ツールです。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Weboberfläche zur Infrastrukturüberwachung sowie Verwaltung von Icinga-Hosts, -Diensten, Alarmen und Konfigurationen."
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Bazarr is a companion application to Sonarr and Radarr."
+  "description": "Subtitle manager that works with Sonarr and Radarr to find and download subtitles for a media library."
 }

@@ -1,3 +1,4 @@
 {
-  "description": "कंटेनर प्रबंधन"
+  "description": "Docker कंटेनर प्रबंधित करने और टेम्पलेट से ऐप तैनात करने के लिए वेब इंटरफ़ेस।",
+  "translation": "machine-translated"
 }

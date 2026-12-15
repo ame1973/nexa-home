@@ -1,3 +1,3 @@
 {
-  "description": "Gerenciamento de contêineres"
+  "description": "Interface auto-hospedada que simula vários clientes de torrent e taxas de transferência realistas para testar fluxos de trabalho."
 }

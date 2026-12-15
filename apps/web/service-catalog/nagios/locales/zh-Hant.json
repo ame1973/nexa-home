@@ -1,4 +1,3 @@
 {
-  "description": "Nagios Core 是監控和警報引擎，充當主要應用程序，圍繞該應用程式構建了數百個 Nagios 項目。",
-  "translation": "machine-translated"
+  "description": "監控與警示引擎，可檢查主機、服務及網路資源的可用性與效能。"
 }

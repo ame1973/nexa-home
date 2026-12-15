@@ -1,4 +1,3 @@
 {
-  "description": "Mailu — Mailu, Docker 기반 메일 서버 .",
-  "translation": "machine-translated"
+  "description": "웹메일, 스팸 방지 및 관리 도구를 제공하는 Docker 기반 메일 서버 플랫폼입니다."
 }

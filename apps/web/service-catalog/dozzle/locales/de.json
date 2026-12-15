@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Leichtgewichtiger webbasierter Log-Viewer zur Überwachung von Docker-Containern, Swarm-Diensten und Kubernetes-Pods."
 }

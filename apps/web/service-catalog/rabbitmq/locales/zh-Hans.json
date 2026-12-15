@@ -1,4 +1,3 @@
 {
-  "description": "RabbitMQ。一名经纪人将所有这些都排队。",
-  "translation": "machine-translated"
+  "description": "消息代理，可在应用和服务之间排队、路由和传递消息。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "ADS-B 데이터를 FlightAware로 전달하기 위한 클라이언트 측 패키지 및 프로그램 - flightaware/piaware",
-  "translation": "machine-translated"
+  "description": "수신기에서 받은 ADS-B 항공기 추적 데이터를 FlightAware로 전달하는 클라이언트 소프트웨어입니다."
 }

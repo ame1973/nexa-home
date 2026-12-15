@@ -1,4 +1,3 @@
 {
-  "description": "Requestrr 是一個聊天機器人，用於透過聊天簡化 Sonarr/Radarr/Ombi 等服務的使用。",
-  "translation": "machine-translated"
+  "description": "聊天機器人介面，可透過聊天請求媒體並管理 Sonarr、Radarr、Ombi 等服務。"
 }

@@ -1,4 +1,4 @@
 {
-  "description": "Python と Vue.js で書かれた WireGuard VPN 用のシンプルなダッシュボード - WGDashboard/WGDashboard",
+  "description": "WireGuard VPNの設定を確認・管理するWebダッシュボードです。",
   "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "ErsatzTV を使用すると、メディア ライブラリを使用してカスタム ライブ チャネルを構成およびストリーミングできます。",
-  "translation": "machine-translated"
+  "description": "個人メディアライブラリーから独自のライブTVチャンネルを作成・配信するセルフホスト型IPTVサーバーです。"
 }

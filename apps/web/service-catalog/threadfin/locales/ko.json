@@ -1,4 +1,3 @@
 {
-  "description": "xTeVe 기반 커널/Plex/Jellyfin/Emby용 M3U 프록시 - Threadfin/Threadfin",
-  "translation": "machine-translated"
+  "description": "Plex, Jellyfin 및 Emby와 호환되는 IPTV용 M3U 프록시 및 재생 목록 관리자입니다."
 }

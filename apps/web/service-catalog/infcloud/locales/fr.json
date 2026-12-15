@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Client Web pour synchroniser et gérer calendriers, contacts, tâches et notes via les services CalDAV et CardDAV."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Tdarr - 使用 FFmpeg/HandBrake + 音訊/視訊庫分析 + 視訊運行狀況檢查（Windows、macOS、Linux 和 Docker）的分散式轉碼自動化 - HaveAGitGat/Tdarr",
-  "translation": "machine-translated"
+  "description": "分散式媒體轉碼自動化工具，可分析、轉換影片與音訊資料庫並檢查媒體健康狀態。"
 }

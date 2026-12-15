@@ -1,4 +1,3 @@
 {
-  "description": "オープンソース API 開発エコシステム • https://hoppscotch.io • オフライン、オンプレミス、クラウド • Web、デスクトップ、CLI • Postman、Insomnia に代わるオープンソース - hoppscotch/hoppscotch",
-  "translation": "machine-translated"
+  "description": "Web・デスクトップ・CLIからリクエスト送信、応答確認、APIテストを行うオープンソースのAPI開発基盤です。"
 }

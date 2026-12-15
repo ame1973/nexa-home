@@ -1,4 +1,3 @@
 {
-  "description": "Dockhand は、ホームラボおよびチーム向けの無料のセルフホスト型 Docker 管理 UI (コンテナー、Docker Compose スタック、Git デプロイメント、脆弱性スキャン、SSO) です。",
-  "translation": "machine-translated"
+  "description": "コンテナーやComposeスタックを管理するセルフホスト型Docker管理画面で、Gitデプロイ、脆弱性スキャン、SSOにも対応します。"
 }

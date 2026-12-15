@@ -1,3 +1,3 @@
 {
-  "description": "Gerenciamento de contêineres"
+  "description": "Visualizador leve de logs via web para monitorar logs de contêineres Docker, serviços Swarm e pods do Kubernetes."
 }

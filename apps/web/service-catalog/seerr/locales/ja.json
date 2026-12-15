@@ -1,4 +1,3 @@
 {
-  "description": "Seerr は、Jellyfin、Plex、Emby 用の無料のオープンソース リクエスト管理およびメディア検出ツールです。",
-  "translation": "machine-translated"
+  "description": "Jellyfin・Plex・Embyのライブラリー向け無料オープンソースのメディア検索・リクエスト管理ツールです。"
 }

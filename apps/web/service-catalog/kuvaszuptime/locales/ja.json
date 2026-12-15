@@ -1,4 +1,3 @@
 {
-  "description": "Kuvasz は、Web サイトとサービスに包括的な監視機能を提供する、オープンソースのセルフホスト型稼働時間監視ソリューションです。",
-  "translation": "machine-translated"
+  "description": "Webサイトや各種エンドポイントを確認するオープンソースのセルフホスト型稼働監視サービスです。"
 }

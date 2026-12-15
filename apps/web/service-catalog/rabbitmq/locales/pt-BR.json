@@ -1,3 +1,3 @@
 {
-  "description": "Comunicação e colaboração em equipe"
+  "description": "Broker de mensagens para enfileirar, rotear e entregar mensagens entre aplicativos e serviços."
 }

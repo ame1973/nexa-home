@@ -1,4 +1,4 @@
 {
-  "description": "Zerobyte 是一个用于 Restic 备份的 Web 控制平面，具有调度、加密存储库、监控和恢复工作流程。",
+  "description": "自托管网页界面，可计划、监控和恢复 Restic 备份。",
   "translation": "machine-translated"
 }

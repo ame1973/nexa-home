@@ -1,4 +1,3 @@
 {
-  "description": "此工具將協助管理 qBittorrent 中的繁瑣任務並使其自動化。",
-  "translation": "machine-translated"
+  "description": "自動化工具，可整理 qBittorrent 中的 Torrent 並執行重複的資料庫管理工作。"
 }

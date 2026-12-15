@@ -1,3 +1,3 @@
 {
-  "description": "स्मार्ट होम स्वचालन"
+  "description": "संगत ConBee या RaspBee हार्डवेयर के माध्यम से Zigbee उपकरण नियंत्रित करने वाला होम-ऑटोमेशन गेटवे और REST API।"
 }

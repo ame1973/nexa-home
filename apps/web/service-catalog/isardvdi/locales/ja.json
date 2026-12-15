@@ -1,4 +1,3 @@
 {
-  "description": "VDI、IAM、SSO、Nextcloud、Proxmox のソリューション。",
-  "translation": "machine-translated"
+  "description": "リモートデスクトップ環境とユーザーアクセスを管理する仮想デスクトップ基盤です。"
 }

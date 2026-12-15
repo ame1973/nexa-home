@@ -1,3 +1,3 @@
 {
-  "description": "إدارة الحاويات"
+  "description": "عميل VPN في حاوية Docker خفيفة يدعم مزودي خدمة متعددين وOpenVPN وWireGuard وDNS عبر TLS ووكلاء مدمجين."
 }

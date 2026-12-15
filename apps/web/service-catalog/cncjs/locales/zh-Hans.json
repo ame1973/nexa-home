@@ -1,4 +1,3 @@
 {
-  "description": "cncjs | cncjs 编辑此页 cncjs。",
-  "translation": "machine-translated"
+  "description": "网页控制器，可操作 CNC 机器、发送任务并监控机器状态。"
 }

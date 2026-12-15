@@ -1,4 +1,3 @@
 {
-  "description": "Plex Media Server 用の Python ベースの監視および追跡ツール",
-  "translation": "machine-translated"
+  "description": "Plex Media Serverの利用状況やアクティビティを追跡する監視・分析ツールです。"
 }

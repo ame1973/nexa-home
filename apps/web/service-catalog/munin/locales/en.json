@@ -1,3 +1,3 @@
 {
-  "description": "Munin is a networked resource monitoring tool that can help analyze resource trends and what just happened to kill our performance?"
+  "description": "Networked resource-monitoring system for tracking host and service metrics and analyzing performance trends."
 }

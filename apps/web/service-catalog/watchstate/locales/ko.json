@@ -1,4 +1,4 @@
 {
-  "description": "Plex, Jellyfin 및 Emby 재생 상태를 동기화하는 자체 호스팅 서비스입니다.",
+  "description": "Plex, Jellyfin, Emby 서버 간에 시청 상태와 재생 진행 상황을 동기화하는 자체 호스팅 서비스입니다.",
   "translation": "machine-translated"
 }

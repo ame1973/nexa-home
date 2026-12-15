@@ -1,4 +1,3 @@
 {
-  "description": "Remmina — X2Go、RDP、SSH、SPICE、VNC 和 X2Go 协议远程桌面客户端。",
-  "translation": "machine-translated"
+  "description": "远程桌面客户端，支持 RDP、VNC、SSH 和 SPICE 等协议。"
 }

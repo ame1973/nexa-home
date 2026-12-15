@@ -1,3 +1,3 @@
 {
-  "description": "VPN client in a thin Docker container for multiple VPN providers, written in Go, and using OpenVPN or Wireguard, DNS over TLS, with a few proxy servers built-in."
+  "description": "VPN client in a lightweight Docker container supporting multiple providers, OpenVPN, WireGuard, DNS-over-TLS, and built-in proxies."
 }

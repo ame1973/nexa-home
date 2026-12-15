@@ -1,3 +1,3 @@
 {
-  "description": "Métriques et tableaux de bord"
+  "description": "Interface Web pour consulter et gérer les clusters, charges de travail et ressources Kubernetes."
 }

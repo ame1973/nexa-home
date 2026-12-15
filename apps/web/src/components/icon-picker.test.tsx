@@ -51,10 +51,10 @@ it("chooses a bundled self-hosted app logo without making a network request", as
   const { user, onChange } = renderPicker();
   await user.click(screen.getByRole("button", { name: "Choose icon" }));
   await user.click(
-    screen.getByRole("tab", { name: "Browse self-hosted apps" }),
+    screen.getByRole("tab", { name: "App logos" }),
   );
   await user.type(screen.getByRole("textbox", { name: "Search" }), "jellyfin");
-  await user.click(screen.getByRole("button", { name: /Jellyfin/ }));
+  await user.click(screen.getByRole("button", { name: /^Jellyfin/ }));
   expect(onChange).toHaveBeenCalledWith({
     iconKind: "lucide",
     iconValue: "catalog-jellyfin",

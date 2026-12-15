@@ -1,4 +1,3 @@
 {
-  "description": "可靠、高性能 TCP/HTTP 负载均衡器",
-  "translation": "machine-translated"
+  "description": "高性能 TCP 和 HTTP 负载均衡器及代理服务器，可将流量分配到后端服务器。"
 }

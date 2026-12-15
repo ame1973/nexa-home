@@ -1,4 +1,3 @@
 {
-  "description": "レディス-コマンダー。 Redis コマンダーとは何ですか?",
-  "translation": "machine-translated"
+  "description": "Redisデータベースのキーやデータを閲覧・編集・管理するWebインターフェースです。"
 }

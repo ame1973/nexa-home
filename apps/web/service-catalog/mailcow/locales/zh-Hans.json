@@ -1,4 +1,3 @@
 {
-  "description": "具有网络邮件、日历、联系人和垃圾邮件防护功能的开源邮件服务器。",
-  "translation": "machine-translated"
+  "description": "基于 Docker 的邮件服务器套件，提供网页邮件、日历、联系人和垃圾邮件防护。"
 }

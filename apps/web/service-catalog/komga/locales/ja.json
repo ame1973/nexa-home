@@ -1,4 +1,3 @@
 {
-  "description": "整理します。 CBZ、CBR、PDF、EPUB ファイルをさまざまなライブラリ、コレクション、またはリーディング リストに整理します。",
-  "translation": "machine-translated"
+  "description": "コミック、マンガ、電子書籍のコレクションを整理して読むためのセルフホスト型メディアサーバーです。"
 }

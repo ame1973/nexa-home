@@ -1,3 +1,4 @@
 {
-  "description": "Gestion des conteneurs"
+  "description": "Interface Web pour gérer les conteneurs Docker et déployer des applications à partir de modèles.",
+  "translation": "machine-translated"
 }

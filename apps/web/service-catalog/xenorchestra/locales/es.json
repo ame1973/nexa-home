@@ -1,3 +1,4 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Interfaz web para administrar la infraestructura XCP-ng, incluidos hosts, máquinas virtuales y copias de seguridad.",
+  "translation": "machine-translated"
 }

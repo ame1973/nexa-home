@@ -1,3 +1,4 @@
 {
-  "description": "NAS संग्रहण प्रबंधन"
+  "description": "Restic बैकअप शेड्यूल, मॉनिटर और पुनर्स्थापित करने के लिए स्वयं-होस्ट किया गया वेब इंटरफ़ेस।",
+  "translation": "machine-translated"
 }

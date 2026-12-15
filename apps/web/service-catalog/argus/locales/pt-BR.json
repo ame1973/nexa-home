@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Monitor leve de versões que detecta novos lançamentos de software e envia alertas pelo Gotify, Slack e webhooks."
 }

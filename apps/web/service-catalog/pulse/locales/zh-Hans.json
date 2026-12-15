@@ -1,4 +1,3 @@
 {
-  "description": "Proxmox VE、PBS、Docker、Kubernetes、TrueNAS 和 vSphere 的实时监控仪表板。",
-  "translation": "machine-translated"
+  "description": "实时监控仪表板，可跟踪 Proxmox、Docker、Kubernetes、TrueNAS 和 vSphere 的健康状态与性能。"
 }

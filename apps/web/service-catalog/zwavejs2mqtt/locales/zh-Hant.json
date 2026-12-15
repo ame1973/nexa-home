@@ -1,4 +1,4 @@
 {
-  "description": "功能齊全的 Z-Wave 到 MQTT 網關，以完全可設定的方式向 MQTT 代理程式公開 Z-Wave 設備。",
+  "description": "Z-Wave 到 MQTT 閘道，提供網頁介面管理 Z-Wave 裝置。",
   "translation": "machine-translated"
 }

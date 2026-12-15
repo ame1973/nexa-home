@@ -1,4 +1,3 @@
 {
-  "description": "當您的 cron 作業、後台工作人員、排程任務未按時執行時獲得即時警報。",
-  "translation": "machine-translated"
+  "description": "監控服務，可在 cron 工作、排程任務及背景工作未準時執行時發出通知。"
 }

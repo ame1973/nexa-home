@@ -1,4 +1,3 @@
 {
-  "description": "LibreNMS는 자동 검색되는 PHP/MySQL 기반 네트워크 모니터링 시스템입니다.",
-  "translation": "machine-translated"
+  "description": "기기, 인터페이스, 성능 및 알림을 자동으로 검색하고 추적하는 네트워크 모니터링 시스템입니다."
 }

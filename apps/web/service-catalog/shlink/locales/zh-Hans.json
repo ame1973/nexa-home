@@ -1,4 +1,3 @@
 {
-  "description": "具有 CLI 和 REST 接口的自托管、基于 PHP 的 URL 缩短应用程序",
-  "translation": "machine-translated"
+  "description": "自托管网址缩短服务，提供网页界面、CLI 和 REST API 以管理短链接。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Documentación ceph. Ceph ofrece almacenamiento de objetos, bloques y archivos en un sistema unificado.",
-  "translation": "machine-translated"
+  "description": "Sistema de almacenamiento distribuido unificado que ofrece almacenamiento de objetos, bloques y archivos en un clúster."
 }

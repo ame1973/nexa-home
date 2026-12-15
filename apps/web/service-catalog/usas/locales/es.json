@@ -1,3 +1,3 @@
 {
-  "description": "Administración de virtualización"
+  "description": "Herramienta de aprovisionamiento automatizado para instalar y reforzar servidores Linux y máquinas virtuales con playbooks de Ansible."
 }

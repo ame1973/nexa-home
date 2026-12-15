@@ -1,3 +1,4 @@
 {
-  "description": "Administración de contenedores"
+  "description": "Interfaz web para gestionar contenedores Docker y desplegar aplicaciones desde plantillas.",
+  "translation": "machine-translated"
 }

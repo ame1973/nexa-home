@@ -1,3 +1,4 @@
 {
-  "description": "Domotique"
+  "description": "Passerelle qui relie les appareils Zigbee à MQTT pour les utiliser avec des systèmes domotiques.",
+  "translation": "machine-translated"
 }

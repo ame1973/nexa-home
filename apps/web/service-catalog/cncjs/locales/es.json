@@ -1,4 +1,3 @@
 {
-  "description": "cncjs | cncjs EDITAR ESTA PÁGINA cncjs.",
-  "translation": "machine-translated"
+  "description": "Controlador web para operar máquinas CNC, enviar trabajos y supervisar el estado de la máquina."
 }

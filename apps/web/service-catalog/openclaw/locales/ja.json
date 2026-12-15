@@ -1,4 +1,3 @@
 {
-  "description": "OpenClaw は、Discord、Slack、Telegram、WhatsApp などのチャット プラットフォーム全体で AI エージェントを実行および調整する自己ホスト型のマルチチャネル AI ゲートウェイです。",
-  "translation": "machine-translated"
+  "description": "接続されたツールを使ってタスクを実行し、サービスと連携するセルフホスト型AIアシスタントです。"
 }

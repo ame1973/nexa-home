@@ -7,7 +7,7 @@
   "descriptionKey": "presetContainerManagement",
   "logo": "logo.svg",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://declarenta.com/",
   "descriptionCheckedOn": "2026-12-11"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "便携式文件服务器，具有加速可恢复上传、重复数据删除、WebDAV、FTP、TFTP、zeroconf、媒体索引器、缩略图++，全部集成在一个文件中，无依赖",
-  "translation": "machine-translated"
+  "description": "便携式文件服务器，支持可续传加速上传、重复数据删除、WebDAV、SFTP、FTP、TFTP、媒体索引和缩略图。"
 }

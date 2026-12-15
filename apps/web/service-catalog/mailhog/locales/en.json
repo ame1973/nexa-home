@@ -1,3 +1,3 @@
 {
-  "description": "Web and API based SMTP testing."
+  "description": "Web interface and API for testing SMTP mail by capturing outgoing messages in a development environment."
 }

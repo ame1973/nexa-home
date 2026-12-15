@@ -1,4 +1,3 @@
 {
-  "description": "Jellystat は、Jellyfin 用の無料のオープンソース統計アプリです - CyferShepard/Jellystat",
-  "translation": "machine-translated"
+  "description": "Jellyfinサーバーのユーザー、再生状況、利用状況を監視する統計・分析ダッシュボードです。"
 }

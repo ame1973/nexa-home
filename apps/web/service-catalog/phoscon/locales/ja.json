@@ -1,4 +1,3 @@
 {
-  "description": "Phoscon アプリは、Zigbee ワイヤレス規格に特化した、あらゆる規模のスマート照明設備を構成および制御するための強力なツールです。",
-  "translation": "machine-translated"
+  "description": "Zigbee照明やスマートホーム機器を設定・制御するWebアプリケーションです。"
 }

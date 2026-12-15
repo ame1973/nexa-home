@@ -1,3 +1,4 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Outil permettant de recevoir, d’inspecter et de tester les requêtes HTTP et les courriels au moyen d’adresses uniques.",
+  "translation": "machine-translated"
 }

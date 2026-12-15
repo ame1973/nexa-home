@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Docker-basiertes Mailserver-Paket mit Webmail, Kalendern, Kontakten und Spamschutz."
 }

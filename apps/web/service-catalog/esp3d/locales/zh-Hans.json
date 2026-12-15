@@ -1,4 +1,3 @@
 {
-  "description": "与 3D 打印机一起使用的 ESP8266/ESP8285/ESP32 固件。",
-  "translation": "machine-translated"
+  "description": "适用于搭载 ESP8266、ESP8285 或 ESP32 控制板的 3D 打印机固件及网页控制界面。"
 }

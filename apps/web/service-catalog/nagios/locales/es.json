@@ -1,3 +1,3 @@
 {
-  "description": "Métricas y paneles"
+  "description": "Motor de supervisión y alertas para comprobar la disponibilidad y el rendimiento de hosts, servicios y recursos de red."
 }

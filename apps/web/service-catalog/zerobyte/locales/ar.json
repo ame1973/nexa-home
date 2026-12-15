@@ -1,3 +1,4 @@
 {
-  "description": "إدارة تخزين NAS"
+  "description": "واجهة ويب مستضافة ذاتيًا لجدولة نسخ Restic الاحتياطية ومراقبتها واستعادتها.",
+  "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "探索 Go2RTC，這是一種用於即時視訊串流、相機整合和高效媒體協定的輕量級解決方案。",
-  "translation": "machine-translated"
+  "description": "輕量媒體伺服器，可透過高效率媒體協定進行即時視訊串流及連接攝影機。"
 }

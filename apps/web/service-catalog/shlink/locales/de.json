@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Selbst gehosteter URL-Kürzungsdienst mit Weboberfläche, CLI und REST-API zur Verwaltung kurzer Links."
 }

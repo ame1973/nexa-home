@@ -1,3 +1,3 @@
 {
-  "description": "Find anything you own — a self-hosted home inventory with a REST API and an MCP server for Claude."
+  "description": "Self-hosted home-inventory system for cataloging possessions and finding items through a REST API and MCP integration."
 }

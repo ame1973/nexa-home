@@ -1,4 +1,3 @@
 {
-  "description": "Descargue el software del servidor de correo para Linux, Windows, Docker o K8S.",
-  "translation": "machine-translated"
+  "description": "Software de servidor de correo para alojar servicios de email y administrar usuarios, dominios y procesamiento de mensajes."
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Herramienta para recibir, inspeccionar y probar solicitudes HTTP y correos mediante direcciones únicas.",
+  "translation": "machine-translated"
 }

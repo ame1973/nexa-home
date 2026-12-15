@@ -1,4 +1,3 @@
 {
-  "description": "3D プリンターで使用する ESP8266/ESP8285/ESP32 用の FW。",
-  "translation": "machine-translated"
+  "description": "ESP8266・ESP8285・ESP32搭載の3Dプリンター向けファームウェアとWeb操作画面です。"
 }

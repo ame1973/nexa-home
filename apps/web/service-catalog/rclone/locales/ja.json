@@ -1,4 +1,3 @@
 {
-  "description": "Rclone syncs your files to cloud storage: Google Drive, S3, Swift, Dropbox, Google Cloud Storage, Azure, Box and many more.",
-  "translation": "machine-translated"
+  "description": "クラウドストレージとローカルシステム間でファイルを同期・コピー・管理するコマンドラインツールです。"
 }

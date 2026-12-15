@@ -1,4 +1,3 @@
 {
-  "description": "ntfy は、単純な HTTP ベースの pub-sub 通知サービスです。",
-  "translation": "machine-translated"
+  "description": "スマートフォンなどのクライアントへメッセージを送る、セルフホスト型のHTTPパブリッシュ・サブスクライブ通知サービスです。"
 }

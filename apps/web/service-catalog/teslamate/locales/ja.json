@@ -1,4 +1,3 @@
 {
-  "description": "Tesla 用のセルフホスト型データロガー 🚘 [メインメンテナー=@JakobLichterfeld] - teslamate-org/teslamate",
-  "translation": "machine-translated"
+  "description": "Tesla車の走行、充電、統計を記録するセルフホスト型データロガー・ダッシュボードです。"
 }

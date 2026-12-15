@@ -1,4 +1,3 @@
 {
-  "description": "TasmoAdmin 是用于刷写 Tasmota 的设备的管理平台 - TasmoAdmin/TasmoAdmin",
-  "translation": "machine-translated"
+  "description": "网页管理仪表板，可管理多台运行 Tasmota 固件的设备。"
 }

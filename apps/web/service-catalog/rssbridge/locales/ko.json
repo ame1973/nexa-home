@@ -1,4 +1,3 @@
 {
-  "description": "웹사이트 RSS 피드 누락",
-  "translation": "machine-translated"
+  "description": "자체 피드를 제공하지 않는 웹사이트와 서비스를 위해 RSS 피드를 생성하는 도구입니다."
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Administración de contenedores"
+  "description": "Sistema de integración y entrega continua de código abierto que automatiza compilaciones y despliegues a partir de eventos del control de código fuente."
 }

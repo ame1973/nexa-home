@@ -1,4 +1,3 @@
 {
-  "description": "免費下載Apcupsd UPS控制軟體。",
-  "translation": "machine-translated"
+  "description": "適用於 APC 不斷電系統的監控與控制常駐程式，可回報狀態並處理關機程序。"
 }

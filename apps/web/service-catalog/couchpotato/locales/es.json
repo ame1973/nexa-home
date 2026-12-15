@@ -1,4 +1,3 @@
 {
-  "description": "Descarga películas de forma automática, sencilla y con la mejor calidad tan pronto como se estrenen, a través de Usenet o Torrents.",
-  "translation": "machine-translated"
+  "description": "Descargador automático de películas que busca los títulos deseados y envía las versiones encontradas en Usenet o torrents a un cliente de descarga."
 }

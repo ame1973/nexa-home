@@ -1,3 +1,3 @@
 {
-  "description": "10.1 billion tokens per month. 87 free LLM providers."
+  "description": "API gateway that provides access to multiple third-party language-model providers through a unified interface."
 }

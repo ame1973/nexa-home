@@ -1,3 +1,3 @@
 {
-  "description": "Administración de contenedores"
+  "description": "Sistema de almacenamiento en bloques distribuido y nativo de la nube para aprovisionar volúmenes persistentes a cargas de Kubernetes."
 }

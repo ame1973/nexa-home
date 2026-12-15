@@ -1,4 +1,3 @@
 {
-  "description": "아틀란티스: Terraform 풀 리퀘스트 자동화",
-  "translation": "machine-translated"
+  "description": "풀 리퀘스트에 Terraform 계획을 실행하고 승인된 변경 사항을 적용하는 자체 호스팅 자동화 서비스입니다. 웹훅으로 연동합니다."
 }

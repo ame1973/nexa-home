@@ -1,3 +1,3 @@
 {
-  "description": "Filtrage DNS et blocage des publicités"
+  "description": "Mise à jour DNS dynamique conteneurisée qui actualise périodiquement les enregistrements DNS avec votre adresse IP actuelle chez les fournisseurs compatibles."
 }

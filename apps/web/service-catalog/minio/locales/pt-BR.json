@@ -1,3 +1,3 @@
 {
-  "description": "Biblioteca de fotos e vídeos"
+  "description": "Servidor de armazenamento de objetos compatível com S3 para armazenar e servir dados não estruturados em infraestrutura privada."
 }

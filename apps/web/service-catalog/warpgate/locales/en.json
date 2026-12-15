@@ -1,3 +1,3 @@
 {
-  "description": "Fully transparent SSH, HTTPS, Kubernetes, database and RDP/VNC bastion/PAM that doesn't need additional client-side software - warp-tech/warpgate"
+  "description": "Self-hosted access gateway for securely connecting to SSH, HTTPS, Kubernetes, databases, and remote-desktop services."
 }

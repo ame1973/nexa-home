@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Docker-basierte Mailserver-Plattform zum Hosten von E-Mail mit Webmail, Spamschutz und Verwaltungswerkzeugen."
 }

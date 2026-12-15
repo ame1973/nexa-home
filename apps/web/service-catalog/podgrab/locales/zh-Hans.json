@@ -1,4 +1,3 @@
 {
-  "description": "一个自托管播客管理器/下载器/存档器工具，用于在播客剧集通过集成播放器上线后立即下载。",
-  "translation": "machine-translated"
+  "description": "自托管 Podcast 管理与下载工具，可自动获取新剧集并提供内置播放器。"
 }

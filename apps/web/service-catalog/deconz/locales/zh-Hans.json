@@ -1,4 +1,3 @@
 {
-  "description": "deCONZ REST-API 插件用于控制 ZigBee 设备。",
-  "translation": "machine-translated"
+  "description": "智能家居网关和 REST API，可通过兼容的 ConBee 或 RaspBee 硬件控制 Zigbee 设备。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "ntfy 是一个简单的基于 HTTP 的发布-订阅通知服务。",
-  "translation": "machine-translated"
+  "description": "自托管 HTTP 发布/订阅通知服务，可向手机和其他客户端发送消息。"
 }

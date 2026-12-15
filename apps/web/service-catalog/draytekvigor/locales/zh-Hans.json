@@ -1,4 +1,3 @@
 {
-  "description": "调制解调器/调制解调器路由器。 ADSL/VDSL/G.fast。",
-  "translation": "machine-translated"
+  "description": "集成调制解调器和路由器的网络设备，支持 ADSL、VDSL、G.fast 等 DSL 技术。"
 }

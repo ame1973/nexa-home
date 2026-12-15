@@ -1,4 +1,3 @@
 {
-  "description": "將所有身分驗證納入統一平台。",
-  "translation": "machine-translated"
+  "description": "身分識別提供者與存取管理平台，可為應用程式加入單一登入、驗證及使用者管理。"
 }

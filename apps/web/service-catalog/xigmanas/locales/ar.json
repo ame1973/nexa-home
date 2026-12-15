@@ -1,3 +1,4 @@
 {
-  "description": "إدارة تخزين NAS"
+  "description": "نظام تشغيل NAS مبني على FreeBSD لإدارة تخزين الشبكة ومشاركته.",
+  "translation": "machine-translated"
 }

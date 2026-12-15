@@ -1,4 +1,3 @@
 {
-  "description": "用於將 ADS-B 資料轉送到 FlightAware 的用戶端套件和程式 - Flightaware/piaware",
-  "translation": "machine-translated"
+  "description": "用戶端軟體，可將接收器取得的 ADS-B 航機追蹤資料轉送至 FlightAware。"
 }

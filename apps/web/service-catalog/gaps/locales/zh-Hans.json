@@ -1,4 +1,3 @@
 {
-  "description": "在 Plex 服务器中查找丢失的电影。",
-  "translation": "machine-translated"
+  "description": "媒体库辅助工具，可扫描 Plex 收藏，并从指定列表中找出缺少的电影。"
 }

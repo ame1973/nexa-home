@@ -1,4 +1,3 @@
 {
-  "description": "Miniflux は、RSS、Atom、および JSON フィード用のミニマリストで独自のフィード リーダーです。",
-  "translation": "machine-translated"
+  "description": "RSS、Atom、JSON Feedを購読するためのミニマルなフィードリーダーです。"
 }

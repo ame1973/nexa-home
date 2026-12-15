@@ -1,4 +1,3 @@
 {
-  "description": "智能家居变得简单。 ESPHome 将 ESP32、ESP8266 和 RP2040 微控制器变成功能齐全的智能家居设备。",
-  "translation": "machine-translated"
+  "description": "开源平台，可将 ESP32、ESP8266 和 RP2040 开发板转换为可配置的智能家居设备。"
 }

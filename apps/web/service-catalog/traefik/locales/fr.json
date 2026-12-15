@@ -1,3 +1,3 @@
 {
-  "description": "Gestion du proxy inverse"
+  "description": "Proxy et contrôleur d’entrée cloud native pour acheminer le trafic, équilibrer la charge et sécuriser les services."
 }

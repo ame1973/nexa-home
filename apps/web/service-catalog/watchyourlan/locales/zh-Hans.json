@@ -1,4 +1,4 @@
 {
-  "description": "用 Go 编写的轻量级网络 IP 扫描器。",
+  "description": "轻量网络扫描工具，通过网页界面发现设备、跟踪在线状态，并在发现新主机时发送通知。",
   "translation": "machine-translated"
 }

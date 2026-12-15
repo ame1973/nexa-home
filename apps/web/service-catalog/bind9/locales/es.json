@@ -1,4 +1,3 @@
 {
-  "description": "Software de servidor de nombres completo, clásico y versátil",
-  "translation": "machine-translated"
+  "description": "Software de servidor DNS que proporciona resolución de nombres autoritativa y recursiva para redes y dominios de Internet."
 }

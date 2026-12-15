@@ -1,4 +1,3 @@
 {
-  "description": "分析正在運作的容器的資源使用情況和效能特徵。",
-  "translation": "machine-translated"
+  "description": "常駐程式，可收集並匯出執行中容器的資源使用量與效能指標。"
 }

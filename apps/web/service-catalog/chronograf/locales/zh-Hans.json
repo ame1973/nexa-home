@@ -1,4 +1,3 @@
 {
-  "description": "Chronograf 是一款开源 Web 应用程序，可让您构建强大的查询和警报。",
-  "translation": "machine-translated"
+  "description": "开源网页界面，可查询、可视化时间序列数据并创建告警。"
 }

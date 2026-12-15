@@ -1,4 +1,3 @@
 {
-  "description": "特斯拉自託管資料記錄器 🚘 [主要維護者=@JakobLichterfeld] - teslamate-org/teslamate",
-  "translation": "machine-translated"
+  "description": "自架資料記錄器與儀表板，可記錄 Tesla 車輛的行程、充電及統計資料。"
 }

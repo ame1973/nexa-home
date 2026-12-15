@@ -1,4 +1,3 @@
 {
-  "description": "API 支持您最喜欢的 torrent 跟踪器。",
-  "translation": "machine-translated"
+  "description": "索引器代理，可通过统一 API 将 Torrent 跟踪站连接到兼容的媒体管理器。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Technitium DNS 伺服器是一款開源權威遞歸 DNS 伺服器，可用於自架 DNS 伺服器以實現隱私和安全性。",
-  "translation": "machine-translated"
+  "description": "開放原始碼權威及遞迴 DNS 伺服器，可託管 DNS 區域並以隱私與安全控管解析查詢。"
 }

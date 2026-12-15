@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Deklaratives GitOps-Tool für kontinuierliche Bereitstellung, das Anwendungen aus Git-Repositories mit Kubernetes-Clustern synchronisiert."
 }

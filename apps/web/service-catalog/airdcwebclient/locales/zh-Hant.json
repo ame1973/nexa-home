@@ -1,4 +1,3 @@
 {
-  "description": "檔案伺服器/NAS 裝置的公共點對點檔案共用應用程式 - airdcpp-web/airdcpp-webclient",
-  "translation": "machine-translated"
+  "description": "AirDC++ 的網頁用戶端，可透過瀏覽器管理 Direct Connect 點對點檔案分享與下載。"
 }

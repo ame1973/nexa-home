@@ -1,4 +1,3 @@
 {
-  "description": "在您自己的计算机上录制您的通话，在机器上进行转录，并在其运行时询问通话情况。",
-  "translation": "machine-translated"
+  "description": "本地通话记录助手，可在电脑上录音、在设备端转录，并能在通话进行时针对内容提问。"
 }

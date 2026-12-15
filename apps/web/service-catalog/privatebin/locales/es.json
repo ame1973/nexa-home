@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Pastebin cifrado en el cliente para compartir texto de forma segura, sin que el servidor pueda leer el contenido."
 }

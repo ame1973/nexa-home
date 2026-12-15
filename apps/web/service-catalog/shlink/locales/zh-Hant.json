@@ -1,4 +1,3 @@
 {
-  "description": "具有 CLI 和 REST 介面的自架、基於 PHP 的 URL 縮短應用程式",
-  "translation": "machine-translated"
+  "description": "自架網址縮短服務，提供網頁介面、CLI 及 REST API 以管理短連結。"
 }

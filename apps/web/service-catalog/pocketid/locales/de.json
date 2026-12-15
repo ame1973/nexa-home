@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Selbst gehosteter Identitätsanbieter für Single Sign-on mit OpenID Connect und OAuth 2.0."
 }

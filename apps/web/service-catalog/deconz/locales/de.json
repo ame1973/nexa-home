@@ -1,3 +1,3 @@
 {
-  "description": "Smart-Home-Automatisierung"
+  "description": "Heimautomatisierungs-Gateway und REST-API zur Steuerung von Zigbee-Geräten über kompatible ConBee- oder RaspBee-Hardware."
 }

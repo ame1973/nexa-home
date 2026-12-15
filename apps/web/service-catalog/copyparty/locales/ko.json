@@ -1,4 +1,3 @@
 {
-  "description": "재개 가능한 가속화된 업로드, 중복 제거, WebDAV, FTP, TFTP, zeroconf, 미디어 인덱서, 썸네일++가 모두 하나의 파일에 포함되어 있고 deps가 없는 휴대용 파일 서버",
-  "translation": "machine-translated"
+  "description": "재개 가능한 고속 업로드, 중복 제거, WebDAV·SFTP·FTP·TFTP, 미디어 색인 및 썸네일을 지원하는 휴대형 파일 서버입니다."
 }

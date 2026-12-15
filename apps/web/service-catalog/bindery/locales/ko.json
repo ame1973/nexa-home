@@ -1,4 +1,3 @@
 {
-  "description": "유즈넷용 자동 도서 다운로드 관리자.",
-  "translation": "machine-translated"
+  "description": "Usenet에서 도서를 검색하고 일치하는 릴리스를 다운로드 클라이언트로 보내는 자동 도서 다운로드 도구입니다."
 }

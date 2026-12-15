@@ -1,3 +1,3 @@
 {
-  "description": "Cloud native distributed block storage for Kubernetes"
+  "description": "Cloud-native distributed block-storage system for provisioning persistent volumes to Kubernetes workloads."
 }

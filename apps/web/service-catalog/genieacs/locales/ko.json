@@ -1,4 +1,3 @@
 {
-  "description": "빠르고 가벼운 TR-069 자동 구성 서버(ACS) - genieacs/genieacs",
-  "translation": "machine-translated"
+  "description": "TR-069 프로토콜을 사용해 고객 구내 장비를 원격으로 구성하고 관리하는 자동 구성 서버입니다."
 }

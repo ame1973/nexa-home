@@ -1,4 +1,3 @@
 {
-  "description": "通过 VMware vSphere 实现组织计算基础架构的现代化，确保安全性和合规性。",
-  "translation": "machine-translated"
+  "description": "虚拟机监控程序，可在服务器硬件上运行和管理虚拟机。"
 }

@@ -1,4 +1,4 @@
 {
-  "description": "用 Python 和 Vue.js 寫的 WireGuard VPN 簡單儀表板 - WGDashboard/WGDashboard",
+  "description": "網頁式儀表板，可檢視及管理 WireGuard VPN 設定。",
   "translation": "machine-translated"
 }

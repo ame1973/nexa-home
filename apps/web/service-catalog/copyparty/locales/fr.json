@@ -1,3 +1,3 @@
 {
-  "description": "Stockage de fichiers et collaboration"
+  "description": "Serveur de fichiers portable avec téléversements accélérés reprenables, déduplication, WebDAV, SFTP, FTP, TFTP, indexation multimédia et miniatures."
 }

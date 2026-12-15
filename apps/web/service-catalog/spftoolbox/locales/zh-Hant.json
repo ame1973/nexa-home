@@ -1,4 +1,3 @@
 {
-  "description": "SPFtoolbox 是一款 Javascript 和 PHP 應用程序，用於查找 DNS 記錄，例如 SPF、MX、Whois 等",
-  "translation": "machine-translated"
+  "description": "網頁工具，可查詢 DNS 記錄、SPF、MX、WHOIS 及其他網域資訊。"
 }

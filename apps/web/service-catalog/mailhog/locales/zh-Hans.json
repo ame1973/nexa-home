@@ -1,4 +1,3 @@
 {
-  "description": "基于 Web 和 API 的 SMTP 测试。",
-  "translation": "machine-translated"
+  "description": "网页界面和 API，可在开发环境中拦截外发邮件以测试 SMTP。"
 }

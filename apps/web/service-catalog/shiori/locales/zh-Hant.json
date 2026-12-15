@@ -1,4 +1,3 @@
 {
-  "description": "用 Go 建構的簡單書籤管理器。",
-  "translation": "machine-translated"
+  "description": "簡易自架書籤管理器，可儲存及整理網頁。"
 }

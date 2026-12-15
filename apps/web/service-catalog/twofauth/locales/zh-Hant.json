@@ -1,4 +1,3 @@
 {
-  "description": "一個 Web 應用程序，用於管理您的雙重認證 (2FA) 帳戶並產生其安全代碼 - Bubka/2FAuth",
-  "translation": "machine-translated"
+  "description": "自架網頁應用程式，可儲存雙重驗證帳戶並產生一次性安全碼。"
 }

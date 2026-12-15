@@ -1,4 +1,3 @@
 {
-  "description": "真空機器人的雲端替代，實現僅本地操作",
-  "translation": "machine-translated"
+  "description": "韌體與控制介面，可讓支援的掃地機器人無須連接雲端即可本機運作。"
 }

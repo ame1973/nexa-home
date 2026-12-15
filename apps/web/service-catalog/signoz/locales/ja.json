@@ -1,4 +1,3 @@
 {
-  "description": "SigNoz Cloud は、OpenTelemetry 上に構築されたワンストップの可観測性ツールです。",
-  "translation": "machine-translated"
+  "description": "OpenTelemetryを使ってアプリケーションのトレース・メトリクス・ログを収集・分析する可観測性基盤です。"
 }

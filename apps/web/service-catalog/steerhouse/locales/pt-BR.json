@@ -1,3 +1,3 @@
 {
-  "description": "Gerenciador de senhas auto-hospedado"
+  "description": "Interface web auto-hospedada em Docker para executar playbooks do Ansible nos sistemas gerenciados."
 }

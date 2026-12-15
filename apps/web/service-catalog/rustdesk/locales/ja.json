@@ -1,4 +1,3 @@
 {
-  "description": "RustDesk は、独自のセルフホスト サーバー用のオープンソース リモート デスクトップ ソフトウェアであり、Windows、macOS、Linux、Android 用の TeamViewer および AnyDesk の代替品です。",
-  "translation": "machine-translated"
+  "description": "セルフホスト型中継・接続サーバーを通じてコンピューターに接続・操作するオープンソースのリモートデスクトップソフトウェアです。"
 }

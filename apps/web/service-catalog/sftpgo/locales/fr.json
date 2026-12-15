@@ -1,3 +1,3 @@
 {
-  "description": "Stockage de fichiers et collaboration"
+  "description": "Serveur de transfert de fichiers configurable prenant en charge SFTP, HTTP/S, FTP/S, WebDAV et les stockages cloud."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "あらゆる構造化コンテンツを管理するためのシンプルなコンテンツ プラットフォーム",
-  "translation": "machine-translated"
+  "description": "構造化コンテンツを管理し、API経由でWebサイトやアプリに配信するヘッドレスCMSです。"
 }

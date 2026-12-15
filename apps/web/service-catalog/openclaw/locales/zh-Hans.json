@@ -1,4 +1,3 @@
 {
-  "description": "OpenClaw 是一个自托管、多通道 AI 网关，可跨 Discord、Slack、Telegram 和 WhatsApp 等聊天平台运行和编排 AI 代理。",
-  "translation": "machine-translated"
+  "description": "自托管 AI 助手，可使用连接的工具执行任务并与服务交互。"
 }

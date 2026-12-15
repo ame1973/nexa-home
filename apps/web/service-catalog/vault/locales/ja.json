@@ -1,4 +1,3 @@
 {
-  "description": "機密管理、サービスとしての暗号化、および特権アクセス管理のためのツール - hachicorp/vault",
-  "translation": "machine-translated"
+  "description": "機密情報や認証情報を保存し、アクセス制御と暗号化を行うシークレット管理基盤です。"
 }

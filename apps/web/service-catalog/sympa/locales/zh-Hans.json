@@ -1,4 +1,3 @@
 {
-  "description": "Sympa 是一个开源邮件列表管理器。",
-  "translation": "machine-translated"
+  "description": "开源邮件列表管理器，可创建列表、管理订阅者并发送邮件。"
 }

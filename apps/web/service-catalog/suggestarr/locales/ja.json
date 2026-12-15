@@ -1,4 +1,3 @@
 {
-  "description": "SuggestArr は、Jellyfin、Plex、または Emby から視聴履歴を読み取り、TMDb または AI で同様のタイトルを見つけ、Seer または Radarr および Sonarr を通じてリクエストします。",
-  "translation": "machine-translated"
+  "description": "視聴履歴から類似作品を探し、対応するメディア管理ツールへリクエストするおすすめツールです。"
 }

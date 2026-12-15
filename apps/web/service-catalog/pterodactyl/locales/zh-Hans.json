@@ -1,4 +1,3 @@
 {
-  "description": "Pterodactyl 是一个免费的开源游戏服务器管理面板，使用 PHP、React 和 Go 构建。",
-  "translation": "machine-translated"
+  "description": "免费开源控制面板，可在隔离容器中部署和管理游戏服务器。"
 }

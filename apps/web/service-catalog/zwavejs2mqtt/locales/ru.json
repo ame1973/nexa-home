@@ -1,3 +1,4 @@
 {
-  "description": "Управление умным домом"
+  "description": "Шлюз Z-Wave–MQTT с веб-интерфейсом для управления устройствами Z-Wave.",
+  "translation": "machine-translated"
 }

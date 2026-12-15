@@ -1,4 +1,3 @@
 {
-  "description": "re:Director Pro# のようにリダイレクトを管理 任意のドメインに接続し、数秒でカスタム リダイレクトを設定します。",
-  "translation": "machine-translated"
+  "description": "ドメイン接続を管理し、独自のURLリダイレクトを設定するWebアプリケーションです。"
 }

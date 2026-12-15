@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Interface web, API REST e mecanismo de tarefas para executar e gerenciar trabalhos de automação do Ansible."
 }

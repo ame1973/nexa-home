@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Aplicación web para mostrar en un mapa posiciones de aeronaves e información de vuelo recibida por un receptor SBS-1 ADS-B."
 }

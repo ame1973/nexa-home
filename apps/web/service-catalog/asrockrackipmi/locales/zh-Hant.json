@@ -1,4 +1,3 @@
 {
-  "description": "Asrock Rack IPMI 是 Asrock Rack 的嵌入式伺服器管理技術。",
-  "translation": "machine-translated"
+  "description": "適用於支援的 ASRock Rack 系統之頻外伺服器管理介面，透過 IPMI 提供硬體狀態與遠端控制。"
 }

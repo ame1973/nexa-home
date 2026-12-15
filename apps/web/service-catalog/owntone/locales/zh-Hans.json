@@ -1,4 +1,3 @@
 {
-  "description": "Linux/FreeBSD DAAP (iTunes) 和 MPD 媒体服务器，支持 AirPlay 设备（多房间）、Apple Remote（及兼容设备）、Chromecast、Spotify 和网络广播。",
-  "translation": "machine-translated"
+  "description": "媒体服务器，可将音乐流式传输到 AirPlay、Chromecast、Spotify 及其他兼容播放器和设备。"
 }

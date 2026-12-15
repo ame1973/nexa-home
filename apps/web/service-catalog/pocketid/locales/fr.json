@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Fournisseur d’identité auto-hébergé proposant l’authentification unique via OpenID Connect et OAuth 2.0."
 }

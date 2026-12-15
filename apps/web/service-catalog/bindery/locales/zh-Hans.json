@@ -1,4 +1,3 @@
 {
-  "description": "Usenet 的自动图书下载管理器。",
-  "translation": "machine-translated"
+  "description": "自动化 Usenet 图书下载工具，可搜索书籍并将匹配的发布内容发送到下载客户端。"
 }

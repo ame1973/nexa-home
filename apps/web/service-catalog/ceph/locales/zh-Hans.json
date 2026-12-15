@@ -1,4 +1,3 @@
 {
-  "description": "Ceph 文档。 Ceph 在一个统一的系统中提供对象、块和文件存储。",
-  "translation": "machine-translated"
+  "description": "统一的分布式存储系统，可在集群中提供对象、块和文件存储。"
 }

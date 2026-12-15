@@ -1,3 +1,3 @@
 {
-  "description": "DNS-Filterung und Werbeblocker"
+  "description": "Autoritativer DNS-Dienst zum Hosten von Domain-Einträgen mit DNSSEC, Redundanz und DDoS-Schutz über Cloudflare."
 }

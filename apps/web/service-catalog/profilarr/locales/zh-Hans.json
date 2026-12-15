@@ -1,4 +1,3 @@
 {
-  "description": "Radarr/Sonarr 的配置管理工具，可自动导入自定义格式和质量配置文件并进行版本控制。",
-  "translation": "machine-translated"
+  "description": "Radarr 和 Sonarr 的配置管理工具，可导入、版本控制和同步自定义格式与质量配置。"
 }

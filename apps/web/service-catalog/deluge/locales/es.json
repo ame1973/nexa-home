@@ -1,4 +1,3 @@
 {
-  "description": "Deluge es un cliente BitTorrent multiplataforma, de software libre y liviano.",
-  "translation": "machine-translated"
+  "description": "Cliente BitTorrent multiplataforma, ligero y de software libre, con servicio en segundo plano e interfaz web opcional."
 }

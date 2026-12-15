@@ -1,3 +1,3 @@
 {
-  "description": "Gerenciamento de proxy reverso"
+  "description": "Proxy e controlador de entrada cloud native para rotear tráfego, balancear carga e proteger serviços."
 }

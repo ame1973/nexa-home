@@ -1,4 +1,3 @@
 {
-  "description": "Download Station 是一款基於網路的下載應用程序，可讓您透過 BT、FTP、HTTP、NZB 和 eMule 從 Internet 下載文件，並訂閱 RSS 來源以獲取最熱門或最新的 BT 更新。",
-  "translation": "machine-translated"
+  "description": "網頁式下載管理器，支援 BitTorrent、FTP、HTTP、NZB、eMule 及 RSS 訂閱。"
 }

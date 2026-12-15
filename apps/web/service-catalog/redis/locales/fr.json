@@ -1,3 +1,3 @@
 {
-  "description": "Administration de bases de données"
+  "description": "Base de données en mémoire et courtier de messages pour le cache, les applications temps réel, les files d’attente et l’accès rapide aux données."
 }

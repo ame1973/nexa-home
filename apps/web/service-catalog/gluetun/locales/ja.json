@@ -1,4 +1,3 @@
 {
-  "description": "複数の VPN プロバイダー用のシン Docker コンテナ内の VPN クライアント。Go で記述され、OpenVPN または Wireguard、DNS over TLS を使用し、いくつかのプロキシ サーバーが組み込まれています。",
-  "translation": "machine-translated"
+  "description": "複数のプロバイダー、OpenVPN、WireGuard、DNS-over-TLS、内蔵プロキシに対応する軽量Dockerコンテナー型VPNクライアントです。"
 }

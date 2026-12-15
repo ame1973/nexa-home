@@ -1,4 +1,4 @@
 {
-  "description": "Go로 작성된 경량 네트워크 IP 스캐너.",
+  "description": "웹 화면에서 네트워크 장치를 검색하고 가용성을 추적하며 새 호스트를 알리는 경량 스캐너입니다.",
   "translation": "machine-translated"
 }

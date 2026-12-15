@@ -1,3 +1,3 @@
 {
-  "description": "Gestion du proxy inverse"
+  "description": "Équilibreur de charge et proxy TCP/HTTP hautes performances pour répartir le trafic entre les serveurs principaux."
 }

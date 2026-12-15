@@ -1,4 +1,3 @@
 {
-  "description": "提供改進的網路介面，用於 ADS-B 解碼器 readb / dump1090-fa - wiedehopf/tar1090",
-  "translation": "machine-translated"
+  "description": "網頁介面，可視覺化呈現相容解碼器接收的飛機位置及 ADS-B 資料。"
 }

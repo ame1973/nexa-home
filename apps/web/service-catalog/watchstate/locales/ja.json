@@ -1,4 +1,4 @@
 {
-  "description": "plex、jellyfin、emby のプレイ状態を同期する自己ホスト型サービス。",
+  "description": "Plex、Jellyfin、Embyのサーバー間で視聴状況と再生位置を同期するセルフホスト型サービスです。",
   "translation": "machine-translated"
 }

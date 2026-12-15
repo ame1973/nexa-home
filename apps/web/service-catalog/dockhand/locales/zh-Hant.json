@@ -1,4 +1,3 @@
 {
-  "description": "Dockhand 是一個免費的、自託管的 Docker 管理 UI，適用於家庭實驗室和團隊：容器、Docker Compose 堆疊、Git 部署、漏洞掃描和 SSO。",
-  "translation": "machine-translated"
+  "description": "自架 Docker 管理介面，可管理容器與 Compose 堆疊，並提供 Git 部署、弱點掃描及 SSO。"
 }

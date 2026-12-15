@@ -1,3 +1,3 @@
 {
-  "description": "إدارة الحاويات"
+  "description": "عارض سجلات خفيف عبر الويب لمراقبة سجلات حاويات Docker وخدمات Swarm ووحدات Kubernetes."
 }

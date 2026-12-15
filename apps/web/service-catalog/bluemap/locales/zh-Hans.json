@@ -1,4 +1,3 @@
 {
-  "description": "一款 Minecraft 地图工具，可创建 Minecraft 世界的 3D 模型并将其显示在 Web 查看器中。",
-  "translation": "machine-translated"
+  "description": "Minecraft 地图工具，可将游戏世界渲染为浏览器中的交互式 3D 地图。"
 }

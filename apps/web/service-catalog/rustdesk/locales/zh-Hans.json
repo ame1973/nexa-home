@@ -1,4 +1,3 @@
 {
-  "description": "RustDesk 是适用于您自己的自托管服务器的开源远程桌面软件，是适用于 Windows、macOS、Linux 和 Android 的 TeamViewer 和 AnyDesk 替代品。",
-  "translation": "machine-translated"
+  "description": "开源远程桌面软件，可通过自托管中继或会合服务器访问和控制计算机。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "RStudio 提供開源版和商業版，可在桌面（Windows 11、macOS 15+ 和 Linux）上或在連接到 RStudio Server 或 Posit Workbench 的瀏覽器中運行。",
-  "translation": "machine-translated"
+  "description": "網頁伺服器，可透過瀏覽器向遠端使用者提供 RStudio 整合式開發環境。"
 }

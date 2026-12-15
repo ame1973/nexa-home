@@ -1,4 +1,3 @@
 {
-  "description": "General information on the PrivateBin project.",
-  "translation": "machine-translated"
+  "description": "貼り付けた内容をサーバーが読めない、クライアント側暗号化対応の安全なテキスト共有サービスです。"
 }

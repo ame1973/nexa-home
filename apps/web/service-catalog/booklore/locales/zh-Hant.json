@@ -1,4 +1,3 @@
 {
-  "description": "BookLore：一個自架、多用戶數位圖書館，具有智慧書架、自動元資料、Kobo 和 KOReader 同步、BookDrop 導入、OPDS 支援以及 EPUB、PDF 和漫畫的內建閱讀器。",
-  "translation": "machine-translated"
+  "description": "自架多人數位圖書館，可管理電子書、有聲書及漫畫，並提供中繼資料管理、裝置同步、匯入與內建閱讀器。"
 }

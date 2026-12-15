@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Selbst gehosteter HTTP-Pub-Sub-Benachrichtigungsdienst zum Senden von Nachrichten an Telefone und andere Clients."
 }

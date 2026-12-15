@@ -1,4 +1,3 @@
 {
-  "description": "UrBackup - 适用于 Windows 和 Linux 的客户端/服务器开源网络备份 UrBackup 。",
-  "translation": "machine-translated"
+  "description": "客户端/服务器备份系统，可通过网络自动备份 Windows 和 Linux 计算机。"
 }

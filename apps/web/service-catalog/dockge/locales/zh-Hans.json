@@ -1,4 +1,3 @@
 {
-  "description": "一个奇特的、易于使用的、反应式的自托管 docker compose.yaml 面向堆栈的管理器 - louislam/dockge",
-  "translation": "machine-translated"
+  "description": "自托管网页界面，可创建和管理 Docker Compose 应用堆栈。"
 }

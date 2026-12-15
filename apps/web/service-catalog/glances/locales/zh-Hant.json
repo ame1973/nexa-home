@@ -1,4 +1,3 @@
 {
-  "description": "Glances是一個用Python編寫的跨平台的基於curses的系統監控工具。",
-  "translation": "machine-translated"
+  "description": "跨平台系統監控工具，可在終端機或網頁介面顯示 CPU、記憶體、儲存空間、網路及程序指標。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Get instant alerts when your cron jobs, background workers, scheduled tasks don't run on time."
+  "description": "Monitoring service that alerts you when cron jobs, scheduled tasks, and background workers fail to run on time."
 }

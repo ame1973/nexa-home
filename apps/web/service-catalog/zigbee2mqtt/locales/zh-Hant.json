@@ -1,4 +1,4 @@
 {
-  "description": "Zigbee 到 MQTT 橋接器，擺脫您專有的 Zigbee 橋接器",
+  "description": "將 Zigbee 裝置連接至 MQTT 的閘道，供家庭自動化系統使用。",
   "translation": "machine-translated"
 }

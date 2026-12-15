@@ -1,4 +1,3 @@
 {
-  "description": "Requestrr は、チャットを使用して Sonarr/Radarr/Ombi などのサービスの使用を簡素化するために使用されるチャットボットです。",
-  "translation": "machine-translated"
+  "description": "チャットからメディアをリクエストし、Sonarr・Radarr・Ombiなどを操作するチャットボットインターフェースです。"
 }

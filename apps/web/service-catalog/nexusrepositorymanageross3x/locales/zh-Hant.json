@@ -1,4 +1,3 @@
 {
-  "description": "管理 Sonatype Nexus Repository Community Edition（世界排名第一的二進位工件儲存庫）中的所有元件。",
-  "translation": "machine-translated"
+  "description": "儲存庫管理器，可儲存、整理及散布軟體套件與建置產物。"
 }

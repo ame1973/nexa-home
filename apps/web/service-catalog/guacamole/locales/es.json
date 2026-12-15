@@ -1,3 +1,3 @@
 {
-  "description": "Gestión de proxy inverso"
+  "description": "Puerta de enlace de escritorio remoto sin cliente que permite acceder desde el navegador mediante protocolos como RDP, VNC y SSH."
 }

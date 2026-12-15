@@ -1,3 +1,3 @@
 {
-  "description": "Renames adult video files so that the plex/jellyfin plugins and stash script will match without user input."
+  "description": "Automated file-renaming utility for adult-video libraries, matching filenames to metadata used by Plex, Jellyfin, and Stash."
 }

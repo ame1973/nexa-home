@@ -1,3 +1,3 @@
 {
-  "description": "Métricas e painéis"
+  "description": "Plataforma de observabilidade para coletar e analisar traces, métricas e logs de aplicativos usando OpenTelemetry."
 }

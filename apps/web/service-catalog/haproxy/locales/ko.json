@@ -1,4 +1,3 @@
 {
-  "description": "안정적인 고성능 TCP/HTTP 로드밸런서",
-  "translation": "machine-translated"
+  "description": "백엔드 서버로 트래픽을 분산하는 고성능 TCP·HTTP 로드 밸런서 및 프록시입니다."
 }

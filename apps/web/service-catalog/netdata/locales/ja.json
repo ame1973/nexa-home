@@ -1,4 +1,3 @@
 {
-  "description": "Netdata: チームと AI エージェントの秒単位の可観測性。",
-  "translation": "machine-translated"
+  "description": "システム、コンテナー、アプリケーションのメトリクスを収集・可視化するリアルタイムのインフラ監視基盤です。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Linux、Windows、Docker、または K8S 用のメール サーバー ソフトウェアをダウンロードします。",
-  "translation": "machine-translated"
+  "description": "メールサービスをホストし、ユーザーやドメイン、メッセージ処理を管理するメールサーバーソフトウェアです。"
 }

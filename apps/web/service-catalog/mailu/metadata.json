@@ -7,7 +7,7 @@
   "descriptionKey": "presetContainerManagement",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://mailu.io/2024.06/",
   "descriptionCheckedOn": "2026-12-11"
 }

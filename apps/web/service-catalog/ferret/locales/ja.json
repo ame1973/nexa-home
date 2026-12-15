@@ -1,4 +1,3 @@
 {
-  "description": "あなたが所有するものは何でも見つかります。REST API とクロード用の MCP サーバーを備えた自己ホスト型のホーム インベントリです。",
-  "translation": "machine-translated"
+  "description": "持ち物をカタログ化して探せるセルフホスト型の家庭用在庫管理システムで、REST APIとMCP連携に対応します。"
 }

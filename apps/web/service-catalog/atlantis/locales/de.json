@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Selbst gehosteter Automatisierungsdienst, der Terraform-Pläne für Pull Requests ausführt und genehmigte Änderungen über Webhooks anwendet."
 }

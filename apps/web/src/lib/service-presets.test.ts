@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import catalogEntries from "./service-catalog.json";
 import { localeRegistry, type Locale } from "@/locales";
@@ -21,8 +22,8 @@ it("keeps the full catalog searchable with unique IDs and bundled logo records",
     expect(preset.iconFile, preset.id).not.toBeNull();
   }
   for (const preset of servicePresets) {
-    const iconURL = new URL(`../../public/service-catalog/${preset.id}/${preset.iconFile}`, import.meta.url);
-    expect(existsSync(iconURL), preset.id).toBe(true);
+    const iconPath = resolve("public", "service-catalog", preset.id, preset.iconFile ?? "");
+    expect(existsSync(iconPath), preset.id).toBe(true);
   }
 });
 

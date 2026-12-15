@@ -1,4 +1,3 @@
 {
-  "description": "Brinde a los agentes de IA un navegador en la nube que no fallará ni se bloqueará.",
-  "translation": "machine-translated"
+  "description": "Servicio remoto de navegador sin interfaz gráfica que permite automatizar la navegación web desde aplicaciones mediante API de automatización."
 }

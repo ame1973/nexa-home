@@ -1,3 +1,4 @@
 {
-  "description": "स्मार्ट होम स्वचालन"
+  "description": "Zigbee उपकरणों को MQTT से जोड़ने वाला गेटवे, ताकि उन्हें होम ऑटोमेशन सिस्टम में उपयोग किया जा सके।",
+  "translation": "machine-translated"
 }

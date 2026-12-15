@@ -1,4 +1,3 @@
 {
-  "description": "探索 Go2RTC，这是一种用于实时视频流、摄像头集成和高效媒体协议的轻量级解决方案。",
-  "translation": "machine-translated"
+  "description": "轻量媒体服务器，可通过高效媒体协议进行实时视频流传输并连接摄像头。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Copias de seguridad y recuperación"
+  "description": "Sistema cliente-servidor para realizar copias de seguridad automáticas de equipos Windows y Linux por red."
 }

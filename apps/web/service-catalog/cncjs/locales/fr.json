@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Contrôleur Web pour piloter des machines CNC, envoyer des tâches et surveiller l’état de la machine."
 }

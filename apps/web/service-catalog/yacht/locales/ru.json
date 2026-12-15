@@ -1,3 +1,4 @@
 {
-  "description": "Управление контейнерами"
+  "description": "Веб-интерфейс для управления контейнерами Docker и развёртывания приложений по шаблонам.",
+  "translation": "machine-translated"
 }

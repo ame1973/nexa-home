@@ -1,4 +1,3 @@
 {
-  "description": "SPFtoolbox は、SPF、MX、Whois などの DNS レコードを検索するための Javascript および PHP アプリです",
-  "translation": "machine-translated"
+  "description": "DNSレコード、SPF、MX、WHOISなどのドメイン情報を調べるWebツールです。"
 }

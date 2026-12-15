@@ -1,4 +1,3 @@
 {
-  "description": "Asrock Rack IPMI は、Asrock Rack による組み込みサーバー管理テクノロジです。",
-  "translation": "machine-translated"
+  "description": "対応するASRock Rackシステム向けのアウトオブバンド管理インターフェースです。IPMI経由でハードウェア状態の確認やリモート制御を行えます。"
 }

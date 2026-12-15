@@ -1,4 +1,3 @@
 {
-  "description": "Configuration management tool for Radarr/Sonarr that automates importing and version control of custom formats and quality profiles.",
-  "translation": "machine-translated"
+  "description": "Radarr・Sonarr向けの設定管理ツールで、カスタムフォーマットや品質プロファイルの取り込み・版管理・同期を行います。"
 }

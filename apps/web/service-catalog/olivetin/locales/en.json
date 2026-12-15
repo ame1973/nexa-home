@@ -1,3 +1,3 @@
 {
-  "description": "Useful for routine jobs like restarting services, starting backup scripts, or sending pings, when direct SSH access is difficult, not possible, or a just pain to use."
+  "description": "Web interface for safely running predefined shell commands and routine administrative scripts without direct SSH access."
 }

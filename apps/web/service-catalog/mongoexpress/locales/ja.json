@@ -1,4 +1,3 @@
 {
-  "description": "Node.js と Express で書かれた Web ベースの MongoDB 管理インターフェイス - mongo-express/mongo-express",
-  "translation": "machine-translated"
+  "description": "MongoDBデータベースやコレクションを閲覧・管理するWebベースの管理インターフェースです。"
 }

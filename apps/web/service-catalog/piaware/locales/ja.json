@@ -1,4 +1,3 @@
 {
-  "description": "ADS-B データを FlightAware に転送するためのクライアント側パッケージおよびプログラム - Flightaware/piaware",
-  "translation": "machine-translated"
+  "description": "受信機のADS-B航空機追跡データをFlightAwareへ転送するクライアントソフトウェアです。"
 }

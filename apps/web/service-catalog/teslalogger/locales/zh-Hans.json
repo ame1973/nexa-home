@@ -1,4 +1,3 @@
 {
-  "description": "TeslaLogger 是一款适用于 Tesla Model S/3/X/Y 的自托管数据记录器。",
-  "translation": "machine-translated"
+  "description": "自托管数据记录器，可收集和查看 Tesla 汽车的驾驶、充电及车辆信息。"
 }

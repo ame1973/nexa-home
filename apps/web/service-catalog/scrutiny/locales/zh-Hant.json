@@ -1,4 +1,3 @@
 {
-  "description": "硬碟 S.M.A.R.T 監控、歷史趨勢與現實世界故障閾值 - AnalogJ/scrutiny",
-  "translation": "machine-translated"
+  "description": "儲存裝置監控儀表板，可追蹤 SMART 健康狀態、歷史指標及故障徵兆。"
 }

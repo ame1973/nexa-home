@@ -1,3 +1,3 @@
 {
-  "description": "Gestion des conteneurs"
+  "description": "Système de stockage bloc distribué cloud native pour fournir des volumes persistants aux charges Kubernetes."
 }

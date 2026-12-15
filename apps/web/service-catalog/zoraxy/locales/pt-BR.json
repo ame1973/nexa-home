@@ -1,3 +1,4 @@
 {
-  "description": "Gerenciamento de proxy reverso"
+  "description": "Proxy reverso HTTP auto-hospedado para rotear e encaminhar o tráfego web.",
+  "translation": "machine-translated"
 }

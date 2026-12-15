@@ -1,3 +1,4 @@
 {
-  "description": "أتمتة المنزل الذكي"
+  "description": "بوابة تصل أجهزة Zigbee بـ MQTT لاستخدامها مع أنظمة أتمتة المنزل.",
+  "translation": "machine-translated"
 }

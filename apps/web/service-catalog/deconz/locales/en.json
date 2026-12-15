@@ -1,3 +1,3 @@
 {
-  "description": "deCONZ REST-API plugin to control ZigBee devices."
+  "description": "Home-automation gateway and REST API for controlling Zigbee devices through compatible ConBee or RaspBee hardware."
 }

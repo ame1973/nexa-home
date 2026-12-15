@@ -1,3 +1,3 @@
 {
-  "description": "Get alerted when services go down or metrics go crazy"
+  "description": "Self-hosted monitoring and alerting system that notifies you about service outages and unusual metrics."
 }

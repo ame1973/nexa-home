@@ -1,4 +1,3 @@
 {
-  "description": "HPE iLO(Integrated Lights-Out), Silicon Root of Trust, 원격 액세스, 수명주기 보호를 통해 HPE ProLiant 서버를 보호하고 관리합니다.",
-  "translation": "machine-translated"
+  "description": "HPE ProLiant 서버를 원격으로 모니터링하고 관리하는 대역 외 관리 컨트롤러입니다."
 }

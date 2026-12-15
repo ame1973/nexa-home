@@ -1,3 +1,3 @@
 {
-  "description": "Mailpit is a free, open-source SMTP testing tool built with Go and Vue."
+  "description": "Free, open-source SMTP testing tool that captures email for inspection during development."
 }

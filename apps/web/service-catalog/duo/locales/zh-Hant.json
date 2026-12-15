@@ -1,4 +1,3 @@
 {
-  "description": "Cisco Duo 透過 IAM、防網路釣魚 MFA、SSO、無密碼和裝置信任來保護員工存取並防禦進階身分威脅。",
-  "translation": "machine-translated"
+  "description": "身分安全平台，為員工存取提供多重要素驗證、單一登入及裝置信任控制。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "A web UI for rTorrent, qBittorrent and Transmission with a Node.js backend and React frontend."
+  "description": "Web interface for managing downloads in rTorrent, qBittorrent, or Transmission."
 }

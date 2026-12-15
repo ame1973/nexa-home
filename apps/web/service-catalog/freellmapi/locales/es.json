@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Pasarela API que permite acceder a varios proveedores externos de modelos de lenguaje mediante una interfaz unificada."
 }

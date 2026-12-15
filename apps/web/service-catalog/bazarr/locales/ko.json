@@ -1,4 +1,3 @@
 {
-  "description": "Bazarr는 Sonarr 및 Radarr의 동반 애플리케이션입니다.",
-  "translation": "machine-translated"
+  "description": "Sonarr 및 Radarr와 연동해 미디어 라이브러리의 자막을 검색하고 다운로드하는 자막 관리자입니다."
 }

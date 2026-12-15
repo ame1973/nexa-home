@@ -1,3 +1,3 @@
 {
-  "description": "Gestionnaire de mots de passe auto-hébergé"
+  "description": "Système Web d’authentification unique et de gestion des accès pour authentifier les utilisateurs et contrôler l’accès aux applications Web."
 }

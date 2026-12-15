@@ -1,4 +1,3 @@
 {
-  "description": "Gestor automatizado de descargas de libros para Usenet.",
-  "translation": "machine-translated"
+  "description": "Descargador automatizado de libros de Usenet que busca títulos y envía las publicaciones coincidentes a clientes de descarga."
 }

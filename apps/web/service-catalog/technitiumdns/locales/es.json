@@ -1,3 +1,3 @@
 {
-  "description": "Filtrado DNS y bloqueo de anuncios"
+  "description": "Servidor DNS autoritativo y recursivo de código abierto para alojar zonas DNS y resolver consultas con controles de privacidad y seguridad."
 }

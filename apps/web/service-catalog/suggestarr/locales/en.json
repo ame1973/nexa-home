@@ -1,3 +1,3 @@
 {
-  "description": "SuggestArr reads watch history from Jellyfin, Plex or Emby, finds similar titles with TMDb or AI, and requests them through Seer or Radarr and Sonarr."
+  "description": "Media-recommendation tool that uses watch history to find similar titles and request them through compatible media managers."
 }

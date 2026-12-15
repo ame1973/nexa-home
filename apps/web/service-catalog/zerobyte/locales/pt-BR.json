@@ -1,3 +1,4 @@
 {
-  "description": "Administração de armazenamento NAS"
+  "description": "Interface web auto-hospedada para agendar, monitorar e restaurar backups do Restic.",
+  "translation": "machine-translated"
 }

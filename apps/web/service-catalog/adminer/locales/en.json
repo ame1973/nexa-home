@@ -1,3 +1,3 @@
 {
-  "description": "Adminer is available for: MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL, Oracle."
+  "description": "Lightweight web-based database administration tool supporting MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL, and Oracle."
 }

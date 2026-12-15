@@ -1,4 +1,3 @@
 {
-  "description": "TeslaLogger は、Tesla モデル S/3/X/Y 用の自己ホスト型データ ロガーです。",
-  "translation": "machine-translated"
+  "description": "Tesla車の走行・充電・車両情報を収集・表示するセルフホスト型データロガーです。"
 }

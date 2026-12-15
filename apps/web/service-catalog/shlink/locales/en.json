@@ -1,3 +1,3 @@
 {
-  "description": "The self-hosted and PHP-based URL shortener application with CLI and REST interfaces"
+  "description": "Self-hosted URL-shortening service with a web interface, CLI, and REST API for managing short links."
 }

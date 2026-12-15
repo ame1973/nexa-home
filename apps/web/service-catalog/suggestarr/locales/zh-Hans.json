@@ -1,4 +1,3 @@
 {
-  "description": "SuggestArr 从 Jellyfin、Plex 或 Emby 读取观看历史记录，使用 TMDb 或 AI 查找类似的标题，并通过 Seer 或 Radarr 和 Sonarr 请求它们。",
-  "translation": "machine-translated"
+  "description": "媒体推荐工具，可利用观看历史查找相似内容，并通过兼容媒体管理器提出请求。"
 }

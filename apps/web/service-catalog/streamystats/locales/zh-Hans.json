@@ -1,4 +1,3 @@
 {
-  "description": "Streamystats 是 Jellyfin 的统计服务，提供分析和数据可视化。",
-  "translation": "machine-translated"
+  "description": "分析与统计服务，可跟踪媒体使用情况并可视化 Jellyfin 服务器活动。"
 }

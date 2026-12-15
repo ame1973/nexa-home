@@ -1,4 +1,3 @@
 {
-  "description": "PIVPN：设置 VPN 的最简单方法。",
-  "translation": "machine-translated"
+  "description": "配置工具，可在 Linux 设备上使用 WireGuard 或 OpenVPN 创建个人 VPN 服务器。"
 }

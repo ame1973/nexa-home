@@ -1,4 +1,3 @@
 {
-  "description": "探索 JAYCE 的自适应原型内存和 Basstillion 的自托管 SSH 控制台。",
-  "translation": "machine-translated"
+  "description": "自托管网页 SSH 控制台，可集中管理远程服务器并通过浏览器访问。"
 }

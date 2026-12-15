@@ -1,4 +1,3 @@
 {
-  "description": "真空机器人的云替代，实现仅本地操作",
-  "translation": "machine-translated"
+  "description": "固件与控制界面，可让支持的扫地机器人无需连接云端即可本地运行。"
 }

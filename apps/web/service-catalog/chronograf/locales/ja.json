@@ -1,4 +1,3 @@
 {
-  "description": "Chronograf は、堅牢なクエリとアラートを構築できるオープンソース Web アプリケーションです。",
-  "translation": "machine-translated"
+  "description": "時系列データの検索・可視化やアラート作成を行うオープンソースのWebインターフェースです。"
 }

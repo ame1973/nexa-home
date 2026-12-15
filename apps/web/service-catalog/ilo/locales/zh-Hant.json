@@ -1,4 +1,3 @@
 {
-  "description": "透過 HPE Integrated Lights-Out (iLO)、矽信任根、遠端存取和生命週期保護來保護和管理 HPE ProLiant 伺服器。",
-  "translation": "machine-translated"
+  "description": "伺服器頻外管理控制器，可遠端監控及管理 HPE ProLiant 硬體。"
 }

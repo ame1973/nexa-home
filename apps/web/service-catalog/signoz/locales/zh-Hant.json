@@ -1,4 +1,3 @@
 {
-  "description": "SigNoz Cloud 是一款建構在 OpenTelemetry 之上的一站式觀測工具。",
-  "translation": "machine-translated"
+  "description": "可觀測性平台，可使用 OpenTelemetry 收集及分析應用程式追蹤、指標與記錄。"
 }

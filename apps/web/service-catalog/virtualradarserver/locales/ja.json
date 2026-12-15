@@ -1,4 +1,3 @@
 {
-  "description": "SBS-1 ADS-B 受信機からの出力を Google マップ Web ページに表示するスタンドアロン .NET アプリケーション。",
-  "translation": "machine-translated"
+  "description": "SBS-1 ADS-B受信機の航空機位置や飛行情報を地図上に表示するWebアプリケーションです。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "CUPS.org Apple CUPS. El sistema de impresión de código abierto basado en estándares desarrollado por Apple para iOS®, iPadOS® y macOS®.",
-  "translation": "machine-translated"
+  "description": "Sistema de impresión de código abierto para administrar impresoras, colas de impresión e impresión en red en sistemas tipo Unix."
 }

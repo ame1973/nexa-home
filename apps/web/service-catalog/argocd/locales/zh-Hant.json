@@ -1,4 +1,3 @@
 {
-  "description": "具有滿載 UI 的聲明式持續交付。",
-  "translation": "machine-translated"
+  "description": "宣告式 GitOps 持續交付工具，可將 Git 儲存庫中的應用程式同步至 Kubernetes 叢集。"
 }

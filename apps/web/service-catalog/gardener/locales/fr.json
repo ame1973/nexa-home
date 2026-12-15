@@ -1,3 +1,3 @@
 {
-  "description": "Gestion des conteneurs"
+  "description": "Plateforme de gestion Kubernetes pour provisionner et exploiter des clusters gérés sur différents fournisseurs cloud et environnements d’infrastructure."
 }

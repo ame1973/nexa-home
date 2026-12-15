@@ -1,4 +1,3 @@
 {
-  "description": "Tartube は、youtube-dl、yt-dlp、およびその他の互換性のあるビデオ ダウンローダー用の GUI フロントエンドです。",
-  "translation": "machine-translated"
+  "description": "YouTubeなどのサイトから動画をダウンロード・管理するデスクトップGUIアプリケーションです。"
 }

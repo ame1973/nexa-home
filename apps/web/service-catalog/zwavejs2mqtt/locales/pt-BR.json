@@ -1,3 +1,4 @@
 {
-  "description": "Automação residencial"
+  "description": "Gateway de Z-Wave para MQTT com interface web para gerenciar dispositivos Z-Wave.",
+  "translation": "machine-translated"
 }

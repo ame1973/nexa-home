@@ -1,4 +1,3 @@
 {
-  "description": "一個自架播客管理器/下載器/存檔器工具，用於在播客劇集透過整合播放器上線後立即下載。",
-  "translation": "machine-translated"
+  "description": "自架 Podcast 管理與下載工具，可自動取得新集數並提供內建播放器。"
 }

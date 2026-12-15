@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Ferramenta de recomendação que usa o histórico de visualização para encontrar títulos semelhantes e solicitá-los por gerenciadores compatíveis."
 }

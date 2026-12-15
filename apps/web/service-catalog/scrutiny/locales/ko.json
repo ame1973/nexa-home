@@ -1,4 +1,3 @@
 {
-  "description": "하드 드라이브 S.M.A.R.T 모니터링, 과거 동향 및 실제 장애 임계값 - AnalogJ/scrutiny",
-  "translation": "machine-translated"
+  "description": "SMART 상태, 과거 지표 및 고장 징후를 추적하는 저장 장치 모니터링 대시보드입니다."
 }

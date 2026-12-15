@@ -1,3 +1,3 @@
 {
-  "description": "Métricas e painéis"
+  "description": "Daemon que coleta e exporta métricas de uso de recursos e desempenho dos contêineres em execução."
 }

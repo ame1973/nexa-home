@@ -1,4 +1,3 @@
 {
-  "description": "官方的 Shell In A Box 叉子。",
-  "translation": "machine-translated"
+  "description": "网页终端模拟器，可通过浏览器访问远程 Shell。"
 }

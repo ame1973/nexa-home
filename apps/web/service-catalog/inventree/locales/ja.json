@@ -1,4 +1,3 @@
 {
-  "description": "InvenTree はオープンソースの在庫管理システムで、企業や愛好家に同様に直感的な部品管理と在庫管理を提供します。",
-  "translation": "machine-translated"
+  "description": "部品、在庫数、仕入先、製造工程を追跡するオープンソースの在庫管理システムです。"
 }

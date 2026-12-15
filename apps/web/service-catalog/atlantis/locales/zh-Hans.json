@@ -1,4 +1,3 @@
 {
-  "description": "Atlantis：Terraform Pull 请求自动化",
-  "translation": "machine-translated"
+  "description": "自托管自动化服务，可通过 Webhook 为拉取请求运行 Terraform 计划，并应用已批准的更改。"
 }

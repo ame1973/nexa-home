@@ -1,4 +1,4 @@
 {
-  "description": "自寄服務，用於同步 plex、jellyfin 和 emby 播放狀態。",
+  "description": "自架同步服務，可在 Plex、Jellyfin 與 Emby 伺服器之間同步觀看狀態與播放進度。",
   "translation": "machine-translated"
 }

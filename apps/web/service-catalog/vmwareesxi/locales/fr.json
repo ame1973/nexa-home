@@ -1,3 +1,3 @@
 {
-  "description": "Gestion de la virtualisation"
+  "description": "Hyperviseur permettant d’exécuter et de gérer des machines virtuelles sur du matériel serveur."
 }

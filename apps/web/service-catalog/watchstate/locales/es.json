@@ -1,3 +1,4 @@
 {
-  "description": "Servidor multimedia autoalojado"
+  "description": "Servicio autoalojado que sincroniza el estado de visualización y el progreso de reproducción entre servidores Plex, Jellyfin y Emby.",
+  "translation": "machine-translated"
 }

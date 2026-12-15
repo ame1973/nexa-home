@@ -1,4 +1,4 @@
 {
-  "description": "汎用 HTTP リバース プロキシおよび転送ツール。",
+  "description": "Webトラフィックのルーティングと転送を行うセルフホスト型HTTPリバースプロキシです。",
   "translation": "machine-translated"
 }

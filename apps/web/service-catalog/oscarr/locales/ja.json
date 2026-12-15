@@ -1,4 +1,3 @@
 {
-  "description": "Oscarr は、Plex、Emby、Sonarr、Radarr、および Bazarr のユーザー向けのダッシュボード アプリケーションです。",
-  "translation": "machine-translated"
+  "description": "Plex、Emby、Sonarr、Radarr、Bazarrを使ったメディアサーバー環境を監視・管理するダッシュボードです。"
 }

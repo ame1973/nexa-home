@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Controlador web para operar máquinas CNC, enviar trabalhos e monitorar o estado da máquina."
 }

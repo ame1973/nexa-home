@@ -1,4 +1,3 @@
 {
-  "description": "Usenet 用の自動書籍ダウンロード マネージャー。",
-  "translation": "machine-translated"
+  "description": "Usenetで書籍を検索し、条件に合うリリースをダウンロードクライアントへ送る自動ブックダウンローダーです。"
 }

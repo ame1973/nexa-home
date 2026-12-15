@@ -1,3 +1,3 @@
 {
-  "description": "autobrr is the modern autodl-irssi replacement: it monitors IRC announce channels and feeds, filters releases and pushes them to your download client in seconds."
+  "description": "Automation tool that monitors IRC announcement channels and feeds, filters new releases, and forwards matches to download clients."
 }

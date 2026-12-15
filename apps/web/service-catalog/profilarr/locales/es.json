@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Herramienta de gestión de configuración para Radarr y Sonarr que importa, versiona y sincroniza formatos personalizados y perfiles de calidad."
 }

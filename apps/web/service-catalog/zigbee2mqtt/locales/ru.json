@@ -1,3 +1,4 @@
 {
-  "description": "Управление умным домом"
+  "description": "Шлюз, соединяющий устройства Zigbee с MQTT для использования в системах домашней автоматизации.",
+  "translation": "machine-translated"
 }

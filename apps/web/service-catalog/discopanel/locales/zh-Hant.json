@@ -1,4 +1,3 @@
 {
-  "description": "基於 Web 的 Minecraft 伺服器 + 代理 + modpack 管理器。",
-  "translation": "machine-translated"
+  "description": "網頁式管理面板，可設定 Minecraft 伺服器、代理伺服器及模組包。"
 }

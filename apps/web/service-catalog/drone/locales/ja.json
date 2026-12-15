@@ -1,4 +1,3 @@
 {
-  "description": "Harness Open Source は、ソース管理管理、CI/CD パイプライン、ホストされた開発者環境、およびアーティファクト レジストリを備えたエンドツーエンドの開発者プラットフォームです。",
-  "translation": "machine-translated"
+  "description": "ソース管理のイベントに応じてソフトウェアのビルドやデプロイを自動実行する、オープンソースのCI/CDシステムです。"
 }

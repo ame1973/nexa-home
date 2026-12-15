@@ -1,4 +1,3 @@
 {
-  "description": "利用 EMQX 领先的 MQTT 技术和先进的 AI 平台功能来支持实时智能、软件定义车辆、IIoT、智慧城市、互联 AI 代理等。",
-  "translation": "machine-translated"
+  "description": "可扩展的 MQTT 消息平台，可连接物联网设备与应用并处理实时数据流。"
 }

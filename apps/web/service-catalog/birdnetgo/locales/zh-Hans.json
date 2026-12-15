@@ -1,4 +1,3 @@
 {
-  "description": "用于鸟类、蝙蝠和其他野生动物的自托管实时声景分析器。",
-  "translation": "machine-translated"
+  "description": "实时自托管野生动物声景分析器，可从音频中识别鸟类和其他动物。"
 }

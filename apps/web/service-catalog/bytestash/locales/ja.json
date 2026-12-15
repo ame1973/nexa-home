@@ -1,4 +1,3 @@
 {
-  "description": "React と Node.js で書かれたコード スニペット ストレージ ソリューション - jordan-dalby/ByteStash",
-  "translation": "machine-translated"
+  "description": "コードスニペットを保存・整理し、検索や絞り込みができるセルフホスト型Webアプリです。"
 }

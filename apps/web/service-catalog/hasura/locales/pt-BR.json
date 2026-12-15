@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Plataforma de API de dados que gera APIs GraphQL e REST seguras a partir de bancos de dados para backends de aplicativos."
 }

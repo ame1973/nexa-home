@@ -1,4 +1,3 @@
 {
-  "description": "A complete self-hosted email server with web administration, webmail, spam protection and everything needed to run email on your own infrastructure.",
-  "translation": "machine-translated"
+  "description": "Web管理、Webメール、迷惑メール対策などを備え、自分のメール環境を運用するためのセルフホスト型メールサーバースイートです。"
 }

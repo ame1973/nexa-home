@@ -1,4 +1,3 @@
 {
-  "description": "悪意のあるトラフィック検出システム。",
-  "translation": "machine-translated"
+  "description": "既知の攻撃パターンや脅威情報を用いて悪意のある通信を特定するネットワーク脅威検知システムです。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Interface web para monitorar a infraestrutura e administrar hosts, serviços, alertas e configurações do Icinga."
 }

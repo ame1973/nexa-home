@@ -1,3 +1,3 @@
 {
-  "description": "Argus is a lightweight monitor to notify of new software releases via Gotify/Slack/other messages and/or WebHooks."
+  "description": "Lightweight release monitor that checks for new software versions and sends alerts through Gotify, Slack, and webhooks."
 }

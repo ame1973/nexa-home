@@ -1,4 +1,3 @@
 {
-  "description": "완전히 로드된 UI를 사용한 선언적 지속적 전달입니다.",
-  "translation": "machine-translated"
+  "description": "Git 저장소의 애플리케이션을 Kubernetes 클러스터에 동기화하는 선언형 GitOps 지속적 배포 도구입니다."
 }

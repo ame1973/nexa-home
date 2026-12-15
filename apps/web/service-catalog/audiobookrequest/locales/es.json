@@ -1,4 +1,3 @@
 {
-  "description": "Gestión/lista de deseos de solicitudes de audiolibros mínima y liviana para Plex/Audiobookshelf/Jellyfin - markbeep/AudioBookRequest",
-  "translation": "machine-translated"
+  "description": "Interfaz ligera de solicitudes y listas de deseos de audiolibros que se integra con Plex, Audiobookshelf, Jellyfin y herramientas multimedia relacionadas."
 }

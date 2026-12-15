@@ -1,4 +1,4 @@
 {
-  "description": "Zigbee 到 MQTT 桥接器，摆脱您专有的 Zigbee 桥接器",
+  "description": "将 Zigbee 设备连接至 MQTT 的网关，供家庭自动化系统使用。",
   "translation": "machine-translated"
 }

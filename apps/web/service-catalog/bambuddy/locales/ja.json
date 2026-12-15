@@ -1,4 +1,3 @@
 {
-  "description": "あなたのバンブーラボ。クラウドはありません。あなたのルール。",
-  "translation": "machine-translated"
+  "description": "Bambu Lab製3Dプリンターの状態や印刷履歴などを確認できるセルフホスト型管理ツールです。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "完全にロードされた UI を備えた宣言的継続的デリバリー。",
-  "translation": "machine-translated"
+  "description": "GitリポジトリーのアプリケーションをKubernetesクラスターに同期する、宣言型GitOps継続デリバリーツールです。"
 }

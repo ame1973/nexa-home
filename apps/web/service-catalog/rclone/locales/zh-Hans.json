@@ -1,4 +1,3 @@
 {
-  "description": "Rclone 将您的文件同步到云存储：Google Drive、S3、Swift、Dropbox、Google Cloud Storage、Azure、Box 等等。",
-  "translation": "machine-translated"
+  "description": "命令行工具，可在云存储服务商和本地系统间同步、复制和管理文件。"
 }

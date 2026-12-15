@@ -1,4 +1,3 @@
 {
-  "description": "文件服务器/NAS 设备的公共点对点文件共享应用程序 - airdcpp-web/airdcpp-webclient",
-  "translation": "machine-translated"
+  "description": "AirDC++ 的网页客户端，可通过浏览器管理 Direct Connect 点对点文件共享与下载。"
 }

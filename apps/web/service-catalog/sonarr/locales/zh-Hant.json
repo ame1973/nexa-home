@@ -1,4 +1,3 @@
 {
-  "description": "Sonarr 是一個用於 Usenet 和 Torrent 的網路 PVR。",
-  "translation": "machine-translated"
+  "description": "電視影集自動管理器，可追蹤想看的節目並整理來自 Usenet 或 Torrent 的集數下載。"
 }

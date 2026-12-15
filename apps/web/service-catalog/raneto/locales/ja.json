@@ -1,4 +1,3 @@
 {
-  "description": "Node.js 用の Markdown を活用したナレッジベース Wiki。",
-  "translation": "machine-translated"
+  "description": "Markdownベースでドキュメントを作成・閲覧するナレッジベースWikiです。"
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Automação residencial"
+  "description": "Gateway que conecta dispositivos Zigbee ao MQTT para uso em sistemas de automação residencial.",
+  "translation": "machine-translated"
 }

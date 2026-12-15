@@ -1,3 +1,4 @@
 {
-  "description": "Netzwerk- und Serververwaltung"
+  "description": "Leichter Netzwerkscanner mit Weboberfläche zum Erkennen von Geräten, Überwachen ihrer Erreichbarkeit und Melden neuer Hosts.",
+  "translation": "machine-translated"
 }

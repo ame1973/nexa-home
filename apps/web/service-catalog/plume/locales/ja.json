@@ -1,4 +1,3 @@
 {
-  "description": "プロジェクトのステータス。現在、Plume 開発者の時間は短く、Plume は積極的にメンテナンスされていません。",
-  "translation": "machine-translated"
+  "description": "独立サイト間で記事を公開・共有し交流するための分散型ブログ・ソーシャルネットワーク基盤です。"
 }

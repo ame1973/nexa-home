@@ -1,3 +1,3 @@
 {
-  "description": "Gestion des conteneurs"
+  "description": "Client VPN dans un conteneur Docker léger, compatible avec plusieurs fournisseurs, OpenVPN, WireGuard, DNS sur TLS et des proxys intégrés."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "監控複雜分散式系統中的工作流程並對其進行故障排除",
-  "translation": "machine-translated"
+  "description": "分散式追蹤平台，可監控並排查微服務及其他分散式系統中的請求。"
 }

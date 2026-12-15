@@ -1,4 +1,3 @@
 {
-  "description": "具有網路郵件、行事曆、聯絡人和垃圾郵件防護功能的開源郵件伺服器。",
-  "translation": "machine-translated"
+  "description": "以 Docker 為基礎的郵件伺服器套件，提供網頁郵件、行事曆、聯絡人及垃圾郵件防護。"
 }

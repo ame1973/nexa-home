@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Serveur d’automatisation open source pour compiler, tester et déployer des logiciels via des pipelines extensibles."
 }

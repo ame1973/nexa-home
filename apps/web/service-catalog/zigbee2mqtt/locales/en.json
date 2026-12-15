@@ -1,3 +1,3 @@
 {
-  "description": "Zigbee to MQTT bridge, get rid of your proprietary Zigbee bridges"
+  "description": "Gateway that connects Zigbee devices to MQTT for use with home automation systems."
 }

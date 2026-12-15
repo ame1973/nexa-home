@@ -1,4 +1,3 @@
 {
-  "description": "Arcane es una interfaz de usuario de administración de Docker gratuita y de código abierto para contenedores, imágenes, volúmenes, redes, proyectos de Compose y hosts remotos.",
-  "translation": "machine-translated"
+  "description": "Interfaz de gestión de Docker de código abierto para contenedores, imágenes, volúmenes, redes, proyectos Compose y hosts remotos."
 }

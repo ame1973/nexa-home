@@ -1,3 +1,3 @@
 {
-  "description": "Métricas e painéis"
+  "description": "Banco de dados de séries temporais para ingerir, armazenar, consultar e analisar métricas e eventos com registro de data e hora."
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Painel de controle web para administrar servidores, configurações do sistema, usuários e serviços.",
+  "translation": "machine-translated"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Administración de contenedores"
+  "description": "Plataforma de servidor de correo basada en Docker para alojar email con webmail, antispam y herramientas de administración."
 }

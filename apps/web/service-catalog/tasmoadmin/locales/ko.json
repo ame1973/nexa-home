@@ -1,4 +1,3 @@
 {
-  "description": "TasmoAdmin은 Tasmota로 플래시된 장치를 위한 관리 플랫폼입니다 - TasmoAdmin/TasmoAdmin",
-  "translation": "machine-translated"
+  "description": "Tasmota 펌웨어를 실행하는 여러 기기를 관리하는 웹 기반 관리 대시보드입니다."
 }

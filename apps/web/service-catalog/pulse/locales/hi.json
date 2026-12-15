@@ -1,3 +1,3 @@
 {
-  "description": "मेट्रिक्स और डैशबोर्ड"
+  "description": "Proxmox, Docker, Kubernetes, TrueNAS और vSphere की स्थिति व प्रदर्शन ट्रैक करने वाला रीयल-टाइम मॉनिटरिंग डैशबोर्ड।"
 }

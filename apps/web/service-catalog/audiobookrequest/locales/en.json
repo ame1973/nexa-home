@@ -1,3 +1,3 @@
 {
-  "description": "Minimal and lightweight audiobook request management/wishlist for Plex/Audiobookshelf/Jellyfin - markbeep/AudioBookRequest"
+  "description": "Lightweight request and wishlist interface for audiobooks that integrates with Plex, Audiobookshelf, Jellyfin, and related media tools."
 }

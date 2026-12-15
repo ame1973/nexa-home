@@ -1,3 +1,3 @@
 {
-  "description": "Dateispeicher und Zusammenarbeit"
+  "description": "Einheitliches verteiltes Speichersystem für Objekt-, Block- und Dateispeicher über einen Cluster hinweg."
 }

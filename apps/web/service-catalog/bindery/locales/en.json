@@ -1,3 +1,3 @@
 {
-  "description": "Automated book download manager for Usenet."
+  "description": "Automated Usenet book downloader that searches for books and sends matching releases to download clients."
 }

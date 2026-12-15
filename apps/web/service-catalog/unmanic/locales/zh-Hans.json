@@ -1,4 +1,3 @@
 {
-  "description": "Unmanic 是一个简单的工具，用于将文件库优化为单一、统一的格式。",
-  "translation": "machine-translated"
+  "description": "媒体库自动优化工具，可通过可配置处理任务将文件转码为统一格式。"
 }

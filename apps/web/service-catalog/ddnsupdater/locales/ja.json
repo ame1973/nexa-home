@@ -1,4 +1,3 @@
 {
-  "description": "多くの DNS プロバイダーの WebUI を使用して DNS レコードを定期的に更新するコンテナ - qdm12/ddns-updater",
-  "translation": "machine-translated"
+  "description": "対応プロバイダーのDNSレコードを現在のIPアドレスに合わせて定期更新する、コンテナー型のダイナミックDNS更新ツールです。"
 }

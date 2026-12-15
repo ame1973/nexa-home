@@ -1,4 +1,3 @@
 {
-  "description": "ソナーとレーダーなどを組み合わせたものですが、trakt.tv などと統合されています。",
-  "translation": "machine-translated"
+  "description": "設定可能なソースや連携先からメディアやダウンロードなどのコンテンツを検出・処理する自動化ツールです。"
 }

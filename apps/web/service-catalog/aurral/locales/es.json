@@ -1,4 +1,3 @@
 {
-  "description": "Encuentra música que realmente te guste, descárgala automáticamente y reprodúcela en cualquier lugar.",
-  "translation": "machine-translated"
+  "description": "Aplicación autoalojada para descubrir y reproducir música que indexa una biblioteca personal, ofrece recomendaciones y gestiona solicitudes y descargas de pistas."
 }

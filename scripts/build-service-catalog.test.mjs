@@ -91,3 +91,19 @@ test("rejects scraped navigation and encyclopedia boilerplate in English descrip
     /English description contains page chrome or source-site boilerplate/,
   );
 });
+
+test("accepts machine-translation provenance without exposing it in the catalog", async (t) => {
+  const root = await fixture(t);
+  const french = join(root, "apps/web/service-catalog/example-app/locales/fr.json");
+  await writeFile(french, JSON.stringify({
+    description: "Description traduite",
+    translation: "machine-translated",
+  }));
+  await buildServiceCatalog(root, { minimumEntries: 1 });
+  const merged = JSON.parse(await readFile(join(root, "apps/web/src/lib/service-catalog.json"), "utf8"));
+  assert.equal(merged.apps[0].descriptions.fr, "Description traduite");
+  assert.equal(Object.hasOwn(merged.apps[0], "translation"), false);
+
+  await writeFile(french, JSON.stringify({ description: "Description", translation: "unknown" }));
+  await assert.rejects(buildServiceCatalog(root, { minimumEntries: 1 }), /unknown translation status/);
+});

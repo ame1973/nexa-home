@@ -7,7 +7,7 @@
   "descriptionKey": "presetMetricsDashboard",
   "logo": "logo.svg",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://about.gitlab.com/",
   "descriptionCheckedOn": "2026-12-11"
 }

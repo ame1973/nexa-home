@@ -1,4 +1,3 @@
 {
-  "description": "将 MediUX 海报图像用于媒体服务器内容的工具 - mediux-team/aura",
-  "translation": "machine-translated"
+  "description": "媒体服务器美术图工具，可从 MediUX 查找并应用海报图片到媒体库。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Apcupsd UPS 制御ソフトウェアを無料でダウンロードします。",
-  "translation": "machine-translated"
+  "description": "APC製UPSの監視・制御デーモンです。状態を通知し、必要に応じてシステムのシャットダウンを処理します。"
 }

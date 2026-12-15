@@ -1,4 +1,3 @@
 {
-  "description": "모든 장치에서 원활하게 동기화되는 초고속 Rust 기반 팟캐스트 서버입니다.",
-  "translation": "machine-translated"
+  "description": "팟캐스트를 다운로드·관리·스트리밍하고 기기 간 동기화 접근을 제공하는 팟캐스트 서버입니다."
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Interface Web pour gérer l’infrastructure XCP-ng, notamment les hôtes, les machines virtuelles et les sauvegardes.",
+  "translation": "machine-translated"
 }

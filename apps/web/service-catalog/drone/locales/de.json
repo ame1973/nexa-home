@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Open-Source-System für Continuous Integration und Delivery, das Builds und Deployments anhand von Ereignissen der Quellcodeverwaltung ausführt."
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Cloud-native, verteilte Blockspeicherlösung zur Bereitstellung persistenter Volumes für Kubernetes-Workloads."
 }

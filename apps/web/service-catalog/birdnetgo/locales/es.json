@@ -1,4 +1,3 @@
 {
-  "description": "Analizador de paisajes sonoros en tiempo real autohospedado para aves, murciélagos y otros animales salvajes.",
-  "translation": "machine-translated"
+  "description": "Analizador de paisajes sonoros de fauna en tiempo real y autoalojado que identifica aves y otros animales a partir de grabaciones de audio."
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Ferramenta auto-hospedada de limpeza de biblioteca de mídia que remove títulos não assistidos ou indesejados do Plex, Jellyfin e Emby por regras configuráveis."
 }

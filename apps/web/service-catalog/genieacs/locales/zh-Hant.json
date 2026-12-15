@@ -1,4 +1,3 @@
 {
-  "description": "快速、輕量級的 TR-069 自動設定伺服器 (ACS) - genieacs/genieacs",
-  "translation": "machine-translated"
+  "description": "自動組態伺服器，可透過 TR-069 協定遠端佈建及管理客戶端設備。"
 }

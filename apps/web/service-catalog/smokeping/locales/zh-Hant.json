@@ -1,4 +1,3 @@
 {
-  "description": "開源是軟體基礎設施的最佳積分器，是最重要的，也是最重要的。",
-  "translation": "machine-translated"
+  "description": "網路延遲監控工具，可測量、繪製圖表並對封包遺失及回應時間趨勢發出警示。"
 }

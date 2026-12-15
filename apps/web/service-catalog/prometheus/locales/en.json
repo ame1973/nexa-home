@@ -1,3 +1,3 @@
 {
-  "description": "An open-source monitoring system with a dimensional data model, flexible query language, efficient time series database and modern alerting approach."
+  "description": "Open-source monitoring system with a time-series database, flexible query language, and alerting for metrics."
 }

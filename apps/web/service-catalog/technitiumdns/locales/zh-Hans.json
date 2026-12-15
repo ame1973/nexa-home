@@ -1,4 +1,3 @@
 {
-  "description": "Technitium DNS 服务器是一款开源权威递归 DNS 服务器，可用于自托管 DNS 服务器以实现隐私和安全。",
-  "translation": "machine-translated"
+  "description": "开源权威和递归 DNS 服务器，可托管 DNS 区域并通过隐私和安全控制解析查询。"
 }

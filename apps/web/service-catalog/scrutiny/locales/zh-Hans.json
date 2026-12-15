@@ -1,4 +1,3 @@
 {
-  "description": "硬盘驱动器 S.M.A.R.T 监控、历史趋势和现实世界故障阈值 - AnalogJ/scrutiny",
-  "translation": "machine-translated"
+  "description": "存储设备监控仪表板，可跟踪 SMART 健康状况、历史指标及故障迹象。"
 }

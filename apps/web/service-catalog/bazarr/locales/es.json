@@ -1,4 +1,3 @@
 {
-  "description": "Bazarr es una aplicación complementaria de Sonarr y Radarr.",
-  "translation": "machine-translated"
+  "description": "Gestor de subtítulos que se integra con Sonarr y Radarr para buscar y descargar subtítulos para una biblioteca multimedia."
 }

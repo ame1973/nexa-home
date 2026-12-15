@@ -1,4 +1,3 @@
 {
-  "description": "Servidor Minecraft basado en web + proxy + administrador de modpack.",
-  "translation": "machine-translated"
+  "description": "Panel web para configurar servidores, proxies y paquetes de mods de Minecraft."
 }

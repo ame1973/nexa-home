@@ -1,4 +1,3 @@
 {
-  "description": "惡意流量偵測系統。",
-  "translation": "machine-translated"
+  "description": "網路威脅偵測系統，可利用已知攻擊模式及威脅情報識別惡意流量。"
 }

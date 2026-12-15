@@ -1,3 +1,3 @@
 {
-  "description": "Deploy the web UI (Kubernetes Dashboard) and access it."
+  "description": "Web user interface for viewing and managing Kubernetes clusters, workloads, and resources."
 }

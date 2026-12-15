@@ -1,4 +1,3 @@
 {
-  "description": "멋지고 사용하기 쉽고 반응성이 뛰어난 자체 호스팅 도커 compose.yaml 스택 지향 관리자 - louislam/dockge",
-  "translation": "machine-translated"
+  "description": "Docker Compose 애플리케이션 스택을 만들고 관리하는 자체 호스팅 웹 인터페이스입니다."
 }

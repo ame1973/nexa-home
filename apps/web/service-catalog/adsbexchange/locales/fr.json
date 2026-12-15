@@ -1,3 +1,3 @@
 {
-  "description": "Métriques et tableaux de bord"
+  "description": "Service communautaire de suivi des vols qui affiche les avions à partir des données ADS-B et d’autres signaux transmis par un réseau de récepteurs."
 }

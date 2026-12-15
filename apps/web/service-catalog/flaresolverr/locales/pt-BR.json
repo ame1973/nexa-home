@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Serviço proxy que usa um navegador para obter páginas protegidas por desafios antibot para aplicativos compatíveis."
 }

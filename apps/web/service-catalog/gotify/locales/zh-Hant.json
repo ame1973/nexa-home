@@ -1,4 +1,3 @@
 {
-  "description": "一個用於發送和接收訊息的簡單伺服器",
-  "translation": "machine-translated"
+  "description": "自架通知伺服器，可透過 REST API、行動或桌面用戶端傳送及接收訊息。"
 }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useI18n } from "@/app/preferences";
-import { serviceDescription, sortServicePresets, type ServicePreset } from "@/lib/service-presets";
+import { serviceDescription, sortServicePresets, type ServiceCategoryDescriptionKey, type ServicePreset } from "@/lib/service-presets";
 import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { ModalContent } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +23,15 @@ export function ServicePresetPicker({
     const term = query.trim().toLocaleLowerCase(locale);
     if (!term) return ordered;
     return ordered.filter((preset) =>
-      [preset.name, t(preset.description), preset.website, preset.license]
+      [
+        preset.name,
+        serviceDescription(preset, locale, (key) => t(key)),
+        preset.description.startsWith("preset")
+          ? t(preset.description as ServiceCategoryDescriptionKey)
+          : "",
+        preset.website,
+        preset.license,
+      ]
         .join(" ")
         .toLocaleLowerCase(locale)
         .includes(term),

@@ -93,7 +93,7 @@ const featuredIds = [
   "frigate",
   "homebridge",
 ] as const;
-const featuredRank = new Map(featuredIds.map((id, index) => [id, index]));
+const featuredRank = new Map<string, number>(featuredIds.map((id, index) => [id, index]));
 export const sortServicePresets = (locale: string) =>
   servicePresets.filter((preset) => !preset.deprecated).sort(
     (a, b) =>

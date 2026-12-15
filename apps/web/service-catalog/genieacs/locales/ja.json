@@ -1,4 +1,3 @@
 {
-  "description": "高速かつ軽量の TR-069 自動構成サーバー (ACS) - genieacs/genieacs",
-  "translation": "machine-translated"
+  "description": "TR-069プロトコルを使用して顧客宅内機器を遠隔設定・管理するオートコンフィグレーションサーバーです。"
 }

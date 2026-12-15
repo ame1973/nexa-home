@@ -1,3 +1,3 @@
 {
-  "description": "Métriques et tableaux de bord"
+  "description": "Démon de surveillance des processus et du système qui vérifie les programmes, systèmes de fichiers, répertoires, hôtes et services."
 }

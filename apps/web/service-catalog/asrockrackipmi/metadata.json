@@ -7,7 +7,7 @@
   "descriptionKey": "presetGeneralSelfHosted",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionCheckedOn": "2026-12-11",
   "descriptionCheckedUrl": "https://www.asrockrack.com/support/faq.de.asp?id=28",
   "descriptionSourceUrl": "https://www.asrockrack.com/support/faq.de.asp?id=28"

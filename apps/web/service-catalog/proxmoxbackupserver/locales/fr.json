@@ -1,3 +1,3 @@
 {
-  "description": "Gestion de la virtualisation"
+  "description": "Serveur de sauvegarde et de restauration pour protéger et rétablir machines virtuelles, conteneurs et hôtes physiques."
 }

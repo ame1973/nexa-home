@@ -1,3 +1,4 @@
 {
-  "description": "Administración de redes y servidores"
+  "description": "Escáner de red ligero con interfaz web para descubrir dispositivos, seguir su disponibilidad y avisar de nuevos equipos.",
+  "translation": "machine-translated"
 }

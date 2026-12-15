@@ -1,3 +1,3 @@
 {
-  "description": "Gestion des téléchargements"
+  "description": "Outil d’automatisation qui surveille les canaux d’annonces IRC et les flux, filtre les nouvelles publications et transmet les résultats aux clients de téléchargement."
 }

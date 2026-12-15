@@ -1,4 +1,3 @@
 {
-  "description": "與 3D 列印機一起使用的 ESP8266/ESP8285/ESP32 韌體。",
-  "translation": "machine-translated"
+  "description": "適用於搭載 ESP8266、ESP8285 或 ESP32 控制板之 3D 印表機的韌體與網頁控制介面。"
 }

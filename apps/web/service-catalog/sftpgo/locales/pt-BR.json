@@ -1,3 +1,3 @@
 {
-  "description": "Armazenamento de arquivos e colaboração"
+  "description": "Servidor configurável de transferência de arquivos com suporte a SFTP, HTTP/S, FTP/S, WebDAV e armazenamento em nuvem."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "秘密管理、加密即服务和特权访问管理的工具 - hashcorp/vault",
-  "translation": "machine-translated"
+  "description": "机密管理平台，可存储敏感凭据和数据、控制访问并加密。"
 }

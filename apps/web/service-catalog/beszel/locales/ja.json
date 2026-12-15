@@ -1,4 +1,3 @@
 {
-  "description": "履歴データ、Docker 統計、およびアラートを使用した軽量のサーバー監視。",
-  "translation": "machine-translated"
+  "description": "履歴メトリクス、Dockerコンテナー統計、アラート機能を備えた軽量サーバー監視基盤です。"
 }

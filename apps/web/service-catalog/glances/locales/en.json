@@ -1,3 +1,3 @@
 {
-  "description": "Glances is a cross-platform curses-based system monitoring tool written in Python."
+  "description": "Cross-platform system-monitoring tool that displays CPU, memory, storage, network, and process metrics in a terminal or web interface."
 }

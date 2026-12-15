@@ -1,4 +1,4 @@
 {
-  "description": "通过 WiFi 使用 ESP32 控制 WS2812B 和更多类型的数字 RGB LED！",
+  "description": "控制可寻址 LED 灯光的固件，可通过网络和 ESP 控制器设置灯光效果。",
   "translation": "machine-translated"
 }

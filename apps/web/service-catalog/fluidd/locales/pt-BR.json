@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Interface web para configurar e controlar impressoras 3D que executam o firmware Klipper."
 }

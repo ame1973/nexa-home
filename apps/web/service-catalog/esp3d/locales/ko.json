@@ -1,4 +1,3 @@
 {
-  "description": "3D 프린터와 함께 사용되는 ESP8266/ESP8285/ESP32용 FW입니다.",
-  "translation": "machine-translated"
+  "description": "ESP8266, ESP8285 또는 ESP32 컨트롤러 보드를 사용하는 3D 프린터용 펌웨어 및 웹 제어 인터페이스입니다."
 }

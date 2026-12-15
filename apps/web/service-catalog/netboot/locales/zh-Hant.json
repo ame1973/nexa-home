@@ -1,4 +1,3 @@
 {
-  "description": "netboot.xyz 可讓您從 iPXE 專案支援的簡單易用的選單中以 PXE 方式引導許多作業系統安裝程式和公用程式。",
-  "translation": "machine-translated"
+  "description": "網路開機選單，可透過 iPXE 與 PXE 啟動作業系統安裝程式、復原工具及公用程式。"
 }

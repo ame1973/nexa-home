@@ -1,4 +1,3 @@
 {
-  "description": "用于生成、存储和同步 AI IDE 配置的开源平台。",
-  "translation": "machine-translated"
+  "description": "开源平台，可生成、存储和同步 AI 代码编辑器的配置提示。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "使用許多 DNS 提供者的 WebUI 定期更新 DNS 記錄的容器 - qdm12/ddns-updater",
-  "translation": "machine-translated"
+  "description": "容器化動態 DNS 更新工具，可定期使用目前 IP 位址更新多家支援業者的 DNS 記錄。"
 }

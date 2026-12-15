@@ -1,4 +1,3 @@
 {
-  "description": "HOOBS は、お気に入りのエコシステムと互換性のあるスマート アクセサリーを作成します。",
-  "translation": "machine-translated"
+  "description": "スマートアクセサリーをApple HomeKitなどの対応エコシステムへ接続するホームオートメーションブリッジです。"
 }

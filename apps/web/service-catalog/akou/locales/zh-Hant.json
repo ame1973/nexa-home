@@ -1,4 +1,3 @@
 {
-  "description": "在您自己的電腦上錄製您的通話，在機器上進行轉錄，並在其運行時詢問通話情況。",
-  "translation": "machine-translated"
+  "description": "本機通話記錄助理，可在電腦上錄音、於裝置端轉錄，並能在通話進行時針對內容提問。"
 }

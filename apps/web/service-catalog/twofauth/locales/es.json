@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Aplicación web autoalojada para almacenar cuentas de autenticación de dos factores y generar códigos de un solo uso."
 }

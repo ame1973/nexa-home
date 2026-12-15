@@ -1,4 +1,3 @@
 {
-  "description": "LibreChat は、すべての AI 会話を 1 つの統合されたカスタマイズ可能なインターフェイスにまとめます。",
-  "translation": "machine-translated"
+  "description": "複数のAIアシスタントやモデルプロバイダーを一つのカスタマイズ可能なワークスペースにまとめるセルフホスト型チャット画面です。"
 }

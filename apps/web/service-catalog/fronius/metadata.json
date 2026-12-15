@@ -7,7 +7,7 @@
   "descriptionKey": "presetPhotoLibrary",
   "logo": "logo.svg",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://www.fronius.com/en",
   "descriptionCheckedOn": "2026-12-11"
 }

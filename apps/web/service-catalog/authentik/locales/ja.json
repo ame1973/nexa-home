@@ -1,4 +1,3 @@
 {
-  "description": "すべての認証を統合プラットフォームに組み込みます。",
-  "translation": "machine-translated"
+  "description": "アプリケーションにシングルサインオン、認証、ユーザー管理を追加するIDプロバイダー兼アクセス管理基盤です。"
 }

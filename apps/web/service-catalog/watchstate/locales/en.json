@@ -1,3 +1,3 @@
 {
-  "description": "Self-hosted service to sync your plex, jellyfin and emby play state."
+  "description": "Self-hosted service that synchronizes watched status and playback progress across Plex, Jellyfin, and Emby servers."
 }

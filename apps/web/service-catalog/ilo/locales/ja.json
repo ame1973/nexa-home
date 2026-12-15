@@ -1,4 +1,3 @@
 {
-  "description": "HPE Integrated Lights-Out (iLO)、シリコン ルート オブ トラスト、リモート アクセス、ライフサイクル保護を使用して、HPE ProLiant サーバーを保護および管理します。",
-  "translation": "machine-translated"
+  "description": "HPE ProLiantサーバーを遠隔監視・管理するためのアウトオブバンド管理コントローラーです。"
 }

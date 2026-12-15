@@ -1,4 +1,3 @@
 {
-  "description": "Kubernetes 用のクラウドネイティブ分散ブロックストレージ",
-  "translation": "machine-translated"
+  "description": "Kubernetesワークロードに永続ボリュームを提供するクラウドネイティブな分散ブロックストレージです。"
 }

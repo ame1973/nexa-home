@@ -1,4 +1,3 @@
 {
-  "description": "Argus は、Gotify/Slack/その他のメッセージや WebHook を介して新しいソフトウェア リリースを通知する軽量のモニターです。",
-  "translation": "machine-translated"
+  "description": "新しいソフトウェアのリリースを確認し、Gotify、Slack、Webhookなどで通知する軽量モニターです。"
 }

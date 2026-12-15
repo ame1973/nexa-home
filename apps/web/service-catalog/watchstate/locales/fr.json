@@ -1,3 +1,4 @@
 {
-  "description": "Serveur multimédia auto-hébergé"
+  "description": "Service auto-hébergé qui synchronise l’état de visionnage et la progression de lecture entre les serveurs Plex, Jellyfin et Emby.",
+  "translation": "machine-translated"
 }

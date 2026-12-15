@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Serviço de monitoramento que alerta quando tarefas cron, tarefas agendadas e processos em segundo plano não são executados no horário."
 }

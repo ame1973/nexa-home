@@ -1,4 +1,3 @@
 {
-  "description": "Cockpit を使用すると、Web ブラウザ経由で Linux サーバーを簡単に管理できます。",
-  "translation": "machine-translated"
+  "description": "Linuxサーバーやサービスを監視・管理するWebベースの管理インターフェースです。"
 }

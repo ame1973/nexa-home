@@ -1,4 +1,4 @@
 {
-  "description": "Zigbee から MQTT へのブリッジ、独自の Zigbee ブリッジを削除する",
+  "description": "Zigbee機器をMQTTに接続し、ホームオートメーションで利用できるようにするゲートウェイです。",
   "translation": "machine-translated"
 }

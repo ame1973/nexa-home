@@ -1,4 +1,3 @@
 {
-  "description": "快速、轻量级的 TR-069 自动配置服务器 (ACS) - genieacs/genieacs",
-  "translation": "machine-translated"
+  "description": "自动配置服务器，可通过 TR-069 协议远程配置和管理用户端设备。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "LibreNMS 是一个基于 PHP/MySQL 的自动发现网络监控系统。",
-  "translation": "machine-translated"
+  "description": "自動探索式網路監控系統，可追蹤裝置、介面、效能及警示。"
 }

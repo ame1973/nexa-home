@@ -1,4 +1,3 @@
 {
-  "description": "DNS および DHCP サーバーの監視と構成を一元化する",
-  "translation": "machine-translated"
+  "description": "DNS・DHCPサーバーを管理する監視・設定インターフェースです。"
 }

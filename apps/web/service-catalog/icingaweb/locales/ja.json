@@ -1,4 +1,3 @@
 {
-  "description": "ネットワーク、サーバーなどのオープンソース監視。",
-  "translation": "machine-translated"
+  "description": "インフラ監視とIcingaのホスト、サービス、アラート、設定管理を行うWebインターフェースです。"
 }

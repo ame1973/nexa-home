@@ -1,4 +1,3 @@
 {
-  "description": "軽量の Node.js プライベート プロキシ レジストリ",
-  "translation": "machine-translated"
+  "description": "JavaScriptパッケージをホスト・プロキシする軽量なプライベートnpmレジストリーです。"
 }

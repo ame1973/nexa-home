@@ -1,3 +1,4 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Firmware para controlar luzes LED endereçáveis e seus efeitos pela rede usando controladores ESP.",
+  "translation": "machine-translated"
 }

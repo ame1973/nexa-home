@@ -1,3 +1,4 @@
 {
-  "description": "Domotique"
+  "description": "Passerelle Z-Wave vers MQTT avec interface Web pour gérer les appareils Z-Wave.",
+  "translation": "machine-translated"
 }

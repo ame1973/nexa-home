@@ -1,4 +1,3 @@
 {
-  "description": "MineOS は、マウスを数回クリックするだけで Minecraft サーバーを作成、ホスト、管理できる、プラットフォームに依存しないサーバー フロントエンドです。",
-  "translation": "machine-translated"
+  "description": "Minecraftサーバーを作成・ホスト・管理するWebベースのコントロールパネルです。"
 }

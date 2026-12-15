@@ -1,4 +1,3 @@
 {
-  "description": "具有历史数据、docker 统计信息和警报的轻量级服务器监控。",
-  "translation": "machine-translated"
+  "description": "轻量服务器监控平台，提供历史指标、Docker 容器统计和告警。"
 }

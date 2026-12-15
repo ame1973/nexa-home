@@ -1,4 +1,3 @@
 {
-  "description": "Aplicación C# con el objetivo principal de cultivar tarjetas Steam de varias cuentas simultáneamente.",
-  "translation": "machine-translated"
+  "description": "Aplicación que automatiza la obtención de cromos de Steam en varias cuentas al mismo tiempo."
 }

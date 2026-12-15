@@ -1,4 +1,3 @@
 {
-  "description": "ローカルのみの運用を可能にする真空ロボットのクラウド代替",
-  "translation": "machine-translated"
+  "description": "対応ロボット掃除機をクラウド接続なしでローカル動作させるファームウェア・制御インターフェースです。"
 }

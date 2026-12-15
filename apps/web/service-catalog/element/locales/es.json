@@ -1,3 +1,3 @@
 {
-  "description": "Comunicación y colaboración en equipo"
+  "description": "Cliente de mensajería y colaboración basado en Matrix, con cifrado de extremo a extremo, autoalojable e interoperable en la red Matrix."
 }

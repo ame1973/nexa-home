@@ -1,4 +1,3 @@
 {
-  "description": "Apcupsd UPS 제어 소프트웨어를 무료로 다운로드하세요.",
-  "translation": "machine-translated"
+  "description": "APC 무정전 전원 장치를 모니터링하고 제어하는 데몬으로, 상태를 보고하고 필요한 종료 절차를 처리합니다."
 }

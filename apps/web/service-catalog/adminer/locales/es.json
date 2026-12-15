@@ -1,4 +1,3 @@
 {
-  "description": "El administrador está disponible para: MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL, Oracle.",
-  "translation": "machine-translated"
+  "description": "Herramienta ligera de administración de bases de datos web compatible con MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL y Oracle."
 }

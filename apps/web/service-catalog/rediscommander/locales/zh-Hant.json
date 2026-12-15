@@ -1,4 +1,3 @@
 {
-  "description": "Redis 指揮官。什麼是 Redis 指揮官？",
-  "translation": "machine-translated"
+  "description": "網頁介面，可瀏覽、編輯及管理 Redis 資料庫中的金鑰與資料。"
 }

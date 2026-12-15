@@ -1,3 +1,4 @@
 {
-  "description": "خادم وسائط مستضاف ذاتياً"
+  "description": "خدمة مستضافة ذاتيًا لمزامنة حالة المشاهدة وتقدم التشغيل بين خوادم Plex وJellyfin وEmby.",
+  "translation": "machine-translated"
 }

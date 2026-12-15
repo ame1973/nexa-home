@@ -1,4 +1,4 @@
 {
-  "description": "Go で書かれた軽量ネットワーク IP スキャナー。",
+  "description": "Web画面でネットワーク上の機器を検出し、稼働状況を追跡して新しいホストを通知する軽量スキャナーです。",
   "translation": "machine-translated"
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Micrologiciel pour contrôler par réseau des LED adressables et leurs effets à l’aide de contrôleurs ESP.",
+  "translation": "machine-translated"
 }

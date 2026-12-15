@@ -1,4 +1,3 @@
 {
-  "description": "HTML5 등을 위한 자체 호스팅 속도 테스트.",
-  "translation": "machine-translated"
+  "description": "다운로드·업로드 속도, 지연 및 지터를 측정하는 자체 호스팅 HTML5 인터넷 속도 테스트 서버입니다."
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Métricas e painéis"
+  "description": "Painel de monitoramento em tempo real para acompanhar a integridade e o desempenho de Proxmox, Docker, Kubernetes, TrueNAS e vSphere."
 }

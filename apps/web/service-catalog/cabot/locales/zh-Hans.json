@@ -1,4 +1,3 @@
 {
-  "description": "当服务出现故障或指标异常时收到警报",
-  "translation": "machine-translated"
+  "description": "自托管监控与告警系统，可在服务中断或指标异常时通知你。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "恶意流量检测系统。",
-  "translation": "machine-translated"
+  "description": "网络威胁检测系统，可利用已知攻击模式和威胁情报识别恶意流量。"
 }

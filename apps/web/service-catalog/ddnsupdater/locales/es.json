@@ -1,4 +1,3 @@
 {
-  "description": "Contenedor para actualizar registros DNS periódicamente con WebUI para muchos proveedores de DNS - qdm12/ddns-updater",
-  "translation": "machine-translated"
+  "description": "Actualizador de DNS dinámico en contenedor que renueva periódicamente los registros DNS con tu dirección IP actual en proveedores compatibles."
 }

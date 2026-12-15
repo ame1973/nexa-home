@@ -1,4 +1,3 @@
 {
-  "description": "重新命名成人視訊文件，以便 plex/jellyfin 插件和儲存腳本無需用戶輸入即可匹配。",
-  "translation": "machine-translated"
+  "description": "成人影片資料庫的自動檔案重新命名工具，可比對 Plex、Jellyfin、Stash 使用的中繼資料。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Tdarr - FFmpeg/HandBrake + オーディオ/ビデオ ライブラリ分析 + ビデオ ヘルス チェックを使用した分散トランスコード オートメーション (Windows、macOS、Linux、Docker) - HaveAGitGat/Tdarr",
-  "translation": "machine-translated"
+  "description": "動画・音声ライブラリーの分析、変換、品質確認を行う分散型メディアトランスコード自動化ツールです。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Atlantis：Terraform Pull 請求自動化",
-  "translation": "machine-translated"
+  "description": "自架自動化服務，可透過 Webhook 為合併請求執行 Terraform 計畫，並套用已核准的變更。"
 }

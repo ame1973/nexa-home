@@ -1,4 +1,3 @@
 {
-  "description": "Sonarr, SickRage 및 기타 미디어 관리자에 새 인덱서를 추가하기 위한 프록시 서버 - Cardigann/cardigann",
-  "translation": "machine-translated"
+  "description": "Torrent 인덱서를 Sonarr, SickRage 및 기타 미디어 관리 앱에서 사용할 수 있게 하는 프록시입니다."
 }

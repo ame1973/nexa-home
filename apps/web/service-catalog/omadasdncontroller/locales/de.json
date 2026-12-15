@@ -1,3 +1,3 @@
 {
-  "description": "Reverse-Proxy-Verwaltung"
+  "description": "Controller zur zentralen Konfiguration, Überwachung und Verwaltung von Omada-Access-Points, Switches und Gateways."
 }

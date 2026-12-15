@@ -1,4 +1,3 @@
 {
-  "description": "Monitoreo liviano de servidores con datos históricos, estadísticas de Docker y alertas.",
-  "translation": "machine-translated"
+  "description": "Plataforma ligera de supervisión de servidores con métricas históricas, estadísticas de contenedores Docker y alertas."
 }

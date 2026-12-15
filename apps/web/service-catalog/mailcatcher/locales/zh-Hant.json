@@ -1,4 +1,3 @@
 {
-  "description": "MailCatcher MailCatcher。在 GitHub 上分叉我最新版本：0.10.0（2024 年 5 月 25 日星期五發布）。",
-  "translation": "machine-translated"
+  "description": "本機 SMTP 測試工具，可攔截測試郵件並在網頁介面顯示，而不會實際寄出。"
 }

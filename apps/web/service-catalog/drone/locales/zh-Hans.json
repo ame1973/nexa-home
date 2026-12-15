@@ -1,4 +1,3 @@
 {
-  "description": "Harness Open Source 是一个端到端开发人员平台，具有源代码控制管理、CI/CD 管道、托管开发人员环境和工件注册表。",
-  "translation": "machine-translated"
+  "description": "开源持续集成与交付系统，可根据源代码管理事件运行自动化软件构建和部署。"
 }

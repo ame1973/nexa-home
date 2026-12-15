@@ -7,7 +7,7 @@
   "descriptionKey": "presetGeneralSelfHosted",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://www.grampsweb.org/",
   "descriptionCheckedOn": "2026-12-11"
 }

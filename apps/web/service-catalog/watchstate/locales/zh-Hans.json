@@ -1,4 +1,4 @@
 {
-  "description": "自托管服务，用于同步 plex、jellyfin 和 emby 播放状态。",
+  "description": "自托管同步服务，可在 Plex、Jellyfin 和 Emby 服务器之间同步观看状态与播放进度。",
   "translation": "machine-translated"
 }

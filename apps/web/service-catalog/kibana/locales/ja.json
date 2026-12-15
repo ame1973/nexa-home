@@ -1,4 +1,3 @@
 {
-  "description": "Kibana を使用して Elasticsearch に保存されたデータを探索および視覚化します。",
-  "translation": "machine-translated"
+  "description": "Elasticsearchのデータを検索・分析し、グラフ化するデータ探索・可視化インターフェースです。"
 }

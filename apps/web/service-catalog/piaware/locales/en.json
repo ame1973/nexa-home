@@ -1,3 +1,3 @@
 {
-  "description": "Client-side package and programs for forwarding ADS-B data to FlightAware - flightaware/piaware"
+  "description": "Client software for forwarding ADS-B aircraft-tracking data from a receiver to FlightAware."
 }

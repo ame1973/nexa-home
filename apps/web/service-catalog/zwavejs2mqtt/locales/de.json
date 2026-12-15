@@ -1,3 +1,4 @@
 {
-  "description": "Smart-Home-Automatisierung"
+  "description": "Z-Wave-zu-MQTT-Gateway mit Weboberfläche zur Verwaltung von Z-Wave-Geräten.",
+  "translation": "machine-translated"
 }

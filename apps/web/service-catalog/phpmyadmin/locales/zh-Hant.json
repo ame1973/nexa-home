@@ -1,4 +1,3 @@
 {
-  "description": "關於。 phpMyAdmin 是一個用 PHP 編寫的免費軟體工具，設計用於透過網路管理 MySQL 和 MariaDB。",
-  "translation": "machine-translated"
+  "description": "網頁式管理工具，可管理 MySQL 與 MariaDB 資料庫。"
 }

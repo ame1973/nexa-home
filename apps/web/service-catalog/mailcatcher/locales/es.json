@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Herramienta local de pruebas SMTP que captura correos de prueba y los muestra en una interfaz web en lugar de enviarlos."
 }

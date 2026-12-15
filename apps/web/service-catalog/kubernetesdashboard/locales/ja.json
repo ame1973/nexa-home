@@ -1,4 +1,3 @@
 {
-  "description": "Web UI (Kubernetes ダッシュボード) をデプロイし、アクセスします。",
-  "translation": "machine-translated"
+  "description": "Kubernetesクラスター、ワークロード、リソースを表示・管理するWebユーザーインターフェースです。"
 }

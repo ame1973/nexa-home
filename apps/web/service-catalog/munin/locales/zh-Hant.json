@@ -1,4 +1,3 @@
 {
-  "description": "Munin 是網路資源監控工具，可以幫助分析資源趨勢以及剛剛發生了什麼影響了我們的效能？",
-  "translation": "machine-translated"
+  "description": "網路化資源監控系統，可追蹤主機與服務指標並分析效能趨勢。"
 }

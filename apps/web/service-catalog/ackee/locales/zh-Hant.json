@@ -1,4 +1,3 @@
 {
-  "description": "自託管、基於 Node.js 的分析工具，適合關心隱私的人。",
-  "translation": "machine-translated"
+  "description": "為重視隱私的網站管理者打造的自架 Node.js 分析工具，可檢視網站流量概況。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "कंटेनर प्रबंधन"
+  "description": "हल्के Docker कंटेनर में VPN क्लाइंट, जो कई प्रदाताओं, OpenVPN, WireGuard, DNS-over-TLS और अंतर्निहित प्रॉक्सी को समर्थन देता है।"
 }

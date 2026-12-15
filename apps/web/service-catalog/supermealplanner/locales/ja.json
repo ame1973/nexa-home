@@ -1,4 +1,3 @@
 {
-  "description": "自己ホスト型家庭用食事プランナー: 1 つの共有メニュー、各人に合わせたサイズの皿、カレンダーに基づいたバッチ調理、店舗ごとの買い物リスト、および Telegram ボット - GeiserX/SuperMealPlanner",
-  "translation": "machine-translated"
+  "description": "共有メニュー、個別の分量、まとめ調理計画、買い物リスト、メッセージ連携に対応したセルフホスト型献立プランナーです。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Logiciel client qui transmet à FlightAware les données de suivi d’avions ADS-B reçues par un récepteur."
 }

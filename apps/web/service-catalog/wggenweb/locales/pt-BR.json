@@ -1,3 +1,4 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Interface web para gerar configurações de servidor e cliente do WireGuard.",
+  "translation": "machine-translated"
 }

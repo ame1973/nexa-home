@@ -1,4 +1,3 @@
 {
-  "description": "Tvheadend は Linux 向けの主要な TV ストリーミング サーバーです",
-  "translation": "machine-translated"
+  "description": "チューナーのライブテレビ放送をネットワーク上のクライアントへ配信・録画するTVサーバーです。"
 }

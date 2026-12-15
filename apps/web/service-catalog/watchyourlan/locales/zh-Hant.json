@@ -1,4 +1,4 @@
 {
-  "description": "以 Go 編寫的輕量級網路 IP 掃描器。",
+  "description": "輕量網路掃描工具，透過網頁介面探索裝置、追蹤在線狀態，並在發現新主機時發出通知。",
   "translation": "machine-translated"
 }

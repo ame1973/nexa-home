@@ -1,4 +1,3 @@
 {
-  "description": "Tautulli 和 Jellystat 取代 Plex、Jellyfin、Emby、tofa 和 Silo：即時會話、觀看歷史記錄、跨伺服器重複和自動化。",
-  "translation": "machine-translated"
+  "description": "媒體伺服器分析儀表板，可跨多個平台監控即時工作階段、觀看歷史、重複內容及自動化。"
 }

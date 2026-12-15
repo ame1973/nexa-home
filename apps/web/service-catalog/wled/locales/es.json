@@ -1,3 +1,4 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Firmware para controlar luces LED direccionables y sus efectos por red mediante controladores ESP.",
+  "translation": "machine-translated"
 }

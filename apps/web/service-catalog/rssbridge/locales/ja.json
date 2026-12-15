@@ -1,4 +1,3 @@
 {
-  "description": "Web サイトの RSS フィードが欠落しています",
-  "translation": "machine-translated"
+  "description": "RSSフィードを提供しないWebサイトやサービス向けにフィードを生成するツールです。"
 }

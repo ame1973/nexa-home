@@ -1,4 +1,3 @@
 {
-  "description": "基于 Python 的 Plex 媒体服务器监控和跟踪工具",
-  "translation": "machine-translated"
+  "description": "监控与分析工具，可跟踪 Plex Media Server 的使用情况和活动。"
 }

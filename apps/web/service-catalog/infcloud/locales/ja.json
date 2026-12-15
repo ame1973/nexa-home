@@ -1,4 +1,3 @@
 {
-  "description": "InfCloud は、GNU AGPL (バージョン 3.0) でリリースされたオープン ソースの CalDAV/CardDAV Web クライアント実装です。",
-  "translation": "machine-translated"
+  "description": "CalDAV・CardDAVサービスを通じてカレンダー、連絡先、タスク、メモを同期・管理するWebクライアントです。"
 }

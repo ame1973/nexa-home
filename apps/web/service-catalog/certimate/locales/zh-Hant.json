@@ -1,4 +1,3 @@
 {
-  "description": "一款開源免費的自架 SSL 憑證 ACME 工具，可自動執行整個週期的發行、部署、續約和視覺化監控。",
-  "translation": "machine-translated"
+  "description": "自架 ACME 憑證管理工具，可自動化憑證簽發、部署、續期及監控。"
 }

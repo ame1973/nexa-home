@@ -1,4 +1,3 @@
 {
-  "description": "InfCloud 是在 GNU AGPL（版本 3.0）下發布的開源 CalDAV/CardDAV Web 用戶端實作。",
-  "translation": "machine-translated"
+  "description": "網頁用戶端，可透過 CalDAV 與 CardDAV 服務同步及管理行事曆、聯絡人、任務與筆記。"
 }

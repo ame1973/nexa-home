@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Werkzeug zum Empfangen, Untersuchen und Testen von HTTP-Anfragen und E-Mails über eindeutige Adressen.",
+  "translation": "machine-translated"
 }

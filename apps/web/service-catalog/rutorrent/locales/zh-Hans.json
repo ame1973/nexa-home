@@ -1,4 +1,3 @@
 {
-  "description": "rTorrent 的另一个 Web 前端。",
-  "translation": "machine-translated"
+  "description": "网页界面，可管理 rTorrent 下载和设置。"
 }

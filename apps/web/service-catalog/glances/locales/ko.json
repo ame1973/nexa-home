@@ -1,4 +1,3 @@
 {
-  "description": "Glances는 Python으로 작성된 크로스 플랫폼 저주 기반 시스템 모니터링 도구입니다.",
-  "translation": "machine-translated"
+  "description": "터미널이나 웹 인터페이스에서 CPU, 메모리, 저장소, 네트워크 및 프로세스 지표를 보여주는 크로스 플랫폼 시스템 모니터링 도구입니다."
 }

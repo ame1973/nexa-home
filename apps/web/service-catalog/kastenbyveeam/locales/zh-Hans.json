@@ -1,4 +1,3 @@
 {
-  "description": "Veeam Kasten 跨 OpenShift、EKS、AKS 和 GKE 提供策略驱动的 Kubernetes 备份、灾难恢复和应用程序移动性。",
-  "translation": "machine-translated"
+  "description": "Kubernetes 数据保护平台，可在集群间按策略进行备份、灾难恢复和应用迁移。"
 }

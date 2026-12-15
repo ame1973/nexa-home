@@ -1,4 +1,3 @@
 {
-  "description": "JAYCE のアダプティブ プロトタイプ メモリと Bastillion のセルフホスト型 SSH コンソールを探索してください。",
-  "translation": "machine-translated"
+  "description": "リモートサーバーを一元管理し、ブラウザーからアクセスできるセルフホスト型Web SSHコンソールです。"
 }

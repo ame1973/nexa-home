@@ -1,4 +1,3 @@
 {
-  "description": "お気に入りのトレント トラッカーの API サポート。",
-  "translation": "machine-translated"
+  "description": "統一APIを通じてTorrentトラッカーと対応メディア管理ツールを接続するインデクサープロキシです。"
 }

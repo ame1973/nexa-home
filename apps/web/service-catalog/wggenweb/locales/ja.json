@@ -1,4 +1,4 @@
 {
-  "description": "WireGuard 用のシンプルな Web ベースの構成ジェネレーター - vx3r/wg-gen-web",
+  "description": "WireGuardのサーバーとクライアントの設定を生成するWebインターフェースです。",
   "translation": "machine-translated"
 }

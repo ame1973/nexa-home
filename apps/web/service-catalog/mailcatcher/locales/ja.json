@@ -1,4 +1,3 @@
 {
-  "description": "MailCatcher MailCatcher。 GitHub でフォークしてください。 最新バージョン: 0.10.0 (2024 年 5 月 25 日金曜日にリリース)。",
-  "translation": "machine-translated"
+  "description": "テストメールを配信せずに捕捉し、Web画面で確認できるローカルSMTPテストツールです。"
 }

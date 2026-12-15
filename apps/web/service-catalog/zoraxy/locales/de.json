@@ -1,3 +1,4 @@
 {
-  "description": "Reverse-Proxy-Verwaltung"
+  "description": "Selbst gehosteter HTTP-Reverse-Proxy zum Weiterleiten und Routen von Webdatenverkehr.",
+  "translation": "machine-translated"
 }

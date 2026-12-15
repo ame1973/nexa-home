@@ -1,4 +1,3 @@
 {
-  "description": "Plex/Audiobookshelf/Jellyfin 的最小和轻量级有声读物请求管理/愿望清单 - markbeep/AudioBookRequest",
-  "translation": "machine-translated"
+  "description": "轻量的有声书请求和愿望清单界面，可集成 Plex、Audiobookshelf、Jellyfin 及相关媒体工具。"
 }

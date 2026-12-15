@@ -1,4 +1,4 @@
 {
-  "description": "1 クリックのデプロイメントを提供するテンプレートに重点を置いた Docker コンテナを管理するための Web インターフェイス。",
+  "description": "Dockerコンテナを管理し、テンプレートからアプリをデプロイするWebインターフェースです。",
   "translation": "machine-translated"
 }

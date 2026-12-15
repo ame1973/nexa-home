@@ -1,4 +1,3 @@
 {
-  "description": "ADS-B 디코더 readsb / dump1090-fa - wiedehopf/tar1090과 함께 사용할 수 있도록 향상된 웹 인터페이스 제공",
-  "translation": "machine-translated"
+  "description": "호환 디코더가 수신한 항공기 위치 및 ADS-B 데이터를 시각화하는 웹 인터페이스입니다."
 }

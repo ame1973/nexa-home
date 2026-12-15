@@ -1,4 +1,3 @@
 {
-  "description": "C# 应用程序，主要目的是同时从多个帐户刷 Steam 卡。",
-  "translation": "machine-translated"
+  "description": "可同时在多个账户上自动收集 Steam 交易卡牌的应用。"
 }

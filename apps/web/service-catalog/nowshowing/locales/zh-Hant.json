@@ -1,4 +1,3 @@
 {
-  "description": "產生 Plex 最近新增內容的電子郵件和網頁 - ninthwalker/NowShowing",
-  "translation": "machine-translated"
+  "description": "工具，可產生網頁及電子郵件，列出 Plex 媒體資料庫中最近新增的內容。"
 }

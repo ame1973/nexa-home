@@ -1,4 +1,3 @@
 {
-  "description": "使用 Kibana 探索和視覺化儲存在 Elasticsearch 中的資料。",
-  "translation": "machine-translated"
+  "description": "資料探索與視覺化介面，可搜尋、分析並繪製儲存在 Elasticsearch 中的資訊。"
 }

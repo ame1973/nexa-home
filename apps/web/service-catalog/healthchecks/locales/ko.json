@@ -1,4 +1,3 @@
 {
-  "description": "크론 작업, 백그라운드 작업자, 예약된 작업이 제 시간에 실행되지 않으면 즉시 알림을 받으세요.",
-  "translation": "machine-translated"
+  "description": "cron 작업, 예약 태스크 및 백그라운드 작업이 제시간에 실행되지 않을 때 알림을 보내는 모니터링 서비스입니다."
 }

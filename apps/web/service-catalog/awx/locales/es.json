@@ -1,4 +1,3 @@
 {
-  "description": "AWX proporciona una interfaz de usuario basada en web, una API REST y un motor de tareas construido sobre Ansible.",
-  "translation": "machine-translated"
+  "description": "Interfaz web, API REST y motor de tareas para ejecutar y gestionar trabajos de automatización de Ansible."
 }

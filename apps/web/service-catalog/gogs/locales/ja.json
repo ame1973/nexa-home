@@ -1,4 +1,3 @@
 {
-  "description": "独自の Git サービスをホストする簡単な方法",
-  "translation": "machine-translated"
+  "description": "リポジトリーをホストし、ソフトウェアプロジェクトを共同開発するためのセルフホスト型Gitサービスです。"
 }

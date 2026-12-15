@@ -1,4 +1,3 @@
 {
-  "description": "Cloudflare DNS es un servicio DNS autorizado de nivel empresarial que ofrece el tiempo de respuesta más rápido, redundancia incomparable y seguridad avanzada con mitigación de DDoS y DNSSEC integrados.",
-  "translation": "machine-translated"
+  "description": "Servicio DNS autoritativo que aloja registros de dominio y ofrece DNSSEC, redundancia y protección DDoS mediante Cloudflare."
 }

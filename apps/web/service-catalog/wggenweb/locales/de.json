@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Weboberfläche zum Erstellen von WireGuard-Konfigurationen für Server und Clients.",
+  "translation": "machine-translated"
 }

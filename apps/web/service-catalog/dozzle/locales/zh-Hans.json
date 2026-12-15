@@ -1,4 +1,3 @@
 {
-  "description": "Dozzle 是一个适用于 Docker、Swarm 和 Kubernetes 的轻量级开源日志查看器。",
-  "translation": "machine-translated"
+  "description": "轻量网页日志查看器，可监控 Docker 容器、Swarm 服务和 Kubernetes Pod 的日志。"
 }

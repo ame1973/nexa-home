@@ -1,3 +1,4 @@
 {
-  "description": "Gestión de proxy inverso"
+  "description": "Proxy inverso HTTP autoalojado para enrutar y reenviar tráfico web.",
+  "translation": "machine-translated"
 }

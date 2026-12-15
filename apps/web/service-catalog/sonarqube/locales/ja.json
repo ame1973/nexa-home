@@ -1,4 +1,3 @@
 {
-  "description": "数千もの自動化された静的コード分析ルールを使用して、アプリのバグや脆弱性を検出します。",
-  "translation": "machine-translated"
+  "description": "バグ、脆弱性、保守性の問題を検出するコード品質・セキュリティ分析基盤です。"
 }

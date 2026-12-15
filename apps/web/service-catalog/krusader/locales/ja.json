@@ -1,4 +1,3 @@
 {
-  "description": "Krusader は、Midnight Commander や Total Commander に似た、*nix 世界の KDE Plasma およびその他のデスクトップ用の高度なツインパネル (コマンダー スタイル) ファイル マネージャーです。",
-  "translation": "machine-translated"
+  "description": "KDEやUnix系デスクトップ向けの2ペインファイルマネージャーで、コピー・移動など高度なファイル管理機能を備えています。"
 }

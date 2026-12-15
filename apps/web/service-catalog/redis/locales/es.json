@@ -1,3 +1,3 @@
 {
-  "description": "Administración de bases de datos"
+  "description": "Almacén de datos en memoria y agente de mensajes para caché, aplicaciones en tiempo real, colas y acceso rápido a datos."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Un servidor proxy para agregar nuevos indexadores a Sonarr, SickRage y otros administradores de medios - cardigann/cardigann",
-  "translation": "machine-translated"
+  "description": "Proxy de indexadores que permite usar indexadores de torrents desde Sonarr, SickRage y otras aplicaciones de gestión multimedia."
 }

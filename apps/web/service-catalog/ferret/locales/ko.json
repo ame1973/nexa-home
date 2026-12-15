@@ -1,4 +1,3 @@
 {
-  "description": "REST API와 Claude용 MCP 서버를 갖춘 자체 호스팅 홈 인벤토리 등 소유한 모든 것을 찾아보세요.",
-  "translation": "machine-translated"
+  "description": "소지품을 목록화하고 찾을 수 있는 자체 호스팅 가정용 인벤토리 시스템으로, REST API 및 MCP 연동을 지원합니다."
 }

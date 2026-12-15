@@ -1,4 +1,3 @@
 {
-  "description": "웹 UI, GraphQL API 및 Servarr 스택 통합을 갖춘 자체 호스팅 BitTorrent 인덱서, DHT 크롤러, 콘텐츠 분류자 및 토렌트 검색 엔진입니다.",
-  "translation": "machine-translated"
+  "description": "콘텐츠 분류, 토렌트 검색, 웹 인터페이스 및 Servarr 연동 기능을 갖춘 자체 호스팅 BitTorrent 인덱서이자 DHT 크롤러입니다."
 }

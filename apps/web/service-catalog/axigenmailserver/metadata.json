@@ -7,7 +7,7 @@
   "descriptionKey": "presetContainerManagement",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://www.axigen.com/mail-server/download/",
   "descriptionCheckedOn": "2026-12-11"
 }

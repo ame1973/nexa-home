@@ -7,7 +7,7 @@
   "descriptionKey": "presetNetworkManagement",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "official-website",
+  "descriptionSource": "service-manifest",
   "descriptionSourceUrl": "https://networkupstools.org/",
   "descriptionCheckedOn": "2026-12-11"
 }

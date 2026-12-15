@@ -21,7 +21,7 @@ One Go process, local SQLite, and no separate database service.
 
 ## Features
 
-- Organize services with favorites, categories, tags, batch changes and keyboard-friendly search; add from a searchable self-hosted app catalog with localized category descriptions and bundled logos.
+- Organize services with favorites, categories, tags, batch changes and keyboard-friendly search; add from a searchable self-hosted app catalog with localized service descriptions and bundled logos.
 - Choose from five layouts and palettes, backgrounds, glass effects and advanced CSS with safe recovery.
 - Optionally monitor trusted HTTP(S) endpoints, inspect recent health events and configure notifications.
 - Choose a public or private homepage, upload validated icons and export portable backups with images.

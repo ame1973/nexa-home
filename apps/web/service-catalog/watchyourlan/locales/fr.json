@@ -1,3 +1,4 @@
 {
-  "description": "Administration réseau et serveur"
+  "description": "Analyseur réseau léger avec interface Web pour découvrir les appareils, suivre leur disponibilité et signaler les nouveaux hôtes.",
+  "translation": "machine-translated"
 }

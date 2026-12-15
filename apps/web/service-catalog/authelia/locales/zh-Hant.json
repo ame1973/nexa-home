@@ -1,4 +1,3 @@
 {
-  "description": "Authelia 是一個免費開源 IAM 平台和 OpenID Certified™ OpenID Connect 1.0 供應商；提供現代、靈活的身份驗證和授權。",
-  "translation": "machine-translated"
+  "description": "開放原始碼身分與存取管理服務，可為反向代理後方的應用程式提供單一登入與多重要素驗證。"
 }

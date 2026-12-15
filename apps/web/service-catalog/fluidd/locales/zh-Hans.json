@@ -1,4 +1,3 @@
 {
-  "description": "Fluidd 是 Klipper UI。专注于可用性、灵活性和响应式体验",
-  "translation": "machine-translated"
+  "description": "网页界面，可配置和控制运行 Klipper 固件的 3D 打印机。"
 }

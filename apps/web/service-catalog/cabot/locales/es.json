@@ -1,4 +1,3 @@
 {
-  "description": "Reciba alertas cuando los servicios dejen de funcionar o las métricas se vuelvan locas",
-  "translation": "machine-translated"
+  "description": "Sistema de supervisión y alertas autoalojado que avisa de interrupciones de servicios y métricas anómalas."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "ZigBee デバイスを制御するための deCONZ REST-API プラグイン。",
-  "translation": "machine-translated"
+  "description": "対応するConBeeまたはRaspBeeハードウェアを介してZigbee機器を制御するホームオートメーションゲートウェイとREST APIです。"
 }

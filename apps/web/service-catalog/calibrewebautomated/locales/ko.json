@@ -1,4 +1,3 @@
 {
-  "description": "Calibre-Web이지만 자동화되었으며 수많은 새로운 기능이 포함되어 있습니다!",
-  "translation": "machine-translated"
+  "description": "전자책 라이브러리를 관리하는 자동화된 Calibre-Web 환경으로, 자동 가져오기 및 추가 도서 처리 기능을 제공합니다."
 }

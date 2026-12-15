@@ -1,4 +1,3 @@
 {
-  "description": "基于 xTeVe 的 Kernel/Plex/Jellyfin/Emby 的 M3U 代理 - Threadfin/Threadfin",
-  "translation": "machine-translated"
+  "description": "IPTV 服务的 M3U 代理和播放列表管理器，兼容 Plex、Jellyfin 和 Emby。"
 }

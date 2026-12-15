@@ -1,4 +1,4 @@
 {
-  "description": "Zigbee에서 MQTT 브리지로, 독점 Zigbee 브리지를 제거하세요",
+  "description": "Zigbee 장치를 MQTT에 연결해 홈 자동화 시스템에서 사용할 수 있게 하는 게이트웨이입니다.",
   "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Software de monitoreo de cambios de sitios web: reciba una alerta cuando un sitio web o una página web cambie, con resúmenes de IA y un servidor MCP.",
-  "translation": "machine-translated"
+  "description": "Monitor de cambios web que comprueba actualizaciones en páginas y envía avisos, con resúmenes de IA opcionales y un servidor MCP."
 }

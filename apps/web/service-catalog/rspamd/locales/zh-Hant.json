@@ -1,4 +1,3 @@
 {
-  "description": "Rspamd 是一種電子郵件安全引擎，可為企業、ESP 和託管供應商封鎖網路釣魚、商業電子郵件洩漏、惡意軟體和垃圾郵件。",
-  "translation": "machine-translated"
+  "description": "電子郵件安全引擎，可過濾垃圾郵件、網路釣魚、惡意軟體及其他不需要的訊息。"
 }

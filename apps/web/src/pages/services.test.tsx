@@ -75,7 +75,7 @@ it("applies a common-service preset and leaves the service URL for the administr
   const dialog = screen.getByRole("dialog");
   await user.type(within(dialog).getByRole("searchbox", { name: "Search" }), "jelly");
   await user.click(
-    within(dialog).getByRole("button", { name: /Jellyfin/ }),
+    within(dialog).getByRole("button", { name: /^Jellyfin/ }),
   );
 
   expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Jellyfin");
@@ -91,11 +91,24 @@ it("applies a common-service preset and leaves the service URL for the administr
   await waitFor(() => expect(router.state.location.pathname).toBe("/admin"));
   expect(saved).toMatchObject({
     name: "Jellyfin",
-    description: "Self-hosted media server",
+    description: "Organize and stream your own movies, shows and music without a cloud account or paid features.",
     iconKind: "lucide",
     iconValue: "catalog-jellyfin",
     links: [{ label: "primary", url: "https://media.example.test" }],
   });
+});
+
+it("searches service-specific descriptions and category labels without crashing", async () => {
+  const { user } = renderRoutes(routes, "/admin/services/new");
+  await user.click(
+    await screen.findByRole("button", { name: "Browse self-hosted apps" }),
+  );
+  const dialog = screen.getByRole("dialog");
+  const search = within(dialog).getByRole("searchbox", { name: "Search" });
+  fireEvent.change(search, { target: { value: "privacy-conscious traffic insights" } });
+  expect(within(dialog).getByRole("button", { name: /Ackee/ })).toBeVisible();
+  fireEvent.change(search, { target: { value: "NAS storage administration" } });
+  expect(within(dialog).getByRole("button", { name: /AirDC\+\+ Web Client/ })).toBeVisible();
 });
 
 it("enables a health check only with a valid endpoint and interval", async () => {

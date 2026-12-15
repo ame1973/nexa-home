@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Serveur de notifications auto-hébergé pour envoyer et recevoir des messages via une API REST et des clients mobiles ou de bureau."
 }

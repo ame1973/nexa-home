@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Medienserver"
+  "description": "Selbst gehosteter Dienst, der den Wiedergabestatus und den Fortschritt zwischen Plex-, Jellyfin- und Emby-Servern synchronisiert.",
+  "translation": "machine-translated"
 }

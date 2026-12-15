@@ -1,3 +1,4 @@
 {
-  "description": "Domótica"
+  "description": "Pasarela que conecta dispositivos Zigbee a MQTT para usarlos con sistemas de domótica.",
+  "translation": "machine-translated"
 }

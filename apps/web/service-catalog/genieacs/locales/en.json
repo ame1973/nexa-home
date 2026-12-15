@@ -1,3 +1,3 @@
 {
-  "description": "A fast and lightweight TR-069 Auto Configuration Server (ACS) - genieacs/genieacs"
+  "description": "Auto Configuration Server for remotely provisioning and managing customer-premises equipment using the TR-069 protocol."
 }

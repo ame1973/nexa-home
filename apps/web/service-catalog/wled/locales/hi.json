@@ -1,3 +1,4 @@
 {
-  "description": "स्व-होस्ट की गई वेब सेवा"
+  "description": "ESP नियंत्रकों से नेटवर्क पर एड्रेसेबल LED लाइट और उनके प्रभाव नियंत्रित करने वाला फ़र्मवेयर।",
+  "translation": "machine-translated"
 }

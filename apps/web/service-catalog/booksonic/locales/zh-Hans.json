@@ -1,4 +1,3 @@
 {
-  "description": "Booksonic 是一款针对有声读物的 Subsonic 服务器和 Android 客户端",
-  "translation": "machine-translated"
+  "description": "以有声书为主的 Subsonic 服务器和 Android 客户端，可流式播放个人有声书收藏。"
 }

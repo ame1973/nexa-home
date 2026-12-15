@@ -1,3 +1,4 @@
 {
-  "description": "Administración de almacenamiento NAS"
+  "description": "Sistema operativo NAS basado en FreeBSD para gestionar y compartir almacenamiento en red.",
+  "translation": "machine-translated"
 }

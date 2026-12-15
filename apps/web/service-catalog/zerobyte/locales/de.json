@@ -1,3 +1,4 @@
 {
-  "description": "NAS-Speicherverwaltung"
+  "description": "Selbst gehostete Weboberfläche zum Planen, Überwachen und Wiederherstellen von Restic-Backups.",
+  "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "SvelteKit、Go、PocketBase で書かれたシンプルな wake on lan Web アプリ。",
-  "translation": "machine-translated"
+  "description": "Wake-on-LANでローカルネットワーク上のコンピューターを起動するWebアプリケーションです。"
 }

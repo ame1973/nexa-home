@@ -1,4 +1,3 @@
 {
-  "description": "Webメール、カレンダー、連絡先、スパム保護を備えたオープンソースのメールサーバー。",
-  "translation": "machine-translated"
+  "description": "Webメール、カレンダー、連絡先、迷惑メール対策を備えたDockerベースのメールサーバースイートです。"
 }

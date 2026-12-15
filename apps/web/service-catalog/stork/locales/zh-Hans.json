@@ -1,4 +1,3 @@
 {
-  "description": "集中监控和配置 DNS 和 DHCP 服务器",
-  "translation": "machine-translated"
+  "description": "监控和配置界面，可管理 DNS 与 DHCP 服务器。"
 }

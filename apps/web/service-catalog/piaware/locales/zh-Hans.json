@@ -1,4 +1,3 @@
 {
-  "description": "用于将 ADS-B 数据转发到 FlightAware 的客户端包和程序 - Flightaware/piaware",
-  "translation": "machine-translated"
+  "description": "客户端软件，可将接收器获取的 ADS-B 航机追踪数据转发到 FlightAware。"
 }

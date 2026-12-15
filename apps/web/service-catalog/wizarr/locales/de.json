@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Medienserver"
+  "description": "Werkzeug zum Einladen und Verwalten von Benutzern für Medienserver wie Jellyfin, Plex und Emby.",
+  "translation": "machine-translated"
 }

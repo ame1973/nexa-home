@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Serveur de configuration automatique pour provisionner et gérer à distance les équipements chez les clients via le protocole TR-069."
 }

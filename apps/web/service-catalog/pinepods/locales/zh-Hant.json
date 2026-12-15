@@ -1,4 +1,3 @@
 {
-  "description": "快如閃電、由 Rust 驅動的播客伺服器，可在所有裝置之間無縫同步。",
-  "translation": "machine-translated"
+  "description": "Podcast 伺服器，可下載、管理及串流播放節目，並在裝置間同步存取。"
 }

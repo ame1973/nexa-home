@@ -1,4 +1,3 @@
 {
-  "description": "웹 및 API 기반 SMTP 테스트.",
-  "translation": "machine-translated"
+  "description": "개발 환경에서 발신 메시지를 가로채 SMTP를 테스트하는 웹 인터페이스 및 API입니다."
 }

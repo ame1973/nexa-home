@@ -1,3 +1,3 @@
 {
-  "description": "Administration de bases de données"
+  "description": "Passerelle d’accès auto-hébergée pour se connecter de manière sécurisée à SSH, HTTPS, Kubernetes, bases de données et bureaux à distance."
 }

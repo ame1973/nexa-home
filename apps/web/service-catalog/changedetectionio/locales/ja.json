@@ -1,4 +1,3 @@
 {
-  "description": "Web サイト変更監視ソフトウェア: AI サマリーと MCP サーバーを使用して、Web サイトまたは Web ページが変更されたときにアラートを受け取ります。",
-  "translation": "machine-translated"
+  "description": "Webページの更新を検出して通知する監視ツールです。任意でAI要約やMCPサーバーも利用できます。"
 }

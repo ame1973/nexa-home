@@ -1,4 +1,3 @@
 {
-  "description": "Proxmox Backup Server 是一種企業備份解決方案，用於備份和還原虛擬機器、容器和實體主機。",
-  "translation": "machine-translated"
+  "description": "備份與復原伺服器，可保護及還原虛擬機器、容器與實體主機。"
 }

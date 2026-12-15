@@ -1,4 +1,4 @@
 {
-  "description": "WiFi를 통해 ESP32를 사용하여 WS2812B 및 기타 다양한 유형의 디지털 RGB LED를 제어하세요!",
+  "description": "ESP 컨트롤러를 사용해 네트워크로 개별 제어 LED 조명과 효과를 제어하는 펌웨어입니다.",
   "translation": "machine-translated"
 }

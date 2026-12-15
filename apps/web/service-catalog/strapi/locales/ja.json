@@ -1,4 +1,3 @@
 {
-  "description": "Strapi は、次世代のヘッドレス CMS、オープンソース、JavaScript/TypeScript であり、コンテンツ豊富なエクスペリエンスを作成、管理し、あらゆるデバイスに公開できるようにします。",
-  "translation": "machine-translated"
+  "description": "構造化コンテンツを作成しAPI経由で配信する、JavaScriptベースのオープンソース・ヘッドレスCMSです。"
 }

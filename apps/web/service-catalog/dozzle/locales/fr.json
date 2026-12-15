@@ -1,3 +1,3 @@
 {
-  "description": "Gestion des conteneurs"
+  "description": "Visionneuse de journaux Web légère pour surveiller les logs des conteneurs Docker, services Swarm et pods Kubernetes."
 }

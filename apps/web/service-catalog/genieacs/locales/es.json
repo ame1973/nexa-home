@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Servidor de configuración automática para aprovisionar y gestionar a distancia equipos en las instalaciones del cliente mediante TR-069."
 }

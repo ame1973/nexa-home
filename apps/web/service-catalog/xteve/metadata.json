@@ -7,7 +7,7 @@
   "descriptionKey": "presetGeneralSelfHosted",
   "logo": "logo.png",
   "deprecated": false,
-  "descriptionSource": "service-manifest",
-  "descriptionCheckedOn": "2026-12-11",
-  "descriptionCheckError": "fetch failed"
+  "descriptionSource": "official-website",
+  "descriptionSourceUrl": "https://github.com/xteve-project/xTeVe",
+  "descriptionCheckedOn": "2026-12-15"
 }

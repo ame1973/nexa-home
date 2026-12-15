@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Serviço de automação auto-hospedado que executa planos do Terraform para pull requests e aplica alterações aprovadas por webhooks."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Analiza el uso de recursos y las características de rendimiento de los contenedores en ejecución.",
-  "translation": "machine-translated"
+  "description": "Servicio que recopila y exporta métricas de uso de recursos y rendimiento de los contenedores en ejecución."
 }

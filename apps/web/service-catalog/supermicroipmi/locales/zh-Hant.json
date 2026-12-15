@@ -1,4 +1,3 @@
 {
-  "description": "SMCIPMITool 是一個帶外 Supermicro 實用程序，允許使用者透過 CLI（命令列介面）與 SuperBlade® 系統和 IPMI 裝置進行互動。",
-  "translation": "machine-translated"
+  "description": "命令列頻外管理工具，可控制 Supermicro SuperBlade 系統及 IPMI 裝置。"
 }

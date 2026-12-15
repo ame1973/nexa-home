@@ -1,4 +1,3 @@
 {
-  "description": "Pterodactyl은 PHP, React, Go로 구축된 무료 오픈 소스 게임 서버 관리 패널입니다.",
-  "translation": "machine-translated"
+  "description": "격리된 컨테이너에서 게임 서버를 배포하고 관리하는 무료 오픈 소스 제어판입니다."
 }

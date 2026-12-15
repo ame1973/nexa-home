@@ -1,4 +1,3 @@
 {
-  "description": "VDI i IAM amb SSO、Nextcloud i Proxmox 的解決方案。",
-  "translation": "machine-translated"
+  "description": "虛擬桌面基礎架構平台，可管理遠端桌面環境及使用者存取。"
 }

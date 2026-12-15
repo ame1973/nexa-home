@@ -1,3 +1,4 @@
 {
-  "description": "Gestion du proxy inverse"
+  "description": "Proxy inverse HTTP auto-hébergé pour acheminer et transférer le trafic Web.",
+  "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Cisco Duo 通过 IAM、防网络钓鱼 MFA、SSO、无密码和设备信任来保护员工访问并防御高级身份威胁。",
-  "translation": "machine-translated"
+  "description": "身份安全平台，为员工访问提供多因素认证、单点登录和设备信任控制。"
 }

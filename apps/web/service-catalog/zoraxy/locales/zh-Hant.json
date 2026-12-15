@@ -1,4 +1,4 @@
 {
-  "description": "通用 HTTP 反向代理和轉送工具。",
+  "description": "自架 HTTP 反向代理，可路由及轉送網頁流量。",
   "translation": "machine-translated"
 }

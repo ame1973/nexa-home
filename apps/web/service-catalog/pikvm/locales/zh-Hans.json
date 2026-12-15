@@ -1,4 +1,3 @@
 {
-  "description": "PiKVM 是世界上最先进、最开放的 KVM over IP。",
-  "translation": "machine-translated"
+  "description": "开源 KVM-over-IP 系统，可通过键盘、视频和鼠标远程控制计算机。"
 }

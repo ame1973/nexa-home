@@ -1,4 +1,3 @@
 {
-  "description": "Argus 是一个轻量级监视器，用于通过 Gotify/Slack/其他消息和/或 WebHooks 通知新软件版本。",
-  "translation": "machine-translated"
+  "description": "轻量的软件版本监控工具，可检测新版本并通过 Gotify、Slack 和 Webhook 发送通知。"
 }

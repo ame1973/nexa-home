@@ -1,4 +1,3 @@
 {
-  "description": "Mainsail 是流行的 Web 介面，用於使用 Klipper 管理和控制 3D 列印機。",
-  "translation": "machine-translated"
+  "description": "網頁介面，可設定及控制執行 Klipper 韌體的 3D 印表機。"
 }

@@ -1,3 +1,4 @@
 {
-  "description": "स्मार्ट होम स्वचालन"
+  "description": "Z-Wave उपकरणों को प्रबंधित करने के लिए वेब इंटरफ़ेस वाला Z-Wave से MQTT गेटवे।",
+  "translation": "machine-translated"
 }

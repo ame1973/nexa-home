@@ -1,4 +1,3 @@
 {
-  "description": "消除任何地方的任何工作负载的碎片并统一治理。",
-  "translation": "machine-translated"
+  "description": "雲原生代理與入口控制器，可路由流量、平衡負載並保護服務。"
 }

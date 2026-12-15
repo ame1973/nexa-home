@@ -1,4 +1,3 @@
 {
-  "description": "実行中のコンテナのリソース使用量とパフォーマンス特性を分析します。",
-  "translation": "machine-translated"
+  "description": "稼働中のコンテナーのリソース使用量や性能メトリクスを収集・出力するデーモンです。"
 }

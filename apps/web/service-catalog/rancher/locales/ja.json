@@ -1,4 +1,3 @@
 {
-  "description": "オープンソースのマルチクラスター オーケストレーション プラットフォームである Rancher を使用すると、運用チームはエンタープライズ Kubernetes を展開、管理、保護できます。",
-  "translation": "machine-translated"
+  "description": "さまざまなインフラ環境でKubernetesクラスターを展開・管理・保護するオープンソース基盤です。"
 }

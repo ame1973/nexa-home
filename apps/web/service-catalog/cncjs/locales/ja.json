@@ -1,4 +1,3 @@
 {
-  "description": "cncjs |このページを編集する",
-  "translation": "machine-translated"
+  "description": "CNCマシンの操作、ジョブ送信、機械状態の監視を行うWebベースのコントローラーです。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Servicio web autoalojado"
+  "description": "Interfaz web para ejecutar de forma segura comandos de shell predefinidos y scripts administrativos rutinarios sin acceso SSH directo."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "一个非常简单的服务器静态主页。",
-  "translation": "machine-translated"
+  "description": "静态主页，可整理服务器上各项服务的链接和状态信息。"
 }

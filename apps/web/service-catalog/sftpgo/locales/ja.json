@@ -1,3 +1,3 @@
 {
-  "description": "ファイル保存と共同作業"
+  "description": "SFTP、HTTP/S、FTP/S、WebDAV、クラウドストレージに対応する、設定可能なファイル転送サーバーです。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "免费下载Apcupsd UPS控制软件。",
-  "translation": "machine-translated"
+  "description": "用于 APC 不间断电源的监控与控制守护进程，可报告状态并处理关机流程。"
 }

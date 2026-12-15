@@ -1,4 +1,3 @@
 {
-  "description": "Vu+ (VuPlus と発音) は、Linux 搭載の DVB 衛星地上デジタル テレビ受信機 (セットトップ ボックス) シリーズです。",
-  "translation": "machine-translated"
+  "description": "放送テレビを視聴・録画するLinuxベースの衛星・デジタルTV受信機プラットフォームです。"
 }

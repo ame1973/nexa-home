@@ -1,4 +1,4 @@
 {
-  "description": "用於管理 Docker 容器的 Web 介面，重點在於提供一鍵部署的範本。",
+  "description": "網頁介面，可管理 Docker 容器並使用範本部署應用程式。",
   "translation": "machine-translated"
 }

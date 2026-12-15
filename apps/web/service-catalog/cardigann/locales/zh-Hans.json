@@ -1,4 +1,3 @@
 {
-  "description": "用于向 Sonarr、SickRage 和其他媒体管理器添加新索引器的代理服务器 - cardigann/cardigann",
-  "translation": "machine-translated"
+  "description": "索引站代理，可将 Torrent 索引站提供给 Sonarr、SickRage 和其他媒体管理应用使用。"
 }

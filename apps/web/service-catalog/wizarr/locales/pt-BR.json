@@ -1,3 +1,4 @@
 {
-  "description": "Servidor de mídia auto-hospedado"
+  "description": "Ferramenta de convite e gerenciamento de usuários para servidores de mídia como Jellyfin, Plex e Emby.",
+  "translation": "machine-translated"
 }

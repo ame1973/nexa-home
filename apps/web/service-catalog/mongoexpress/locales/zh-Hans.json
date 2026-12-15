@@ -1,4 +1,3 @@
 {
-  "description": "基于 Web 的 MongoDB 管理界面，使用 Node.js 和 Express 编写 - mongo-express/mongo-express",
-  "translation": "machine-translated"
+  "description": "网页管理界面，可浏览和管理 MongoDB 数据库与集合。"
 }

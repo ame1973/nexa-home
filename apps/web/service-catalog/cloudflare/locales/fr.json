@@ -1,3 +1,3 @@
 {
-  "description": "Filtrage DNS et blocage des publicités"
+  "description": "Service DNS faisant autorité qui héberge les enregistrements de domaine et fournit DNSSEC, redondance et protection contre les DDoS via Cloudflare."
 }

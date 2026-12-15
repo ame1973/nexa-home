@@ -1,4 +1,3 @@
 {
-  "description": "비밀 관리, 서비스형 암호화, 권한 있는 액세스 관리를 위한 도구 - hashicorp/vault",
-  "translation": "machine-translated"
+  "description": "민감한 자격 증명과 데이터를 저장하고 접근을 제어하며 암호화하는 시크릿 관리 플랫폼입니다."
 }

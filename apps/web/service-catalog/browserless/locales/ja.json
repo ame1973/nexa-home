@@ -1,4 +1,3 @@
 {
-  "description": "AI エージェントに、クラッシュしたりブロックされたりしないクラウド ブラウザを提供します。",
-  "translation": "machine-translated"
+  "description": "ブラウザー自動化APIを使ってアプリケーションからWeb操作を実行できる、リモートのヘッドレスブラウザーサービスです。"
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Ferramenta para receber, inspecionar e testar requisições HTTP e e-mails por meio de endereços exclusivos.",
+  "translation": "machine-translated"
 }

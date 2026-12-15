@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Firmware zur Netzwerksteuerung adressierbarer LED-Leuchten und Effekte mit ESP-Controllern.",
+  "translation": "machine-translated"
 }

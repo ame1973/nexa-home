@@ -1,4 +1,3 @@
 {
-  "description": "管理员适用于：MySQL、MariaDB、PostgreSQL、CockroachDB、SQLite、MS SQL、Oracle。",
-  "translation": "machine-translated"
+  "description": "轻量网页数据库管理工具，支持 MySQL、MariaDB、PostgreSQL、CockroachDB、SQLite、MS SQL 和 Oracle。"
 }

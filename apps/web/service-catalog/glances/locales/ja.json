@@ -1,4 +1,3 @@
 {
-  "description": "Glances は、Python で書かれたクロスプラットフォームの Curses ベースのシステム監視ツールです。",
-  "translation": "machine-translated"
+  "description": "CPU、メモリー、ストレージ、ネットワーク、プロセスのメトリクスを端末またはWeb画面で表示するクロスプラットフォーム監視ツールです。"
 }

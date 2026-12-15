@@ -1,4 +1,3 @@
 {
-  "description": "RabbitMQ。 1 つのブローカーがすべてをキューに入れます。",
-  "translation": "machine-translated"
+  "description": "アプリケーションやサービス間のメッセージをキューイング・ルーティング・配信するメッセージブローカーです。"
 }

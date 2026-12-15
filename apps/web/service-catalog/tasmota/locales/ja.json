@@ -1,4 +1,3 @@
 {
-  "description": "WebUI、OTA アップデート、タイマーまたはルールを使用した自動化、拡張性、MQTT、HTTP、シリアル、または KNX を使用した完全なローカル制御を使用した簡単な構成を備えた、ESP8266 および ESP32 ベースのデバイス用の代替ファームウェア。",
-  "translation": "machine-translated"
+  "description": "ESP8266・ESP32機器向けオープンソースファームウェアで、Web画面・MQTT・HTTP・ルールによるローカル制御を可能にします。"
 }

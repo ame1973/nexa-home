@@ -1,3 +1,4 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Weboberfläche zur Verwaltung der XCP-ng-Infrastruktur einschließlich Hosts, virtuellen Maschinen und Backups.",
+  "translation": "machine-translated"
 }

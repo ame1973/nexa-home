@@ -1,4 +1,3 @@
 {
-  "description": "Brother 提供各种打印机、传真机和其他办公设备。",
-  "translation": "machine-translated"
+  "description": "支持的 Brother 网络打印机所使用的网页状态与管理界面，可监控和配置打印机。"
 }

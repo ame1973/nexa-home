@@ -1,3 +1,3 @@
 {
-  "description": "Messwerte und Dashboards"
+  "description": "Website-Änderungsmonitor, der Seiten auf Aktualisierungen prüft und Benachrichtigungen sendet, optional mit KI-Zusammenfassungen und MCP-Server."
 }

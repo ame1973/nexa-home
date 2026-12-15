@@ -1,4 +1,3 @@
 {
-  "description": "分析正在运行的容器的资源使用情况和性能特征。",
-  "translation": "machine-translated"
+  "description": "守护进程，可收集并导出运行中容器的资源使用量和性能指标。"
 }

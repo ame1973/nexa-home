@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Überwachungsdienst, der benachrichtigt, wenn Cronjobs, geplante Aufgaben und Hintergrundprozesse nicht rechtzeitig ausgeführt werden."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Bazarr 是 Sonarr 和 Radarr 的配對應用程式。",
-  "translation": "machine-translated"
+  "description": "字幕管理器，可與 Sonarr、Radarr 搭配，為媒體資料庫搜尋並下載字幕。"
 }

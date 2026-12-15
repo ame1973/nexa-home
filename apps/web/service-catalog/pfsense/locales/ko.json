@@ -1,4 +1,3 @@
 {
-  "description": "pfSense는 통합 위협 관리, 로드 밸런싱, 다중 WAN 등을 갖춘 무료 오픈 소스 방화벽이자 라우터입니다.",
-  "translation": "machine-translated"
+  "description": "통합 위협 관리, 부하 분산 및 멀티 WAN 기능을 제공하는 오픈 소스 방화벽·라우팅 플랫폼입니다."
 }

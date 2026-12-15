@@ -1,3 +1,4 @@
 {
-  "description": "Управление хранилищем NAS"
+  "description": "Операционная система NAS на базе FreeBSD для управления сетевым хранилищем и его совместного использования.",
+  "translation": "machine-translated"
 }

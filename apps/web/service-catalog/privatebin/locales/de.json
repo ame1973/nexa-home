@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Webdienst"
+  "description": "Clientseitig verschlüsselter Pastebin zum sicheren Teilen von Text, den der Server nicht lesen kann."
 }

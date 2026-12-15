@@ -1,4 +1,3 @@
 {
-  "description": "將 MediUX 海報影像用於媒體伺服器內容的工具 - mediux-team/aura",
-  "translation": "machine-translated"
+  "description": "媒體伺服器美術圖工具，可從 MediUX 尋找並套用海報圖片至媒體資料庫。"
 }

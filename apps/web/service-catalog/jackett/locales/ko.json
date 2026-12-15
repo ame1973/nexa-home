@@ -1,4 +1,3 @@
 {
-  "description": "여러분이 선호하는 토렌트 추적기에 대한 API 지원.",
-  "translation": "machine-translated"
+  "description": "통합 API를 통해 토렌트 트래커와 호환 미디어 관리자를 연결하는 인덱서 프록시입니다."
 }

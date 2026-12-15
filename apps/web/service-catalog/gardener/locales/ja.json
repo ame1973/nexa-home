@@ -1,4 +1,3 @@
 {
-  "description": "適切に行われたマネージド Kubernetes サービス",
-  "translation": "machine-translated"
+  "description": "複数のクラウドやインフラ環境でマネージドKubernetesクラスターを構築・運用する管理プラットフォームです。"
 }

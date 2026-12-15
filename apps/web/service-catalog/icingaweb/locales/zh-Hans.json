@@ -1,4 +1,3 @@
 {
-  "description": "针对网络、服务器等的开源监控。",
-  "translation": "machine-translated"
+  "description": "网页界面，可监控基础设施并管理 Icinga 主机、服务、告警和配置。"
 }

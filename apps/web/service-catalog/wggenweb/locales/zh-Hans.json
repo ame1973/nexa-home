@@ -1,4 +1,4 @@
 {
-  "description": "WireGuard 的基于 Web 的简单配置生成器 - vx3r/wg-gen-web",
+  "description": "网页界面，可生成 WireGuard 服务器和客户端配置。",
   "translation": "machine-translated"
 }

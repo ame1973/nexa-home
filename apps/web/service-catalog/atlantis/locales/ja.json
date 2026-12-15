@@ -1,4 +1,3 @@
 {
-  "description": "Atlantis: Terraform プル リクエストの自動化",
-  "translation": "machine-translated"
+  "description": "プルリクエストに対してTerraformのplanを実行し、承認された変更を適用するセルフホスト型自動化サービスです。Webhookで連携します。"
 }

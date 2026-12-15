@@ -1,4 +1,3 @@
 {
-  "description": "功能齊全且高度可設定的 SFTP、HTTP/S、FTP/S 和 WebDAV 伺服器 - S3、Google 雲端儲存、Azure Blob - drakkan/sftpgo",
-  "translation": "machine-translated"
+  "description": "可設定的檔案傳輸伺服器，支援 SFTP、HTTP/S、FTP/S、WebDAV 及雲端儲存後端。"
 }

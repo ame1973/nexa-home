@@ -1,3 +1,3 @@
 {
-  "description": "セルフホスト型ウェブサービス"
+  "description": "短縮リンクを管理するWeb画面・CLI・REST APIを備えたセルフホスト型URL短縮サービスです。"
 }

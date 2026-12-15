@@ -1,4 +1,3 @@
 {
-  "description": "探索 JAYCE 的自適應原型記憶體和 Basstillion 的自架 SSH 控制台。",
-  "translation": "machine-translated"
+  "description": "自架網頁式 SSH 主控台，可集中管理遠端伺服器並透過瀏覽器存取。"
 }

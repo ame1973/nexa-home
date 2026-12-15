@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Serviço de compartilhamento de texto criptografado no cliente, impedindo que o servidor leia o conteúdo colado."
 }

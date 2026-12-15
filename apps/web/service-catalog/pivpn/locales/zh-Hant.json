@@ -1,4 +1,3 @@
 {
-  "description": "PIVPN：設定 VPN 的最簡單方法。",
-  "translation": "machine-translated"
+  "description": "設定工具，可在 Linux 裝置上使用 WireGuard 或 OpenVPN 建立個人 VPN 伺服器。"
 }

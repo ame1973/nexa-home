@@ -1,3 +1,3 @@
 {
-  "description": "A self-hosted podcast manager/downloader/archiver tool to download podcast episodes as soon as they become live with an integrated player."
+  "description": "Self-hosted podcast manager and downloader that automatically retrieves new episodes and provides an integrated player."
 }

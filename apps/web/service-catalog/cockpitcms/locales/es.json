@@ -1,4 +1,3 @@
 {
-  "description": "Plataforma de contenido simple para gestionar cualquier contenido estructurado",
-  "translation": "machine-translated"
+  "description": "Plataforma de contenido headless para gestionar contenido estructurado y distribuirlo mediante API a sitios web y aplicaciones."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "どこにいても、任意のデバイスから最新の Web ブラウザーを介してアクセスできるリモート マシン上でアップストリーム VS Code を実行します。",
-  "translation": "machine-translated"
+  "description": "リモートマシンでVisual Studio Codeを実行し、どの端末からでもブラウザーでエディターにアクセスできます。"
 }

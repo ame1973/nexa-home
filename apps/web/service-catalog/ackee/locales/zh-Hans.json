@@ -1,4 +1,3 @@
 {
-  "description": "自托管、基于 Node.js 的分析工具，适合那些关心隐私的人。",
-  "translation": "machine-translated"
+  "description": "为重视隐私的网站管理者打造的自托管 Node.js 分析工具，可查看网站流量概况。"
 }

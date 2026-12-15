@@ -1,4 +1,3 @@
 {
-  "description": "Redis 指挥官。什么是 Redis 指挥官？",
-  "translation": "machine-translated"
+  "description": "网页界面，可浏览、编辑和管理 Redis 数据库中的键与数据。"
 }

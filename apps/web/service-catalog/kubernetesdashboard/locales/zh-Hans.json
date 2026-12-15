@@ -1,4 +1,3 @@
 {
-  "description": "部署 Web UI（Kubernetes 仪表板）并访问它。",
-  "translation": "machine-translated"
+  "description": "网页用户界面，可查看和管理 Kubernetes 集群、工作负载及资源。"
 }

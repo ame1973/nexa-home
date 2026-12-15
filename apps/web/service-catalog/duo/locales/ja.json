@@ -1,4 +1,3 @@
 {
-  "description": "Cisco Duo は、IAM、フィッシング耐性のある MFA、SSO、パスワードレス、およびデバイスの信頼性により、従業員のアクセスを保護し、高度な ID の脅威から防御します。",
-  "translation": "machine-translated"
+  "description": "従業員のアクセス向けに多要素認証、シングルサインオン、デバイス信頼制御を提供するIDセキュリティ基盤です。"
 }

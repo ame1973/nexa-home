@@ -1,4 +1,3 @@
 {
-  "description": "可攜式檔案伺服器，具有加速可復原上傳、重複資料刪除、WebDAV、FTP、TFTP、zeroconf、媒體索引器、縮圖++，全部整合在一個檔案中，無依賴",
-  "translation": "machine-translated"
+  "description": "可攜式檔案伺服器，支援可續傳加速上傳、重複資料刪除、WebDAV、SFTP、FTP、TFTP、媒體索引及縮圖。"
 }

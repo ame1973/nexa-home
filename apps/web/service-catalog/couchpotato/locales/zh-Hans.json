@@ -1,4 +1,3 @@
 {
-  "description": "电影发布后，通过 usenet 或 torrent 自动、轻松地以最佳质量下载电影。",
-  "translation": "machine-translated"
+  "description": "自动化电影下载工具，可搜索想看的影片，并将 Usenet 或 Torrent 上匹配的版本发送到下载客户端。"
 }

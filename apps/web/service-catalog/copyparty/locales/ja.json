@@ -1,4 +1,3 @@
 {
-  "description": "高速な再開可能なアップロード、重複排除、WebDAV、FTP、TFTP、zeroconf、メディア インデクサー、サムネイル++ をすべて 1 つのファイルにまとめたポータブル ファイル サーバー (deps なし)",
-  "translation": "machine-translated"
+  "description": "再開可能な高速アップロード、重複排除、WebDAV・SFTP・FTP・TFTP、メディア索引、サムネイルに対応するポータブルファイルサーバーです。"
 }

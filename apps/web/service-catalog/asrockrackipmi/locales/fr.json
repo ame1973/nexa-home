@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Interface de gestion hors bande pour les systèmes ASRock Rack compatibles, avec état du matériel et contrôle à distance via IPMI."
 }

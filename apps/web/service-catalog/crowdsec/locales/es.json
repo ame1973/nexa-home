@@ -1,4 +1,3 @@
 {
-  "description": "CrowdSec convierte más de 60 millones de señales de ataque por día procedentes de más de 300.000 motores de seguridad en reputación de IP, listas de bloqueo de firewall e inteligencia de explotación en vivo para equipos de SOC.",
-  "translation": "machine-translated"
+  "description": "Motor de seguridad colaborativo que analiza registros para detectar ataques y compartir reputación de IP e inteligencia sobre amenazas."
 }

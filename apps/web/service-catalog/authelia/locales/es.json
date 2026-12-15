@@ -1,4 +1,3 @@
 {
-  "description": "Authelia es una plataforma IAM gratuita y de código abierto y un proveedor OpenID Certified™ OpenID Connect 1.0; proporcionando autenticación y autorización modernas y flexibles.",
-  "translation": "machine-translated"
+  "description": "Servicio de gestión de identidad y acceso de código abierto que añade inicio de sesión único y autenticación multifactor a aplicaciones detrás de un proxy inverso."
 }

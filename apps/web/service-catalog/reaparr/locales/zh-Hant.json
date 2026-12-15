@@ -1,4 +1,3 @@
 {
-  "description": "Reaparr 是一個自架的 Plex 媒體下載器。",
-  "translation": "machine-translated"
+  "description": "自架媒體下載工具，可從 Plex 資料庫取得電影與影集。"
 }

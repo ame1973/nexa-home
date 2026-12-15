@@ -1,3 +1,3 @@
 {
-  "description": "Monitor and troubleshoot workflows in complex distributed systems"
+  "description": "Distributed-tracing platform for monitoring and troubleshooting requests across microservices and other distributed systems."
 }

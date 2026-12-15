@@ -1,4 +1,3 @@
 {
-  "description": "針對網路、伺服器等的開源監控。",
-  "translation": "machine-translated"
+  "description": "網頁介面，可監控基礎架構並管理 Icinga 主機、服務、警示及設定。"
 }

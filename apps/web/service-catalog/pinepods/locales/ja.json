@@ -1,4 +1,3 @@
 {
-  "description": "すべてのデバイス間でシームレスに同期できる超高速の Rust 搭載ポッドキャスト サーバー。",
-  "translation": "machine-translated"
+  "description": "ポッドキャストをダウンロード・管理・配信し、端末間で同期して利用できるポッドキャストサーバーです。"
 }

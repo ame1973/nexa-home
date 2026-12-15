@@ -1,4 +1,3 @@
 {
-  "description": "AWX 提供基於 Web 的使用者介面、REST API 和建構在 Ansible 之上的任務引擎。",
-  "translation": "machine-translated"
+  "description": "網頁介面、REST API 與工作引擎，可執行及管理 Ansible 自動化工作。"
 }

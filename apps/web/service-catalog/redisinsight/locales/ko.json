@@ -1,4 +1,3 @@
 {
-  "description": "Redis Insight를 사용하여 Redis를 빠르게 디버깅하고 시각화하세요.",
-  "translation": "machine-translated"
+  "description": "Redis 데이터베이스의 데이터를 모니터링·디버깅·시각화하는 그래픽 도구입니다."
 }

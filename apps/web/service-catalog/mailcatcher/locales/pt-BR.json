@@ -1,3 +1,3 @@
 {
-  "description": "Serviço web auto-hospedado"
+  "description": "Ferramenta local de teste SMTP que captura e-mails de teste e os exibe em uma interface web em vez de enviá-los."
 }

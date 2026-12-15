@@ -1,3 +1,3 @@
 {
-  "description": "Administration de bases de données"
+  "description": "Outil léger d’administration de bases de données accessible par le Web, compatible avec MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL et Oracle."
 }

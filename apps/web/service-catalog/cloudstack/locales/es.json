@@ -1,4 +1,3 @@
 {
-  "description": "Apache CloudStack es una plataforma de computación en la nube de infraestructura como servicio de código abierto que es fácil de usar, llave en mano, altamente disponible y altamente escalable.",
-  "translation": "machine-translated"
+  "description": "Plataforma IaaS de código abierto para orquestar máquinas virtuales, redes y almacenamiento en nubes privadas o públicas."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "用于构建世界地图的开源 OpenStreetMap 矢量切片、地图样式、工具和架构。",
-  "translation": "machine-translated"
+  "description": "开源地图工具集，提供矢量瓦片、地图样式和模式，用于基于 OpenStreetMap 数据构建地图。"
 }

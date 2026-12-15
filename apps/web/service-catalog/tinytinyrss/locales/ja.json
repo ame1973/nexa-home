@@ -1,4 +1,3 @@
 {
-  "description": "Tiny Tiny RSS (tt-rss) は、無料で柔軟なオープンソースの Web ベースのニュース フィード (RSS/Atom/その他) リーダーおよびアグリゲーターです。",
-  "translation": "machine-translated"
+  "description": "RSS・Atomなどのニュースフィードを読むセルフホスト型Webフィードリーダー・アグリゲーターです。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "autobrr es el reemplazo moderno de autodl-irssi: monitorea los canales y feeds de anuncios de IRC, filtra los lanzamientos y los envía a su cliente de descarga en segundos.",
-  "translation": "machine-translated"
+  "description": "Herramienta de automatización que supervisa canales de anuncios IRC y feeds, filtra nuevos lanzamientos y envía las coincidencias a clientes de descarga."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Ceph 文件。 Ceph 在一個統一的系統中提供物件、區塊和檔案儲存。",
-  "translation": "machine-translated"
+  "description": "統一的分散式儲存系統，可在叢集中提供物件、區塊及檔案儲存。"
 }

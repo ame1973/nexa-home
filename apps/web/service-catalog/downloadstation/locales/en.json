@@ -1,3 +1,3 @@
 {
-  "description": "Download Station is a web-based download application which allows you to download files from the Internet through BT, FTP, HTTP, NZB, and eMule, and subscribe to RSS feeds to keep you updated on the hottest or latest BT."
+  "description": "Web-based download manager supporting BitTorrent, FTP, HTTP, NZB, eMule, and RSS subscriptions."
 }

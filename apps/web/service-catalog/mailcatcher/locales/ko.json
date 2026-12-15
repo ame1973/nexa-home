@@ -1,4 +1,3 @@
 {
-  "description": "메일캐처 메일캐처. GitHub에서 포크해 주세요. 최신 버전: 0.10.0(2024년 5월 25일 금요일 출시).",
-  "translation": "machine-translated"
+  "description": "테스트 이메일을 실제로 전달하지 않고 가로채 웹 인터페이스에 표시하는 로컬 SMTP 테스트 도구입니다."
 }

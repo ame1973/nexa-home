@@ -1,4 +1,3 @@
 {
-  "description": "网站更改监控软件：当网站或网页发生更改时，通过 AI 摘要和 MCP 服务器发出警报。",
-  "translation": "machine-translated"
+  "description": "网站变更监控工具，可检查网页更新并发送告警，另提供可选的 AI 摘要和 MCP 服务器。"
 }

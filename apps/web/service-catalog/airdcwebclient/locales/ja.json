@@ -1,4 +1,3 @@
 {
-  "description": "ファイル サーバー/NAS デバイス用の共通ピアツーピア ファイル共有アプリケーション - airdcpp-web/airdcpp-webclient",
-  "translation": "machine-translated"
+  "description": "AirDC++向けWebクライアントです。ブラウザーからDirect ConnectのP2Pファイル共有やダウンロードを管理できます。"
 }

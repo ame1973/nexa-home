@@ -1,4 +1,3 @@
 {
-  "description": "Kubernetes 的雲端原生分散式區塊存儲",
-  "translation": "machine-translated"
+  "description": "雲原生分散式區塊儲存系統，可為 Kubernetes 工作負載佈建持續性磁碟區。"
 }

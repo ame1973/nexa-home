@@ -1,3 +1,3 @@
 {
-  "description": "Service web auto-hébergé"
+  "description": "Outil de recommandation qui utilise l’historique de visionnage pour trouver des titres similaires et les demander via des gestionnaires compatibles."
 }

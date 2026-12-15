@@ -1,4 +1,3 @@
 {
-  "description": "開發者喜歡 Redis。使用 Redis Enterprise 釋放 Redis 資料庫的全部潛力，並開始建立速度極快的應用程式。",
-  "translation": "machine-translated"
+  "description": "記憶體資料儲存與訊息代理，可用於快取、即時應用程式、佇列及快速資料存取。"
 }

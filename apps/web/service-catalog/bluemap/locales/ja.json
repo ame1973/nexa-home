@@ -1,4 +1,3 @@
 {
-  "description": "Minecraft ワールドの 3D モデルを作成し、Web ビューアに表示する Minecraft マッピング ツール。",
-  "translation": "machine-translated"
+  "description": "ゲーム内のワールドをブラウザーで操作できる3Dマップとして表示するMinecraftマッピングツールです。"
 }

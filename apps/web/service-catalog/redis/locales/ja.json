@@ -1,4 +1,3 @@
 {
-  "description": "開発者は Redis を愛しています。 Redis Enterprise で Redis データベースの可能性を最大限に引き出し、超高速アプリの構築を始めましょう。",
-  "translation": "machine-translated"
+  "description": "キャッシュ、リアルタイムアプリ、キュー、高速データアクセスに使われるインメモリデータストア兼メッセージブローカーです。"
 }

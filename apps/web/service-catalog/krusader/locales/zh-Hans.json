@@ -1,4 +1,3 @@
 {
-  "description": "Krusader 是一款先进的双面板（Commander 风格）文件管理器，适用于 KDE Plasma 和 *nix 世界中的其他桌面，类似于 Midnight Commander 或 Total Commander。",
-  "translation": "machine-translated"
+  "description": "适用于 KDE 和类 Unix 桌面的双窗格文件管理器，提供高级复制、移动和文件管理工具。"
 }

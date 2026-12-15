@@ -1,4 +1,3 @@
 {
-  "description": "Plex エコシステム用のリクエスト管理およびメディア検出ツール - sct/overseerr",
-  "translation": "machine-translated"
+  "description": "Plex環境向けのメディア検索・リクエストポータルで、映画や番組を探してリクエストできます。"
 }

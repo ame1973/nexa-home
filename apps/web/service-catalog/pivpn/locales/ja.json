@@ -1,4 +1,3 @@
 {
-  "description": "PIVPN: VPN をセットアップする最も簡単な方法。",
-  "translation": "machine-translated"
+  "description": "Linux機器上にWireGuardまたはOpenVPNを使った個人VPNサーバーを構築するセットアップツールです。"
 }

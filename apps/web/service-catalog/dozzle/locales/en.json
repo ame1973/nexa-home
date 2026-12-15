@@ -1,3 +1,3 @@
 {
-  "description": "Dozzle is a lightweight, open-source log viewer for Docker, Swarm, and Kubernetes."
+  "description": "Lightweight web-based log viewer for monitoring logs from Docker containers, Swarm services, and Kubernetes pods."
 }

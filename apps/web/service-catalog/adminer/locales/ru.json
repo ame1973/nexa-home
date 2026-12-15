@@ -1,3 +1,3 @@
 {
-  "description": "Администрирование баз данных"
+  "description": "Лёгкий веб-инструмент администрирования баз данных с поддержкой MySQL, MariaDB, PostgreSQL, CockroachDB, SQLite, MS SQL и Oracle."
 }

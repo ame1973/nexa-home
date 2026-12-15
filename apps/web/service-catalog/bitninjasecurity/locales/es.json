@@ -1,4 +1,3 @@
 {
-  "description": "Paquete de seguridad de servidor con escaneo de malware mediante IA, reputación de IP, WAF y detección de spam, administrado desde un solo panel.",
-  "translation": "machine-translated"
+  "description": "Suite de seguridad para servidores con análisis de malware, reputación de IP, firewall de aplicaciones web y detección de spam en un solo panel."
 }

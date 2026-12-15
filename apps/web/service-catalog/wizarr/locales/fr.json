@@ -1,3 +1,4 @@
 {
-  "description": "Serveur multimédia auto-hébergé"
+  "description": "Outil d’invitation et de gestion des utilisateurs pour les serveurs multimédias comme Jellyfin, Plex et Emby.",
+  "translation": "machine-translated"
 }

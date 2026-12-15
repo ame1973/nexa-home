@@ -1,3 +1,3 @@
 {
-  "description": "RStudio is available in open source and commercial editions and runs on the desktop (Windows 11, macOS 15+, and Linux) or in a browser connected to RStudio Server or Posit Workbench."
+  "description": "Web server for publishing RStudio’s integrated development environment to remote users through a browser."
 }

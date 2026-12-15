@@ -1,4 +1,3 @@
 {
-  "description": "Duplicati 是一款免费的开源备份解决方案，可为您的数据提供零信任、完全加密的备份。",
-  "translation": "machine-translated"
+  "description": "免费开源备份应用，可将加密的增量备份存储到本地、网络或云存储。"
 }

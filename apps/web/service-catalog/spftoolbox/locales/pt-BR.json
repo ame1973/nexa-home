@@ -1,3 +1,3 @@
 {
-  "description": "Filtragem de DNS e bloqueio de anúncios"
+  "description": "Ferramenta web para consultar registros DNS, SPF, MX, WHOIS e outras informações de domínio."
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Chronograf는 강력한 쿼리와 경고를 구축할 수 있는 오픈 소스 웹 애플리케이션입니다.",
-  "translation": "machine-translated"
+  "description": "시계열 데이터를 조회하고 시각화하며 알림을 만드는 오픈 소스 웹 인터페이스입니다."
 }

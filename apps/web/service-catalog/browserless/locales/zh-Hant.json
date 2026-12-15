@@ -1,4 +1,3 @@
 {
-  "description": "為人工智慧代理提供一個不會崩潰或被阻止的雲端瀏覽器。",
-  "translation": "machine-translated"
+  "description": "遠端無頭瀏覽器服務，讓應用程式透過瀏覽器自動化 API 操作網頁。"
 }

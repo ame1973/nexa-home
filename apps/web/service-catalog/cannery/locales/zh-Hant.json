@@ -1,4 +1,3 @@
 {
-  "description": "自託管槍枝追蹤網站。",
-  "translation": "machine-translated"
+  "description": "自架庫存追蹤工具，可記錄彈藥存量並追蹤靶場使用前後的數量。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "여러 계정에서 동시에 Steam 카드를 파밍하는 것이 주요 목적인 C# 애플리케이션입니다.",
-  "translation": "machine-translated"
+  "description": "여러 Steam 계정에서 트레이딩 카드를 동시에 자동으로 수집하는 애플리케이션입니다."
 }

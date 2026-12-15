@@ -1,3 +1,4 @@
 {
-  "description": "Containerverwaltung"
+  "description": "Weboberfläche zum Verwalten von Docker-Containern und Bereitstellen von Anwendungen aus Vorlagen.",
+  "translation": "machine-translated"
 }

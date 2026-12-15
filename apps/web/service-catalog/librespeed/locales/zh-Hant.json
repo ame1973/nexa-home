@@ -1,4 +1,3 @@
 {
-  "description": "针对 HTML5 等的自托管速度测试。",
-  "translation": "machine-translated"
+  "description": "自架 HTML5 網路速度測試伺服器，可測量下載、上傳、延遲及抖動。"
 }

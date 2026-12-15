@@ -1,4 +1,3 @@
 {
-  "description": "Nagios Core は、数百もの Nagios プロジェクトが構築される主要なアプリケーションとして機能する監視および警告エンジンです。",
-  "translation": "machine-translated"
+  "description": "ホスト、サービス、ネットワークリソースの可用性と性能を確認する監視・アラートエンジンです。"
 }

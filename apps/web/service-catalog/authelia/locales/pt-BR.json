@@ -1,3 +1,3 @@
 {
-  "description": "Gerenciador de senhas auto-hospedado"
+  "description": "Serviço de gerenciamento de identidade e acesso de código aberto que adiciona autenticação única e multifator a aplicativos atrás de um proxy reverso."
 }

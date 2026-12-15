@@ -1,3 +1,3 @@
 {
-  "description": "SPFtoolbox is a Javascript and PHP app to look up DNS records such as SPF, MX, Whois, and more"
+  "description": "Web utility for looking up DNS records, SPF, MX, WHOIS, and other domain information."
 }

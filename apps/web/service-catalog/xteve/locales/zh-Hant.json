@@ -1,4 +1,4 @@
 {
-  "description": "Plex DVR 和 Emby Live TV 的 M3U 代理",
+  "description": "M3U 代理工具，可整理 IPTV 頻道供 Plex DVR 與 Emby Live TV 使用。",
   "translation": "machine-translated"
 }

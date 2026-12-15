@@ -1,4 +1,3 @@
 {
-  "description": "BookLore: スマート シェルフ、自動メタデータ、Kobo と KOReader の同期、BookDrop インポート、OPDS サポート、および EPUB、PDF、およびコミック用の組み込みリーダーを備えた自己ホスト型のマルチユーザー デジタル ライブラリです。",
-  "translation": "machine-translated"
+  "description": "複数ユーザーで使えるセルフホスト型デジタルライブラリーです。電子書籍・オーディオブック・コミックを管理でき、メタデータ、端末同期、取り込み、内蔵リーダーにも対応します。"
 }

@@ -1,3 +1,4 @@
 {
-  "description": "Administración de almacenamiento NAS"
+  "description": "Interfaz web autoalojada para programar, supervisar y restaurar copias de seguridad de Restic.",
+  "translation": "machine-translated"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "使用 Redis Insight 快速調試和視覺化 Redis。",
-  "translation": "machine-translated"
+  "description": "圖形化工具，可監控、偵錯及視覺化 Redis 資料庫中的資料。"
 }

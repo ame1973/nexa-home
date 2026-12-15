@@ -1,3 +1,3 @@
 {
-  "description": "Selbst gehosteter Passwortmanager"
+  "description": "Selbst gehostete Weboberfläche in Docker zum Ausführen von Ansible-Playbooks auf verwalteten Systemen."
 }

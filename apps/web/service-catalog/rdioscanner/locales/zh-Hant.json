@@ -1,4 +1,3 @@
 {
-  "description": "Rdio Scanner 是一款開源軟體，用於攝取和分發由各種軟體定義的無線電錄音機產生的音訊檔案。",
-  "translation": "machine-translated"
+  "description": "開放原始碼伺服器，可接收並分發軟體定義無線電掃描應用程式產生的音訊串流。"
 }

@@ -1,3 +1,3 @@
 {
-  "description": "Reliable, High Performance TCP/HTTP Load Balancer"
+  "description": "High-performance TCP and HTTP load balancer and proxy for distributing traffic across backend servers."
 }

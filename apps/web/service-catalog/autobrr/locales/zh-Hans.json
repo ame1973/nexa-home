@@ -1,4 +1,3 @@
 {
-  "description": "autobrr 是现代 autodl-irssi 的替代品：它监控 IRC 公告频道和源、过滤版本并在几秒钟内将它们推送到您的下载客户端。",
-  "translation": "machine-translated"
+  "description": "自动化工具，可监控 IRC 公告频道和订阅源、筛选新发布内容，并将匹配项发送到下载客户端。"
 }

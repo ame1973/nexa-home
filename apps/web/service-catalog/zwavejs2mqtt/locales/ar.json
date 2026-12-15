@@ -1,3 +1,4 @@
 {
-  "description": "أتمتة المنزل الذكي"
+  "description": "بوابة من Z-Wave إلى MQTT بواجهة ويب لإدارة أجهزة Z-Wave.",
+  "translation": "machine-translated"
 }

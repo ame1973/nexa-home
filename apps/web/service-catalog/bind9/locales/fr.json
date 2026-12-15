@@ -1,3 +1,3 @@
 {
-  "description": "Filtrage DNS et blocage des publicités"
+  "description": "Logiciel serveur DNS assurant la résolution de noms faisant autorité et récursive pour les réseaux et domaines Internet."
 }

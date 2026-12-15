@@ -1,4 +1,3 @@
 {
-  "description": "Oscarr 是一款面向 Plex、Emby、Sonarr、Radarr 和 Bazarr 用户的仪表板应用程序。",
-  "translation": "machine-translated"
+  "description": "仪表板，可监控和管理 Plex、Emby、Sonarr、Radarr 与 Bazarr 媒体服务器环境。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Una herramienta ACME de certificados SSL autohospedados, de código abierto y gratuita, automatiza visualmente el ciclo completo de emisión, implementación, renovación y monitoreo.",
-  "translation": "machine-translated"
+  "description": "Herramienta ACME autoalojada para automatizar la emisión, instalación, renovación y supervisión de certificados."
 }

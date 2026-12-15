@@ -1,4 +1,3 @@
 {
-  "description": "MinIO 将持久 AI 内存、开放表和 S3 兼容对象存储统一在安全、受管控的基础上，用于 AI 训练、推理和代理。",
-  "translation": "machine-translated"
+  "description": "兼容 S3 的对象存储服务器，可在私有基础设施中存储和提供非结构化数据。"
 }

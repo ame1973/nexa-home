@@ -1,4 +1,3 @@
 {
-  "description": "ユーザー入力なしで plex/jellyfin プラグインと stash スクリプトが一致するように、アダルト ビデオ ファイルの名前を変更します。",
-  "translation": "machine-translated"
+  "description": "成人向け動画ライブラリー用のファイル名自動変更ツールで、Plex・Jellyfin・Stashのメタデータと照合します。"
 }

@@ -1,4 +1,3 @@
 {
-  "description": "Brother 提供各種印表機、傳真機和其他辦公設備。",
-  "translation": "machine-translated"
+  "description": "支援的 Brother 網路印表機所使用的網頁狀態與管理介面，可監控並設定印表機。"
 }

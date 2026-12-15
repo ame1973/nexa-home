@@ -1,4 +1,3 @@
 {
-  "description": "自托管枪支追踪网站。",
-  "translation": "machine-translated"
+  "description": "自托管库存追踪工具，可记录弹药库存并跟踪靶场使用前后的数量。"
 }

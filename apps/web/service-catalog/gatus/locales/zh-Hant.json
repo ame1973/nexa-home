@@ -1,4 +1,3 @@
 {
-  "description": "透過進階監控建立美觀、自動化的狀態頁面。",
-  "translation": "machine-translated"
+  "description": "服務監控工具，可檢查端點、建立自動化狀態頁並發送通知。"
 }

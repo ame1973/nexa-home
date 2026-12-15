@@ -1,4 +1,3 @@
 {
-  "description": "Proxmox Backup Server is an enterprise backup solution, for backing up and restoring VMs, containers, and physical hosts.",
-  "translation": "machine-translated"
+  "description": "仮想マシン、コンテナー、物理ホストを保護・復元するためのバックアップ・リカバリーサーバーです。"
 }

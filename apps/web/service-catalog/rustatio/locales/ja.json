@@ -1,4 +1,3 @@
 {
-  "description": "Rustatio は 5 つの torrent クライアントをエミュレートし、現実的な転送速度を形成し、すべてのセッションを 1 つの高密度な自己ホスト型インターフェイスに保持します。",
-  "translation": "machine-translated"
+  "description": "ワークフロー検証用に複数のTorrentクライアントと現実的な転送速度を模擬するセルフホスト型インターフェースです。"
 }

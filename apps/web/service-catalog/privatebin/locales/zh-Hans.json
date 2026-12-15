@@ -1,4 +1,3 @@
 {
-  "description": "PrivateBin 项目的一般信息。",
-  "translation": "machine-translated"
+  "description": "客户端加密的文本分享工具，可安全共享文本，服务器无法读取粘贴内容。"
 }
