@@ -2,7 +2,7 @@ ARG VERSION=1.0.0
 ARG REVISION=unknown
 ARG SOURCE=
 
-FROM --platform=$BUILDPLATFORM node:24.14.1-alpine@sha256:8510330d3eb72c804231a834b1a8ebb55cb3796c3e4431297a24d246b8add4d5 AS web-build
+FROM --platform=$BUILDPLATFORM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web-build
 WORKDIR /src
 COPY package.json package-lock.json ./
 COPY apps/web/package.json apps/web/package.json
@@ -10,7 +10,7 @@ COPY apps/web/package.json apps/web/package.json
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
 COPY apps/web/ apps/web/
 COPY api/icons.json api/icons.json
-COPY scripts/sonner-csp.mjs scripts/sonner-csp.mjs
+COPY scripts/sonner-csp.mjs scripts/build-service-catalog.mjs scripts/service-catalog-svg.mjs scripts/
 RUN npm run build:web
 
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968 AS go-build

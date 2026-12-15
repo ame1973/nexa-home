@@ -109,8 +109,8 @@ The inventory includes the complete frontend production dependency closure, CSS/
 | react-router-dom | 7.18.5 | [text](#license-26) |
 | react-style-singleton | 2.2.3 | [text](#license-31) |
 | scheduler | 0.28.0 | [text](#license-25) |
-| set-cookie-parser | 2.7.3 | [text](#license-34) |
 | Self-hosted service catalog assets | bundled catalog | [text](#license-43) |
+| set-cookie-parser | 2.7.3 | [text](#license-34) |
 | shadcn/ui copied primitives | nova templates | [text](#license-42) |
 | sonner | 2.0.8 | [text](#license-27) |
 | tailwindcss | 4.3.4 | [text](#license-39) |

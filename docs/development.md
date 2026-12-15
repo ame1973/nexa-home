@@ -4,7 +4,7 @@
 
 ## Build from source
 
-Build on Linux using the Node.js and npm versions specified in [package.json](../package.json), and the Go toolchain declared in [go.mod](../go.mod). Node is a build/test dependency only; the resulting executable embeds the frontend and does not need Node at runtime.
+Build on Linux using npm, the Node.js version specified in [package.json](../package.json) (currently 26.15.0 or later within 26.x), and the Go toolchain declared in [go.mod](../go.mod). Node is a build/test dependency only; the resulting executable embeds the frontend and does not need Node at runtime.
 
 ```sh
 npm ci --ignore-scripts

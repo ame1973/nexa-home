@@ -92,7 +92,7 @@ test("pull-only Compose is standalone and retains the source deployment's securi
 });
 
 test("quick-start environment explicitly opts into isolated loopback HTTP without credentials", () => {
-  assert.deepEqual(parseEnv(readFileSync(".env.example", "utf8")), {
+  assert.deepEqual({ ...parseEnv(readFileSync(".env.example", "utf8")) }, {
     NEXA_IMAGE: "ghcr.io/ame1973/nexa-home:latest",
     NEXA_HOST_BIND: "127.0.0.1",
     NEXA_HOST_PORT: "8080",
@@ -949,4 +949,44 @@ test("all workflow and composite shell blocks parse without execution and never 
     });
     assert.equal(result.status, 0, `${step.name}: shell syntax`);
   }
+});
+
+test("Node runtime versions stay aligned across packages, workflows and the container builder", () => {
+  const version = "26.15.0";
+  const root = JSON.parse(readFileSync("package.json", "utf8"));
+  const web = JSON.parse(readFileSync("apps/web/package.json", "utf8"));
+  const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+  assert.equal(root.engines.node, `>=${version} <27`);
+  assert.equal(lock.packages[""].engines.node, root.engines.node);
+  const nodeTypes = web.devDependencies["@types/node"];
+  assert.match(nodeTypes, /^26\./);
+  assert.equal(lock.packages["apps/web"].devDependencies["@types/node"], nodeTypes);
+  assert.equal(lock.packages["node_modules/@types/node"].version, nodeTypes);
+  for (const workflow of workflows) {
+    const nodeSteps = steps(workflow).filter((step) =>
+      step.uses?.startsWith("actions/setup-node@"),
+    );
+    assert.ok(nodeSteps.length > 0, "Each workflow must configure Node");
+    for (const step of nodeSteps) assert.equal(step.with["node-version"], version);
+  }
+  assert.match(
+    readFileSync("deploy/Dockerfile", "utf8"),
+    /^FROM --platform=\$BUILDPLATFORM node:26\.15\.0-alpine@sha256:[a-f0-9]{64} AS web-build$/m,
+  );
+});
+
+test("the container build context includes the catalog sources and generator", () => {
+  const ignore = readFileSync(".dockerignore", "utf8");
+  for (const line of [
+    "!apps/web/service-catalog/",
+    "!apps/web/service-catalog/**",
+    "!scripts/build-service-catalog.mjs",
+    "!scripts/service-catalog-svg.mjs",
+  ]) assert.ok(ignore.split("\n").includes(line), `Missing build context rule: ${line}`);
+  const dockerfile = readFileSync("deploy/Dockerfile", "utf8");
+  assert.match(dockerfile, /^COPY apps\/web\/ apps\/web\/$/m);
+  assert.match(
+    dockerfile,
+    /^COPY scripts\/sonner-csp\.mjs scripts\/build-service-catalog\.mjs scripts\/service-catalog-svg\.mjs scripts\/$/m,
+  );
 });

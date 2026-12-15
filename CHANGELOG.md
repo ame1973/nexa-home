@@ -9,13 +9,14 @@ Notable user-visible changes are recorded here. Dates for published releases are
 ### Added
 
 - Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
-- Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. Twenty-two frequently used apps have app-specific descriptions in all 12 interface languages, and other entries include per-app English summaries.
+- Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. All entries include service descriptions in the 12 interface languages.
 - View the encoded portable-backup capacity and an approaching-limit warning before a write is rejected.
 - Review current service health and recent events in an administrator-only overview, including hidden services.
 - Optionally require consecutive failures and recoveries before sending webhook notifications; the default remains one check for each.
 
 ### Changed
 
+- Build and test with Node.js 26.15.0 or later in the 26.x release line.
 - Search for multiple terms across service fields and filter the homepage by tag. Tag selections stay in page memory.
 
 ## 1.5.0 — 2026-12-08

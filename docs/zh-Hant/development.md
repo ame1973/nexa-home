@@ -4,7 +4,7 @@
 
 ## 從原始碼建置
 
-在 Linux 上使用 [package.json](../../package.json) 指定的 Node.js 與 npm 版本，以及 [go.mod](../../go.mod) 宣告的 Go 工具鏈建置。Node 只用於建置與測試；產出的執行檔內嵌前端，執行時不需要 Node。
+在 Linux 上使用 npm、[package.json](../../package.json) 指定的 Node.js 版本（目前為 26.15.0 以上的 26.x），以及 [go.mod](../../go.mod) 宣告的 Go 工具鏈建置。Node 只用於建置與測試；產出的執行檔內嵌前端，執行時不需要 Node。
 
 ```sh
 npm ci --ignore-scripts
