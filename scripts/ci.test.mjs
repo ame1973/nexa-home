@@ -186,9 +186,66 @@ test("Go verification always executes lifecycle tests instead of reusing cached 
   assert.ok(check.run.includes('if [ -n "$NEXA_BUILD_VERSION" ]'));
   assert.ok(check.run.includes("go test -race -cover -count=1 ./..."));
   assert.ok(check.run.includes("go test -count=1 ./..."));
-  assert.ok(check.run.includes('test -z "$(gofmt -l api cmd db internal)"'));
+  assert.ok(check.run.includes("gofmt -l api cmd db internal"));
   assert.ok(check.run.includes("go vet ./..."));
 });
+
+for (const scenario of [
+  {
+    name: "runs uncached tests and vet for branch verification",
+    status: 0,
+    stdout: "go test -count=1 ./...\ngo vet ./...\n",
+  },
+  {
+    name: "runs uncached race tests and vet for release verification",
+    version: "1.0.0",
+    status: 0,
+    stdout: "go test -race -cover -count=1 ./...\ngo vet ./...\n",
+  },
+  {
+    name: "reports unformatted files before running tests",
+    formatting: "internal/web/web_test.go\napi/example.go",
+    status: 1,
+    stderr:
+      "Go files need formatting:\ninternal/web/web_test.go\napi/example.go\n",
+  },
+  {
+    name: "stops when gofmt itself fails",
+    formattingError: "gofmt failed",
+    formattingStatus: 7,
+    status: 7,
+    stderr: "gofmt failed\n",
+  },
+]) {
+  test(`Go verification ${scenario.name}`, () => {
+    const check = verify.jobs.verify.steps.find((step) =>
+      step.run?.includes("go test -race"),
+    );
+    const fake = [
+      "gofmt() {",
+      '  [ "$*" = "-l api cmd db internal" ] || return 98',
+      '  printf "%s" "$GOFMT_OUTPUT"',
+      '  if [ -n "$GOFMT_ERROR" ]; then printf "%s\\n" "$GOFMT_ERROR" >&2; fi',
+      '  return "$GOFMT_STATUS"',
+      "}",
+      'go() { printf "go %s\\n" "$*"; }',
+      "",
+    ].join("\n");
+    const result = spawnSync("bash", ["-e", "-c", fake + check.run], {
+      encoding: "utf8",
+      env: {
+        ...fixtureEnvironment(),
+        GOFMT_OUTPUT: scenario.formatting ?? "",
+        GOFMT_ERROR: scenario.formattingError ?? "",
+        GOFMT_STATUS: String(scenario.formattingStatus ?? 0),
+        NEXA_BUILD_VERSION: scenario.version ?? "",
+      },
+    });
+    assert.equal(result.status, scenario.status, result.stderr);
+    assert.equal(result.stdout, scenario.stdout ?? "");
+    assert.equal(result.stderr, scenario.stderr ?? "");
+  });
+}
 
 test("both build and publish use one pinned, platform-capable official Docker toolchain", () => {
   assert.equal(toolchain.runs.using, "composite");
