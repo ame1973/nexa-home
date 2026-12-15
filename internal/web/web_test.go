@@ -13,21 +13,21 @@ import (
 
 func fixture() fstest.MapFS {
 	return fstest.MapFS{
-		"dist/index.html":              {Data: []byte(`<html><head><meta name="nexa-style-nonce" content="` + nonceMarker + `"><script src="/theme-init.js"></script></head><body>Application</body></html>`)},
-		"dist/internal.json":           {Data: []byte("never-public")},
-		"dist/theme-init.js":           {Data: []byte("window.themeReady=true;")},
-		"dist/install-init.js":         {Data: []byte("window.installReady=true;")},
-		"dist/manifest.webmanifest":    {Data: []byte(`{"name":"Nexa Home"}`)},
-		"dist/apple-touch-icon.png":    {Data: []byte("icon")},
-		"dist/pwa-192.png":             {Data: []byte("icon")},
-		"dist/pwa-512.png":             {Data: []byte("icon")},
-		"dist/static/app-01234567.js":  {Data: []byte("export const loaded=true;")},
-		"dist/static/app-01234567.css": {Data: []byte("body{color:white}")},
-		"dist/service-catalog/jellyfin/logo.svg": {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>`)},
-		"dist/service-catalog/jellyfin/logo.png": {Data: []byte("bundled-logo")},
+		"dist/index.html":                             {Data: []byte(`<html><head><meta name="nexa-style-nonce" content="` + nonceMarker + `"><script src="/theme-init.js"></script></head><body>Application</body></html>`)},
+		"dist/internal.json":                          {Data: []byte("never-public")},
+		"dist/theme-init.js":                          {Data: []byte("window.themeReady=true;")},
+		"dist/install-init.js":                        {Data: []byte("window.installReady=true;")},
+		"dist/manifest.webmanifest":                   {Data: []byte(`{"name":"Nexa Home"}`)},
+		"dist/apple-touch-icon.png":                   {Data: []byte("icon")},
+		"dist/pwa-192.png":                            {Data: []byte("icon")},
+		"dist/pwa-512.png":                            {Data: []byte("icon")},
+		"dist/static/app-01234567.js":                 {Data: []byte("export const loaded=true;")},
+		"dist/static/app-01234567.css":                {Data: []byte("body{color:white}")},
+		"dist/service-catalog/jellyfin/logo.svg":      {Data: []byte(`<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>`)},
+		"dist/service-catalog/jellyfin/logo.png":      {Data: []byte("bundled-logo")},
 		"dist/service-catalog/jellyfin/metadata.json": {Data: []byte("private build metadata")},
-		"dist/.env":                    {Data: []byte("never-public")},
-		"dist/static/app.js.map":       {Data: []byte("never-public")},
+		"dist/.env":                                   {Data: []byte("never-public")},
+		"dist/static/app.js.map":                      {Data: []byte("never-public")},
 	}
 }
 func TestNoncePolicyAndSPARoutes(t *testing.T) {

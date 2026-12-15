@@ -129,7 +129,11 @@ jobs:
           npm run notices -- --check
       - name: Check Go formatting, tests and vet
         run: |
-          test -z "$(gofmt -l api cmd db internal)"
+          unformatted="$(gofmt -l api cmd db internal)"
+          if [ -n "$unformatted" ]; then
+            printf 'Go files need formatting:\n%s\n' "$unformatted" >&2
+            exit 1
+          fi
           if [ -n "$NEXA_BUILD_VERSION" ]; then
             go test -race -cover -count=1 ./...
           else
