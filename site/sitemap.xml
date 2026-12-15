@@ -1,7 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nexa.huanxiang.io/</loc></url>
-  <url><loc>https://nexa.huanxiang.io/zh-Hant.html</loc></url>
-  <url><loc>https://nexa.huanxiang.io/zh-Hans.html</loc></url>
-  <url><loc>https://nexa.huanxiang.io/ja.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nexa.huanxiang.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nexa.huanxiang.io/zh-Hant.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nexa.huanxiang.io/zh-Hans.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nexa.huanxiang.io/ja.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />
+  </url>
+  <url>
+    <loc>https://nexa.huanxiang.io/zh-Hant.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nexa.huanxiang.io/zh-Hant.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nexa.huanxiang.io/zh-Hans.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nexa.huanxiang.io/ja.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />
+  </url>
+  <url>
+    <loc>https://nexa.huanxiang.io/zh-Hans.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nexa.huanxiang.io/zh-Hant.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nexa.huanxiang.io/zh-Hans.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nexa.huanxiang.io/ja.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />
+  </url>
+  <url>
+    <loc>https://nexa.huanxiang.io/ja.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nexa.huanxiang.io/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://nexa.huanxiang.io/zh-Hant.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://nexa.huanxiang.io/zh-Hans.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://nexa.huanxiang.io/ja.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />
+  </url>
 </urlset>

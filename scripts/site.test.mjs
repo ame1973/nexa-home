@@ -9,7 +9,9 @@ const prefix = "/nexa-home/";
 const origin = "https://site.invalid";
 const publicOrigin = "https://nexa.huanxiang.io";
 const policy =
-  "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
+  "default-src 'none'; script-src https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'";
+const analyticsSource = "https://static.cloudflareinsights.com/beacon.min.js";
+const analyticsToken = "9d3d5f7013af482d9656ad5737145d02";
 const quickStart = [
   "docker pull ghcr.io/ame1973/nexa-home:latest &&",
   "docker network create nexa-home-net &&",
@@ -26,7 +28,7 @@ const quickStart = [
   "  ghcr.io/ame1973/nexa-home:latest",
 ].join("\n");
 const tags = new Set(
-  "a article aside body br circle code details div figcaption figure footer h1 h2 h3 head header html img li link main meta nav ol p path pre section small span strong summary svg title ul use".split(
+  "a article aside body br circle code details div figcaption figure footer h1 h2 h3 head header html img li link main meta nav ol p path pre script section small span strong summary svg title ul use".split(
     " ",
   ),
 );
@@ -42,11 +44,13 @@ const common = new Set([
 const attributes = {
   a: ["href"],
   circle: ["cx", "cy", "r"],
+  div: ["itemscope", "itemtype"],
   img: ["src", "alt", "width", "height", "loading", "fetchpriority"],
-  link: ["href", "hreflang", "rel", "type"],
-  meta: ["charset", "content", "name", "http-equiv", "property"],
+  link: ["href", "hreflang", "rel", "type", "itemprop"],
+  meta: ["charset", "content", "name", "http-equiv", "property", "itemprop"],
   path: ["d"],
   pre: ["tabindex"],
+  script: ["src", "defer", "data-cf-beacon"],
   svg: ["viewbox", "fill", "stroke", "stroke-width"],
   use: ["href"],
 };
@@ -117,6 +121,29 @@ function verifySearchMetadata(document, locale, file) {
     assert.equal(matches[0].parentElement, document.head);
     return matches[0].getAttribute("content");
   };
+  const websites = document.querySelectorAll(
+    '[itemscope][itemtype="https://schema.org/WebSite"]',
+  );
+  if (locale === "en") {
+    assert.equal(
+      websites.length,
+      1,
+      `${file}: expected website structured data`,
+    );
+    const website = websites[0];
+    assert.equal(website.parentElement, document.body);
+    assert.equal(website.children.length, 2);
+    const siteName = website.querySelectorAll('meta[itemprop="name"]');
+    const siteUrl = website.querySelectorAll('link[itemprop="url"]');
+    assert.equal(siteName.length, 1);
+    assert.equal(siteName[0].parentElement, website);
+    assert.equal(siteName[0].getAttribute("content"), "Nexa Home");
+    assert.equal(siteUrl.length, 1);
+    assert.equal(siteUrl[0].parentElement, website);
+    assert.equal(siteUrl[0].getAttribute("href"), publicPages.get("en"));
+  } else {
+    assert.equal(websites.length, 0);
+  }
   const title = document.querySelectorAll("title");
   assert.equal(title.length, 1);
   assert.ok(title[0].textContent.trim());
@@ -211,6 +238,16 @@ function verifyPage(file, locale, source) {
       "content-security-policy",
     );
     assert.equal(policies[0].getAttribute("content"), policy);
+    const scripts = document.querySelectorAll("script");
+    assert.equal(scripts.length, 1, `${file}: expected one analytics script`);
+    const beacon = scripts[0];
+    assert.equal(beacon.parentElement, document.body);
+    assert.equal(beacon.getAttribute("src"), analyticsSource);
+    assert.ok(beacon.hasAttribute("defer"));
+    assert.equal(beacon.textContent, "");
+    assert.deepEqual(JSON.parse(beacon.getAttribute("data-cf-beacon")), {
+      token: analyticsToken,
+    });
     verifySearchMetadata(document, locale, file);
     const commands = document.querySelectorAll("#quick-start pre code");
     assert.equal(commands.length, 1);
@@ -253,7 +290,11 @@ function verifyPage(file, locale, source) {
       if (target.origin !== origin) {
         if (
           element.localName === "link" &&
-          ["canonical", "alternate"].includes(element.getAttribute("rel"))
+          (["canonical", "alternate"].includes(element.getAttribute("rel")) ||
+            (element.getAttribute("itemprop") === "url" &&
+              element.parentElement?.getAttribute("itemtype") ===
+                "https://schema.org/WebSite" &&
+              target.href === publicPages.get("en")))
         )
           continue;
         assert.equal(element.localName, "a", `${file}: external resource`);
@@ -305,6 +346,15 @@ test("search metadata rejects inconsistent or unsafe canonical and sharing URLs"
     ],
     ['content="1200"', 'content="1"'],
     ["</head>", '<meta name="description" content="Duplicate" /></head>'],
+    [
+      'itemtype="https://schema.org/WebSite"',
+      'itemtype="https://example.invalid/Website"',
+    ],
+    ['itemprop="name" content="Nexa Home"', 'itemprop="name" content="Wrong"'],
+    [
+      'itemprop="url" href="https://nexa.huanxiang.io/"',
+      'itemprop="url" href="https://example.invalid/"',
+    ],
   ]) {
     const changed = source.replace(original, broken);
     assert.notEqual(changed, source);
@@ -321,22 +371,73 @@ test("robots and sitemap advertise exactly the canonical language pages", () => 
     robots,
     /^Sitemap:\s*https:\/\/nexa\.huanxiang\.io\/sitemap\.xml$/im,
   );
-  const sitemap = new JSDOM(
-    readFileSync(resolve(root, "sitemap.xml"), "utf8"),
-    {
-      contentType: "application/xml",
-    },
-  );
+  verifySitemap(readFileSync(resolve(root, "sitemap.xml"), "utf8"));
+});
+
+function verifySitemap(source) {
+  const sitemap = new JSDOM(source, { contentType: "application/xml" });
   try {
-    const locations = [
-      ...sitemap.window.document.getElementsByTagNameNS(
-        "http://www.sitemaps.org/schemas/sitemap/0.9",
-        "loc",
-      ),
-    ].map((node) => node.textContent);
-    assert.deepEqual(locations, [...publicPages.values()]);
+    const document = sitemap.window.document;
+    const sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
+    const htmlNamespace = "http://www.w3.org/1999/xhtml";
+    const entries = [
+      ...document.getElementsByTagNameNS(sitemapNamespace, "url"),
+    ];
+    const expectedLocations = new Set(publicPages.values());
+    assert.equal(entries.length, expectedLocations.size);
+    for (const entry of entries) {
+      const locations = [...entry.children].filter(
+        (child) =>
+          child.namespaceURI === sitemapNamespace && child.localName === "loc",
+      );
+      assert.equal(locations.length, 1);
+      assert.ok(expectedLocations.delete(locations[0].textContent));
+      const expected = new Map(publicPages);
+      expected.set("x-default", publicPages.get("en"));
+      const links = [...entry.children].filter(
+        (child) =>
+          child.namespaceURI === htmlNamespace && child.localName === "link",
+      );
+      assert.equal(links.length, expected.size);
+      for (const link of links) {
+        const locale = link.getAttribute("hreflang");
+        assert.equal(link.getAttribute("rel"), "alternate");
+        assert.ok(
+          expected.has(locale),
+          `unknown or duplicate language: ${locale}`,
+        );
+        assert.equal(link.getAttribute("href"), expected.get(locale));
+        expected.delete(locale);
+      }
+      assert.equal(expected.size, 0);
+    }
+    assert.equal(expectedLocations.size, 0);
   } finally {
     sitemap.window.close();
+  }
+}
+
+test("sitemap rejects inconsistent language alternates", () => {
+  const source = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+  for (const [original, broken] of [
+    ['hreflang="ja"', 'hreflang="en"'],
+    [
+      'href="https://nexa.huanxiang.io/ja.html"',
+      'href="https://example.invalid/"',
+    ],
+    ['rel="alternate"', 'rel="canonical"'],
+    [
+      'xmlns:xhtml="http://www.w3.org/1999/xhtml"',
+      'xmlns:xhtml="https://example.invalid/"',
+    ],
+    [
+      '    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />\n',
+      "",
+    ],
+  ]) {
+    const changed = source.replace(original, broken);
+    assert.notEqual(changed, source);
+    assert.throws(() => verifySitemap(changed));
   }
 });
 
@@ -349,7 +450,11 @@ test("static checks reject broken or external resources and active content", () 
     ["icons.svg#search", "icons.svg#missing"],
     ['href="#features"', 'href="javascript:alert(1)"'],
     ['src="images/home-en.png"', 'src="images/home-en.png" onerror="alert(1)"'],
-    ["script-src 'none'", "script-src 'self'"],
+    [
+      "script-src https://static.cloudflareinsights.com",
+      "script-src 'self' https://static.cloudflareinsights.com",
+    ],
+    ["connect-src 'self' https://cloudflareinsights.com", "connect-src *"],
     [
       "</head>",
       '<meta http-equiv="refresh" content="0;url=https://example.invalid"></head>',
@@ -358,6 +463,25 @@ test("static checks reject broken or external resources and active content", () 
       "</body>",
       '<script src="https://example.invalid/script.js"></script></body>',
     ],
+  ]) {
+    const changed = source.replace(original, broken);
+    assert.notEqual(changed, source);
+    assert.throws(() => verifyPage("index.html", "en", changed));
+  }
+});
+
+test("static checks reject missing or altered analytics scripts", () => {
+  const source = readFileSync(resolve(root, "index.html"), "utf8");
+  const missing = source.replace(/<script\b[^>]*><\/script>/, "");
+  assert.notEqual(missing, source);
+  assert.throws(() => verifyPage("index.html", "en", missing));
+
+  for (const [original, broken] of [
+    [analyticsSource, "https://example.invalid/script.js"],
+    [analyticsToken, "incorrect-token"],
+    ["      defer\n", ""],
+    ["></script>", ">alert(1)</script>"],
+    ["data-cf-beacon=", "data-unknown="],
   ]) {
     const changed = source.replace(original, broken);
     assert.notEqual(changed, source);
