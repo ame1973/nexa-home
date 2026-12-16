@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const ru: Record<MessageKey, string> = {
+  linkMode: "Открывать ссылки через",
+  linkModePrimary: "Основной URL",
+  linkModeLan: "URL локальной сети",
+  linkModeWan: "URL внешней сети",
+  linkModeHint:
+    "Только в этом браузере после входа. Если запасного адреса нет, используется основной URL.",
   duplicateService: "Дублировать сервис",
   duplicateHint:
     "Копия скрыта, а мониторинг выключен. Проверьте ссылки перед сохранением.",

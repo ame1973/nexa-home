@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const es: Record<MessageKey, string> = {
+  linkMode: "Abrir enlaces con",
+  linkModePrimary: "URL principal",
+  linkModeLan: "URL LAN",
+  linkModeWan: "URL WAN",
+  linkModeHint:
+    "Solo en este navegador mientras hayas iniciado sesión. Si falta una alternativa se usa la URL principal.",
   duplicateService: "Duplicar servicio",
   duplicateHint:
     "La copia está oculta y la monitorización desactivada. Revisa los enlaces antes de guardar.",

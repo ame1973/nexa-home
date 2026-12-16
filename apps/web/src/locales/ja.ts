@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
+  linkMode: "リンクの接続先",
+  linkModePrimary: "主要 URL",
+  linkModeLan: "LAN URL",
+  linkModeWan: "WAN URL",
+  linkModeHint:
+    "このブラウザーでログイン中のみ有効です。代替 URL がない場合は主要 URL を使います。",
   duplicateService: "サービスを複製",
   duplicateHint:
     "複製は非表示で監視も無効です。保存前にリンクを確認してください。",

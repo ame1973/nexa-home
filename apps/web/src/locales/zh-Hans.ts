@@ -1,6 +1,11 @@
 import type { MessageKey } from "./en";
 
 export const zhHans: Record<MessageKey, string> = {
+  linkMode: "打开链接时使用",
+  linkModePrimary: "主要网址",
+  linkModeLan: "LAN 网址",
+  linkModeWan: "WAN 网址",
+  linkModeHint: "仅在此浏览器登录时生效。没有备用网址时使用主要网址。",
   duplicateService: "复制服务",
   duplicateHint: "副本默认隐藏且不启用监控。保存前请检查链接。",
   paletteTitle: "主题颜色",

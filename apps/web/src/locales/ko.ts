@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
+  linkMode: "링크 열기 방식",
+  linkModePrimary: "기본 URL",
+  linkModeLan: "LAN URL",
+  linkModeWan: "WAN URL",
+  linkModeHint:
+    "이 브라우저에서 로그인한 동안에만 적용됩니다. 대체 URL이 없으면 기본 URL을 사용합니다.",
   duplicateService: "서비스 복제",
   duplicateHint:
     "복제본은 숨김 상태이며 모니터링이 꺼져 있습니다. 저장하기 전에 링크를 확인하세요.",

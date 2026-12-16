@@ -184,7 +184,11 @@ it("filters local text with safe highlights and supports search shortcuts and Es
   expect(requests).toBe(1);
 });
 it("combines a visible tag with multi-term search and clears both without persisting filters", async () => {
-  const photoTag = { id: fixtureId(11), name: "Photos", createdAt: bootstrap.tags[0]!.createdAt };
+  const photoTag = {
+    id: fixtureId(11),
+    name: "Photos",
+    createdAt: bootstrap.tags[0]!.createdAt,
+  };
   let requests = 0;
   server.use(
     http.get(apiURL("/public/bootstrap"), () => {
@@ -193,7 +197,9 @@ it("combines a visible tag with multi-term search and clears both without persis
         ...bootstrap,
         tags: [...bootstrap.tags, photoTag],
         services: bootstrap.services.map((service, index) =>
-          index === 0 ? { ...service, tagIds: [...service.tagIds, photoTag.id] } : service,
+          index === 0
+            ? { ...service, tagIds: [...service.tagIds, photoTag.id] }
+            : service,
         ),
       });
     }),
@@ -208,11 +214,15 @@ it("combines a visible tag with multi-term search and clears both without persis
   expect(await screen.findByText("1 results")).toBeVisible();
   await user.clear(search);
   await user.type(search, "Workspace 家庭");
-  const empty = (await screen.findByText("No matching services")).closest<HTMLElement>(".empty-state")!;
+  const empty = (
+    await screen.findByText("No matching services")
+  ).closest<HTMLElement>(".empty-state")!;
   await user.click(within(empty).getByRole("button", { name: "Clear" }));
   expect(await screen.findByText("6 services")).toBeVisible();
   expect(search).toHaveFocus();
-  expect(screen.getByRole("combobox", { name: "Tags" })).toHaveTextContent("All tags");
+  expect(screen.getByRole("combobox", { name: "Tags" })).toHaveTextContent(
+    "All tags",
+  );
   expect(requests).toBe(1);
   expect(JSON.stringify(localStorage)).not.toContain(photoTag.id);
   expect(JSON.stringify(sessionStorage)).not.toContain(photoTag.id);
@@ -769,4 +779,70 @@ it("does not render an anonymous private homepage when bootstrap fails", async (
   );
   expect(screen.getByRole("button", { name: "Retry" })).toBeVisible();
   expect(screen.queryByText("Synology Photos")).not.toBeInTheDocument();
+});
+
+it("switches card destinations only for a verified administrator and falls back to primary", async () => {
+  let authorized = true;
+  const service = bootstrap.services[0]!;
+  const withAlternatives = {
+    ...bootstrap,
+    services: bootstrap.services.map((item) =>
+      item.id !== service.id
+        ? item
+        : {
+            ...item,
+            links: [
+              ...item.links,
+              {
+                id: fixtureId(31000),
+                label: "lan" as const,
+                url: "http://192.0.2.10:8080",
+              },
+            ],
+          },
+    ),
+  };
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json(withAlternatives),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      authorized
+        ? HttpResponse.json({ username: "owner", csrfToken: csrf })
+        : denied(500, "INTERNAL_ERROR"),
+    ),
+  );
+  const { user } = renderRoutes(routes);
+  const mode = await screen.findByRole("combobox", {
+    name: "Open links using",
+  });
+  await user.click(mode);
+  await user.click(screen.getByRole("option", { name: "LAN URL" }));
+  const cards = screen
+    .getAllByRole("link", { name: /Synology Photos/ })
+    .filter((item) => item.classList.contains("service-link"));
+  expect(cards).toHaveLength(2);
+  for (const card of cards)
+    expect(card).toHaveAttribute("href", "http://192.0.2.10:8080");
+  expect(localStorage.getItem("nexa.linkMode")).toBe("lan");
+  expect(JSON.stringify(localStorage)).not.toContain("192.0.2.10");
+  await user.click(mode);
+  await user.click(screen.getByRole("option", { name: "WAN URL" }));
+  for (const card of cards)
+    expect(card).toHaveAttribute("href", "https://service-1.example.test");
+  await user.click(mode);
+  await user.click(screen.getByRole("option", { name: "LAN URL" }));
+  authorized = false;
+  await queryClient.invalidateQueries({ queryKey: ["me"] });
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("combobox", { name: "Open links using" }),
+    ).not.toBeInTheDocument(),
+  );
+  const publicCards = screen
+    .getAllByRole("link", { name: /Synology Photos/ })
+    .filter((item) => item.classList.contains("service-link"));
+  expect(publicCards).toHaveLength(2);
+  for (const card of publicCards)
+    expect(card).toHaveAttribute("href", "https://service-1.example.test");
 });

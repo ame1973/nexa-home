@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
+  linkMode: "लिंक खोलने के लिए",
+  linkModePrimary: "मुख्य URL",
+  linkModeLan: "LAN URL",
+  linkModeWan: "WAN URL",
+  linkModeHint:
+    "केवल इस ब्राउज़र में साइन इन रहने तक। वैकल्पिक URL न होने पर मुख्य URL खुलेगा।",
   duplicateService: "सेवा की प्रतिलिपि बनाएँ",
   duplicateHint:
     "प्रतिलिपि छिपी होती है और निगरानी बंद रहती है। सहेजने से पहले लिंक जाँचें।",

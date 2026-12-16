@@ -1,4 +1,10 @@
 export const en = {
+  linkMode: "Open links using",
+  linkModePrimary: "Primary URL",
+  linkModeLan: "LAN URL",
+  linkModeWan: "WAN URL",
+  linkModeHint:
+    "This browser only while signed in. Missing alternatives use the primary URL.",
   duplicateService: "Duplicate service",
   duplicateHint:
     "The copy is hidden and monitoring is off. Review its links before saving.",

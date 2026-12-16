@@ -8,7 +8,7 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 ### Added
 
-- Duplicate a service into a hidden, unmonitored draft.
+- Duplicate a service into a hidden, unmonitored draft and choose primary, LAN or WAN card links manually in the signed-in browser.
 - Start a loopback-only HTTP installation with the explicit `serve-local` mode; ordinary serving retains its existing secure defaults.
 - Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
 - Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. All entries include service descriptions in the 12 interface languages.

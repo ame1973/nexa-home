@@ -2,6 +2,12 @@ import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
+  linkMode: "فتح الروابط باستخدام",
+  linkModePrimary: "الرابط الأساسي",
+  linkModeLan: "رابط الشبكة المحلية",
+  linkModeWan: "رابط الشبكة الخارجية",
+  linkModeHint:
+    "في هذا المتصفح أثناء تسجيل الدخول فقط. يُستخدم الرابط الأساسي عند غياب البديل.",
   duplicateService: "نسخ الخدمة",
   duplicateHint: "النسخة مخفية والمراقبة متوقفة. راجع الروابط قبل الحفظ.",
   paletteTitle: "لوحة الألوان",

@@ -7,6 +7,7 @@ import { Icon } from '@/lib/icons';
 import { isCatalogIcon } from '@/lib/catalog-logos';
 import { ServiceCatalogLogo } from '@/components/service-catalog-logo';
 import { highlightParts } from '@/lib/search';
+import type { LinkMode } from '@/lib/link-mode';
 import { Card } from './ui/card';
 
 export function ServiceIcon({ service }: { service: Pick<ServiceInput, 'iconKind' | 'iconValue' | 'iconAssetId' | 'color'> }) {
@@ -20,9 +21,11 @@ export function ServiceIcon({ service }: { service: Pick<ServiceInput, 'iconKind
 function Highlight({ value, query }: { value: string; query: string }) {
   return <>{highlightParts(value, query).map((part, index) => part.match ? <mark key={index}>{part.value}</mark> : part.value)}</>;
 }
-export const ServiceTile = memo(function ServiceTile({ service, query = '', preview = false, health, showAlternatives = false }: { service: ServiceInput; query?: string; preview?: boolean; health?: HealthStatus; showAlternatives?: boolean }) {
+export const ServiceTile = memo(function ServiceTile({ service, query = '', preview = false, health, showAlternatives = false, linkMode = 'primary' }: { service: ServiceInput; query?: string; preview?: boolean; health?: HealthStatus; showAlternatives?: boolean; linkMode?: LinkMode }) {
   const { t, locale } = useI18n(); const described = useId();
-  const primary = service.links.find((link) => link.label === 'primary')?.url ?? '';
+  const fallback = service.links.find((link) => link.label === 'primary')?.url ?? '';
+  const selected = showAlternatives ? service.links.find((link) => link.label === linkMode)?.url : undefined;
+  const primary = selected && validURL(selected) ? selected : fallback;
   const alternatives = showAlternatives ? service.links.filter((link) => (link.label === 'lan' || link.label === 'wan') && validURL(link.url)) : [];
   const target = service.openMode === 'new_tab' ? '_blank' : undefined;
   const rel = service.openMode === 'new_tab' ? 'noopener noreferrer' : undefined;

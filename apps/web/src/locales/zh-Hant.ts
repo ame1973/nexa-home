@@ -1,6 +1,11 @@
 import type { MessageKey } from "./en";
 
 export const zhHant: Record<MessageKey, string> = {
+  linkMode: "開啟連結使用",
+  linkModePrimary: "主要網址",
+  linkModeLan: "LAN 網址",
+  linkModeWan: "WAN 網址",
+  linkModeHint: "僅在此瀏覽器登入時生效。沒有備用網址時使用主要網址。",
   duplicateService: "複製服務",
   duplicateHint: "複本預設隱藏且不啟用監控。儲存前請檢查連結。",
   paletteTitle: "主題色彩",
