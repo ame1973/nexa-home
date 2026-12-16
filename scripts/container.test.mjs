@@ -86,6 +86,205 @@ test("malformed credential responses do not enter test diagnostics", async () =>
 });
 
 test(
+  `real ${platform} local-mode image starts without environment overrides and preserves data${qemu ? " (unprivileged user-mode emulation)" : ""}`,
+  { timeout: 120_000 },
+  async () => {
+    const suffix = randomUUID();
+    const network = `nexa-local-test-${suffix}`;
+    const volume = `nexa-local-data-${suffix}`;
+    const names = [`nexa-local-first-${suffix}`, `nexa-local-second-${suffix}`];
+    const created = new Set();
+    const started = new Set();
+    let networkCreated = false;
+    let volumeCreated = false;
+    const browserOrigin = "http://127.0.0.1:8080";
+    const credentials = {
+      username: "local-container-owner",
+      password: "Only used by the isolated local container test",
+    };
+    const create = async (name) => {
+      const args = [
+        "create",
+        "--pull",
+        "never",
+        "--platform",
+        platform,
+        "--name",
+        name,
+        "--network",
+        network,
+        "--publish",
+        "127.0.0.1::8080",
+        "--volume",
+        `${volume}:/data`,
+        "--stop-timeout",
+        "40",
+      ];
+      if (qemu)
+        args.push(
+          "--entrypoint",
+          "/nexa-qemu",
+          "--volume",
+          `${qemu}:/nexa-qemu:ro`,
+        );
+      args.push(
+        image,
+        ...(qemu ? ["/nexa-home", "serve-local"] : ["serve-local"]),
+      );
+      docker(args);
+      created.add(name);
+      const state = JSON.parse(docker(["inspect", name]).stdout)[0];
+      assert.equal(
+        state.Config.Env.some((value) =>
+          /^(?:NEXA_PUBLIC_ORIGIN|NEXA_ALLOW_HTTP_COOKIE)=/.test(value),
+        ),
+        false,
+        "The image must not depend on HTTP configuration overrides",
+      );
+      assert.ok(
+        state.Mounts.some(
+          (mount) =>
+            mount.Type === "volume" &&
+            mount.Name === volume &&
+            mount.Destination === "/data",
+        ),
+      );
+      docker(["start", name]);
+      started.add(name);
+      const address = docker(["port", name, "8080/tcp"]).stdout.trim();
+      assert.match(address, /^127\.0\.0\.1:\d+$/);
+      const url = `http://${address}`;
+      for (let attempt = 0; attempt < 80; attempt++) {
+        try {
+          const response = await fetch(`${url}/readyz`, {
+            signal: AbortSignal.timeout(1000),
+          });
+          if (response.ok) return url;
+        } catch {
+          // A newly started container may not be listening yet.
+        }
+        await delay(250);
+      }
+      assert.fail("Local-mode test container did not become ready");
+    };
+    const login = async (url) => {
+      const response = await fetch(`${url}/api/v1/auth/login`, {
+        method: "POST",
+        headers: { Origin: browserOrigin, "Content-Type": "application/json" },
+        body: JSON.stringify(credentials),
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(response.status, 200, "Local login must succeed");
+      const cookie = response.headers
+        .getSetCookie()
+        .find((value) => value.startsWith("nexa_session="));
+      assert.ok(
+        cookie && /;\s*HttpOnly(?:;|$)/i.test(cookie),
+        "Session cookie must be HttpOnly",
+      );
+      assert.doesNotMatch(
+        cookie,
+        /;\s*Secure(?:;|$)/i,
+        "Explicit local HTTP mode needs an HTTP cookie",
+      );
+      const me = await fetch(`${url}/api/v1/auth/me`, {
+        headers: { Cookie: cookie.split(";")[0] },
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(me.status, 200, "The local session must authenticate");
+    };
+    try {
+      docker(["network", "create", network]);
+      networkCreated = true;
+      docker(["volume", "create", volume]);
+      volumeCreated = true;
+      const first = await create(names[0]);
+      const token = startupToken(names[0]);
+      assert.ok(
+        /^[A-Za-z0-9_-]{43}$/.test(token),
+        "Local-mode setup token must be available",
+      );
+      const badOrigin = await fetch(`${first}/api/v1/setup`, {
+        method: "POST",
+        headers: {
+          Origin: "http://invalid.test",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ token, ...credentials }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(badOrigin.status, 403, "Non-local origins must be rejected");
+      const setup = await fetch(`${first}/api/v1/setup`, {
+        method: "POST",
+        headers: { Origin: browserOrigin, "Content-Type": "application/json" },
+        body: JSON.stringify({ token, ...credentials }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(setup.status, 201, "Local setup must succeed");
+      await login(first);
+      docker([
+        "exec",
+        names[0],
+        ...(qemu ? ["/nexa-qemu"] : []),
+        "/nexa-home",
+        "healthcheck",
+      ]);
+      docker(["stop", "--time", "40", names[0]]);
+      started.delete(names[0]);
+      const stopped = JSON.parse(docker(["inspect", names[0]]).stdout)[0];
+      assert.equal(
+        stopped.State.ExitCode,
+        0,
+        "Local-mode shutdown must be graceful",
+      );
+      docker(["rm", names[0]]);
+      created.delete(names[0]);
+      const second = await create(names[1]);
+      const status = await fetch(`${second}/api/v1/setup/status`, {
+        signal: AbortSignal.timeout(15_000),
+      });
+      assert.equal(status.status, 200);
+      assert.equal(
+        (
+          await responseJSON(
+            status,
+            "local persistence",
+            "GET",
+            "/setup/status",
+          )
+        ).initialized,
+        true,
+      );
+      await login(second);
+    } finally {
+      let cleanupFailed = false;
+      for (const name of created) {
+        if (
+          started.has(name) &&
+          docker(["stop", "--time", "40", name], { allowFailure: true })
+            .status !== 0
+        )
+          cleanupFailed = true;
+        if (docker(["rm", name], { allowFailure: true }).status !== 0)
+          cleanupFailed = true;
+      }
+      if (
+        volumeCreated &&
+        docker(["volume", "rm", volume], { allowFailure: true }).status !== 0
+      )
+        cleanupFailed = true;
+      if (
+        networkCreated &&
+        docker(["network", "rm", network], { allowFailure: true }).status !== 0
+      )
+        cleanupFailed = true;
+      if (cleanupFailed)
+        throw new Error("Could not clean up local-mode test resources");
+    }
+  },
+);
+
+test(
   `real ${platform} Compose image (${composeFile}): security, backup, restart and persistence${qemu ? " (unprivileged user-mode emulation)" : ""}`,
   { timeout: 240_000 },
   async (t) => {
