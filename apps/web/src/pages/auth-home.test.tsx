@@ -114,6 +114,47 @@ it("re-fetches private bootstrap after login so the return-to-home flow cannot r
     screen.getAllByRole("link", { name: /Synology Photos/ })[0],
   ).toHaveAttribute("rel", "noopener noreferrer");
 });
+it("waits for private bootstrap before exposing the authenticated session", async () => {
+  let authenticated = false;
+  let refreshing = false;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.get(apiURL("/public/bootstrap"), async () => {
+      if (!authenticated) return denied();
+      refreshing = true;
+      await pending;
+      return HttpResponse.json({
+        ...bootstrap,
+        settings: { ...bootstrap.settings, accessMode: "private" },
+      });
+    }),
+    http.get(apiURL("/auth/me"), () =>
+      authenticated
+        ? HttpResponse.json({ username: "owner", csrfToken: csrf })
+        : denied(),
+    ),
+    http.post(apiURL("/auth/login"), () => {
+      authenticated = true;
+      return HttpResponse.json({ csrfToken: csrf });
+    }),
+  );
+  const { user, router } = renderRoutes(routes);
+  await user.type(await screen.findByLabelText("Username"), "owner");
+  await user.type(screen.getByLabelText("Password"), "a strong test password");
+  await user.click(screen.getByRole("button", { name: "Sign in" }));
+  try {
+    await waitFor(() => expect(refreshing).toBe(true));
+    expect(queryClient.getQueryData(["me"])).toBeNull();
+    expect(router.state.location.pathname).toBe("/login");
+  } finally {
+    release();
+  }
+  await screen.findByRole("searchbox");
+  await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+});
 it("filters local text with safe highlights and supports search shortcuts and Escape", async () => {
   let requests = 0;
   server.use(

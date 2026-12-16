@@ -248,7 +248,7 @@ export const api = {
     const result = await take(
       client.POST("/api/v1/auth/login", { body: { username, password } }),
     );
-    authGeneration++;
+    const generation = ++authGeneration;
     clearPrivateCollections();
     csrfToken = result.csrfToken;
     const me = await api.me();
@@ -256,9 +256,15 @@ export const api = {
       queryClient.setQueryData(["session-expired"], false);
       throw new ApiError(401, "COOKIE_BLOCKED");
     }
+    if (generation !== authGeneration)
+      throw new ApiError(401, "UNAUTHENTICATED");
+    // Publish the session only after the private homepage has been refreshed;
+    // otherwise the login redirect can race a cached unauthenticated bootstrap.
+    await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
+    if (generation !== authGeneration)
+      throw new ApiError(401, "UNAUTHENTICATED");
     queryClient.setQueryData(["session-expired"], false);
     queryClient.setQueryData(["me"], me);
-    await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
     return me;
   },
   async me(signal?: AbortSignal): Promise<Me | null> {

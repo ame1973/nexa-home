@@ -167,9 +167,8 @@ export function SetupPage() {
 
 export function LoginPage() {
   const { t } = useI18n();
-  const { setup } = useAppData();
+  const { setup, bootstrap } = useAppData();
   const me = useMe();
-  const navigate = useNavigate();
   const [params] = useSearchParams();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -201,7 +200,17 @@ export function LoginPage() {
         />
       </main>
     );
-  if (me.data) return <Navigate to={safeNext(params.get("next"))} replace />;
+  if (me.data) {
+    // Wait for the rendered bootstrap state, not just its cache update, before
+    // leaving sign-in; otherwise a stale private homepage can redirect back.
+    if (mutation.isPending || (!bootstrap.data && !bootstrap.isError))
+      return (
+        <main id="main" className="auth-shell">
+          <Pending />
+        </main>
+      );
+    return <Navigate to={safeNext(params.get("next"))} replace />;
+  }
   const valid =
     username.trim().length > 0 &&
     characters(username) <= 40 &&
@@ -237,7 +246,6 @@ export function LoginPage() {
                 onSuccess() {
                   setPassword("");
                   toast.success(t("loginSuccess"));
-                  navigate(safeNext(params.get("next")), { replace: true });
                 },
               },
             );

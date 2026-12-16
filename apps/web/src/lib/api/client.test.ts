@@ -164,6 +164,38 @@ it("reports secure-cookie setup problems instead of looping after a successful l
     api.login("admin", "a strong test password"),
   ).rejects.toMatchObject({ code: "COOKIE_BLOCKED" });
 });
+it("does not restore a session after logout during login bootstrap refresh", async () => {
+  let release!: () => void;
+  let refreshing = false;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  vi.spyOn(queryClient, "invalidateQueries").mockImplementationOnce(async () => {
+    refreshing = true;
+    await pending;
+  });
+  server.use(
+    http.post(apiURL("/auth/login"), () =>
+      HttpResponse.json({ csrfToken: csrf }),
+    ),
+    http.get(apiURL("/auth/me"), () =>
+      HttpResponse.json({ username: "admin", csrfToken: csrf }),
+    ),
+    http.post(apiURL("/auth/logout"), () => new HttpResponse(null, { status: 204 })),
+  );
+  const result = api.login("admin", "a strong test password").then(
+    () => null,
+    (error: unknown) => error,
+  );
+  try {
+    await vi.waitFor(() => expect(refreshing).toBe(true));
+    await api.logout();
+  } finally {
+    release();
+  }
+  expect(await result).toMatchObject({ status: 401, code: "UNAUTHENTICATED" });
+  expect(queryClient.getQueryData(["me"])).toBeNull();
+});
 it("keeps an authenticated form when only the current password is wrong", async () => {
   const me = { username: "admin", csrfToken: csrf };
   server.use(
