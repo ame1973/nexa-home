@@ -37,11 +37,13 @@ type Webhook = { url: string; events: WebhookEvent[]; unsafeHeaders: boolean };
 export const test = base.extend<{
   app: App;
   browserErrors: string[];
+  localMode: boolean;
   notificationWebhook: boolean;
   notificationFailureThreshold: number;
   notificationRecoveryThreshold: number;
   webhook: Webhook | null;
 }>({
+  localMode: [false, { option: true }],
   notificationWebhook: [false, { option: true }],
   notificationFailureThreshold: [1, { option: true }],
   notificationRecoveryThreshold: [1, { option: true }],
@@ -83,7 +85,12 @@ export const test = base.extend<{
     }
   },
   app: async (
-    { webhook, notificationFailureThreshold, notificationRecoveryThreshold },
+    {
+      localMode,
+      webhook,
+      notificationFailureThreshold,
+      notificationRecoveryThreshold,
+    },
     use,
   ) => {
     const directory = await mkdtemp(join(tmpdir(), "nexa-e2e-"));
@@ -99,27 +106,30 @@ export const test = base.extend<{
       probe.close((error) => (error ? reject(error) : resolve())),
     );
     const url = `http://127.0.0.1:${port}`;
-    const child = spawn(resolve("bin/nexa-home"), [], {
-      env: {
-        ...process.env,
-        NEXA_DATA_DIR: directory,
-        NEXA_LISTEN: `127.0.0.1:${port}`,
-        NEXA_PUBLIC_ORIGIN: url,
-        NEXA_ALLOW_HTTP_COOKIE: "true",
-        NEXA_TRUSTED_PROXY_CIDRS: "",
-        NEXA_NOTIFICATION_WEBHOOK: webhook?.url ?? "",
-        NEXA_NOTIFICATION_ALLOW_HTTP: webhook ? "true" : "false",
-        NEXA_NOTIFICATION_FAILURE_THRESHOLD: String(
-          notificationFailureThreshold,
-        ),
-        NEXA_NOTIFICATION_RECOVERY_THRESHOLD: String(
-          notificationRecoveryThreshold,
-        ),
-        NEXA_LOG_LEVEL: "info",
-        TZ: "UTC",
-      },
-      stdio: ["ignore", "ignore", "pipe"],
-    });
+    const env: NodeJS.ProcessEnv = {
+      ...process.env,
+      NEXA_DATA_DIR: directory,
+      NEXA_LISTEN: `127.0.0.1:${port}`,
+      NEXA_PUBLIC_ORIGIN: url,
+      NEXA_ALLOW_HTTP_COOKIE: "true",
+      NEXA_TRUSTED_PROXY_CIDRS: "",
+      NEXA_NOTIFICATION_WEBHOOK: webhook?.url ?? "",
+      NEXA_NOTIFICATION_ALLOW_HTTP: webhook ? "true" : "false",
+      NEXA_NOTIFICATION_FAILURE_THRESHOLD: String(
+        notificationFailureThreshold,
+      ),
+      NEXA_NOTIFICATION_RECOVERY_THRESHOLD: String(
+        notificationRecoveryThreshold,
+      ),
+      NEXA_LOG_LEVEL: "info",
+      TZ: "UTC",
+    };
+    if (localMode) delete env.NEXA_ALLOW_HTTP_COOKIE;
+    const child = spawn(
+      resolve(process.env.NEXA_E2E_BINARY || "bin/nexa-home"),
+      localMode ? ["serve-local"] : [],
+      { env, stdio: ["ignore", "ignore", "pipe"] },
+    );
     const exit = once(child, "exit");
     let buffer = "";
     let setupToken = "";

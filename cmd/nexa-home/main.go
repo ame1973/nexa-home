@@ -36,7 +36,7 @@ func main() {
 
 func run(ctx context.Context, args []string, getenv func(string) string, output io.Writer) error {
 	if len(args) > 1 {
-		return errors.New("usage: nexa-home [serve|healthcheck|doctor|version|help]")
+		return errors.New("usage: nexa-home [serve|serve-local|healthcheck|doctor|version|help]")
 	}
 	command := "serve"
 	if len(args) == 1 {
@@ -44,16 +44,22 @@ func run(ctx context.Context, args []string, getenv func(string) string, output 
 	}
 	switch command {
 	case "help", "--help", "-h":
-		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|healthcheck|doctor|version|help]\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE, NEXA_LOG_LEVEL, NEXA_NOTIFICATION_WEBHOOK, NEXA_NOTIFICATION_ALLOW_HTTP, NEXA_NOTIFICATION_FAILURE_THRESHOLD and NEXA_NOTIFICATION_RECOVERY_THRESHOLD through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
+		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|serve-local|healthcheck|doctor|version|help]\nserve-local enables HTTP cookies for isolated loopback access only.\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE, NEXA_LOG_LEVEL, NEXA_NOTIFICATION_WEBHOOK, NEXA_NOTIFICATION_ALLOW_HTTP, NEXA_NOTIFICATION_FAILURE_THRESHOLD and NEXA_NOTIFICATION_RECOVERY_THRESHOLD through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
 		return err
 	case "version", "--version":
 		_, err := fmt.Fprintln(output, "Nexa Home "+version)
 		return err
-	case "serve", "healthcheck", "doctor":
+	case "serve", "serve-local", "healthcheck", "doctor":
 	default:
 		return errors.New("unknown command; use nexa-home help")
 	}
-	c, err := config.Load(getenv)
+	var c config.Config
+	var err error
+	if command == "serve-local" {
+		c, err = config.LoadLocal(getenv)
+	} else {
+		c, err = config.Load(getenv)
+	}
 	if err != nil {
 		return err
 	}

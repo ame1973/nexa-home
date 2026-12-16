@@ -52,3 +52,34 @@ func TestLoad(t *testing.T) {
 		})
 	}
 }
+
+func TestLoadLocal(t *testing.T) {
+	for _, test := range []struct {
+		name       string
+		env        map[string]string
+		valid      bool
+		wantListen string
+		wantOrigin string
+	}{
+		{"defaults", nil, true, "127.0.0.1:8080", "http://127.0.0.1:8080"},
+		{"container listen", map[string]string{"NEXA_LISTEN": "0.0.0.0:8080"}, true, "0.0.0.0:8080", "http://127.0.0.1:8080"},
+		{"custom loopback port", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://127.0.0.1:8081/"}, true, "127.0.0.1:8080", "http://127.0.0.1:8081"},
+		{"localhost", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://localhost:8081"}, true, "127.0.0.1:8080", "http://localhost:8081"},
+		{"IPv6 loopback", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://[::1]:8081"}, true, "127.0.0.1:8080", "http://[::1]:8081"},
+		{"remote origin", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://192.168.1.20:8080"}, false, "", ""},
+		{"hostname origin", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://nas.local:8080"}, false, "", ""},
+		{"HTTPS origin", map[string]string{"NEXA_PUBLIC_ORIGIN": "https://localhost:8080"}, false, "", ""},
+		{"disabled cookies", map[string]string{"NEXA_ALLOW_HTTP_COOKIE": "false"}, false, "", ""},
+		{"trusted proxy", map[string]string{"NEXA_TRUSTED_PROXY_CIDRS": "127.0.0.1/32"}, false, "", ""},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			c, err := LoadLocal(func(key string) string { return test.env[key] })
+			if (err == nil) != test.valid {
+				t.Fatalf("valid=%v, err=%v", test.valid, err)
+			}
+			if test.valid && (c.Listen != test.wantListen || c.PublicOrigin != test.wantOrigin || !c.AllowHTTPCookie || len(c.TrustedProxies) != 0) {
+				t.Fatalf("unexpected local configuration: %+v", c)
+			}
+		})
+	}
+}

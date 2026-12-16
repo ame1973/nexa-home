@@ -113,3 +113,36 @@ func Load(getenv func(string) string) (Config, error) {
 	}
 	return c, nil
 }
+
+// LoadLocal opts into loopback HTTP without changing the defaults for serve.
+// The Docker image may listen on all container interfaces; its host port must
+// still be published exclusively on loopback.
+func LoadLocal(getenv func(string) string) (Config, error) {
+	defaults := map[string]string{
+		"NEXA_LISTEN":            "127.0.0.1:8080",
+		"NEXA_PUBLIC_ORIGIN":     "http://127.0.0.1:8080",
+		"NEXA_ALLOW_HTTP_COOKIE": "true",
+	}
+	c, err := Load(func(key string) string {
+		if value := getenv(key); value != "" {
+			return value
+		}
+		return defaults[key]
+	})
+	if err != nil {
+		return c, err
+	}
+	origin, err := url.Parse(c.PublicOrigin)
+	if err != nil || origin.Scheme != "http" {
+		return c, errors.New("serve-local requires an HTTP loopback origin")
+	}
+	host := origin.Hostname()
+	ip, ipErr := netip.ParseAddr(host)
+	if !strings.EqualFold(host, "localhost") && (ipErr != nil || !ip.IsLoopback()) {
+		return c, errors.New("serve-local requires an HTTP loopback origin")
+	}
+	if !c.AllowHTTPCookie || len(c.TrustedProxies) != 0 {
+		return c, errors.New("serve-local requires HTTP cookies and does not support trusted proxies")
+	}
+	return c, nil
+}

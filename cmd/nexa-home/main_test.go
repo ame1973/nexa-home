@@ -265,7 +265,7 @@ func TestCommandsConfigurationAndOfflineDoctor(t *testing.T) {
 			t.Fatal(command, err)
 		}
 	}
-	for _, args := range [][]string{{"unknown"}, {"serve", "extra"}} {
+	for _, args := range [][]string{{"unknown"}, {"serve", "extra"}, {"serve-local", "extra"}} {
 		if err := run(context.Background(), args, func(string) string { return "" }, io.Discard); err == nil {
 			t.Fatal("accepted invalid command", args)
 		}
@@ -288,6 +288,29 @@ func TestCommandsConfigurationAndOfflineDoctor(t *testing.T) {
 		t.Fatal("doctor silently initialized a nonexistent database")
 	}
 }
+func TestServeLocalRejectsRemoteConfigurationBeforeDataInitialization(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		env  map[string]string
+	}{
+		{"remote origin", map[string]string{"NEXA_PUBLIC_ORIGIN": "http://192.168.1.20:8080"}},
+		{"trusted proxy", map[string]string{"NEXA_TRUSTED_PROXY_CIDRS": "127.0.0.1/32"}},
+		{"disabled HTTP cookies", map[string]string{"NEXA_ALLOW_HTTP_COOKIE": "false"}},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			directory := filepath.Join(t.TempDir(), "uncreated")
+			test.env["NEXA_DATA_DIR"] = directory
+			err := run(context.Background(), []string{"serve-local"}, func(key string) string { return test.env[key] }, io.Discard)
+			if err == nil {
+				t.Fatal("serve-local accepted an incompatible configuration")
+			}
+			if _, err := os.Stat(directory); !os.IsNotExist(err) {
+				t.Fatal("invalid local configuration touched the data directory")
+			}
+		})
+	}
+}
+
 func TestInvalidNotificationFailsBeforeDataInitialization(t *testing.T) {
 	directory := filepath.Join(t.TempDir(), "uncreated")
 	values := map[string]string{"NEXA_DATA_DIR": directory, "NEXA_NOTIFICATION_WEBHOOK": "http://127.0.0.1/private-token"}
