@@ -12,7 +12,7 @@ import type { Settings } from "../apps/web/src/lib/api/client";
 
 test.use({ localMode: true });
 
-test("local startup keeps the browser session without a cookie environment override", async ({
+test("local startup keeps the browser session without a cookie environment override", { tag: "@smoke" }, async ({
   page,
   app,
 }) => {
@@ -39,7 +39,7 @@ test("local startup keeps the browser session without a cookie environment overr
   ).toBe(200);
 });
 
-test("private homepage login returns home without a redirect loop", async ({
+test("private homepage login returns home without a redirect loop", { tag: "@smoke" }, async ({
   page,
   app,
   browser,

@@ -10,7 +10,7 @@ COPY apps/web/package.json apps/web/package.json
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund
 COPY apps/web/ apps/web/
 COPY api/icons.json api/icons.json
-COPY scripts/sonner-csp.mjs scripts/build-service-catalog.mjs scripts/service-catalog-svg.mjs scripts/
+COPY scripts/sonner-csp.mjs scripts/build-service-catalog.mjs scripts/service-catalog-svg.mjs scripts/web-bundle-budget.mjs scripts/
 RUN npm run build:web
 
 FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24@sha256:b06f2e2c1335c73a9a528db388690cf5190e2d93d1352bfe962ddd2cfc21b968 AS go-build

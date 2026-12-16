@@ -46,7 +46,7 @@ export function ServicePresetPicker({
         : t("serviceCatalogUnverified");
 
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 gap-2">
       <p className="field-hint">{t("commonServicePresetsHint")}</p>
       <Dialog
         open={open}
@@ -59,7 +59,7 @@ export function ServicePresetPicker({
           <Button
             type="button"
             variant="outline"
-            className="w-full justify-start"
+            className="h-auto min-h-11 w-full min-w-0 justify-start whitespace-normal py-2 text-start"
           >
             <ServiceCatalogLogo name="catalog-homeassistant" size={20} />
             {t("commonServicePresets")}

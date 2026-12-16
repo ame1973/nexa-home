@@ -68,7 +68,6 @@ export type ServicePreset = {
 };
 
 export const servicePresets = catalogData.apps as readonly ServicePreset[];
-const byIcon = new Map(servicePresets.map((preset) => [preset.icon, preset]));
 const featuredIds = [
   "homeassistant",
   "jellyfin",
@@ -103,10 +102,8 @@ export const sortServicePresets = (locale: string) =>
         Number(a.licenseKind === "open-source") ||
       a.name.localeCompare(b.name, locale),
   );
-export const catalogIcon = (name: string) => byIcon.get(name);
 export const serviceDescription = (
   preset: ServicePreset,
   locale: Locale,
   translate: (key: ServiceCategoryDescriptionKey) => string,
 ) => preset.descriptions[locale] ?? preset.descriptions.en ?? translate(preset.description as ServiceCategoryDescriptionKey);
-export const isCatalogIcon = (name: string) => name.startsWith("catalog-");

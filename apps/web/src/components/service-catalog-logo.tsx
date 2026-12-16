@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { catalogIcon } from "@/lib/service-presets";
+import { catalogIcon } from "@/lib/catalog-logos";
 import { Icon } from "@/lib/icons";
 
 export function ServiceCatalogLogo({

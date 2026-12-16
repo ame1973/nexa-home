@@ -46,12 +46,13 @@ go vet ./api/... ./cmd/... ./db/... ./internal/...
 
 # A matching Playwright Chromium installation is required.
 npm exec -- playwright install chromium
+npm run test:e2e:smoke
 npm run test:e2e
 ```
 
 Go checks cover `api/`, `cmd/`, `db/` and `internal/`, not the root `node_modules/`. Update the CI patterns when adding a Go source root.
 
-Branches, pull requests and non-publishing plans use lightweight amd64 checks; actual releases verify native amd64/arm64 images, both Compose variants and security gates. GitHub Actions does not install or run Chromium. Run `npm run test:e2e` locally before releasing; CI cannot enforce that local run. `npm run test:site` checks static structure and links, not browser rendering or accessibility.
+Branches, pull requests and non-publishing plans use lightweight amd64 checks; actual releases verify native amd64/arm64 images, both Compose variants and security gates. GitHub Actions does not install or run Chromium. Use `npm run test:e2e:smoke` for quick checks and run the full `npm run test:e2e` before release; CI cannot enforce that local run. `npm run test:site` checks static structure and links, not browser rendering or accessibility.
 
 Browser tests launch the actual built Go executable with a fresh private directory per test. They exercise real setup/login, CRUD, complete reorder scopes, backup/restore, CSP, session revocation, responsive targets, real axe contrast checks, and a 1000-service input-to-paint measurement. Traces, video, and automatic failure screenshots are disabled so credentials do not enter artifacts. Explicit screenshots use synthetic data and blank credential fields.
 

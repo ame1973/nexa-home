@@ -10,7 +10,8 @@ import {
   type ServiceInput,
 } from "@/lib/api/client";
 import { Icon, iconNames } from "@/lib/icons";
-import { isCatalogIcon, serviceDescription, sortServicePresets } from "@/lib/service-presets";
+import { isCatalogIcon } from "@/lib/catalog-logos";
+import { serviceDescription, sortServicePresets } from "@/lib/service-presets";
 import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -25,6 +26,8 @@ import {
   Pending,
 } from "./common";
 import { ServiceIcon } from "./service-tile";
+
+const iconTabClass = "h-auto min-w-0 whitespace-normal break-words text-center";
 
 type Choice = Pick<ServiceInput, "iconKind" | "iconValue" | "iconAssetId">;
 export function IconPicker({
@@ -224,6 +227,7 @@ export function IconPicker({
           busy={upload.isPending}
         >
           <Tabs
+            className="min-w-0"
             value={tab}
             onValueChange={(next) => {
               if (upload.isPending) return;
@@ -233,17 +237,33 @@ export function IconPicker({
               upload.reset();
             }}
           >
-            <TabsList className="mb-4 w-full">
-              <TabsTrigger disabled={upload.isPending} value="lucide">
+            <TabsList className="mb-4 grid w-full min-w-0 grid-cols-2 gap-1 group-data-horizontal/tabs:h-auto sm:grid-cols-4">
+              <TabsTrigger
+                className={iconTabClass}
+                disabled={upload.isPending}
+                value="lucide"
+              >
                 {t("lucide")}
               </TabsTrigger>
-              <TabsTrigger disabled={upload.isPending} value="catalog">
+              <TabsTrigger
+                className={iconTabClass}
+                disabled={upload.isPending}
+                value="catalog"
+              >
                 {t("serviceCatalogTab")}
               </TabsTrigger>
-              <TabsTrigger disabled={upload.isPending} value="upload">
+              <TabsTrigger
+                className={iconTabClass}
+                disabled={upload.isPending}
+                value="upload"
+              >
                 {t("upload")}
               </TabsTrigger>
-              <TabsTrigger disabled={upload.isPending} value="favicon">
+              <TabsTrigger
+                className={iconTabClass}
+                disabled={upload.isPending}
+                value="favicon"
+              >
                 {t("favicon")}
               </TabsTrigger>
             </TabsList>

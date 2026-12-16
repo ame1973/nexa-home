@@ -32,6 +32,7 @@
 !scripts/sonner-csp.mjs
 !scripts/build-service-catalog.mjs
 !scripts/service-catalog-svg.mjs
+!scripts/web-bundle-budget.mjs
 **/node_modules
 **/dist
 **/coverage

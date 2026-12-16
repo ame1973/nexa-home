@@ -6,7 +6,7 @@ import { fixtureServices } from "../apps/web/src/test/fixtures";
 import { serviceInput } from "../apps/web/src/lib/forms";
 import { localeRegistry } from "../apps/web/src/locales";
 
-test("administrator overview combines current private status and bounded events", async ({
+test("administrator overview combines current private status and bounded events", { tag: "@smoke" }, async ({
   page,
   app,
   browser,
