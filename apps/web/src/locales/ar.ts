@@ -2,6 +2,8 @@ import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
+  duplicateService: "نسخ الخدمة",
+  duplicateHint: "النسخة مخفية والمراقبة متوقفة. راجع الروابط قبل الحفظ.",
   paletteTitle: "لوحة الألوان",
   paletteHint: "يمكن اختيار الألوان والتخطيط كلٌّ على حدة.",
   layoutTitle: "تخطيط الصفحة الرئيسية",

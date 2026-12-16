@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
+  duplicateService: "サービスを複製",
+  duplicateHint:
+    "複製は非表示で監視も無効です。保存前にリンクを確認してください。",
   paletteTitle: "カラーパレット",
   paletteHint: "色とレイアウトは個別に選択できます。",
   layoutTitle: "ホームのレイアウト",

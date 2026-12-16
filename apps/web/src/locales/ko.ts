@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
+  duplicateService: "서비스 복제",
+  duplicateHint:
+    "복제본은 숨김 상태이며 모니터링이 꺼져 있습니다. 저장하기 전에 링크를 확인하세요.",
   paletteTitle: "색상 팔레트",
   paletteHint: "색상과 레이아웃을 따로 선택합니다.",
   layoutTitle: "홈 레이아웃",

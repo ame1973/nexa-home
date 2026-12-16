@@ -1,6 +1,8 @@
 import type { MessageKey } from "./en";
 
 export const zhHans: Record<MessageKey, string> = {
+  duplicateService: "复制服务",
+  duplicateHint: "副本默认隐藏且不启用监控。保存前请检查链接。",
   paletteTitle: "主题颜色",
   paletteHint: "颜色与布局可以分别选择。",
   layoutTitle: "首页布局",

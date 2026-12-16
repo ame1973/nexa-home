@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ru: Record<MessageKey, string> = {
+  duplicateService: "Дублировать сервис",
+  duplicateHint:
+    "Копия скрыта, а мониторинг выключен. Проверьте ссылки перед сохранением.",
   paletteTitle: "Цветовая палитра",
   paletteHint: "Цвета и расположение выбираются независимо.",
   layoutTitle: "Вид главной страницы",

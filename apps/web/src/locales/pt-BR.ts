@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
+  duplicateService: "Duplicar serviço",
+  duplicateHint:
+    "A cópia fica oculta e sem monitoramento. Confira os links antes de salvar.",
   paletteTitle: "Paleta de cores",
   paletteHint: "Cores e layout são escolhidos separadamente.",
   layoutTitle: "Layout da página inicial",

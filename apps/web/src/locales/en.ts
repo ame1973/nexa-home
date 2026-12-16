@@ -1,4 +1,7 @@
 export const en = {
+  duplicateService: "Duplicate service",
+  duplicateHint:
+    "The copy is hidden and monitoring is off. Review its links before saving.",
   paletteTitle: "Color palette",
   paletteHint: "Colors and layout are selected independently.",
   layoutTitle: "Homepage layout",

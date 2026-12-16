@@ -1,6 +1,8 @@
 import type { MessageKey } from "./en";
 
 export const zhHant: Record<MessageKey, string> = {
+  duplicateService: "複製服務",
+  duplicateHint: "複本預設隱藏且不啟用監控。儲存前請檢查連結。",
   paletteTitle: "主題色彩",
   paletteHint: "色彩與版面可分別選擇。",
   layoutTitle: "首頁版面",

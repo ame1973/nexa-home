@@ -218,5 +218,11 @@ func spaRoute(name string) bool {
 	case "/", "/login", "/setup", "/admin", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/admin/health", "/admin/notifications":
 		return true
 	}
-	return strings.HasPrefix(name, "/admin/services/") && strings.Count(name, "/") == 3 && !strings.HasSuffix(name, "/")
+	if !strings.HasPrefix(name, "/admin/services/") || strings.HasSuffix(name, "/") {
+		return false
+	}
+	if strings.Count(name, "/") == 3 {
+		return true
+	}
+	return strings.Count(name, "/") == 4 && strings.HasSuffix(name, "/duplicate") && strings.TrimSuffix(strings.TrimPrefix(name, "/admin/services/"), "/duplicate") != ""
 }

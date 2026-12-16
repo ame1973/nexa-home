@@ -56,6 +56,13 @@ export const routes: RouteObject[] = [
             }),
           },
           {
+            path: "services/:id/duplicate",
+            lazy: async () => ({
+              Component: (await import("@/pages/service-editor"))
+                .DuplicateServicePage,
+            }),
+          },
+          {
             path: "services/:id",
             lazy: async () => ({
               Component: (await import("@/pages/service-editor"))

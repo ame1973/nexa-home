@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
+  duplicateService: "सेवा की प्रतिलिपि बनाएँ",
+  duplicateHint:
+    "प्रतिलिपि छिपी होती है और निगरानी बंद रहती है। सहेजने से पहले लिंक जाँचें।",
   paletteTitle: "रंग पैलेट",
   paletteHint: "रंग और लेआउट अलग-अलग चुने जाते हैं।",
   layoutTitle: "मुखपृष्ठ लेआउट",

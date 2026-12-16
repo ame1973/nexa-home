@@ -53,7 +53,15 @@ const historyReasons = {
   disabled: "healthDisabled",
 } as const;
 
-export function ServiceEditorPage() {
+export function DuplicateServicePage() {
+  return <ServiceEditorPage duplicate />;
+}
+
+export function ServiceEditorPage({
+  duplicate = false,
+}: {
+  duplicate?: boolean;
+}) {
   const { id } = useParams();
   const service = useQuery({
     queryKey: ["admin", "service", id],
@@ -79,8 +87,9 @@ export function ServiceEditorPage() {
     <>
       {error && <ErrorState error={error} retry={retry} />}
       <ServiceForm
-        key={id ?? "new"}
-        original={service.data}
+        key={`${id ?? "new"}:${duplicate}`}
+        original={duplicate ? undefined : service.data}
+        copyFrom={duplicate ? service.data : undefined}
         categories={categories.data}
         tags={tags.data}
       />
@@ -89,10 +98,12 @@ export function ServiceEditorPage() {
 }
 function ServiceForm({
   original,
+  copyFrom,
   categories,
   tags,
 }: {
   original?: Service;
+  copyFrom?: Service;
   categories: Category[];
   tags: Tag[];
 }) {
@@ -113,7 +124,16 @@ function ServiceForm({
     retry: false,
   });
   const formRef = useRef<HTMLFormElement>(null);
-  const draft = useDraft(serviceInput(original));
+  const draft = useDraft(
+    copyFrom
+      ? {
+          ...serviceInput(copyFrom),
+          isVisible: false,
+          isFavorite: false,
+          healthCheck: null,
+        }
+      : serviceInput(original),
+  );
   const value = draft.value;
   const guard = useUnsaved(draft.dirty);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -223,8 +243,14 @@ function ServiceForm({
   return (
     <>
       <PageHeading
-        title={t(original ? "editService" : "newService")}
-        description={t("servicesIntro")}
+        title={t(
+          copyFrom
+            ? "duplicateService"
+            : original
+              ? "editService"
+              : "newService",
+        )}
+        description={t(copyFrom ? "duplicateHint" : "servicesIntro")}
       >
         <Button asChild variant="outline">
           <Link to="/admin?view=services">{t("back")}</Link>
@@ -265,7 +291,9 @@ function ServiceForm({
           >
             <section className="form-section">
               <h2>{t("basics")}</h2>
-              {!original && <ServicePresetPicker onSelect={applyPreset} />}
+              {!original && !copyFrom && (
+                <ServicePresetPicker onSelect={applyPreset} />
+              )}
               <Field
                 name="name"
                 label={t("name")}

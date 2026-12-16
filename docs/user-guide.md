@@ -19,6 +19,8 @@ Select a category or Favorites heading to collapse or expand it. Public sites re
 
 Choose **Install app** at the bottom of the page or use your browser's install menu. On iPhone/iPad, use Safari's Share → Add to Home Screen. Installation does not provide offline access or bypass sign-in; remote devices still need HTTPS. Older releases may not include this feature.
 
+Under **Manage → Services**, open a service's actions and select **Duplicate service** to review a new copy before saving. Names, links, icon, category and tags are copied; the new service is hidden, not favorited and has monitoring disabled.
+
 Under **Manage → Services**, select individual rows or the current page to change category, visibility, or add/remove a tag in one confirmed operation. Selection persists across pages. All selected changes succeed or none do; if a selected service changed elsewhere, reload and select again. Moving a service or showing it may expose it on a public homepage.
 
 In builds with the health overview, **Manage → Health overview** lists current statuses for all services, including hidden services and disabled monitors. Filter by status or open a service for details. The separate event list shows the newest 100 events across the site; it does not calculate uptime or turn monitoring gaps into successful checks.
