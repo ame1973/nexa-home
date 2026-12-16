@@ -1,3 +1,4 @@
+import { featureAr } from "./feature-messages";
 import { themeAr } from "./theme-messages";
 import { healthAr } from "./health-messages";
 import { batchAr } from "./batch-messages";
@@ -11,6 +12,7 @@ import type { MessageKey } from "./en";
 export const ar: Record<MessageKey, string> = {
   ...themeAr,
   ...healthAr,
+  ...featureAr,
   ...batchAr,
   ...installAr,
   ...notificationAr,

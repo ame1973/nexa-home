@@ -1,3 +1,4 @@
+import { featureRu } from "./feature-messages";
 import { themeRu } from "./theme-messages";
 import { healthRu } from "./health-messages";
 import { batchRu } from "./batch-messages";
@@ -10,6 +11,7 @@ import type { MessageKey } from "./en";
 export const ru: Record<MessageKey, string> = {
   ...themeRu,
   ...healthRu,
+  ...featureRu,
   ...batchRu,
   ...installRu,
   ...notificationRu,

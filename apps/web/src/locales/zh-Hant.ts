@@ -1,3 +1,4 @@
+import { featureZhHant } from "./feature-messages";
 import { themeZhHant } from "./theme-messages";
 import { healthZhHant } from "./health-messages";
 import { batchZhHant } from "./batch-messages";
@@ -10,6 +11,7 @@ import type { MessageKey } from "./en";
 export const zhHant: Record<MessageKey, string> = {
   ...themeZhHant,
   ...healthZhHant,
+  ...featureZhHant,
   ...batchZhHant,
   ...installZhHant,
   ...notificationZhHant,

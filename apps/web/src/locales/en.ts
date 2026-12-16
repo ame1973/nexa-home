@@ -1,3 +1,4 @@
+import { featureEn } from "./feature-messages";
 import { themeEn } from "./theme-messages";
 import { healthEn } from "./health-messages";
 import { batchEn } from "./batch-messages";
@@ -9,6 +10,7 @@ import { servicePresetMessagesEn } from "./service-preset-messages";
 export const en = {
   ...themeEn,
   ...healthEn,
+  ...featureEn,
   ...batchEn,
   ...installEn,
   ...notificationEn,

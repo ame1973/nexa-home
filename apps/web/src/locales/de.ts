@@ -1,3 +1,4 @@
+import { featureDe } from "./feature-messages";
 import { themeDe } from "./theme-messages";
 import { healthDe } from "./health-messages";
 import { batchDe } from "./batch-messages";
@@ -10,6 +11,7 @@ import type { MessageKey } from "./en";
 export const de: Record<MessageKey, string> = {
   ...themeDe,
   ...healthDe,
+  ...featureDe,
   ...batchDe,
   ...installDe,
   ...notificationDe,

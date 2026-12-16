@@ -1,3 +1,4 @@
+import { featureKo } from "./feature-messages";
 import { themeKo } from "./theme-messages";
 import { healthKo } from "./health-messages";
 import { batchKo } from "./batch-messages";
@@ -10,6 +11,7 @@ import type { MessageKey } from "./en";
 export const ko: Record<MessageKey, string> = {
   ...themeKo,
   ...healthKo,
+  ...featureKo,
   ...batchKo,
   ...installKo,
   ...notificationKo,

@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { Outlet } from "react-router-dom";
 import { PreferencesProvider } from "@/app/preferences";
-import { ServiceEditorPage } from "./service-editor";
+import { DuplicateServicePage, ServiceEditorPage } from "./service-editor";
 import { ServicesPage } from "./services";
 import { renderRoutes } from "@/test/render";
 import { apiURL, denied, server } from "@/test/server";
@@ -25,6 +25,10 @@ const routes = [
     children: [
       { path: "/admin/services/new", element: <ServiceEditorPage /> },
       { path: "/admin/services/:id", element: <ServiceEditorPage /> },
+      {
+        path: "/admin/services/:id/duplicate",
+        element: <DuplicateServicePage />,
+      },
       { path: "/admin", element: <ServicesPage /> },
     ],
   },
@@ -73,10 +77,11 @@ it("applies a common-service preset and leaves the service URL for the administr
     await screen.findByRole("button", { name: "Browse self-hosted apps" }),
   );
   const dialog = screen.getByRole("dialog");
-  await user.type(within(dialog).getByRole("searchbox", { name: "Search" }), "jelly");
-  await user.click(
-    within(dialog).getByRole("button", { name: /^Jellyfin/ }),
+  await user.type(
+    within(dialog).getByRole("searchbox", { name: "Search" }),
+    "jelly",
   );
+  await user.click(within(dialog).getByRole("button", { name: /^Jellyfin/ }));
 
   expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Jellyfin");
   expect(screen.getByRole("textbox", { name: "Description" })).toHaveValue(
@@ -91,7 +96,8 @@ it("applies a common-service preset and leaves the service URL for the administr
   await waitFor(() => expect(router.state.location.pathname).toBe("/admin"));
   expect(saved).toMatchObject({
     name: "Jellyfin",
-    description: "Organize and stream your own movies, shows and music without a cloud account or paid features.",
+    description:
+      "Organize and stream your own movies, shows and music without a cloud account or paid features.",
     iconKind: "lucide",
     iconValue: "catalog-jellyfin",
     links: [{ label: "primary", url: "https://media.example.test" }],
@@ -105,10 +111,14 @@ it("searches service-specific descriptions and category labels without crashing"
   );
   const dialog = screen.getByRole("dialog");
   const search = within(dialog).getByRole("searchbox", { name: "Search" });
-  fireEvent.change(search, { target: { value: "privacy-conscious traffic insights" } });
+  fireEvent.change(search, {
+    target: { value: "privacy-conscious traffic insights" },
+  });
   expect(within(dialog).getByRole("button", { name: /Ackee/ })).toBeVisible();
   fireEvent.change(search, { target: { value: "NAS storage administration" } });
-  expect(within(dialog).getByRole("button", { name: /AirDC\+\+ Web Client/ })).toBeVisible();
+  expect(
+    within(dialog).getByRole("button", { name: /AirDC\+\+ Web Client/ }),
+  ).toBeVisible();
 });
 
 it("enables a health check only with a valid endpoint and interval", async () => {
@@ -720,4 +730,68 @@ it("finishes both scopes after a partial cross-category edit without resubmittin
     { categoryId: fixtureId(1), ids: [] },
     { categoryId: fixtureId(2), ids: [current.id] },
   ]);
+});
+
+it("duplicates an existing service as a hidden, unmonitored draft and creates a new record", async () => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    healthCheck: {
+      url: "https://nas.example.test/health",
+      intervalSeconds: 60,
+    },
+    links: [
+      ...fixtureServices(1)[0]!.links,
+      {
+        id: fixtureId(900),
+        label: "lan" as const,
+        url: "http://nas.example.test",
+      },
+    ],
+  };
+  let saved: ServiceInput | undefined;
+  let updates = 0;
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.post(apiURL("/admin/services"), async ({ request }) => {
+      saved = (await request.json()) as ServiceInput;
+      return HttpResponse.json(savedService(saved), { status: 201 });
+    }),
+    http.put(apiURL(`/admin/services/${current.id}`), () => {
+      updates++;
+      return HttpResponse.json(current);
+    }),
+  );
+  const { user, router } = renderRoutes(
+    routes,
+    `/admin/services/${current.id}/duplicate`,
+  );
+  expect(
+    await screen.findByRole("heading", { name: "Duplicate service" }),
+  ).toBeVisible();
+  expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue(
+    current.name,
+  );
+  expect(screen.getByLabelText("LAN URL")).toHaveValue(
+    "http://nas.example.test",
+  );
+  expect(screen.getByRole("switch", { name: "Visible" })).not.toBeChecked();
+  expect(
+    screen.getByRole("switch", { name: "Monitor this service" }),
+  ).not.toBeChecked();
+  expect(saved).toBeUndefined();
+  await user.click(screen.getByRole("button", { name: "Save changes" }));
+  await waitFor(() => expect(router.state.location.pathname).toBe("/admin"));
+  expect(saved).toMatchObject({
+    name: current.name,
+    isVisible: false,
+    isFavorite: false,
+    healthCheck: null,
+  });
+  expect(saved?.links).toEqual(
+    current.links.map(({ label, url }) => ({ label, url })),
+  );
+  expect(saved).not.toHaveProperty("id");
+  expect(updates).toBe(0);
 });

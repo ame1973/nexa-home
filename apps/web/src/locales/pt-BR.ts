@@ -1,3 +1,4 @@
+import { featurePtBR } from "./feature-messages";
 import { themePtBR } from "./theme-messages";
 import { healthPtBR } from "./health-messages";
 import { batchPtBR } from "./batch-messages";
@@ -10,6 +11,7 @@ import type { MessageKey } from "./en";
 export const ptBR: Record<MessageKey, string> = {
   ...themePtBR,
   ...healthPtBR,
+  ...featurePtBR,
   ...batchPtBR,
   ...installPtBR,
   ...notificationPtBR,

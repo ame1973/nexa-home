@@ -6,6 +6,7 @@
   "/admin/services/new",
   "/admin/services/import",
   "/admin/services/00000000-0000-4000-8000-000000000001",
+  "/admin/services/00000000-0000-4000-8000-000000000001/duplicate",
   "/admin/categories",
   "/admin/tags",
   "/admin/appearance",

@@ -742,6 +742,13 @@ export function ServicesPage() {
                                   {t("edit")}
                                 </Link>
                               </DropdownMenuItem>
+                              <DropdownMenuItem asChild>
+                                <Link
+                                  to={`/admin/services/${service.id}/duplicate`}
+                                >
+                                  {t("duplicateService")}
+                                </Link>
+                              </DropdownMenuItem>
                               <DropdownMenuCheckboxItem
                                 checked={service.isFavorite}
                                 onCheckedChange={(value) =>
