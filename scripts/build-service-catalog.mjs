@@ -36,6 +36,7 @@ export async function buildServiceCatalog(projectRoot = root, { minimumEntries =
   const serviceRoot = join(projectRoot, "apps/web/service-catalog");
   const publicCatalogRoot = join(projectRoot, "apps/web/public/service-catalog");
   const catalogOutput = join(projectRoot, "apps/web/src/lib/service-catalog.json");
+  const logoOutput = join(projectRoot, "apps/web/src/lib/catalog-logos.json");
   const iconOutput = join(projectRoot, "api/service_catalog_icons.json");
   const folders = await readdir(serviceRoot, { withFileTypes: true });
   const records = [];
@@ -137,8 +138,7 @@ export async function buildServiceCatalog(projectRoot = root, { minimumEntries =
   await mkdir(dirname(catalogOutput), { recursive: true });
   await mkdir(dirname(iconOutput), { recursive: true });
   await writeFile(catalogOutput, `${JSON.stringify({ apps: records }, null, 2)}\n`);
-  const icons = records.map(({ icon, id, iconFile }) => [icon, { id, iconFile }]);
-  await writeFile(join(dirname(catalogOutput), "service-icons.json"), `${JSON.stringify(Object.fromEntries(icons), null, 2)}\n`);
+  await writeFile(logoOutput, `${JSON.stringify(Object.fromEntries(records.map(({ id, iconFile }) => [id, iconFile])), null, 2)}\n`);
   await writeFile(iconOutput, `${JSON.stringify(logoIDs, null, 2)}\n`);
   return { count: records.length, appSpecific: records.filter((record) => curatedDescriptions.has(record.description)).length };
 }

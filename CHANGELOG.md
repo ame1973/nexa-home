@@ -17,11 +17,13 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 ### Changed
 
+- Reduce initial homepage JavaScript by loading the full service catalog only when adding or editing a service.
 - Build and test with Node.js 26.15.0 or later in the 26.x release line.
 - Search for multiple terms across service fields and filter the homepage by tag. Tag selections stay in page memory.
 
 ### Fixed
 
+- Keep catalog controls and icon tabs usable with long translations on narrow screens.
 - Avoid a brief return to sign-in after logging in to a private homepage.
 
 ## 1.5.0 — 2026-12-08

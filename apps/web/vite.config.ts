@@ -6,12 +6,14 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vitest/config";
 import { sonnerCSP } from "../../scripts/sonner-csp.mjs";
+import { webBundleBudget } from "../../scripts/web-bundle-budget.mjs";
 
 export default defineConfig({
   plugins: [
     sonnerCSP(),
     react(),
     tailwindcss(),
+    webBundleBudget(),
     {
       name: "precompress-web-assets",
       apply: "build",

@@ -49,7 +49,7 @@ const browserLocales: [string, Locale][] = [
 for (const [browserLocale, locale] of browserLocales) {
   test.describe(`interface locale ${locale}`, () => {
     test.use({ locale: browserLocale });
-    test("detects translates switches and persists on the built application", async ({
+    test("detects translates switches and persists on the built application", { tag: locale === "ru" ? "@smoke" : [] }, async ({
       page,
       app,
     }, testInfo) => {
@@ -174,6 +174,19 @@ for (const [browserLocale, locale] of browserLocales) {
       await expect(
         page.getByLabel(messages.primaryUrl, { exact: true }),
       ).toHaveAttribute("dir", "ltr");
+      const catalogButton = page.getByRole("button", {
+        name: messages.commonServicePresets,
+        exact: true,
+      });
+      await expect(catalogButton).toBeVisible();
+      expect(
+        await catalogButton.evaluate(
+          (element) =>
+            element.scrollWidth <= element.clientWidth + 1 &&
+            element.scrollHeight <= element.clientHeight + 1,
+        ),
+        "catalog button content fits at mobile width",
+      ).toBe(true);
       await layoutAndTargets(page);
       await accessibility(page);
       await page
@@ -205,7 +218,7 @@ for (const [browserLocale, locale] of browserLocales) {
   });
 }
 
-test.describe("Arabic right-to-left interaction", () => {
+test.describe("Arabic right-to-left interaction", { tag: "@smoke" }, () => {
   test.use({ locale: "ar-SA" });
   for (const width of [390, 1440]) {
     test(`mirrors navigation dialogs selects and switches at ${width}px`, async ({
@@ -339,16 +352,16 @@ test.describe("Arabic right-to-left interaction", () => {
         exact: true,
       });
       await lucide.focus();
-      await page.keyboard.press("ArrowLeft");
-      await expect(page.getByRole("tab", { name: messages.serviceCatalogTab, exact: true })).toHaveAttribute("aria-selected", "true");
-      await page.keyboard.press("ArrowLeft");
-      await expect(
-        page.getByRole("tab", { name: messages.upload, exact: true }),
-      ).toHaveAttribute("aria-selected", "true");
-      await page.keyboard.press("ArrowLeft");
-      await expect(
-        page.getByRole("tab", { name: messages.favicon, exact: true }),
-      ).toHaveAttribute("aria-selected", "true");
+      for (const name of [
+        messages.serviceCatalogTab,
+        messages.upload,
+        messages.favicon,
+      ]) {
+        await page.keyboard.press("ArrowLeft");
+        const tab = page.getByRole("tab", { name, exact: true });
+        await expect(tab).toHaveAttribute("aria-selected", "true");
+        await expect(tab).toBeFocused();
+      }
       await layoutAndTargets(page);
       await accessibility(page);
       await page.screenshot({

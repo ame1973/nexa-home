@@ -1,4 +1,4 @@
-import { catalogIcon } from "./service-icons";
+import { catalogIcon } from "./catalog-logos";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";

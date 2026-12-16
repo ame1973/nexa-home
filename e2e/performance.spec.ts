@@ -1,5 +1,45 @@
-import { test, expect, seed, backup } from "./fixtures";
+import { test, expect, seed, backup, loginUI } from "./fixtures";
 import { filterServices, searchIndex } from "../apps/web/src/lib/search";
+
+test("catalog logos render without loading the full catalog on the homepage", { tag: "@smoke" }, async ({ page, app, browser }) => {
+  await loginUI(page, app);
+  await page.goto(`${app.url}/admin/services/new`);
+  await page.getByRole("button", { name: "Browse self-hosted apps" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("searchbox", { name: "Search" }).fill("jellyfin");
+  await dialog.getByRole("button", { name: /^Jellyfin/ }).click();
+  await expect(page.getByLabel("Primary URL", { exact: true })).toHaveValue("");
+  await page.getByLabel("Primary URL", { exact: true }).fill(`${app.url}/healthz`);
+  await page.getByRole("button", { name: "Save changes", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Services", exact: true })).toBeVisible();
+
+  const visitor = await browser.newContext({ locale: "en-US" });
+  try {
+    const home = await visitor.newPage();
+    await home.goto(app.url);
+    await expect(home.getByRole("heading", { name: "Jellyfin", exact: true })).toBeVisible();
+    const logo = home.locator('img[src="/service-catalog/jellyfin/logo.svg"]').first();
+    await expect(logo).toBeVisible();
+    await expect.poll(() => logo.evaluate((element) =>
+      element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0,
+    )).toBe(true);
+    const scripts = await home.evaluate(() =>
+      performance.getEntriesByType("resource")
+        .filter((entry) => new URL(entry.name).pathname.endsWith(".js"))
+        .map((entry) => ({
+          path: new URL(entry.name).pathname,
+          bytes: (entry as PerformanceResourceTiming).decodedBodySize,
+        })),
+    );
+    const bytes = scripts.reduce((sum, script) => sum + script.bytes, 0);
+    expect(bytes).toBeGreaterThan(0);
+    expect(bytes).toBeLessThan(1_200_000);
+    expect(scripts.some((script) => script.path.includes("/service-editor-"))).toBe(false);
+    console.log(`Initial JavaScript: ${bytes} bytes`);
+  } finally {
+    await visitor.close();
+  }
+});
 
 test("1000-service search measures real input-to-paint p95 without per-keystroke requests", async ({
   page,

@@ -18,6 +18,6 @@ Each service has its own source folder under `apps/web/service-catalog/<service-
 
 To add a service, add its folder, metadata, logo and all 12 locale files. To edit one service, change only its folder. Set `deprecated` to `true` to hide an upstream-retired service from new selections while keeping its old logo available to existing service records and backups.
 
-Run `npm run catalog:build` to validate every folder and regenerate the merged browser/API indexes. The web build, type-check and test lifecycle run this scanner automatically before packaging. Do not edit `apps/web/src/lib/service-catalog.json` or `api/service_catalog_icons.json` directly; they are generated from the folders.
+Run `npm run catalog:build` to validate every folder and regenerate the merged browser/API indexes. The web build, type-check and test lifecycle run this scanner automatically before packaging. Do not edit `apps/web/src/lib/service-catalog.json`, `apps/web/src/lib/catalog-logos.json` or `api/service_catalog_icons.json` directly; they are generated from the folders.
 
 Software-license metadata does not establish rights to a logo or trademark. Bundled marks are used only to identify compatible services and do not imply endorsement. Review applicable logo permissions before redistributing the assets outside this application.

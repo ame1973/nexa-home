@@ -18,6 +18,6 @@
 
 新增服務時，建立服務資料夾、metadata、標誌及全部 12 種語言檔案。修改指定服務時，只需編輯該服務資料夾。若上游服務已停止維護，可將 `deprecated` 設為 `true`，讓它不再出現在新增服務選單，但既有設定與備份仍可顯示原標誌。
 
-執行 `npm run catalog:build` 可驗證所有資料夾並重新產生瀏覽器與 API 索引。網頁建置、型別檢查及測試流程都會在打包前自動掃描。請勿直接編輯 `apps/web/src/lib/service-catalog.json` 或 `api/service_catalog_icons.json`；兩者均由服務資料夾產生。
+執行 `npm run catalog:build` 可驗證所有資料夾並重新產生瀏覽器與 API 索引。網頁建置、型別檢查及測試流程都會在打包前自動掃描。請勿直接編輯 `apps/web/src/lib/service-catalog.json`、`apps/web/src/lib/catalog-logos.json` 或 `api/service_catalog_icons.json`；三者均由服務資料夾產生。
 
 軟體授權資訊不一定涵蓋標誌或商標。此處標誌僅用來辨識相容服務，不代表任何專案背書；若要在本應用程式以外重新散布，請先確認適用的標誌使用權限。

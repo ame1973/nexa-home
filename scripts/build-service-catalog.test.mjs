@@ -40,6 +40,7 @@ test("builds merged browser and API indexes from per-service folders", async (t)
   assert.deepEqual(result, { count: 1, appSpecific: 0 });
   const merged = JSON.parse(await readFile(join(root, "apps/web/src/lib/service-catalog.json"), "utf8"));
   const icons = JSON.parse(await readFile(join(root, "api/service_catalog_icons.json"), "utf8"));
+  const logos = JSON.parse(await readFile(join(root, "apps/web/src/lib/catalog-logos.json"), "utf8"));
   assert.deepEqual(merged.apps, [{
     id: "example-app",
     name: "Example App",
@@ -53,8 +54,16 @@ test("builds merged browser and API indexes from per-service folders", async (t)
     deprecated: false,
   }]);
   assert.deepEqual(icons, ["catalog-example-app"]);
+  assert.deepEqual(logos, { "example-app": "logo.png" });
   assert.deepEqual(await readFile(join(root, "apps/web/public/service-catalog/example-app/logo.png")), png);
   await assert.rejects(readFile(join(root, "apps/web/public/service-catalog/example-app/metadata.json")), { code: "ENOENT" });
+});
+
+test("indexes entries without logos for the existing fallback", async (t) => {
+  const root = await fixture(t, { logo: null, metadata: { logo: null } });
+  await buildServiceCatalog(root, { minimumEntries: 1 });
+  const logos = JSON.parse(await readFile(join(root, "apps/web/src/lib/catalog-logos.json"), "utf8"));
+  assert.deepEqual(logos, { "example-app": null });
 });
 
 test("app-specific descriptions are read from each service's locale files", async (t) => {

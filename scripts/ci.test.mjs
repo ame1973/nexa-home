@@ -268,6 +268,28 @@ test("GitHub Actions never install or run Chromium", () => {
   const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
   assert.equal(scripts["test:site"], "node --test scripts/site.test.mjs");
   assert.equal(scripts["test:e2e"], "npm run build && playwright test");
+  assert.equal(scripts["test:e2e:smoke"], "npm run build && playwright test --grep @smoke");
+});
+
+test("browser smoke selection retains the core scenarios without launching a browser", () => {
+  const result = spawnSync(
+    process.execPath,
+    ["node_modules/@playwright/test/cli.js", "test", "--grep", "@smoke", "--list"],
+    { encoding: "utf8", env: fixtureEnvironment() },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  for (const scenario of [
+    "real first-run UI setup",
+    "backup UI validates previews",
+    "private mode hides data",
+    "administrator overview combines",
+    "interface locale ru",
+    "mirrors navigation dialogs selects and switches at 390px",
+    "mirrors navigation dialogs selects and switches at 1440px",
+    "local startup keeps the browser session",
+    "private homepage login returns home",
+    "catalog logos render without loading the full catalog",
+  ]) assert.ok(result.stdout.includes(scenario), `Missing smoke scenario: ${scenario}`);
 });
 
 test("Go verification always executes lifecycle tests instead of reusing cached results", () => {
@@ -1131,11 +1153,12 @@ test("the container build context includes the catalog sources and generator", (
     "!apps/web/src/**",
     "!scripts/build-service-catalog.mjs",
     "!scripts/service-catalog-svg.mjs",
+    "!scripts/web-bundle-budget.mjs",
   ]) assert.ok(ignore.split("\n").includes(line), `Missing build context rule: ${line}`);
   const dockerfile = readFileSync("deploy/Dockerfile", "utf8");
   assert.match(dockerfile, /^COPY apps\/web\/ apps\/web\/$/m);
   assert.match(
     dockerfile,
-    /^COPY scripts\/sonner-csp\.mjs scripts\/build-service-catalog\.mjs scripts\/service-catalog-svg\.mjs scripts\/$/m,
+    /^COPY scripts\/sonner-csp\.mjs scripts\/build-service-catalog\.mjs scripts\/service-catalog-svg\.mjs scripts\/web-bundle-budget\.mjs scripts\/$/m,
   );
 });

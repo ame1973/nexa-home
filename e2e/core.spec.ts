@@ -34,7 +34,7 @@ async function createWithKeyboard(page: Page, url: string, name: string) {
   ).toBeVisible();
 }
 
-test("real first-run UI setup and login keep credentials out of persistent browser storage", async ({
+test("real first-run UI setup and login keep credentials out of persistent browser storage", { tag: "@smoke" }, async ({
   page,
   app,
 }, testInfo) => {
@@ -135,7 +135,7 @@ test("keyboard-only service create edit reorder and delete work against the buil
   ).toBeVisible();
 });
 
-test("backup UI validates previews confirms replacement and downloads a restorable file", async ({
+test("backup UI validates previews confirms replacement and downloads a restorable file", { tag: "@smoke" }, async ({
   page,
   app,
 }, testInfo) => {
@@ -363,7 +363,7 @@ test("JPEG icons keep their EXIF orientation through upload and backup restore",
   expect(colors.bottomBlue).toBeGreaterThan(colors.bottomRed);
 });
 
-test("private mode hides data from a separate visitor and logout clears the authenticated page", async ({
+test("private mode hides data from a separate visitor and logout clears the authenticated page", { tag: "@smoke" }, async ({
   page,
   app,
   browser,
