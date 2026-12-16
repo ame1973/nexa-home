@@ -1,0 +1,16 @@
+[
+  "/",
+  "/setup",
+  "/login",
+  "/admin",
+  "/admin/services/new",
+  "/admin/services/import",
+  "/admin/services/00000000-0000-4000-8000-000000000001",
+  "/admin/categories",
+  "/admin/tags",
+  "/admin/appearance",
+  "/admin/security",
+  "/admin/health",
+  "/admin/notifications",
+  "/admin/backup"
+]

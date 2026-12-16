@@ -78,7 +78,8 @@ test("administrator overview combines current private status and bounded events"
       localStorage.setItem("nexa.locale", "en");
       localStorage.setItem("nexa.theme", "light");
     });
-    await page.goto(`${app.url}/admin/health`);
+    const navigation = await page.goto(`${app.url}/admin/health`);
+    expect(navigation?.status()).toBe(200);
     const services = page.getByRole("region", { name: "Health overview" });
     await expect(services.getByText("Hidden NAS")).toBeVisible();
     await expect(services.getByText("Hidden", { exact: true })).toBeVisible();

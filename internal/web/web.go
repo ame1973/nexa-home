@@ -165,7 +165,7 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 func spaRoute(name string) bool {
 	switch name {
-	case "/", "/login", "/setup", "/admin", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/admin/notifications":
+	case "/", "/login", "/setup", "/admin", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/admin/health", "/admin/notifications":
 		return true
 	}
 	return strings.HasPrefix(name, "/admin/services/") && strings.Count(name, "/") == 3 && !strings.HasSuffix(name, "/")
