@@ -795,3 +795,69 @@ it("duplicates an existing service as a hidden, unmonitored draft and creates a 
   expect(saved).not.toHaveProperty("id");
   expect(updates).toBe(0);
 });
+
+it("pauses notifications for a saved monitored service and ends the pause", async () => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    healthCheck: {
+      url: "https://nas.example.test/health",
+      intervalSeconds: 60,
+    },
+  };
+  let until: string | null = null;
+  let submitted: string | null = null;
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.get(apiURL(`/admin/services/${current.id}/maintenance`), () =>
+      HttpResponse.json({ until }),
+    ),
+    http.put(
+      apiURL(`/admin/services/${current.id}/maintenance`),
+      async ({ request }) => {
+        ({ until } = (await request.json()) as { until: string });
+        submitted = until;
+        return HttpResponse.json({ until });
+      },
+    ),
+    http.delete(apiURL(`/admin/services/${current.id}/maintenance`), () => {
+      until = null;
+      return new HttpResponse(null, { status: 204 });
+    }),
+  );
+  const { user } = renderRoutes(routes, `/admin/services/${current.id}`);
+  const pause = await screen.findByRole("button", {
+    name: "Pause notifications",
+  });
+  await user.click(screen.getByRole("combobox", { name: "Pause duration" }));
+  await user.click(screen.getByRole("option", { name: "Choose a time" }));
+  await user.click(pause);
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    "Choose a future time within 30 days.",
+  );
+  await user.click(screen.getByRole("combobox", { name: "Pause duration" }));
+  await user.click(screen.getByRole("option", { name: "1 hour" }));
+  const before = Date.now();
+  await user.click(pause);
+  await screen.findByText(/Notifications paused until/);
+  expect(submitted).not.toBeNull();
+  expect(new Date(submitted!).getTime() - before).toBeGreaterThanOrEqual(
+    3_599_000,
+  );
+  await user.click(screen.getByRole("button", { name: "End pause" }));
+  await waitFor(() =>
+    expect(
+      screen.queryByRole("button", { name: "End pause" }),
+    ).not.toBeInTheDocument(),
+  );
+  await user.click(screen.getByRole("combobox", { name: "Pause duration" }));
+  await user.click(screen.getByRole("option", { name: "Choose a time" }));
+  const future = new Date(Date.now() + 2 * 3600_000);
+  const local = new Date(future.getTime() - future.getTimezoneOffset() * 60_000)
+    .toISOString().slice(0, 16);
+  fireEvent.change(screen.getByLabelText("End time"), { target: { value: local } });
+  await user.click(pause);
+  await screen.findByText(/Notifications paused until/);
+  expect(submitted).toBe(new Date(local).toISOString());
+});

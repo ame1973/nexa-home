@@ -50,6 +50,9 @@ func (s *Server) serviceRoutes() {
 	})
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health", s.adminServiceHealth)
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health/history", s.adminHealthHistory)
+	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/maintenance", s.getMaintenance)
+	s.route("PUT", "/api/v1/admin/services/{id}/maintenance", true, s.putMaintenance)
+	s.route("DELETE", "/api/v1/admin/services/{id}/maintenance", true, s.deleteMaintenance)
 	s.route("PUT", "/api/v1/admin/services/reorder", true, s.reorderServices)
 	s.route("POST", "/api/v1/admin/services/batch", true, s.batchServices)
 	s.route("POST", "/api/v1/admin/services/import/preview", true, s.previewServiceCSV)
@@ -227,6 +230,11 @@ func (s *Server) saveService(w http.ResponseWriter, r *http.Request, _ auth.Sess
 			}
 		}
 		if input.healthCheckProvided {
+			if input.HealthCheck == nil {
+				if _, err := tx.ExecContext(r.Context(), "DELETE FROM service_notification_maintenance WHERE service_id=?", id); err != nil {
+					return err
+				}
+			}
 			if r.Method == "PUT" && input.HealthCheck == nil {
 				var monitored bool
 				if err := tx.QueryRowContext(r.Context(), "SELECT EXISTS(SELECT 1 FROM service_health_checks WHERE service_id=?)", id).Scan(&monitored); err != nil {

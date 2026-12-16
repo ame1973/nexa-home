@@ -31,6 +31,8 @@ type notificationEvent struct {
 	Reason      *string `json:"reason"`
 	HTTPStatus  *int    `json:"httpStatus"`
 	OccurredAt  string  `json:"occurredAt"`
+	source      *monitoredService
+	generation  uint64
 }
 
 type notificationStatus struct {
@@ -57,6 +59,7 @@ type notificationDispatcher struct {
 	mu                sync.Mutex
 	lastTest          time.Time
 	status            notificationStatus
+	allow             func(notificationEvent) bool
 }
 
 func notificationURL(c config.Config) (string, error) {
@@ -194,6 +197,11 @@ func (n *notificationDispatcher) run() {
 }
 
 func (n *notificationDispatcher) deliver(event notificationEvent) {
+	// Events queued before maintenance must not be sent while it is active.
+	// A request already in flight cannot be recalled.
+	if n.allow != nil && !n.allow(event) {
+		return
+	}
 	body, err := json.Marshal(event)
 	if err != nil {
 		return

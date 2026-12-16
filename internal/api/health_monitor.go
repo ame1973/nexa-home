@@ -29,8 +29,18 @@ type monitoredService struct {
 	failureStreak     int
 	recoveryStreak    int
 	checkedAt         time.Time
+	wakeup            chan struct{}
+	reconcile         bool
+	priorDown         bool
+	generation        uint64
 	reason            string
 	httpStatus        int
+}
+
+type maintenanceWindow struct {
+	until     time.Time
+	priorDown bool
+	cancel    context.CancelFunc
 }
 
 type healthMonitor struct {
@@ -45,6 +55,7 @@ type healthMonitor struct {
 	slots         chan struct{}
 	mu            sync.RWMutex
 	services      map[string]*monitoredService
+	maintenance   map[string]*maintenanceWindow
 	workers       sync.WaitGroup
 }
 
@@ -86,6 +97,36 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		return nil, err
 	}
 
+	rows, err = database.QueryContext(ctx, "SELECT service_id,until_at,prior_down FROM service_notification_maintenance")
+	if err != nil {
+		return nil, err
+	}
+	type savedWindow struct {
+		id        string
+		until     time.Time
+		priorDown bool
+	}
+	var saved []savedWindow
+	for rows.Next() {
+		var id, stamp string
+		var priorDown bool
+		if err := rows.Scan(&id, &stamp, &priorDown); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		until, err := time.Parse(time.RFC3339Nano, stamp)
+		if err != nil {
+			rows.Close()
+			return nil, errors.New("stored maintenance window is invalid")
+		}
+		saved = append(saved, savedWindow{id, until, priorDown})
+	}
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return nil, err
+	}
+
 	workerContext, cancel := context.WithCancel(ctx)
 	transport := &http.Transport{
 		Proxy:                  nil,
@@ -104,11 +145,19 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 				return http.ErrUseLastResponse
 			},
 		},
-		slots: make(chan struct{}, maxConcurrentHealthChecks), services: make(map[string]*monitoredService),
+		slots: make(chan struct{}, maxConcurrentHealthChecks), services: make(map[string]*monitoredService), maintenance: make(map[string]*maintenanceWindow),
+	}
+	notifications.allow = monitor.allowNotification
+	// Workers and expired windows cannot run until all saved windows and checks
+	// are installed, so a restart cannot briefly send a muted notification.
+	gate.Lock()
+	for _, window := range saved {
+		monitor.scheduleMaintenance(window.id, window.until, window.priorDown)
 	}
 	for id, check := range checks {
 		monitor.set(id, &check)
 	}
+	gate.Unlock()
 	return monitor, nil
 }
 
@@ -118,7 +167,7 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck) {
 		return
 	}
 	ctx, cancel := context.WithCancel(m.ctx)
-	entry := &monitoredService{config: check, cancel: cancel, status: "unknown", notificationState: "unknown"}
+	entry := &monitoredService{config: check, cancel: cancel, status: "unknown", notificationState: "unknown", wakeup: make(chan struct{}, 1)}
 	m.services[id] = entry
 	m.workers.Add(1)
 	go m.run(ctx, id, entry)
@@ -136,6 +185,9 @@ func (m *healthMonitor) set(id string, check *HealthCheck) {
 	}
 	if check != nil {
 		m.startLocked(id, *check)
+	} else if window := m.maintenance[id]; window != nil {
+		window.cancel()
+		delete(m.maintenance, id)
 	}
 }
 
@@ -146,6 +198,10 @@ func (m *healthMonitor) replace(services []Service) {
 		entry.cancel()
 	}
 	clear(m.services)
+	for _, window := range m.maintenance {
+		window.cancel()
+	}
+	clear(m.maintenance)
 	for _, service := range services {
 		if service.HealthCheck != nil {
 			m.startLocked(service.ID, *service.HealthCheck)
@@ -170,6 +226,30 @@ func healthFailureReason(err error) string {
 }
 
 func (entry *monitoredService) notificationTransition(status string, failureThreshold, recoveryThreshold int) string {
+	if entry.reconcile {
+		if status == "down" {
+			entry.recoveryStreak = 0
+			entry.failureStreak++
+			if entry.failureStreak >= failureThreshold {
+				entry.failureStreak = 0
+				entry.notificationState, entry.reconcile = "down", false
+				return "down"
+			}
+		} else if status == "up" {
+			entry.failureStreak = 0
+			if !entry.priorDown {
+				entry.notificationState, entry.reconcile = "up", false
+				return ""
+			}
+			entry.recoveryStreak++
+			if entry.recoveryStreak >= recoveryThreshold {
+				entry.recoveryStreak = 0
+				entry.notificationState, entry.reconcile = "up", false
+				return "recovered"
+			}
+		}
+		return ""
+	}
 	if status == "down" {
 		entry.recoveryStreak = 0
 		if entry.notificationState == "down" {
@@ -236,7 +316,11 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 		}
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
 		notification = entry.notificationTransition(status, m.notifications.failureThreshold, m.notifications.recoveryThreshold)
+		if m.maintenance[id] != nil {
+			notification = ""
+		}
 	}
+	generation := entry.generation
 	m.mu.Unlock()
 	if notification != "" && m.notifications.url != "" {
 		var name string
@@ -247,7 +331,7 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 			}
 			return
 		}
-		event := notificationEvent{Event: notification, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
+		event := notificationEvent{Event: notification, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now), source: entry, generation: generation}
 		if notification == "down" && reason != "" {
 			event.Reason = &reason
 		}
@@ -317,6 +401,8 @@ func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredServ
 			timer.Stop()
 			return
 		case <-timer.C:
+		case <-entry.wakeup:
+			timer.Stop()
 		}
 	}
 }
