@@ -84,7 +84,7 @@ Run the following on a frontend-built source tree:
 
 ```sh
 npm audit --include=dev
-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -show verbose ./...
+go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -show verbose ./api/... ./cmd/... ./db/... ./internal/...
 go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 \
   -mode=binary -show verbose bin/nexa-home
 npm run scan:image

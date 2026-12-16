@@ -84,7 +84,7 @@ JSON 會拒絕未知／重複鍵、無效 UTF-8 與過深巢狀結構。一般 J
 
 ```sh
 npm audit --include=dev
-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -show verbose ./...
+go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 -show verbose ./api/... ./cmd/... ./db/... ./internal/...
 go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 \
   -mode=binary -show verbose bin/nexa-home
 npm run scan:image

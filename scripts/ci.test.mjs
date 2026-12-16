@@ -29,6 +29,8 @@ const toolchain = YAML.parse(
   readFileSync(".github/actions/docker-toolchain/action.yaml", "utf8"),
 );
 const toolchainPath = "./.github/actions/docker-toolchain";
+const goRoots = ["api", "cmd", "db", "internal"];
+const goPatterns = goRoots.map((root) => `./${root}/...`).join(" ");
 const actions = {
   "actions/checkout": "d23441a48e516b6c34aea4fa41551a30e30af803",
   "actions/setup-node": "249970729cb0ef3589644e2896645e5dc5ba9c38",
@@ -163,6 +165,93 @@ test("branch and PR verification is lightweight; releases use both native archit
     );
 });
 
+test("Go verification roots include project sources and exclude nested Node dependencies", () => {
+  const result = spawnSync(
+    "git",
+    [
+      "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.go",
+    ],
+    { encoding: "utf8" },
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const goFiles = result.stdout.split("\0").filter(Boolean);
+  assert.ok(goFiles.length > 0, "No project Go sources were found");
+  const outside = goFiles.filter(
+    (path) => !goRoots.includes(path.split("/")[0]),
+  );
+  assert.deepEqual(
+    outside,
+    [],
+    "Update all Go verification patterns when adding a new source root",
+  );
+
+  const pending = [...goRoots];
+  while (pending.length > 0) {
+    const directory = pending.pop();
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const child = join(directory, entry.name);
+      assert.notEqual(
+        entry.name,
+        "node_modules",
+        `Go verification must not include Node dependencies at ${child}`,
+      );
+      pending.push(child);
+    }
+  }
+});
+
+test("Go package patterns include nested project packages without root Node dependencies", (t) => {
+  const directory = mkdtempSync(join(tmpdir(), "nexa-go-packages-"));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  writeFileSync(
+    join(directory, "go.mod"),
+    "module example.test/fixture\n\ngo 1.20\n",
+  );
+  for (const name of [...goRoots, "internal/nested", "node_modules/dependency"]) {
+    mkdirSync(join(directory, name), { recursive: true });
+    writeFileSync(join(directory, name, "fixture.go"), "package fixture\n");
+  }
+  const run = (...patterns) => {
+    const result = spawnSync("go", ["list", ...patterns], {
+      cwd: directory,
+      encoding: "utf8",
+      env: {
+        ...fixtureEnvironment(),
+        GOFLAGS: "",
+        GOWORK: "off",
+        GOPROXY: "off",
+        GOSUMDB: "off",
+        GOTOOLCHAIN: "local",
+      },
+    });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim().split("\n");
+  };
+  assert.ok(
+    run("./...").includes("example.test/fixture/node_modules/dependency"),
+  );
+  assert.deepEqual(run(...goPatterns.split(" ")), [
+    "example.test/fixture/api",
+    "example.test/fixture/cmd",
+    "example.test/fixture/db",
+    "example.test/fixture/internal",
+    "example.test/fixture/internal/nested",
+  ]);
+});
+
+test("development and security docs use the verified Go package scope", () => {
+  for (const file of ["docs/development.md", "docs/zh-Hant/development.md"]) {
+    const document = readFileSync(file, "utf8");
+    assert.ok(document.includes(`go test -race -cover -count=1 ${goPatterns}`));
+    assert.ok(document.includes(`go vet ${goPatterns}`));
+  }
+  for (const file of ["SECURITY.md", "SECURITY.zh-Hant.md"]) {
+    const document = readFileSync(file, "utf8");
+    assert.ok(document.includes(`govulncheck@v1.9.0 -show verbose ${goPatterns}`));
+  }
+});
+
 test("GitHub Actions never install or run Chromium", () => {
   const forbidden =
     /(?:playwright\s+(?:test|install)|npm\s+run\s+test:e2e|chromium)/i;
@@ -185,23 +274,23 @@ test("Go verification always executes lifecycle tests instead of reusing cached 
   const list = verify.jobs.verify.steps;
   const check = list.find((step) => step.run?.includes("go test -race"));
   assert.ok(check.run.includes('if [ -n "$NEXA_BUILD_VERSION" ]'));
-  assert.ok(check.run.includes("go test -race -cover -count=1 ./..."));
-  assert.ok(check.run.includes("go test -count=1 ./..."));
+  assert.ok(check.run.includes(`go test -race -cover -count=1 ${goPatterns}`));
+  assert.ok(check.run.includes(`go test -count=1 ${goPatterns}`));
   assert.ok(check.run.includes("gofmt -l api cmd db internal"));
-  assert.ok(check.run.includes("go vet ./..."));
+  assert.ok(check.run.includes(`go vet ${goPatterns}`));
 });
 
 for (const scenario of [
   {
     name: "runs uncached tests and vet for branch verification",
     status: 0,
-    stdout: "go test -count=1 ./...\ngo vet ./...\n",
+    stdout: `go test -count=1 ${goPatterns}\ngo vet ${goPatterns}\n`,
   },
   {
     name: "runs uncached race tests and vet for release verification",
     version: "1.0.0",
     status: 0,
-    stdout: "go test -race -cover -count=1 ./...\ngo vet ./...\n",
+    stdout: `go test -race -cover -count=1 ${goPatterns}\ngo vet ${goPatterns}\n`,
   },
   {
     name: "reports unformatted files before running tests",
@@ -887,7 +976,7 @@ test("architecture-independent checks run once and fuzzing runs only for release
   assert.ok(scan.run.includes('if [ "$NEXA_TEST_PLATFORM" = linux/amd64 ]'));
   assert.ok(scan.run.includes("go list -deps ./cmd/nexa-home"));
   assert.ok(scan.run.includes("openpgp"));
-  assert.ok(scan.run.includes("govulncheck@v1.9.0 -show verbose ./..."));
+  assert.ok(scan.run.includes(`govulncheck@v1.9.0 -show verbose ${goPatterns}`));
   assert.ok(scan.run.includes("-mode=binary -show verbose bin/nexa-home"));
 });
 
@@ -1038,6 +1127,8 @@ test("the container build context includes the catalog sources and generator", (
   for (const line of [
     "!apps/web/service-catalog/",
     "!apps/web/service-catalog/**",
+    "!apps/web/src/",
+    "!apps/web/src/**",
     "!scripts/build-service-catalog.mjs",
     "!scripts/service-catalog-svg.mjs",
   ]) assert.ok(ignore.split("\n").includes(line), `Missing build context rule: ${line}`);
