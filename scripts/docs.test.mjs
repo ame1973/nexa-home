@@ -185,6 +185,35 @@ test("Every quick start uses the current published image with isolated Docker se
   }
 });
 
+test("Deployment guides explain the Docker run safety and operational options", () => {
+  for (const [name, heading] of [
+    ["docs/deployment.md", "## Docker run options"],
+    ["docs/zh-Hant/deployment.md", "## Docker run 設定詳解"],
+  ]) {
+    const source = readFileSync(name, "utf8");
+    const section = source.split(heading)[1]?.split("\n## ")[0];
+    assert.ok(section, `${name}: missing Docker run options`);
+    for (const option of [
+      "--pull never",
+      "--network nexa-home-net",
+      "--publish 127.0.0.1:8080:8080",
+      "NEXA_PUBLIC_ORIGIN",
+      "NEXA_ALLOW_HTTP_COOKIE",
+      "--volume nexa-home-data:/data",
+      "--read-only",
+      "--tmpfs",
+      "--cap-drop ALL",
+      "--security-opt no-new-privileges",
+      "--pids-limit 128",
+      "--memory 512m",
+      "--restart unless-stopped",
+      "--stop-timeout 40",
+      "--log-driver json-file",
+      "--log-opt",
+    ]) assert.ok(section.includes(option), `${name}: missing ${option}`);
+  }
+});
+
 test("Docker backup and recovery examples retain their safe command sequence", () => {
   const expectedBackup = String.raw`set -eu
 umask 077

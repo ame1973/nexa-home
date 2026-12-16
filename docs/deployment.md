@@ -53,6 +53,26 @@ This example explicitly enables HTTP cookies for **isolated loopback access only
 
 **Existing installations:** this fresh-install volume is different from the supplied Compose volume `nexa-home_nexa_data`. Before switching, take portable and complete stopped backups, stop the existing service, and identify its exact data volume. To reuse it, replace only the example's volume name with that verified name. Never run two writers against one volume. If an unexpected setup screen appears, stop and check the mount rather than initializing an empty installation.
 
+## Docker run options
+
+The quick-start command above is a hardened **local HTTP** example. Its options can be adapted to the host, but changing them does not modify an existing container: back up the data and recreate the container using the [update procedure](#updating-a-docker-run-installation).
+
+| Option | Purpose |
+| --- | --- |
+| `--pull never` | After the explicit pull succeeds, start the locally pulled image rather than implicitly pulling another one. |
+| `--network nexa-home-net` | Connect to a dedicated bridge. Only trusted containers should join it; Docker/host administrators and connected containers can reach the backend. Outbound health checks are not restricted by this network. |
+| `--publish 127.0.0.1:8080:8080` | Publish the port only on the Docker host's loopback address. Use Docker Engine 28.0 or newer as described above. |
+| `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE` | Set the exact local browser origin and explicitly allow HTTP session cookies for this isolated example. Remote installations need HTTPS and secure cookies. |
+| `--volume nexa-home-data:/data` | Persist application data independently of the container. Back up the volume before changing installations; do not run two writers on it. |
+| `--read-only` and `--tmpfs /tmp:...` | Make the container root filesystem read-only and provide a temporary 16 MiB `/tmp`; the separate data volume remains writable. |
+| `--cap-drop ALL` and `--security-opt no-new-privileges` | Drop Linux capabilities and prevent container processes from gaining additional privileges. |
+| `--pids-limit 128` and `--memory 512m` | Limit container processes and memory. Adjust these values for the host and test operations such as imports after changing them. |
+| `--restart unless-stopped` | Configure Docker to restart the container unless it was explicitly stopped. |
+| `--stop-timeout 40` | Allow time for the application's 30-second HTTP shutdown drain before Docker forcibly stops the container. |
+| `--log-driver json-file` and `--log-opt` | Configure the JSON log driver and rotate logs at the example size and file-count limits. Protect the logs because they may contain a setup token. |
+
+See [HTTPS and proxy trust](#https-and-proxy-trust) for remote access and [storage and bind mounts](#storage-and-bind-mounts) for persistent storage choices.
+
 ## Updating a Docker run installation
 
 Before updating, export a portable backup with images, take a complete stopped backup and record the existing image and container settings. Review the [upgrade protocol](backup-and-recovery.md#upgrade-protocol). For the container named `nexa-home`, pull the new image, stop the old container and give it a distinct name without deleting it:

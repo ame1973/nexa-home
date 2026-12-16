@@ -53,6 +53,26 @@ docker logs nexa-home
 
 **既有安裝：** 此全新安裝的資料卷與提供的 Compose 資料卷 `nexa-home_nexa_data` 不同。切換前請建立可攜式及完整停機備份、停止既有服務，並確認其確切資料卷。若要沿用它，只需將範例的資料卷名稱換成已確認的名稱。不可讓兩個寫入者共用同一資料卷。若意外看到首次設定畫面，應停止並檢查掛載，而不是初始化空的安裝。
 
+## Docker run 設定詳解
+
+上方快速開始指令是經加固的**本機 HTTP** 範例。可依主機調整選項，但更改指令不會修改既有容器；請先備份資料，再依[更新流程](#更新-docker-run-安裝)重新建立容器。
+
+| 選項 | 用途 |
+| --- | --- |
+| `--pull never` | 明確拉取成功後，使用本機剛取得的映像，而非隱式拉取另一個映像。 |
+| `--network nexa-home-net` | 連接專用 bridge；只應讓可信任容器加入。Docker／主機管理員及已連接的容器可連到後端，此網路不限制向外發送的健康檢查。 |
+| `--publish 127.0.0.1:8080:8080` | 只在 Docker 主機的回送位址發布連接埠；請依上方先決條件使用 Docker Engine 28.0 或更新版本。 |
+| `NEXA_PUBLIC_ORIGIN` 與 `NEXA_ALLOW_HTTP_COOKIE` | 設定瀏覽器實際使用的本機 Origin，並明確允許此隔離範例的 HTTP 工作階段 Cookie。遠端安裝需要 HTTPS 與安全 Cookie。 |
+| `--volume nexa-home-data:/data` | 在容器之外持久保存應用程式資料。切換安裝前請備份資料卷，不可讓兩個寫入者共用。 |
+| `--read-only` 與 `--tmpfs /tmp:...` | 將容器根檔案系統設為唯讀，並提供 16 MiB 的暫存 `/tmp`；獨立的資料卷仍可寫入。 |
+| `--cap-drop ALL` 與 `--security-opt no-new-privileges` | 移除 Linux capabilities，並防止容器程序取得額外權限。 |
+| `--pids-limit 128` 與 `--memory 512m` | 限制容器程序數與記憶體；可依主機調整，變更後請測試匯入等操作。 |
+| `--restart unless-stopped` | 設定 Docker 自動重啟容器，除非容器已被明確停止。 |
+| `--stop-timeout 40` | 在 Docker 強制停止容器前，為程式最多 30 秒的 HTTP 關機收尾保留時間。 |
+| `--log-driver json-file` 與 `--log-opt` | 設定 JSON 日誌驅動程式，並依範例的大小與數量限制輪替。日誌可能含設定權杖，請妥善保護。 |
+
+遠端存取請見 [HTTPS 與代理信任](#https-與代理信任)，持久儲存選項請見[儲存與綁定掛載](#儲存與綁定掛載)。
+
 ## 更新 Docker run 安裝
 
 更新前請匯出含圖片的可攜式備份、建立完整停機備份，並記錄既有映像與容器設定。請先閱讀[升級流程](backup-and-recovery.md#升級流程)。若容器名稱為 `nexa-home`，先拉取新映像、停止舊容器，並將它改為不同名稱，而非刪除：
