@@ -7,6 +7,7 @@ import (
 	"image/png"
 	"io"
 	"net/http/httptest"
+	"os"
 	"regexp"
 	"strings"
 	"testing"
@@ -37,16 +38,29 @@ func TestNoncePolicyAndSPARoutes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	data, err := os.ReadFile("../../apps/web/src/test/spa-routes.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var routes []string
+	if err := json.Unmarshal(data, &routes); err != nil || len(routes) == 0 {
+		t.Fatalf("invalid SPA routes fixture: %v", err)
+	}
 	var previous string
-	for _, name := range []string{"/", "/login", "/setup", "/admin", "/admin/services/new", "/admin/services/00000000-0000-4000-8000-000000000001", "/admin/categories", "/admin/tags", "/admin/appearance", "/admin/security", "/admin/backup", "/admin/health", "/admin/notifications", "/missing-page"} {
+	for _, name := range append(routes, "/missing-page", "/admin/health/extra") {
 		w := httptest.NewRecorder()
 		h.ServeHTTP(w, httptest.NewRequest("GET", name, nil))
 		expected := 200
-		if name == "/missing-page" {
+		if name == "/missing-page" || name == "/admin/health/extra" {
 			expected = 404
 		}
 		if w.Code != expected {
-			t.Fatalf("%s: %d", name, w.Code)
+			t.Fatalf("GET %s: %d", name, w.Code)
+		}
+		head := httptest.NewRecorder()
+		h.ServeHTTP(head, httptest.NewRequest("HEAD", name, nil))
+		if head.Code != expected || head.Body.Len() != 0 {
+			t.Fatalf("HEAD %s: status %d, body length %d", name, head.Code, head.Body.Len())
 		}
 		match := regexp.MustCompile(`content="([A-Za-z0-9+/]{43}=)"`).FindStringSubmatch(w.Body.String())
 		if len(match) != 2 || match[1] == previous {
@@ -79,7 +93,7 @@ func TestStaticCachingMethodsAndNoPrivateFallback(t *testing.T) {
 	if notModified.Code != 304 || notModified.Body.Len() != 0 {
 		t.Fatal(notModified.Code)
 	}
-	for _, name := range []string{"/", "/static/app-01234567.js", "/service-catalog/jellyfin/logo.svg", "/service-catalog/jellyfin/logo.png"} {
+	for _, name := range []string{"/", "/admin/health", "/static/app-01234567.js", "/service-catalog/jellyfin/logo.svg", "/service-catalog/jellyfin/logo.png"} {
 		head := httptest.NewRecorder()
 		h.ServeHTTP(head, httptest.NewRequest("HEAD", name, nil))
 		if head.Code != 200 || head.Body.Len() != 0 || head.Header().Get("Content-Length") == "" {

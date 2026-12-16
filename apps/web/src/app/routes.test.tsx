@@ -2,10 +2,32 @@ import { expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import axe from "axe-core";
+import type { RouteObject } from "react-router-dom";
+import serverRoutes from "@/test/spa-routes.json";
 import { routes } from "@/app/routes";
 import { renderRoutes } from "@/test/render";
 import { apiURL, denied, server } from "@/test/server";
 import { csrf } from "@/test/fixtures";
+
+function routePaths(definitions: RouteObject[], parent = ""): string[] {
+  return definitions.flatMap((route) => {
+    if (route.path === "*") return [];
+    const path = !route.path
+      ? parent || "/"
+      : route.path.startsWith("/")
+        ? route.path
+        : `${parent.replace(/\/$/, "")}/${route.path}`;
+    const sample = path.replace(
+      /:[^/]+/g,
+      "00000000-0000-4000-8000-000000000001",
+    );
+    return route.children ? routePaths(route.children, sample) : [sample];
+  });
+}
+
+it("keeps the server route fixtures aligned with frontend routes", () => {
+  expect(routePaths(routes).sort()).toEqual([...serverRoutes].sort());
+});
 
 it.each([
   ["/", "Good"],
