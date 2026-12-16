@@ -13,6 +13,7 @@ import { useAppData, useMe } from "@/app/root";
 import { useI18n } from "@/app/preferences";
 import { filterServices, searchIndex } from "@/lib/search";
 import { readCollapsed, writeCollapsed } from "@/lib/collections";
+import { isLinkMode, readLinkMode, writeLinkMode } from "@/lib/link-mode";
 import {
   api,
   ApiError,
@@ -146,6 +147,7 @@ export function HomePage() {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("all");
+  const [linkMode, setLinkMode] = useState(readLinkMode);
   const selectedTag = bootstrap.data?.tags.some((item) => item.id === tag)
     ? tag
     : "all";
@@ -290,6 +292,7 @@ export function HomePage() {
           health={statuses.get(service.id)}
           query={active ? deferred : ""}
           showAlternatives={showAlternatives}
+          linkMode={showAlternatives ? linkMode : "primary"}
         />
       ))}
     </div>
@@ -371,6 +374,39 @@ export function HomePage() {
                 </SelectContent>
               </Select>
             </div>
+          )}
+          {showAlternatives && (
+            <>
+              <div className="home-tag-filter">
+                <span id="home-link-mode-label">{t("linkMode")}</span>
+                <Select
+                  value={linkMode}
+                  onValueChange={(value) => {
+                    if (isLinkMode(value)) {
+                      setLinkMode(value);
+                      writeLinkMode(value);
+                    }
+                  }}
+                >
+                  <SelectTrigger
+                    aria-labelledby="home-link-mode-label"
+                    aria-describedby="home-link-mode-hint"
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="primary">
+                      {t("linkModePrimary")}
+                    </SelectItem>
+                    <SelectItem value="lan">{t("linkModeLan")}</SelectItem>
+                    <SelectItem value="wan">{t("linkModeWan")}</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <p id="home-link-mode-hint" className="search-keyboard-hint">
+                {t("linkModeHint")}
+              </p>
+            </>
           )}
           <p
             role="status"
