@@ -53,9 +53,16 @@ Branches, pull requests and non-publishing plans use lightweight amd64 checks; a
 
 Browser tests launch the actual built Go executable with a fresh private directory per test. They exercise real setup/login, CRUD, complete reorder scopes, backup/restore, CSP, session revocation, responsive targets, real axe contrast checks, and a 1000-service input-to-paint measurement. Traces, video, and automatic failure screenshots are disabled so credentials do not enter artifacts. Explicit screenshots use synthetic data and blank credential fields.
 
+To exercise the local startup mode in all three Playwright engines, install the matching browsers and any required host libraries once, then run the focused test after building the app. WebKit is not a substitute for testing actual Safari:
+
+```sh
+npm exec -- playwright install chromium firefox webkit
+npm exec -- playwright test e2e/local.spec.ts --browser=all
+```
+
 Local container tests and image scans require a Docker CLI and daemon supporting platform-aware image operations: `image inspect --platform` needs API **1.49+**, and `image save --platform` needs API **1.48+**. OCI format roundtrip tests additionally need containerd image storage and `--output type=docker,oci-mediatypes=true`. See the native build commands in the [deployment guide](deployment.md). These are test requirements, not additional requirements for running a prebuilt image.
 
-After building the Docker image, `npm run test:container` exercises real Compose deployment, fresh-volume cold recovery and verified HTTPS with Secure cookies and exact-origin checks. It requires Docker/Compose, tar and OpenSSL, creates only its own isolated resources, and never installs a host CA or privileged emulator. `npm run scan:image` scans a saved image with pinned Trivy without exposing the daemon socket. Unhandled findings return nonzero and remain visible; reviewed suppressions retain their reasons and source in reports, which stay local/ignored.
+After building the Docker image, `npm run test:container` exercises local-mode startup and persistence, real Compose deployment, fresh-volume cold recovery and verified HTTPS with Secure cookies and exact-origin checks. It requires Docker/Compose, tar and OpenSSL, creates only its own isolated resources, and never installs a host CA or privileged emulator. `npm run scan:image` scans a saved image with pinned Trivy without exposing the daemon socket. Unhandled findings return nonzero and remain visible; reviewed suppressions retain their reasons and source in reports, which stay local/ignored.
 
 The HTTP contract is in [api/openapi.yaml](../api/openapi.yaml); generated JSON and TypeScript remain checked for drift. Do not modify generated artifacts by hand.
 

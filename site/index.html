@@ -400,13 +400,13 @@
           <div>
             <h2 id="start-title">Make yourself at home.</h2>
             <p class="section-intro">
-              Docker Engine 28.0 or newer is all you need for this local setup.
+              Use Docker Engine 28.0 or newer and an image that supports
+              <code>serve-local</code>; older images do not support this mode.
             </p>
             <ol class="steps">
-              <li>For a new installation, pull the latest published image.</li>
+              <li>For a new installation, run the command shown here.</li>
               <li>
-                Start the container and wait for <code>docker ps</code> to show
-                it as healthy.
+                Wait for <code>docker ps</code> to show the container as healthy.
               </li>
               <li>
                 Open <code>http://127.0.0.1:8080/setup</code> on that machine.
@@ -417,8 +417,8 @@
             </ol>
             <a
               class="guide-link"
-              href="https://github.com/ame1973/nexa-home/blob/master/readme.md#quick-start"
-              >Read the complete setup guide</a
+              href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md"
+              >Deployment and advanced settings</a
             >
           </div>
           <div>
@@ -428,28 +428,20 @@
               </div>
               <pre
                 tabindex="0"
-              ><code>docker pull ghcr.io/ame1973/nexa-home:latest &amp;&amp;
-docker network create nexa-home-net &amp;&amp;
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest</code></pre>
+              ><code>docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local</code></pre>
             </div>
             <p class="security-note">
-              <strong>For local access only:</strong> the example configuration
-              binds to loopback. Remote access needs an HTTPS reverse proxy, the
-              exact public origin and secure cookies. Keep the dedicated network
-              limited to Nexa Home and trusted proxies; attached containers and
-              Docker administrators can reach the backend. Never share setup
-              tokens or expose the HTTP preset to the Internet. Back up and stop
-              any existing installation before switching; its volume may differ.
+              <strong>For local access only:</strong> this mode enables HTTP
+              cookies. Other containers on the default Docker network and Docker
+              administrators can still reach the backend. Remote access requires
+              HTTPS; never expose this HTTP preset to the Internet or share setup
+              tokens. Back up and stop an existing installation before switching;
+              its volume may differ.
             </p>
           </div>
         </div>

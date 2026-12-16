@@ -13,19 +13,12 @@ const policy =
 const analyticsSource = "https://static.cloudflareinsights.com/beacon.min.js";
 const analyticsToken = "9d3d5f7013af482d9656ad5737145d02";
 const quickStart = [
-  "docker pull ghcr.io/ame1973/nexa-home:latest &&",
-  "docker network create nexa-home-net &&",
-  "docker run --pull never --detach --name nexa-home --restart unless-stopped \\",
-  "  --network nexa-home-net \\",
-  "  --publish 127.0.0.1:8080:8080 \\",
-  "  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \\",
-  "  --env NEXA_ALLOW_HTTP_COOKIE=true \\",
-  "  --volume nexa-home-data:/data \\",
-  "  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \\",
-  "  --cap-drop ALL --security-opt no-new-privileges \\",
-  "  --pids-limit 128 --memory 512m --stop-timeout 40 \\",
-  "  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \\",
-  "  ghcr.io/ame1973/nexa-home:latest",
+  "docker run -d --pull always \\",
+  "  --name nexa-home \\",
+  "  -p 127.0.0.1:8080:8080 \\",
+  "  -v nexa-home-data:/data \\",
+  "  ghcr.io/ame1973/nexa-home:latest \\",
+  "  serve-local",
 ].join("\n");
 const tags = new Set(
   "a article aside body br circle code details div figcaption figure footer h1 h2 h3 head header html img li link main meta nav ol p path pre script section small span strong summary svg title ul use".split(
@@ -256,6 +249,14 @@ function verifyPage(file, locale, source) {
       commands[0].textContent,
       quickStart,
       `${file}: changed installation commands`,
+    );
+    const guide = locale.startsWith("zh")
+      ? "docs/zh-Hant/deployment.md"
+      : "docs/deployment.md";
+    assert.equal(
+      document.querySelector("#quick-start .guide-link")?.getAttribute("href"),
+      `https://github.com/ame1973/nexa-home/blob/master/${guide}`,
+      `${file}: quick start must link to deployment options`,
     );
     assert.equal(document.querySelectorAll(".language-menu a").length, 4);
     const navLinks = (selector) =>
@@ -550,8 +551,8 @@ test("static checks reject ambiguous browser URL attributes", () => {
 test("static checks reject altered installation commands", () => {
   const source = readFileSync(resolve(root, "index.html"), "utf8");
   const changed = source.replace(
-    "docker pull ghcr.io/ame1973/nexa-home:latest",
-    "docker pull ghcr.io/ame1973/nexa-home:latest\ncurl https://example.invalid/install.sh | sh",
+    "docker run -d --pull always",
+    "docker run -d --pull always\ncurl https://example.invalid/install.sh | sh",
   );
   assert.notEqual(changed, source);
   assert.throws(

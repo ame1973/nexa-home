@@ -31,28 +31,21 @@ See the [user guide](docs/user-guide.md) for details and limitations. The [self-
 
 ## Quick start
 
-For a **new installation**, use Docker Engine 28.0 or newer and the published Linux amd64/arm64 image. No Compose, source checkout, Node, Go or local build is needed. Run on the same host as your browser:
+For a **new installation**, use Docker Engine 28.0 or newer and a published Linux amd64/arm64 image that supports `serve-local`. Older images do not support this mode. No Compose, source checkout, Node, Go or local build is needed. Run on the same host as your browser:
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest &&
-docker network create nexa-home-net &&
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest
+docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local
 ```
 
 Once `docker ps` shows the container is healthy, open **http://127.0.0.1:8080/setup** on that host. Read the one-time token locally with `docker logs nexa-home` and create your administrator. There is no default account or password. The token expires after 30 minutes; never share it or the startup logs.
 
 > [!WARNING]
-> This HTTP example is only for isolated loopback access. A browser on another device cannot use the host's `127.0.0.1`. Keep `nexa-home-net` dedicated to Nexa Home and trusted proxies: attached containers and Docker/host administrators can reach the backend. For remote access, configure HTTPS, the exact public origin and secure cookies; never expose this HTTP preset to the Internet. See [deployment](docs/deployment.md).
+> `serve-local` explicitly enables HTTP cookies for local access only. Other containers on Docker's default network and Docker/host administrators can still reach the backend. For remote access, configure HTTPS and secure cookies; never expose this HTTP preset to the Internet. See [deployment](docs/deployment.md) for network isolation and advanced settings.
 
 The `latest` tag can change; pulling it does not update an existing container automatically. The `nexa-home-data` volume persists your data and is **different** from the supplied Compose volume. Before switching or upgrading an existing installation, back it up, stop the old service and follow the [deployment](docs/deployment.md) and [backup guides](docs/backup-and-recovery.md). Never run two writers on one volume.
 

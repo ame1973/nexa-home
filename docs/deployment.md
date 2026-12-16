@@ -13,7 +13,44 @@ Use the prebuilt quick start with a version that exists, or build from a reviewe
 
 ## Prebuilt image quick start
 
-For a **new installation** on the same host as the browser, pull the published image and start it with private persistent storage. The image supports Linux amd64 and arm64 and selects the host architecture automatically:
+For a **new installation** on the same host as the browser, use a published Linux amd64/arm64 image that supports `serve-local` (older images do not). The image selects the host architecture automatically:
+
+```sh
+docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local
+```
+
+`--pull always` fetches the current image before creating the container. `serve-local` fixes the default origin to `http://127.0.0.1:8080` and explicitly enables HTTP cookies without changing ordinary `serve` defaults. If an older image reports an unknown command, use a release that includes this mode or the hardened alternative below. The quick start uses Docker's default bridge: other containers on that network and Docker/host administrators can reach the backend even though its published host port is loopback-only.
+
+Once the container has started, its readiness can be checked with the following command. If it is still starting, wait and retry:
+
+```sh
+docker exec nexa-home /nexa-home healthcheck
+```
+
+Open `http://127.0.0.1:8080/setup` on the **same host**. Read the one-time setup token only in your local terminal:
+
+```sh
+docker logs nexa-home
+```
+
+Do not publish startup logs or tokens. There is no default administrator/password. The token expires after 30 minutes; restarting an uninitialized service issues a new token.
+
+This example explicitly enables HTTP cookies for **isolated loopback access only**. A browser on another device cannot reach the server's `127.0.0.1`. For remote access, use ordinary `serve`, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
+
+For a different local host port, change the published port and set `NEXA_PUBLIC_ORIGIN` to the matching loopback HTTP origin. `serve-local` rejects non-loopback origins and trusted proxies; it defaults the native executable to a loopback listener. The image listens on container interfaces, so keep its published host port bound to loopback.
+
+`nexa-home-data` is a named volume and persists `/data` when the container is replaced. This minimal example does not configure automatic restart or an extended stop timeout; see the hardened alternative below. The `latest` tag can move to a newer stable release; pulling it does not update an existing container automatically. Preserve the volume and take a [complete backup](backup-and-recovery.md) before changing versions or deployment methods. For controlled upgrades, select a reviewed release or an immutable reference from its verified `image-digest.txt`.
+
+**Existing installations:** this fresh-install volume is different from the supplied Compose volume `nexa-home_nexa_data`. Before switching, take portable and complete stopped backups, stop the existing service, and identify its exact data volume. To reuse it, replace only the example's volume name with that verified name. Never run two writers against one volume. If an unexpected setup screen appears, stop and check the mount rather than initializing an empty installation.
+
+## Docker run options
+
+For a long-running local installation, use this hardened **alternative** to the quick start. It uses the image's ordinary `serve` command with explicit HTTP settings and also works with older images. Do not run both examples against the same data; when replacing an existing container, follow the update and backup guidance below.
 
 ```sh
 docker pull ghcr.io/ame1973/nexa-home:latest &&
@@ -31,31 +68,9 @@ docker run --pull never --detach --name nexa-home --restart unless-stopped \
   ghcr.io/ame1973/nexa-home:latest
 ```
 
-The commands are chained: a failed pull or network creation prevents startup, and `--pull never` uses the image just pulled instead of silently starting a cached image after a failed pull. `nexa-home-net` is a dedicated bridge network. Attach only Nexa Home and a trusted proxy if needed; any attached container and Docker/host administrators can reach the backend directly. This network does not restrict outbound health checks. If the name already exists, network creation fails; inspect its members and choose or reuse a trusted dedicated network deliberately rather than joining an unrelated one.
+The pull and network creation are chained before startup. `nexa-home-net` is a dedicated bridge: attach only Nexa Home and trusted proxies, because attached containers and Docker/host administrators can reach the backend. It does not restrict outbound health checks. If the network already exists, inspect its members and deliberately reuse a trusted dedicated network instead of creating or joining an unrelated one.
 
-Once the container has started, its readiness can be checked with the following command. If it is still starting, wait and retry:
-
-```sh
-docker exec nexa-home /nexa-home healthcheck
-```
-
-Open `http://127.0.0.1:8080/setup` on the **same host**. Read the one-time setup token only in your local terminal:
-
-```sh
-docker logs nexa-home
-```
-
-Do not publish startup logs or tokens. There is no default administrator/password. The token expires after 30 minutes; restarting an uninitialized service issues a new token.
-
-This example explicitly enables HTTP cookies for **isolated loopback access only**. A browser on another device cannot reach the server's `127.0.0.1`. For remote access, configure the HTTPS proxy described below, set your exact HTTPS `NEXA_PUBLIC_ORIGIN` and `NEXA_ALLOW_HTTP_COOKIE=false`, and keep the backend private. Never expose the HTTP preset to the Internet.
-
-`nexa-home-data` is a named volume and persists `/data` when the container is replaced. The container uses `--restart unless-stopped`, so Docker can restart it unless it was explicitly stopped. The `latest` tag can move to a newer stable release; pulling it does not update an existing container automatically. Preserve the volume and take a [complete backup](backup-and-recovery.md) before changing versions or deployment methods. For controlled upgrades, select a reviewed release or an immutable reference from its verified `image-digest.txt`.
-
-**Existing installations:** this fresh-install volume is different from the supplied Compose volume `nexa-home_nexa_data`. Before switching, take portable and complete stopped backups, stop the existing service, and identify its exact data volume. To reuse it, replace only the example's volume name with that verified name. Never run two writers against one volume. If an unexpected setup screen appears, stop and check the mount rather than initializing an empty installation.
-
-## Docker run options
-
-The quick-start command above is a hardened **local HTTP** example. Its options can be adapted to the host, but changing them does not modify an existing container: back up the data and recreate the container using the [update procedure](#updating-a-docker-run-installation).
+The options below can be adapted to the host, but changing them does not modify an existing container: back up the data and recreate the container using the [update procedure](#updating-a-docker-run-installation).
 
 | Option | Purpose |
 | --- | --- |
@@ -79,11 +94,11 @@ Before updating, export a portable backup with images, take a complete stopped b
 
 ```sh
 docker pull ghcr.io/ame1973/nexa-home:latest &&
-docker stop nexa-home &&
+docker stop --time 40 nexa-home &&
 docker rename nexa-home nexa-home-previous
 ```
 
-If `nexa-home-previous` already exists, choose a different unused name; do not overwrite it. A failed pull leaves the old service running; failures after stopping leave it stopped. Start the new container with the quick-start `docker run` command only, reusing the existing dedicated network rather than creating it again. Preserve the **same verified data volume** and any customized HTTPS, origin, proxy and resource settings. Do not use the loopback HTTP preset for an existing remote deployment.
+If `nexa-home-previous` already exists, choose a different unused name; do not overwrite it. A failed pull leaves the old service running; failures after stopping leave it stopped. The explicit 40-second stop timeout lets the application drain requests even if the old container used the minimal example. Recreate the container using its original settings: for a basic local installation, use the quick-start command with `--pull never` instead of `--pull always` to reuse the image just pulled; for a hardened installation, use its `docker run` command and reuse the existing dedicated network. Preserve the **same verified data volume** and any customized HTTPS, origin, proxy and resource settings. Do not use the loopback HTTP preset for an existing remote deployment.
 
 Check health, sign-in, settings, images and a fresh export before accepting the update. Keep the old container, image and off-volume backup until recovery has been verified. If the database schema advanced, rollback requires restoring the compatible pre-upgrade archive into separate storage; simply starting the old container against the migrated volume is not a rollback.
 

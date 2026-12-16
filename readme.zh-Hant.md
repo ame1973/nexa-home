@@ -31,28 +31,21 @@
 
 ## 快速開始
 
-**全新安裝**可使用 Docker Engine 28.0 或更新版本及已發布的 Linux amd64／arm64 映像，不需要 Compose、原始碼工作目錄、Node、Go 或本機建置。請在瀏覽器所在的同一主機執行：
+**全新安裝**可使用 Docker Engine 28.0 或更新版本，以及支援 `serve-local` 的已發布 Linux amd64／arm64 映像；較舊映像不支援此模式。不需要 Compose、原始碼工作目錄、Node、Go 或本機建置。請在瀏覽器所在的同一主機執行：
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest &&
-docker network create nexa-home-net &&
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest
+docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local
 ```
 
 待 `docker ps` 顯示容器健康後，在該主機開啟 **http://127.0.0.1:8080/setup**，透過 `docker logs nexa-home` 在本機讀取一次性權杖並建立管理員。系統沒有預設帳戶或密碼。權杖 30 分鐘後到期；請勿分享權杖或啟動日誌。
 
 > [!WARNING]
-> 此 HTTP 範例僅供隔離的回送位址存取。其他裝置的瀏覽器無法使用主機的 `127.0.0.1`。`nexa-home-net` 僅供 Nexa Home 與可信任代理使用；加入該網路的容器及 Docker／主機管理員可直接連到後端。遠端存取須設定 HTTPS、精確的公開 Origin 與安全 Cookie；不可將此 HTTP 設定暴露至網際網路。詳見[部署指南](docs/zh-Hant/deployment.md)。
+> `serve-local` 明確啟用 HTTP Cookie，僅供本機存取；預設 Docker 網路中的其他容器及 Docker／主機管理員仍可連到後端。遠端存取須設定 HTTPS 與安全 Cookie，不可將此 HTTP 設定暴露至網際網路。網路隔離與進階設定請見[部署指南](docs/zh-Hant/deployment.md)。
 
 `latest` 標籤可能隨發行版本變動；拉取新映像不會自動更新既有容器。`nexa-home-data` 資料卷會持久保存資料，且與提供的 Compose 資料卷**不同**。切換或升級既有安裝前，請先備份、停止舊服務，並依照[部署](docs/zh-Hant/deployment.md)與[備份指南](docs/zh-Hant/backup-and-recovery.md)操作。不可讓兩個寫入者共用一個資料卷。
 

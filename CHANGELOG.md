@@ -8,6 +8,7 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 ### Added
 
+- Start a loopback-only HTTP installation with the explicit `serve-local` mode; ordinary serving retains its existing secure defaults.
 - Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
 - Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. All entries include service descriptions in the 12 interface languages.
 - View the encoded portable-backup capacity and an approaching-limit warning before a write is rejected.
@@ -18,6 +19,10 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 - Build and test with Node.js 26.15.0 or later in the 26.x release line.
 - Search for multiple terms across service fields and filter the homepage by tag. Tag selections stay in page memory.
+
+### Fixed
+
+- Avoid a brief return to sign-in after logging in to a private homepage.
 
 ## 1.5.0 — 2026-12-08
 

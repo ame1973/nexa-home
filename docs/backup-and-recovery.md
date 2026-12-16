@@ -46,7 +46,7 @@ For the `docker run` quick start, use the named container `nexa-home`. If you ch
 set -eu
 umask 077
 backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
-docker stop nexa-home
+docker stop --time 40 nexa-home
 test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
 docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
 docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
@@ -55,7 +55,7 @@ docker start nexa-home
 printf 'Private backup directory: %s\n' "$backup_dir"
 ```
 
-The restart is asynchronous; check readiness before returning the instance to use. The backup records the container's immutable local image ID. Separately retain the matching registry digest or image archive: the ID alone cannot retrieve a missing image, and `latest` may move. For a Compose-managed installation, use the standard project and local environment file instead. Run from the checkout root. `c` is only a shell convenience function, not an application command:
+The 40-second stop timeout allows requests to drain even for the minimal quick start. The restart is asynchronous; check readiness before returning the instance to use. The backup records the container's immutable local image ID. Separately retain the matching registry digest or image archive: the ID alone cannot retrieve a missing image, and `latest` may move. For a Compose-managed installation, use the standard project and local environment file instead. Run from the checkout root. `c` is only a shell convenience function, not an application command:
 
 ```sh
 set -eu

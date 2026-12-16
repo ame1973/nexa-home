@@ -31,28 +31,21 @@ Go の単一プロセスとローカル SQLite で動作し、別途データベ
 
 ## クイックスタート
 
-**新規インストール**には Docker Engine 28.0 以降と、公開済みの Linux amd64／arm64 イメージを使用します。Compose、ソースのチェックアウト、Node、Go、ローカルビルドは不要です。ブラウザーを使用する同じホストで実行してください。
+**新規インストール**には Docker Engine 28.0 以降と、`serve-local` に対応した公開済みの Linux amd64／arm64 イメージを使用します。古いイメージはこのモードに対応していません。Compose、ソースのチェックアウト、Node、Go、ローカルビルドは不要です。ブラウザーを使用する同じホストで実行してください。
 
 ```sh
-docker pull ghcr.io/ame1973/nexa-home:latest &&
-docker network create nexa-home-net &&
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest
+docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local
 ```
 
 `docker ps` でコンテナーが正常と表示されたら、そのホストで **http://127.0.0.1:8080/setup** を開き、`docker logs nexa-home` でワンタイムトークンをローカルで確認して管理者を作成します。既定のアカウントやパスワードはありません。トークンは 30 分で失効します。トークンや起動ログを共有しないでください。
 
 > [!WARNING]
-> この HTTP の例は隔離されたループバックアクセス専用です。別の端末のブラウザーからホストの `127.0.0.1` には接続できません。`nexa-home-net` は Nexa Home と信頼できるプロキシ専用にしてください。接続されたコンテナーや Docker／ホストの管理者はバックエンドに直接アクセスできます。リモートアクセスには HTTPS、正確な公開 Origin、セキュア Cookie が必要です。この HTTP 設定をインターネットに公開しないでください。[デプロイガイド（英語）](docs/deployment.md)を参照してください。
+> `serve-local` はローカルアクセス専用に HTTP Cookie を明示的に有効にします。既定の Docker ネットワーク上の他のコンテナーや Docker／ホストの管理者はバックエンドにアクセスできます。リモートアクセスには HTTPS とセキュア Cookie を使用し、この HTTP 設定をインターネットに公開しないでください。ネットワーク分離と詳細設定は[デプロイガイド（英語）](docs/deployment.md)を参照してください。
 
 `latest` タグはリリースに伴い変わることがあります。新しいイメージを取得しても、既存のコンテナーは自動更新されません。`nexa-home-data` ボリュームはデータを永続化し、付属の Compose ボリュームとは**異なります**。既存のインストールを切り替える、またはアップグレードする前にバックアップを作成し、旧サービスを停止してから、[デプロイ](docs/deployment.md)と[バックアップのガイド（英語）](docs/backup-and-recovery.md)に従ってください。1 つのボリュームに対して 2 つの書き込み元を同時に実行しないでください。
 

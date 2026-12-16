@@ -53,9 +53,16 @@ npm run test:e2e
 
 瀏覽器測試會啟動實際建置的 Go 執行檔，每個測試使用新的私有目錄，涵蓋真實設定／登入、CRUD、完整排序範圍、備份／還原、CSP、工作階段撤銷、響應式觸控目標、真正的 axe 對比檢查，以及 1000 筆服務的輸入至繪製時間量測。為避免憑證進入產物，已停用 trace、影片及自動失敗截圖；明確產生的截圖只使用合成資料及空白憑證欄位。
 
+若要使用三種 Playwright 引擎測試本機啟動模式，請先安裝相符瀏覽器及所需的主機函式庫，再於建置程式後執行此專項測試。WebKit 不能取代實際 Safari 測試：
+
+```sh
+npm exec -- playwright install chromium firefox webkit
+npm exec -- playwright test e2e/local.spec.ts --browser=all
+```
+
 本機容器測試與映像掃描需要支援依平台操作映像的 Docker CLI 與 daemon：`image inspect --platform` 需要 API **1.49+**，`image save --platform` 需要 API **1.48+**。OCI 格式往返測試還需要 containerd 映像儲存及 `--output type=docker,oci-mediatypes=true`。原生建置命令請見[部署指南](deployment.md)。這些是測試需求，不是執行預建置映像的額外需求。
 
-建置 Docker 映像後，`npm run test:container` 會驗證真實 Compose 部署、全新資料卷的冷備份復原，以及含 Secure Cookie 與精確 Origin 檢查的 HTTPS。測試需要 Docker／Compose、tar 與 OpenSSL，只會建立自己的隔離資源，且不會安裝主機 CA 或特權模擬器。`npm run scan:image` 使用固定版本的 Trivy 掃描已儲存的映像，不會暴露 Docker daemon socket。未處理的發現會以非零狀態回報並保持可見；經審查的抑制項目會在報告中保留理由與來源，報告僅存於本機且已被 Git 忽略。
+建置 Docker 映像後，`npm run test:container` 會驗證本機模式啟動與資料持久化、真實 Compose 部署、全新資料卷的冷備份復原，以及含 Secure Cookie 與精確 Origin 檢查的 HTTPS。測試需要 Docker／Compose、tar 與 OpenSSL，只會建立自己的隔離資源，且不會安裝主機 CA 或特權模擬器。`npm run scan:image` 使用固定版本的 Trivy 掃描已儲存的映像，不會暴露 Docker daemon socket。未處理的發現會以非零狀態回報並保持可見；經審查的抑制項目會在報告中保留理由與來源，報告僅存於本機且已被 Git 忽略。
 
 HTTP 契約位於 [api/openapi.yaml](../../api/openapi.yaml)；產生的 JSON 與 TypeScript 會檢查是否偏離來源。請勿手動修改產生的檔案。
 

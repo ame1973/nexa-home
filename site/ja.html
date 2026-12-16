@@ -380,11 +380,12 @@
           <div>
             <h2 id="start-title">自分の機器ではじめましょう。</h2>
             <p class="section-intro">
-              ローカル環境では Docker Engine 28.0 以降があればはじめられます。
+              Docker Engine 28.0 以降と <code>serve-local</code> に対応した
+              イメージを使用します。古いイメージは非対応です。
             </p>
             <ol class="steps">
               <li>
-                新規インストールでは、公開済みの最新イメージを取得します。
+                新規インストールでは、表示されたコマンドを実行します。
               </li>
               <li>起動後、<code>docker ps</code> で正常な状態を確認します。</li>
               <li>
@@ -397,8 +398,8 @@
             </ol>
             <a
               class="guide-link"
-              href="https://github.com/ame1973/nexa-home/blob/master/readme.ja.md#クイックスタート"
-              >詳しいセットアップガイドを読む</a
+              href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md"
+              >デプロイと詳細設定を見る</a
             >
           </div>
           <div>
@@ -406,31 +407,20 @@
               <div class="code-heading">ブラウザーと同じホストで実行</div>
               <pre
                 tabindex="0"
-              ><code>docker pull ghcr.io/ame1973/nexa-home:latest &amp;&amp;
-docker network create nexa-home-net &amp;&amp;
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest</code></pre>
+              ><code>docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local</code></pre>
             </div>
             <p class="security-note">
-              <strong>ローカルアクセス専用：</strong
-              >サンプル設定はループバックにバインドします。リモートアクセスには
-              HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
-              が必要です。専用ネットワークには Nexa Home
-              と信頼できるプロキシのみを
-              接続してください。接続されたコンテナーと Docker
-              管理者はバックエンドに
-              直接アクセスできます。セットアップトークンを共有したり、HTTP
-              の既定設定をインターネットに公開したりしないでください。既存の環境を
-              切り替える前にバックアップして停止してください。ボリューム名は異なる場合があります。
+              <strong>ローカルアクセス専用：</strong>このモードは HTTP Cookie を
+              有効にします。既定の Docker ネットワーク上の他のコンテナーや
+              Docker 管理者もバックエンドにアクセスできます。リモートアクセスには
+              HTTPS が必要です。HTTP 設定をインターネットに公開したり、トークンを
+              共有したりしないでください。既存の環境を切り替える前にバックアップして
+              停止してください。ボリューム名は異なる場合があります。
             </p>
           </div>
         </div>

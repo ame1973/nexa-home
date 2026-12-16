@@ -46,7 +46,7 @@
 set -eu
 umask 077
 backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
-docker stop nexa-home
+docker stop --time 40 nexa-home
 test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
 docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
 docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
@@ -55,7 +55,7 @@ docker start nexa-home
 printf 'Private backup directory: %s\n' "$backup_dir"
 ```
 
-重啟為非同步操作；恢復使用前請檢查是否就緒。備份會記錄容器不可變的本機映像 ID。請另行保存相符的登錄檔 digest 或映像封存：僅有 ID 無法取回已遺失的映像，而 `latest` 可能變動。若使用 Compose 管理，請改用標準專案與本機環境檔，並從原始碼工作目錄的根目錄執行。`c` 只是便利的 shell 函式，不是應用程式命令：
+40 秒停止等待時間讓精簡快速開始的容器也有時間完成請求。重啟為非同步操作；恢復使用前請檢查是否就緒。備份會記錄容器不可變的本機映像 ID。請另行保存相符的登錄檔 digest 或映像封存：僅有 ID 無法取回已遺失的映像，而 `latest` 可能變動。若使用 Compose 管理，請改用標準專案與本機環境檔，並從原始碼工作目錄的根目錄執行。`c` 只是便利的 shell 函式，不是應用程式命令：
 
 ```sh
 set -eu

@@ -113,33 +113,20 @@ test("Each README links to its localized custom-domain website", () => {
   }
 });
 
-test("Every quick start uses the current published image with isolated Docker settings", () => {
+test("Every quick start uses a short loopback-only local-mode command", () => {
   const image = "ghcr.io/ame1973/nexa-home:latest";
   const original = operationalExamples(readFileSync("readme.md", "utf8"))[0];
-  assert.ok(
-    original.body.startsWith(
-      `docker pull ${image} &&\ndocker network create nexa-home-net &&\ndocker run --pull never `,
-    ),
+  assert.equal(
+    original.body,
+    [
+      "docker run -d --pull always \\",
+      "  --name nexa-home \\",
+      "  -p 127.0.0.1:8080:8080 \\",
+      "  -v nexa-home-data:/data \\",
+      `  ${image} \\`,
+      "  serve-local",
+    ].join("\n"),
   );
-  assert.ok(original.body.endsWith(image));
-  for (const required of [
-    "--network nexa-home-net",
-    "--publish 127.0.0.1:8080:8080",
-    "--env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080",
-    "--env NEXA_ALLOW_HTTP_COOKIE=true",
-    "--volume nexa-home-data:/data",
-    "--read-only",
-    "--tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777",
-    "--cap-drop ALL",
-    "--security-opt no-new-privileges",
-    "--pids-limit 128",
-    "--memory 512m",
-    "--stop-timeout 40",
-    "--log-driver json-file",
-    "--log-opt max-size=10m",
-    "--log-opt max-file=3",
-  ])
-    assert.ok(original.body.includes(required), required);
   for (const name of [
     "readme.md",
     "readme.zh-Hant.md",
@@ -154,9 +141,41 @@ test("Every quick start uses the current published image with isolated Docker se
     assert.deepEqual(operationalExamples(source)[0], original, name);
     assert.doesNotMatch(source, /ghcr\.io\/ame1973\/nexa-home:v?\d+\.\d+\.\d+/);
   }
+  let hardenedOriginal;
   for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"]) {
     const examples = operationalExamples(readFileSync(name, "utf8"));
     assert.deepEqual(examples[0], original, name);
+    const hardened = examples.find(({ body }) =>
+      body.includes("docker network create nexa-home-net &&"),
+    );
+    assert.ok(hardened, `${name}: missing hardened alternative`);
+    assert.ok(
+      hardened.body.startsWith(
+        `docker pull ${image} &&\ndocker network create nexa-home-net &&\ndocker run --pull never `,
+      ),
+      `${name}: hardened pull and network must precede startup`,
+    );
+    assert.ok(hardened.body.endsWith(image));
+    for (const required of [
+      "--network nexa-home-net",
+      "--publish 127.0.0.1:8080:8080",
+      "--env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080",
+      "--env NEXA_ALLOW_HTTP_COOKIE=true",
+      "--volume nexa-home-data:/data",
+      "--read-only",
+      "--tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777",
+      "--cap-drop ALL",
+      "--security-opt no-new-privileges",
+      "--pids-limit 128",
+      "--memory 512m",
+      "--restart unless-stopped",
+      "--stop-timeout 40",
+      "--log-driver json-file",
+      "--log-opt max-size=10m",
+      "--log-opt max-file=3",
+    ]) assert.ok(hardened.body.includes(required), `${name}: ${required}`);
+    if (hardenedOriginal) assert.deepEqual(hardened, hardenedOriginal, name);
+    hardenedOriginal = hardened;
     const update = examples.find(({ body }) =>
       body.includes("docker rename nexa-home"),
     );
@@ -164,7 +183,7 @@ test("Every quick start uses the current published image with isolated Docker se
       update?.body,
       [
         `docker pull ${image} &&`,
-        "docker stop nexa-home &&",
+        "docker stop --time 40 nexa-home &&",
         "docker rename nexa-home nexa-home-previous",
       ].join("\n"),
       `${name}: failed pulls must not stop the existing container`,
@@ -218,7 +237,7 @@ test("Docker backup and recovery examples retain their safe command sequence", (
   const expectedBackup = String.raw`set -eu
 umask 077
 backup_dir=$(mktemp -d "$HOME/nexa-backup.XXXXXXXX")
-docker stop nexa-home
+docker stop --time 40 nexa-home
 test "$(docker inspect --format '{{.State.ExitCode}}' nexa-home)" = 0
 docker inspect --format '{{.Image}}' nexa-home > "$backup_dir/image-id.txt"
 docker cp --archive nexa-home:/data/. - > "$backup_dir/data.tar"
@@ -263,7 +282,7 @@ printf 'Private backup directory: %s\n' "$backup_dir"`;
   ]) {
     const examples = operationalExamples(readFileSync(name, "utf8"));
     const backup = examples.find(({ body }) =>
-      body.includes("docker stop nexa-home"),
+      body.includes("docker stop --time 40 nexa-home"),
     );
     const restore = examples.find(({ body }) =>
       body.includes("recovery_doctor="),

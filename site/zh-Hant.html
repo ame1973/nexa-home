@@ -363,11 +363,12 @@
           <div>
             <h2 id="start-title">在自己的設備上開始。</h2>
             <p class="section-intro">
-              本機安裝只需要 Docker Engine 28.0 或更新版本。
+              使用 Docker Engine 28.0 或更新版本，以及支援
+              <code>serve-local</code> 的映像；較舊映像不支援此模式。
             </p>
             <ol class="steps">
-              <li>全新安裝時，拉取最新發布的映像。</li>
-              <li>啟動容器，等候 <code>docker ps</code> 顯示健康狀態。</li>
+              <li>全新安裝時，執行範例指令啟動容器。</li>
+              <li>等候 <code>docker ps</code> 顯示容器健康。</li>
               <li>
                 在該機器開啟 <code>http://127.0.0.1:8080/setup</code>，透過
                 <code>docker logs nexa-home</code>
@@ -376,8 +377,8 @@
             </ol>
             <a
               class="guide-link"
-              href="https://github.com/ame1973/nexa-home/blob/master/readme.zh-Hant.md#快速開始"
-              >閱讀完整設定指南</a
+              href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hant/deployment.md"
+              >查看部署與進階設定</a
             >
           </div>
           <div>
@@ -385,26 +386,18 @@
               <div class="code-heading">在瀏覽器所在的同一主機執行</div>
               <pre
                 tabindex="0"
-              ><code>docker pull ghcr.io/ame1973/nexa-home:latest &amp;&amp;
-docker network create nexa-home-net &amp;&amp;
-docker run --pull never --detach --name nexa-home --restart unless-stopped \
-  --network nexa-home-net \
-  --publish 127.0.0.1:8080:8080 \
-  --env NEXA_PUBLIC_ORIGIN=http://127.0.0.1:8080 \
-  --env NEXA_ALLOW_HTTP_COOKIE=true \
-  --volume nexa-home-data:/data \
-  --read-only --tmpfs /tmp:rw,size=16m,noexec,nosuid,nodev,mode=1777 \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 512m --stop-timeout 40 \
-  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \
-  ghcr.io/ame1973/nexa-home:latest</code></pre>
+              ><code>docker run -d --pull always \
+  --name nexa-home \
+  -p 127.0.0.1:8080:8080 \
+  -v nexa-home-data:/data \
+  ghcr.io/ame1973/nexa-home:latest \
+  serve-local</code></pre>
             </div>
             <p class="security-note">
-              <strong>僅供本機存取：</strong>範例設定綁定回送位址。遠端存取需要
-              HTTPS 反向代理、精確的公開 Origin 與安全 Cookie。專用網路只可連接
-              Nexa Home 與可信任代理；已連接的容器及 Docker
-              管理員可直接存取後端。請勿分享設定權杖或將 HTTP 預設設定暴露
-              至網際網路。切換既有安裝前請先備份並停止服務；原本的資料卷可能不同。
+              <strong>僅供本機存取：</strong>此模式會啟用 HTTP Cookie。預設
+              Docker 網路中的其他容器及 Docker 管理員仍可連到後端。遠端存取
+              需要 HTTPS；請勿將此 HTTP 設定暴露至網際網路或分享設定權杖。
+              切換既有安裝前請先備份並停止服務；原本的資料卷可能不同。
             </p>
           </div>
         </div>
