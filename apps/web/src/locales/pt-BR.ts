@@ -7,6 +7,21 @@ export const ptBR: Record<MessageKey, string> = {
   linkModeWan: "URL WAN",
   linkModeHint:
     "Somente neste navegador enquanto conectado. Sem alternativa, a URL principal é usada.",
+  maintenanceTitle: "Pausar notificações",
+  maintenanceDescription:
+    "As verificações continuam e mostram o estado real. Após a pausa, uma nova verificação usa os limites de confirmação configurados.",
+  maintenanceActive: "Notificações pausadas até {time}.",
+  maintenanceDuration: "Duração da pausa",
+  maintenanceOneHour: "1 hora",
+  maintenanceFourHours: "4 horas",
+  maintenanceOneDay: "24 horas",
+  maintenanceCustom: "Escolher horário",
+  maintenanceUntil: "Horário de término",
+  maintenanceInvalid: "Escolha um horário futuro dentro de 30 dias.",
+  maintenanceStart: "Pausar notificações",
+  maintenanceStop: "Encerrar pausa",
+  maintenanceSaved: "Notificações pausadas.",
+  maintenanceEnded: "Pausa encerrada; verificando o serviço.",
   duplicateService: "Duplicar serviço",
   duplicateHint:
     "A cópia fica oculta e sem monitoramento. Confira os links antes de salvar.",

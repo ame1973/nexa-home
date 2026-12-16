@@ -39,6 +39,7 @@ import { IconPicker } from "@/components/icon-picker";
 import { ServicePresetPicker } from "@/components/service-preset-picker";
 import { type ServicePreset, serviceDescription } from "@/lib/service-presets";
 import { ServiceTile } from "@/components/service-tile";
+import { MaintenanceControl } from "@/components/maintenance-control";
 
 const healthReasons = {
   http: "healthReasonHttp",
@@ -504,6 +505,9 @@ function ServiceForm({
                       </div>
                     )}
                 </div>
+              )}
+              {original?.healthCheck && (
+                <MaintenanceControl serviceId={original.id} />
               )}
               {original && (
                 <details className="notice">

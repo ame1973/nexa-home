@@ -9,6 +9,7 @@ Notable user-visible changes are recorded here. Dates for published releases are
 ### Added
 
 - Duplicate a service into a hidden, unmonitored draft and choose primary, LAN or WAN card links manually in the signed-in browser.
+- Pause notifications for a monitored service until a chosen time while checks continue; recheck and reconcile notifications when the pause ends.
 - Start a loopback-only HTTP installation with the explicit `serve-local` mode; ordinary serving retains its existing secure defaults.
 - Import new services from CSV with a preview of invalid and duplicate rows. New services are hidden, and the import never contacts supplied URLs.
 - Choose from a searchable 701-app self-hosted catalog to prefill names, descriptions and bundled logos; enter the local service URL yourself. All entries include service descriptions in the 12 interface languages.
@@ -26,6 +27,10 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 - Keep catalog controls and icon tabs usable with long translations on narrow screens.
 - Avoid a brief return to sign-in after logging in to a private homepage.
+
+### Upgrade and compatibility
+
+- Upgrading to database schema 7 takes a private pre-migration snapshot; retain an off-volume complete backup and a compatible older version for rollback. Portable backup format remains version 4 and excludes temporary notification pauses.
 
 ## 1.5.0 — 2026-12-08
 

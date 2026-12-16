@@ -3,8 +3,13 @@ import { setupServer } from 'msw/node';
 import { filterServices, searchIndex } from '../lib/search';
 import { bootstrap } from './fixtures';
 
-export const apiURL = (path: string) => `${window.location.origin}/api/v1${path}`;
-export const denied = (status = 401, code = 'UNAUTHENTICATED') => HttpResponse.json({ error: { code, message: 'Request rejected', requestId: 'test-request' } }, { status });
+export const apiURL = (path: string) =>
+  `${window.location.origin}/api/v1${path}`;
+export const denied = (status = 401, code = "UNAUTHENTICATED") =>
+  HttpResponse.json(
+    { error: { code, message: "Request rejected", requestId: "test-request" } },
+    { status },
+  );
 export const server = setupServer(
   http.get(apiURL('/setup/status'), () => HttpResponse.json({ initialized: true })),
   http.get(apiURL('/public/bootstrap'), () => HttpResponse.json(bootstrap)),
@@ -23,4 +28,7 @@ export const server = setupServer(
   }),
   http.get(apiURL('/admin/services/:id/health'), ({ params }) => HttpResponse.json({ serviceId: params.id, status: 'unknown', checkedAt: null, reason: null, httpStatus: null, notificationState: null })),
   http.get(apiURL('/admin/services/:id/health/history'), () => HttpResponse.json([])),
+  http.get(apiURL("/admin/services/:id/maintenance"), () =>
+    HttpResponse.json({ until: null }),
+  ),
 );

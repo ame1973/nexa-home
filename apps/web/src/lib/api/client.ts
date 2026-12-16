@@ -428,6 +428,26 @@ export const api = {
         signal,
       }),
     ),
+  maintenance: (id: string, signal?: AbortSignal) =>
+    take(
+      client.GET("/api/v1/admin/services/{id}/maintenance", {
+        params: { path: { id } },
+        signal,
+      }),
+    ),
+  pauseNotifications: (id: string, until: string) =>
+    take(
+      client.PUT("/api/v1/admin/services/{id}/maintenance", {
+        params: { path: { id }, header: { "X-CSRF-Token": csrfToken } },
+        body: { until },
+      }),
+    ),
+  resumeNotifications: (id: string) =>
+    take(
+      client.DELETE("/api/v1/admin/services/{id}/maintenance", {
+        params: { path: { id }, header: { "X-CSRF-Token": csrfToken } },
+      }),
+    ),
   serviceHealthHistory: (id: string, signal?: AbortSignal) =>
     take(
       client.GET("/api/v1/admin/services/{id}/health/history", {

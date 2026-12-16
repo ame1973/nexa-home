@@ -7,6 +7,21 @@ export const es: Record<MessageKey, string> = {
   linkModeWan: "URL WAN",
   linkModeHint:
     "Solo en este navegador mientras hayas iniciado sesión. Si falta una alternativa se usa la URL principal.",
+  maintenanceTitle: "Pausar notificaciones",
+  maintenanceDescription:
+    "Las comprobaciones continúan y muestran el estado real. Al terminar la pausa, una nueva comprobación aplica los umbrales configurados.",
+  maintenanceActive: "Notificaciones pausadas hasta {time}.",
+  maintenanceDuration: "Duración de la pausa",
+  maintenanceOneHour: "1 hora",
+  maintenanceFourHours: "4 horas",
+  maintenanceOneDay: "24 horas",
+  maintenanceCustom: "Elegir fecha y hora",
+  maintenanceUntil: "Hora de finalización",
+  maintenanceInvalid: "Elige una hora futura dentro de los próximos 30 días.",
+  maintenanceStart: "Pausar notificaciones",
+  maintenanceStop: "Finalizar pausa",
+  maintenanceSaved: "Notificaciones pausadas.",
+  maintenanceEnded: "Pausa finalizada; comprobando el servicio.",
   duplicateService: "Duplicar servicio",
   duplicateHint:
     "La copia está oculta y la monitorización desactivada. Revisa los enlaces antes de guardar.",

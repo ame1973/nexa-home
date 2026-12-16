@@ -38,6 +38,8 @@ type Event struct {
 	Reason      *string `json:"reason"`
 	HTTPStatus  *int    `json:"httpStatus"`
 	OccurredAt  string  `json:"occurredAt"`
+	// Allow is checked just before delivery; it is never serialized.
+	Allow func() bool `json:"-"`
 }
 
 type Status struct {
@@ -203,6 +205,11 @@ func (n *Dispatcher) run() {
 }
 
 func (n *Dispatcher) deliver(event Event) {
+	// Queued health events can become stale before delivery; in-flight requests
+	// cannot be recalled once this check has passed.
+	if event.Allow != nil && !event.Allow() {
+		return
+	}
 	body, err := json.Marshal(event)
 	if err != nil {
 		return

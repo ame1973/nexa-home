@@ -7,6 +7,21 @@ export const de: Record<MessageKey, string> = {
   linkModeWan: "WAN-URL",
   linkModeHint:
     "Nur in diesem Browser während der Anmeldung. Ohne Alternative wird die primäre URL verwendet.",
+  maintenanceTitle: "Benachrichtigungen pausieren",
+  maintenanceDescription:
+    "Prüfungen laufen weiter und zeigen den tatsächlichen Status. Nach der Pause gilt bei einer neuen Prüfung der konfigurierte Bestätigungsschwellenwert.",
+  maintenanceActive: "Benachrichtigungen pausiert bis {time}.",
+  maintenanceDuration: "Pausendauer",
+  maintenanceOneHour: "1 Stunde",
+  maintenanceFourHours: "4 Stunden",
+  maintenanceOneDay: "24 Stunden",
+  maintenanceCustom: "Zeit auswählen",
+  maintenanceUntil: "Endzeit",
+  maintenanceInvalid: "Wähle eine zukünftige Zeit innerhalb von 30 Tagen.",
+  maintenanceStart: "Benachrichtigungen pausieren",
+  maintenanceStop: "Pause beenden",
+  maintenanceSaved: "Benachrichtigungen pausiert.",
+  maintenanceEnded: "Pause beendet; Dienst wird erneut geprüft.",
   duplicateService: "Dienst duplizieren",
   duplicateHint:
     "Die Kopie ist verborgen und die Überwachung deaktiviert. Prüfe die Links vor dem Speichern.",

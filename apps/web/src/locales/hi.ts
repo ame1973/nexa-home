@@ -7,6 +7,21 @@ export const hi: Record<MessageKey, string> = {
   linkModeWan: "WAN URL",
   linkModeHint:
     "केवल इस ब्राउज़र में साइन इन रहने तक। वैकल्पिक URL न होने पर मुख्य URL खुलेगा।",
+  maintenanceTitle: "सूचनाएँ रोकें",
+  maintenanceDescription:
+    "जाँच जारी रहती है और वास्तविक स्थिति दिखती है। रोक समाप्त होने पर नई जाँच तय पुष्टिकरण सीमाओं का उपयोग करती है।",
+  maintenanceActive: "सूचनाएँ {time} तक रुकी हैं।",
+  maintenanceDuration: "रोक की अवधि",
+  maintenanceOneHour: "1 घंटा",
+  maintenanceFourHours: "4 घंटे",
+  maintenanceOneDay: "24 घंटे",
+  maintenanceCustom: "समय चुनें",
+  maintenanceUntil: "समाप्ति का समय",
+  maintenanceInvalid: "अगले 30 दिनों के भीतर का समय चुनें।",
+  maintenanceStart: "सूचनाएँ रोकें",
+  maintenanceStop: "रोक समाप्त करें",
+  maintenanceSaved: "सूचनाएँ रोक दी गईं।",
+  maintenanceEnded: "रोक समाप्त हुई; सेवा फिर जाँची जा रही है।",
   duplicateService: "सेवा की प्रतिलिपि बनाएँ",
   duplicateHint:
     "प्रतिलिपि छिपी होती है और निगरानी बंद रहती है। सहेजने से पहले लिंक जाँचें।",

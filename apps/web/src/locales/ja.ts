@@ -7,6 +7,21 @@ export const ja: Record<MessageKey, string> = {
   linkModeWan: "WAN URL",
   linkModeHint:
     "このブラウザーでログイン中のみ有効です。代替 URL がない場合は主要 URL を使います。",
+  maintenanceTitle: "通知を一時停止",
+  maintenanceDescription:
+    "監視は継続し、実際の状態を表示します。停止終了後に再確認し、設定された確認回数に従って通知します。",
+  maintenanceActive: "通知を {time} まで停止中。",
+  maintenanceDuration: "停止期間",
+  maintenanceOneHour: "1 時間",
+  maintenanceFourHours: "4 時間",
+  maintenanceOneDay: "24 時間",
+  maintenanceCustom: "日時を指定",
+  maintenanceUntil: "終了日時",
+  maintenanceInvalid: "今から 30 日以内の日時を選択してください。",
+  maintenanceStart: "通知を一時停止",
+  maintenanceStop: "停止を終了",
+  maintenanceSaved: "通知を一時停止しました。",
+  maintenanceEnded: "停止を終了し、サービスを再確認しています。",
   duplicateService: "サービスを複製",
   duplicateHint:
     "複製は非表示で監視も無効です。保存前にリンクを確認してください。",

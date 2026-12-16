@@ -5,6 +5,21 @@ export const en = {
   linkModeWan: "WAN URL",
   linkModeHint:
     "This browser only while signed in. Missing alternatives use the primary URL.",
+  maintenanceTitle: "Pause notifications",
+  maintenanceDescription:
+    "Checks continue and show the actual status. After the pause ends, a fresh check uses the configured confirmation thresholds.",
+  maintenanceActive: "Notifications paused until {time}.",
+  maintenanceDuration: "Pause duration",
+  maintenanceOneHour: "1 hour",
+  maintenanceFourHours: "4 hours",
+  maintenanceOneDay: "24 hours",
+  maintenanceCustom: "Choose a time",
+  maintenanceUntil: "End time",
+  maintenanceInvalid: "Choose a future time within 30 days.",
+  maintenanceStart: "Pause notifications",
+  maintenanceStop: "End pause",
+  maintenanceSaved: "Notifications paused.",
+  maintenanceEnded: "Pause ended; checking the service.",
   duplicateService: "Duplicate service",
   duplicateHint:
     "The copy is hidden and monitoring is off. Review its links before saving.",

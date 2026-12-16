@@ -14,6 +14,7 @@ type job struct {
 	interval time.Duration
 	run      func(context.Context, time.Duration)
 	index    int
+	urgent   bool // protected by Scheduler.mu
 }
 
 type queue []*job
@@ -61,10 +62,17 @@ func NewScheduler(parent context.Context, concurrency int) *Scheduler {
 // Schedule passes the queue delay to run. The interval starts after run
 // returns, so a slow check can never overlap its own next invocation.
 func (s *Scheduler) Schedule(delay, interval time.Duration, run func(context.Context, time.Duration)) context.CancelFunc {
+	cancel, _ := s.ScheduleWithWake(delay, interval, run)
+	return cancel
+}
+
+// ScheduleWithWake can request a prompt, non-overlapping subsequent run. If a
+// run is already in progress, the wakeup is retained until that run finishes.
+func (s *Scheduler) ScheduleWithWake(delay, interval time.Duration, run func(context.Context, time.Duration)) (context.CancelFunc, func()) {
 	ctx, cancel := context.WithCancel(s.ctx)
 	item := &job{ctx: ctx, interval: interval, run: run, index: -1}
 	s.enqueue(item, delay)
-	return func() {
+	stop := func() {
 		cancel()
 		s.mu.Lock()
 		defer s.mu.Unlock()
@@ -72,6 +80,25 @@ func (s *Scheduler) Schedule(delay, interval time.Duration, run func(context.Con
 			heap.Remove(&s.pending, item.index)
 		}
 	}
+	wake := func() {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if item.ctx.Err() != nil {
+			return
+		}
+		if item.index < 0 {
+			item.urgent = true
+			return
+		}
+		heap.Remove(&s.pending, item.index)
+		item.due = time.Now()
+		heap.Push(&s.pending, item)
+		select {
+		case s.wake <- struct{}{}:
+		default:
+		}
+	}
+	return stop, wake
 }
 
 func (s *Scheduler) enqueue(item *job, delay time.Duration) {
@@ -79,6 +106,9 @@ func (s *Scheduler) enqueue(item *job, delay time.Duration) {
 	defer s.mu.Unlock()
 	if item.ctx.Err() != nil {
 		return
+	}
+	if item.urgent {
+		delay, item.urgent = 0, false
 	}
 	item.due = time.Now().Add(delay)
 	heap.Push(&s.pending, item)

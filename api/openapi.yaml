@@ -1175,6 +1175,108 @@ paths:
       parameters:
       - *id007
       operationId: getApiV1AdminServicesByIdHealthHistory
+  /api/v1/admin/services/{id}/maintenance:
+    get:
+      tags: [services]
+      summary: Get the notification maintenance window for a service
+      description: Administrator only. An expired window remains active until it is safely cleared.
+      responses:
+        '200':
+          description: Current window, or null when notifications are not paused
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaintenanceWindow'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      parameters:
+      - *id007
+      operationId: getApiV1AdminServicesByIdMaintenance
+    put:
+      tags: [services]
+      summary: Pause service notifications until a specified time
+      description: Monitoring continues. At expiry or manual cancellation a fresh check reconciles notifications using the configured confirmation thresholds.
+      responses:
+        '200':
+          description: Saved maintenance window
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaintenanceWindow'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '413':
+          description: Payload too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      parameters:
+      - *id007
+      - in: header
+        name: X-CSRF-Token
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaintenanceInput'
+      operationId: putApiV1AdminServicesByIdMaintenance
+    delete:
+      tags: [services]
+      summary: End a service notification maintenance window
+      responses:
+        '204':
+          description: Window cleared
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      parameters:
+      - *id007
+      - in: header
+        name: X-CSRF-Token
+        required: true
+        schema:
+          type: string
+      operationId: deleteApiV1AdminServicesByIdMaintenance
   /api/v1/admin/services/batch:
     post:
       tags:
@@ -2158,6 +2260,25 @@ components:
           - type: string
             enum: [unknown, up, down]
           - type: 'null'
+    MaintenanceWindow:
+      type: object
+      additionalProperties: false
+      required: [until]
+      properties:
+        until:
+          oneOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+    MaintenanceInput:
+      type: object
+      additionalProperties: false
+      required: [until]
+      properties:
+        until:
+          type: string
+          format: date-time
+          description: A future timestamp no more than 30 days from the server's current time.
     HealthEvent:
       type: object
       description: Sanitized transition or monitoring boundary; never includes endpoint URLs or response bodies.

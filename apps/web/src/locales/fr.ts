@@ -7,6 +7,21 @@ export const fr: Record<MessageKey, string> = {
   linkModeWan: "URL WAN",
   linkModeHint:
     "Dans ce navigateur et uniquement après connexion. Sans lien alternatif, l’URL principale est utilisée.",
+  maintenanceTitle: "Suspendre les notifications",
+  maintenanceDescription:
+    "Les vérifications continuent et affichent l’état réel. À la fin, une nouvelle vérification applique les seuils configurés.",
+  maintenanceActive: "Notifications suspendues jusqu’à {time}.",
+  maintenanceDuration: "Durée de suspension",
+  maintenanceOneHour: "1 heure",
+  maintenanceFourHours: "4 heures",
+  maintenanceOneDay: "24 heures",
+  maintenanceCustom: "Choisir une date",
+  maintenanceUntil: "Heure de fin",
+  maintenanceInvalid: "Choisissez une date future dans les 30 prochains jours.",
+  maintenanceStart: "Suspendre les notifications",
+  maintenanceStop: "Terminer la suspension",
+  maintenanceSaved: "Notifications suspendues.",
+  maintenanceEnded: "Suspension terminée ; vérification du service.",
   duplicateService: "Dupliquer le service",
   duplicateHint:
     "La copie est masquée et la surveillance désactivée. Vérifiez les liens avant de l’enregistrer.",

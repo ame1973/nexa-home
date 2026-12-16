@@ -146,3 +146,51 @@ func TestNotificationQueueIsBoundedAndShutdownCancels(t *testing.T) {
 		t.Fatal("receiver did not observe cancellation")
 	}
 }
+
+func TestQueuedNotificationGuardIsCheckedAtDelivery(t *testing.T) {
+	started := make(chan struct{})
+	release := make(chan struct{})
+	var received atomic.Int32
+	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		if received.Add(1) == 1 {
+			close(started)
+			<-release
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	t.Cleanup(receiver.Close)
+	t.Cleanup(func() {
+		select {
+		case <-release:
+		default:
+			close(release)
+		}
+	})
+	dispatcher, err := New(context.Background(), config.Config{NotificationWebhook: receiver.URL, NotificationAllowHTTP: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer dispatcher.Close()
+	if !dispatcher.Enqueue(Event{Event: "test"}) {
+		t.Fatal("could not enqueue first notification")
+	}
+	select {
+	case <-started:
+	case <-time.After(5 * time.Second):
+		t.Fatal("first notification did not start")
+	}
+	var allowed atomic.Bool
+	allowed.Store(true)
+	if !dispatcher.Enqueue(Event{Event: "down", Allow: allowed.Load}) {
+		t.Fatal("could not enqueue guarded notification")
+	}
+	allowed.Store(false)
+	close(release)
+	deadline := time.Now().Add(5 * time.Second)
+	for dispatcher.Snapshot().Pending != 0 && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if dispatcher.Snapshot().Pending != 0 || received.Load() != 1 {
+		t.Fatalf("stale queued notification was sent: received=%d", received.Load())
+	}
+}

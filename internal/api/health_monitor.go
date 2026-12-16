@@ -24,12 +24,22 @@ type monitoredService struct {
 	status         string
 	recordedStatus string
 	tracker        notification.Tracker
+	wakeup         func()
+	generation     uint64
 	checkedAt      time.Time
 	reason         string
 	httpStatus     int
 }
 
+type maintenanceWindow struct {
+	until     time.Time
+	priorDown bool
+	cancel    context.CancelFunc
+}
+
 type healthMonitor struct {
+	ctx           context.Context
+	cancel        context.CancelFunc
 	scheduler     *health.Scheduler
 	database      *sql.DB
 	gate          *sync.Mutex
@@ -37,8 +47,10 @@ type healthMonitor struct {
 	notifications *notification.Dispatcher
 	client        *http.Client
 
-	mu       sync.RWMutex
-	services map[string]*monitoredService
+	mu          sync.RWMutex
+	services    map[string]*monitoredService
+	maintenance map[string]*maintenanceWindow
+	workers     sync.WaitGroup
 }
 
 func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notification.Dispatcher, concurrency int) (*healthMonitor, error) {
@@ -73,6 +85,36 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		return nil, err
 	}
 
+	rows, err = database.QueryContext(ctx, "SELECT service_id,until_at,prior_down FROM service_notification_maintenance")
+	if err != nil {
+		return nil, err
+	}
+	type savedWindow struct {
+		id        string
+		until     time.Time
+		priorDown bool
+	}
+	var saved []savedWindow
+	for rows.Next() {
+		var id, stamp string
+		var priorDown bool
+		if err := rows.Scan(&id, &stamp, &priorDown); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		until, err := time.Parse(time.RFC3339Nano, stamp)
+		if err != nil {
+			rows.Close()
+			return nil, errors.New("stored maintenance window is invalid")
+		}
+		saved = append(saved, savedWindow{id, until, priorDown})
+	}
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return nil, err
+	}
+
 	tx, err := database.BeginTx(ctx, nil)
 	if err != nil {
 		return nil, err
@@ -85,20 +127,30 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		return nil, err
 	}
 
+	workerContext, cancel := context.WithCancel(ctx)
 	monitor := &healthMonitor{
-		scheduler:     health.NewScheduler(ctx, concurrency),
+		ctx:           workerContext,
+		cancel:        cancel,
+		scheduler:     health.NewScheduler(workerContext, concurrency),
 		database:      database,
 		gate:          gate,
 		logger:        logger,
 		notifications: notifications,
 		client:        health.NewClient(),
 		services:      make(map[string]*monitoredService),
+		maintenance:   make(map[string]*maintenanceWindow),
+	}
+	// Prevent probes and expired windows from observing a partially loaded state.
+	gate.Lock()
+	for _, window := range saved {
+		monitor.scheduleMaintenance(window.id, window.until, window.priorDown)
 	}
 	monitor.mu.Lock()
 	for id, check := range checks {
 		monitor.startLocked(id, check, true)
 	}
 	monitor.mu.Unlock()
+	gate.Unlock()
 	return monitor, nil
 }
 
@@ -113,17 +165,20 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
 	}
 	m.services[id] = entry
 	first := !bulk
-	entry.cancel = m.scheduler.Schedule(delay, time.Duration(check.IntervalSeconds)*time.Second, func(ctx context.Context, lag time.Duration) {
+	entry.cancel, entry.wakeup = m.scheduler.ScheduleWithWake(delay, time.Duration(check.IntervalSeconds)*time.Second, func(ctx context.Context, lag time.Duration) {
 		if first {
 			m.observe(ctx, id, entry, "unknown", "started", 0, true)
 			first = false
 		}
+		m.mu.RLock()
+		generation := entry.generation
+		m.mu.RUnlock()
 		started := time.Now()
 		status, reason, httpStatus := health.Probe(ctx, m.client, entry.config.URL)
 		if ctx.Err() != nil {
 			return
 		}
-		m.observe(ctx, id, entry, status, reason, httpStatus, false)
+		m.observeGeneration(ctx, id, entry, status, reason, httpStatus, false, &generation)
 		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", time.Since(started).Milliseconds())
 	})
 }
@@ -140,6 +195,9 @@ func (m *healthMonitor) set(id string, check *HealthCheck) {
 	}
 	if check != nil {
 		m.startLocked(id, *check, false)
+	} else if window := m.maintenance[id]; window != nil {
+		window.cancel()
+		delete(m.maintenance, id)
 	}
 }
 
@@ -150,6 +208,10 @@ func (m *healthMonitor) replace(services []Service) {
 		entry.cancel()
 	}
 	clear(m.services)
+	for _, window := range m.maintenance {
+		window.cancel()
+	}
+	clear(m.maintenance)
 	for _, service := range services {
 		if service.HealthCheck != nil {
 			m.startLocked(service.ID, *service.HealthCheck, true)
@@ -160,13 +222,17 @@ func (m *healthMonitor) replace(services []Service) {
 // observe serializes against configuration replacement without holding the monitor
 // mutex while waiting for SQLite. Public reads acquire the database before that mutex.
 func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool) {
+	m.observeGeneration(ctx, id, entry, status, reason, httpStatus, started, nil)
+}
+
+func (m *healthMonitor) observeGeneration(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool, generation *uint64) {
 	m.gate.Lock()
 	defer m.gate.Unlock()
 	if ctx.Err() != nil {
 		return
 	}
 	m.mu.RLock()
-	current := m.services[id] == entry
+	current := m.services[id] == entry && (generation == nil || entry.generation == *generation)
 	previousRecorded := entry.recordedStatus
 	m.mu.RUnlock()
 	if !current {
@@ -196,7 +262,11 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 		}
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
 		transition = entry.tracker.Observe(status)
+		if m.maintenance[id] != nil {
+			transition = ""
+		}
 	}
+	eventGeneration := entry.generation
 	m.mu.Unlock()
 	if transition != "" && m.notifications.Enabled() {
 		var name string
@@ -207,7 +277,10 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 			}
 			return
 		}
-		event := notification.Event{Event: transition, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
+		event := notification.Event{
+			Event: transition, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now),
+			Allow: func() bool { return m.allowNotification(id, entry, eventGeneration) },
+		}
 		if transition == "down" && reason != "" {
 			event.Reason = &reason
 		}
@@ -283,6 +356,8 @@ func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, st
 }
 
 func (m *healthMonitor) close() {
+	m.cancel()
+	m.workers.Wait()
 	m.scheduler.Close()
 	m.client.CloseIdleConnections()
 }

@@ -7,6 +7,21 @@ export const ko: Record<MessageKey, string> = {
   linkModeWan: "WAN URL",
   linkModeHint:
     "이 브라우저에서 로그인한 동안에만 적용됩니다. 대체 URL이 없으면 기본 URL을 사용합니다.",
+  maintenanceTitle: "알림 일시 중지",
+  maintenanceDescription:
+    "검사는 계속되고 실제 상태가 표시됩니다. 중지 종료 후 다시 검사하고 설정된 확인 횟수에 따라 알립니다.",
+  maintenanceActive: "{time}까지 알림이 중지됩니다.",
+  maintenanceDuration: "중지 기간",
+  maintenanceOneHour: "1 시간",
+  maintenanceFourHours: "4 시간",
+  maintenanceOneDay: "24 시간",
+  maintenanceCustom: "시간 지정",
+  maintenanceUntil: "종료 시간",
+  maintenanceInvalid: "앞으로 30 일 이내의 시간을 선택하세요.",
+  maintenanceStart: "알림 일시 중지",
+  maintenanceStop: "중지 종료",
+  maintenanceSaved: "알림이 일시 중지되었습니다.",
+  maintenanceEnded: "중지가 종료되어 서비스를 다시 검사합니다.",
   duplicateService: "서비스 복제",
   duplicateHint:
     "복제본은 숨김 상태이며 모니터링이 꺼져 있습니다. 저장하기 전에 링크를 확인하세요.",

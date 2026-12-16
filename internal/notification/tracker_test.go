@@ -28,3 +28,26 @@ func TestNotificationDebounceTransitions(t *testing.T) {
 		}
 	}
 }
+
+func TestReconciliationHonorsThresholds(t *testing.T) {
+	entry := Tracker{state: "unknown", failureThreshold: 2, recoveryThreshold: 3}
+	entry.Reconcile(true)
+	for _, step := range []struct {
+		status, event, state string
+		pending              bool
+	}{
+		{"up", "", "unknown", true},
+		{"down", "", "unknown", true},
+		{"up", "", "unknown", true},
+		{"up", "", "unknown", true},
+		{"up", "recovered", "up", false},
+	} {
+		if event := entry.Observe(step.status); event != step.event || entry.State() != step.state || entry.reconcile != step.pending {
+			t.Fatalf("status %s: event=%s state=%s pending=%v", step.status, event, entry.State(), entry.reconcile)
+		}
+	}
+	entry.Reconcile(false)
+	if entry.Observe("down") != "" || entry.Observe("down") != "down" || entry.reconcile {
+		t.Fatal("outage reconciliation did not honor the failure threshold")
+	}
+}

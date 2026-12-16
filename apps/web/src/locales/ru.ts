@@ -7,6 +7,21 @@ export const ru: Record<MessageKey, string> = {
   linkModeWan: "URL внешней сети",
   linkModeHint:
     "Только в этом браузере после входа. Если запасного адреса нет, используется основной URL.",
+  maintenanceTitle: "Приостановить уведомления",
+  maintenanceDescription:
+    "Проверки продолжаются и показывают фактический статус. После паузы новая проверка учитывает заданные пороги подтверждения.",
+  maintenanceActive: "Уведомления приостановлены до {time}.",
+  maintenanceDuration: "Длительность паузы",
+  maintenanceOneHour: "1 час",
+  maintenanceFourHours: "4 часа",
+  maintenanceOneDay: "24 часа",
+  maintenanceCustom: "Выбрать время",
+  maintenanceUntil: "Время окончания",
+  maintenanceInvalid: "Выберите будущее время в пределах 30 дней.",
+  maintenanceStart: "Приостановить уведомления",
+  maintenanceStop: "Завершить паузу",
+  maintenanceSaved: "Уведомления приостановлены.",
+  maintenanceEnded: "Пауза завершена; сервис проверяется заново.",
   duplicateService: "Дублировать сервис",
   duplicateHint:
     "Копия скрыта, а мониторинг выключен. Проверьте ссылки перед сохранением.",

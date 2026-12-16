@@ -43,3 +43,41 @@ func TestSchedulerCancellationAndPriority(t *testing.T) {
 		}
 	})
 }
+
+func TestSchedulerWakeRunsPromptlyWithoutOverlap(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		s := NewScheduler(t.Context(), 2)
+		defer s.Close()
+		started := make(chan struct{}, 3)
+		release := make(chan struct{})
+		cancel, wake := s.ScheduleWithWake(time.Hour, time.Hour, func(ctx context.Context, _ time.Duration) {
+			started <- struct{}{}
+			select {
+			case <-release:
+			case <-ctx.Done():
+			}
+		})
+		defer cancel()
+		wake()
+		<-started
+		wake()
+		wake() // Coalesce repeated requests while a run is active.
+		synctest.Wait()
+		if len(started) != 0 {
+			t.Fatal("wakeup overlapped the running check")
+		}
+		release <- struct{}{}
+		<-started
+		close(release)
+		synctest.Wait()
+		if len(started) != 0 {
+			t.Fatal("duplicate wakeups were not coalesced")
+		}
+		cancel()
+		wake()
+		synctest.Wait()
+		if len(started) != 0 {
+			t.Fatal("wakeup restarted a canceled check")
+		}
+	})
+}
