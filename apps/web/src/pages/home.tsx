@@ -112,7 +112,7 @@ function CollectionGroups({
         <span className="collection-count">{group.services.length}</span>
       </div>
       <div id={`collection-${group.id}`} hidden={collapsed.has(group.id)}>
-        {grid(group.services)}
+        {!collapsed.has(group.id) && grid(group.services)}
       </div>
     </section>
   ));

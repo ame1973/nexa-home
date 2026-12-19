@@ -14,6 +14,8 @@ test("collection collapse survives reload and search still finds hidden cards", 
   await media.focus();
   await page.keyboard.press("Enter");
   await expect(media).toHaveAttribute("aria-expanded", "false");
+  const cards = page.locator(`#collection-${fixtureId(1)} .service-tile`);
+  await expect(cards).toHaveCount(0);
   const stored = await page.evaluate(() =>
     localStorage.getItem("nexa.collapsedCollections"),
   );
@@ -34,6 +36,7 @@ test("collection collapse survives reload and search still finds hidden cards", 
   expect(result.violations.map(({ id }) => id)).toEqual([]);
   await media.click();
   await expect(media).toHaveAttribute("aria-expanded", "true");
+  await expect(cards.first()).toBeVisible();
 });
 
 test("private collapse stays in memory and logout clears another tab", async ({
