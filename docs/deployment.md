@@ -206,6 +206,54 @@ services:
 
 Do not add a Docker socket, privileged mode, host networking or unrelated host mounts. `docker compose exec ... sh` is not a maintenance interface; use `healthcheck`, `doctor` and the backup UI instead.
 
+## Docker service health checks
+
+The container's `/nexa-home healthcheck` checks Nexa Home's own `/readyz`. Service checks run inside Nexa Home too, so `localhost` and `127.0.0.1` point back to that container. If a LAN link works in your browser but times out in **Manage → Health overview**, check the network path from Nexa Home.
+
+For separate Compose projects or Portainer stacks on one Docker host, you can connect trusted services to a shared bridge. Members can reach each other's listening ports, including the Nexa backend. Use a separate network for each trust group and keep the proxy network private. If Nexa already reaches the target, skip this setup.
+
+Create the internal bridge once on the Docker host. In Portainer, the equivalent is **Networks → Add network** with the bridge driver and internal mode.
+
+```sh
+docker network create --driver bridge --internal nexa-monitor
+```
+
+Merge the following into the Nexa Home stack. Keep each service's existing networks. The examples include `default` because explicitly listing networks replaces the implicit default connection. The internal bridge provides no default route for outbound traffic.
+
+```yaml
+services:
+  nexa-home:
+    networks: [default, nexa-monitor]
+
+networks:
+  nexa-monitor:
+    external: true
+```
+
+In the target stack, replace `app` with the actual service key and assign a unique alias on the shared network.
+
+```yaml
+services:
+  app:
+    networks:
+      default: {}
+      nexa-monitor:
+        aliases: [photos-health]
+
+networks:
+  nexa-monitor:
+    external: true
+```
+
+Apply both stacks and check membership with `docker network inspect nexa-monitor`. For running containers, you can also test with the following commands after substituting the actual container names. Manual connections belong to those containers. Save the network settings in both stack files to survive container replacement.
+
+```sh
+docker network connect nexa-monitor nexa-home
+docker network connect --alias photos-health nexa-monitor photos-app
+```
+
+For a mapping of `19000:9000`, keep the browser link at `http://nas.example:19000/` and set the check URL to `http://photos-health:9000/health` if the app serves that endpoint on its container interface. Save and check the latest timestamp and HTTP status in **Health overview**. A DNS failure suggests a missing network or alias. For a timeout, check the listening address, internal port and firewall. Choose a path that returns a 2xx response to an unauthenticated GET within five seconds. A 302 to a login page counts as down.
+
 ## Optional outage notifications
 
 In a build containing this feature, set `NEXA_NOTIFICATION_WEBHOOK` to a trusted receiver's complete HTTPS URL in the local environment file, then recreate the service. The root and source-build Compose files both pass this variable through. Leave it empty to disable notifications. Plain HTTP requires `NEXA_NOTIFICATION_ALLOW_HTTP=true` and is appropriate only on an isolated trusted network; it is independent of the HTTP cookie exception. Restart the standalone binary after changing its environment. Old releases do not gain this feature from configuration alone.

@@ -206,6 +206,54 @@ services:
 
 請勿加入 Docker socket、特權模式、主機網路或無關主機掛載。`docker compose exec ... sh` 不是維護介面；請改用 `healthcheck`、`doctor` 與備份介面。
 
+## Docker 服務健康檢查
+
+容器的 `/nexa-home healthcheck` 會檢查 Nexa Home 自己的 `/readyz`。服務健康檢查也從 Nexa Home 容器發出，因此 `localhost` 和 `127.0.0.1` 都指向該容器。如果瀏覽器能開啟區域網路連結，但「**管理 → 健康總覽**」顯示逾時，請檢查 Nexa Home 到目標服務的網路路徑。
+
+同一台 Docker 主機上的不同 Compose 專案或 Portainer Stack 可以透過共用橋接網路連線。網路成員能互相存取對方的監聽連接埠，包括 Nexa 後端。請依信任範圍分開建立網路，並保留反向代理的專用網路。若 Nexa 已能連到目標，可略過此設定。
+
+在 Docker 主機上建立一次內部橋接網路。使用 Portainer 時，可在「**Networks → Add network**」選擇 bridge 驅動程式並啟用內部網路模式。
+
+```sh
+docker network create --driver bridge --internal nexa-monitor
+```
+
+將下列設定合併至 Nexa Home 的 Stack，並保留各服務原有的網路。明確列出網路會取代預設的隱含連線，因此範例保留了 `default`。內部橋接網路本身沒有對外連線的預設路由。
+
+```yaml
+services:
+  nexa-home:
+    networks: [default, nexa-monitor]
+
+networks:
+  nexa-monitor:
+    external: true
+```
+
+在目標 Stack 中，將 `app` 換成實際的服務名稱，並在共用網路上指定唯一的別名。
+
+```yaml
+services:
+  app:
+    networks:
+      default: {}
+      nexa-monitor:
+        aliases: [photos-health]
+
+networks:
+  nexa-monitor:
+    external: true
+```
+
+套用兩個 Stack 後，執行 `docker network inspect nexa-monitor` 確認網路成員。若要先用執行中的容器測試，可將下列指令中的容器名稱換成實際名稱。手動連線只屬於當前容器，請將網路設定寫入雙方的 Stack 檔案，讓重建後的容器也能加入。
+
+```sh
+docker network connect nexa-monitor nexa-home
+docker network connect --alias photos-health nexa-monitor photos-app
+```
+
+以 `19000:9000` 的連接埠對應為例，瀏覽器連結可保留 `http://nas.example:19000/`。若應用程式在容器網路介面提供 `/health`，請將檢查網址設為 `http://photos-health:9000/health`。儲存後，在「**健康總覽**」確認最新檢查時間與 HTTP 狀態碼。DNS 查詢失敗時請檢查網路成員與別名，逾時則檢查監聽位址、容器內部連接埠和防火牆。請選擇能在五秒內對未登入的 GET 請求直接回傳 2xx 的路徑。若收到導向登入頁的 302 回應，該服務會顯示為無法使用。
+
 ## 可選的故障通知
 
 使用包含此功能的建置時，在本機環境檔將 `NEXA_NOTIFICATION_WEBHOOK` 設為可信任接收端的完整 HTTPS 網址，再重新建立服務。根目錄與原始碼建置用的 Compose 都會傳入此變數；留白即停用通知。使用純 HTTP 必須設為 `NEXA_NOTIFICATION_ALLOW_HTTP=true`，且僅適用於隔離的可信網路；這與 HTTP Cookie 例外無關。獨立執行檔變更環境後須重新啟動。單靠設定無法替舊發行版本加入此功能。

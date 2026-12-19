@@ -29,6 +29,8 @@ The operator can configure a trusted webhook and use **Manage → Notifications*
 
 Checks originate from the server or container, not the browser; a container's loopback is not the host. Busy queues may delay checks and the homepage refreshes results approximately every 15 seconds. Only visible services in visible categories show their status publicly; hidden services can still be checked. The check URL is private but included in backups. In builds with administrator diagnostics, reopen a monitored service to see the last saved check, including for hidden services, its time and a sanitized failure reason or HTTP status. Editing the form does not change the saved check until you save it. Do not put secrets in URLs, and review [network and restore safety](../SECURITY.md#content-and-network-boundaries).
 
+When monitoring another container on the same Docker host, use a reachable service name and its internal port. See [Docker service health checks](deployment.md#docker-service-health-checks) for shared network setup across Compose projects and Portainer stacks.
+
 Service health checks require a build or release containing this feature; a configuration change cannot add it to an older image.
 
 Public mode exposes only visible services in visible categories, plus the categories/tags actually needed by those services. Private mode requires authentication before service data or private icons are returned. Password changes revoke every session, including the current session. Settings use revision checks: a conflicting draft stays intact until you explicitly reload it.
