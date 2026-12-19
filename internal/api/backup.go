@@ -130,8 +130,6 @@ func storedPortableSize(value Backup, icons []storedAsset, background *backgroun
 }
 
 func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
-	// ponytail: measure the bounded snapshot on writes; cache size deltas only if
-	// profiling shows a problem, rather than risking an unrestorable configuration.
 	value, icons, background, err := configuration(ctx, tx)
 	if err != nil {
 		return err
@@ -143,10 +141,10 @@ func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 	if err != nil {
 		return err
 	}
-	if size > MaxBackupBytes {
-		return &problem{status: 409, code: "LIMIT_EXCEEDED", message: "Full configuration exceeds the 16 MiB portable backup budget"}
+	if err := prepareBudget(ctx, tx); err != nil {
+		return err
 	}
-	return nil
+	return recordBudget(ctx, tx, size)
 }
 
 type backupCapacity struct {

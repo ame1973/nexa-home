@@ -146,3 +146,43 @@ func TestEmptyRestoreAndCorruptExport(t *testing.T) {
 		}
 	})
 }
+
+func TestIncrementalBudgetMatchesExportAndRollsBack(t *testing.T) {
+	h, original := backupFixture(t)
+	check := func() {
+		t.Helper()
+		var cached int
+		if err := h.database.QueryRow("SELECT bytes FROM temp.portable_budget").Scan(&cached); err != nil {
+			t.Fatal(err)
+		}
+		if actual := h.request("GET", "/api/v1/admin/backup/export", nil, 200).Body.Len(); cached != actual {
+			t.Fatalf("cached %d bytes, exported %d", cached, actual)
+		}
+	}
+	check()
+	tag := h.tag("Second & 更多")
+	category := h.category("Other", false)
+	h.service(serviceInput("Extra"))
+	check()
+	input := inputFromService(original.Services[0])
+	input.Name = "Images & 中文"
+	input.Links = input.Links[:1]
+	input.TagIDs = append(input.TagIDs, tag.ID)
+	h.request("PUT", "/api/v1/admin/services/"+original.Services[0].ID, input, 200)
+	check()
+	category.Name = "Updated & changed"
+	h.request("PUT", "/api/v1/admin/categories/"+category.ID, category.CategoryInput, 200)
+	h.request("PUT", "/api/v1/admin/tags/"+tag.ID, map[string]string{"name": "Changed"}, 200)
+	check()
+	h.request("DELETE", "/api/v1/admin/tags/"+tag.ID, nil, 204)
+	h.tag("After cascade")
+	check()
+	before := h.export()
+	if _, err := h.database.Exec("UPDATE temp.portable_budget SET bytes=?", MaxBackupBytes); err != nil {
+		t.Fatal(err)
+	}
+	h.request("POST", "/api/v1/admin/tags", map[string]string{"name": "Over limit"}, 409)
+	sameConfiguration(t, before, h.export())
+	h.restore(h.stage(original), 200)
+	check()
+}

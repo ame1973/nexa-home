@@ -141,7 +141,7 @@ func (s *Server) saveService(w http.ResponseWriter, r *http.Request, _ auth.Sess
 	var value Service
 	s.healthMu.Lock()
 	defer s.healthMu.Unlock()
-	err := s.mutate(r, action, "service", id, func(tx *sql.Tx) error {
+	err := s.saveItem(r, action, "service", id, &value, func(tx *sql.Tx, change *catalogChange) error {
 		var position int
 		var created string
 		now := db.Timestamp(time.Now())
@@ -150,6 +150,7 @@ func (s *Server) saveService(w http.ResponseWriter, r *http.Request, _ auth.Sess
 			if err := tx.QueryRowContext(r.Context(), "SELECT COUNT(*) FROM services").Scan(&count); err != nil {
 				return err
 			}
+			change.count = count
 			if count >= MaxServices {
 				return &problem{status: 409, code: "LIMIT_EXCEEDED", message: "The 5000-service limit has been reached"}
 			}
@@ -162,9 +163,15 @@ func (s *Server) saveService(w http.ResponseWriter, r *http.Request, _ auth.Sess
 			position++
 			created = now
 		} else {
-			if err := tx.QueryRowContext(r.Context(), "SELECT position,created_at FROM services WHERE id=?", id).Scan(&position, &created); err != nil {
+			previous, err := readServices(r.Context(), tx, id)
+			if err != nil {
 				return err
 			}
+			if len(previous) == 0 {
+				return missing()
+			}
+			change.previous = previous[0]
+			position, created = previous[0].Position, previous[0].CreatedAt
 		}
 		if err := serviceReferences(r, tx, input); err != nil {
 			return err

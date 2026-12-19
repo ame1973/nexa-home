@@ -103,14 +103,16 @@ func (s *Server) saveCategory(w http.ResponseWriter, r *http.Request, _ auth.Ses
 		status = 201
 	}
 	var value Category
-	err := s.mutate(r, action, "category", id, func(tx *sql.Tx) error {
+	err := s.saveItem(r, action, "category", id, &value, func(tx *sql.Tx, change *catalogChange) error {
 		categories, err := readCategories(r.Context(), tx)
 		if err != nil {
 			return err
 		}
 		found, duplicate := false, false
+		change.count = len(categories)
 		for _, category := range categories {
 			if category.ID == id {
+				change.previous = category
 				value = category
 				found = true
 			} else if nameKey(category.Name) == nameKey(input.Name) {
@@ -167,14 +169,16 @@ func (s *Server) saveTag(w http.ResponseWriter, r *http.Request, _ auth.Session)
 		status = 201
 	}
 	var value Tag
-	err := s.mutate(r, action, "tag", id, func(tx *sql.Tx) error {
+	err := s.saveItem(r, action, "tag", id, &value, func(tx *sql.Tx, change *catalogChange) error {
 		tags, err := readTags(r.Context(), tx)
 		if err != nil {
 			return err
 		}
 		found, duplicate := false, false
+		change.count = len(tags)
 		for _, tag := range tags {
 			if tag.ID == id {
+				change.previous = tag
 				value = tag
 				found = true
 			} else if nameKey(tag.Name) == nameKey(input.Name) {

@@ -28,8 +28,16 @@ func (s *Server) mutate(r *http.Request, action, targetType, targetID string, fn
 		if err := fn(tx); err != nil {
 			return err
 		}
-		if err := s.ensurePortable(r.Context(), tx); err != nil {
-			return err
+		// Cascading deletes only shrink the export. Recount on the next write.
+		switch action {
+		case "category.delete", "service.delete", "tag.delete", "asset.delete":
+			if _, err := tx.ExecContext(r.Context(), "DROP TABLE IF EXISTS temp.portable_budget"); err != nil {
+				return err
+			}
+		default:
+			if err := s.ensurePortable(r.Context(), tx); err != nil {
+				return err
+			}
 		}
 		return db.Audit(r.Context(), tx, time.Now(), action, targetType, targetID)
 	})
