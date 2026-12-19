@@ -628,6 +628,7 @@ pre {
 }
 .source-features a {
   display: inline-flex;
+  min-width: 44px;
   align-items: center;
   min-height: 44px;
   color: #263f7c;
