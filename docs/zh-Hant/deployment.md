@@ -1,6 +1,6 @@
 # 部署
 
-[English](../deployment.md) | **繁體中文**
+[English](../deployment.md) | **繁體中文** | [简体中文](../zh-Hans/deployment.md) | [日本語](../ja/deployment.md)
 
 | 需求 | 操作指南 |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Themes and advanced CSS
 
-**English** | [繁體中文](zh-Hant/themes.md)
+**English** | [繁體中文](zh-Hant/themes.md) | [简体中文](zh-Hans/themes.md) | [日本語](ja/themes.md)
 
 Choose a visual style with the palette button (**Theme styles**) in the header. The sun/moon menu controls dark, light or system mode separately. Changing a theme never changes services, their icon colors, ordering, language or access permissions.
 

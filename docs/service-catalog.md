@@ -1,6 +1,6 @@
 # Self-hosted service catalog
 
-**English** | [繁體中文](zh-Hant/service-catalog.md)
+**English** | [繁體中文](zh-Hant/service-catalog.md) | [简体中文](zh-Hans/service-catalog.md) | [日本語](ja/service-catalog.md)
 
 ## Add a service from a preset
 

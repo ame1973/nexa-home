@@ -1,6 +1,6 @@
 # Deployment
 
-**English** | [繁體中文](zh-Hant/deployment.md)
+**English** | [繁體中文](zh-Hant/deployment.md) | [简体中文](zh-Hans/deployment.md) | [日本語](ja/deployment.md)
 
 | Goal | Start here |
 | --- | --- |

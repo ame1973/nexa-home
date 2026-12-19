@@ -1,6 +1,6 @@
 # Retained upstream license sources
 
-**English** | [繁體中文](readme.zh-Hant.md)
+**English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
 Nexa Home's own license is the root `LICENSE`. `THIRD_PARTY_NOTICES.md` retains third-party copyright notices and license texts for redistribution. `npm run notices -- --check` verifies that the inventory still matches the installed locked dependencies and imported Go modules.
 

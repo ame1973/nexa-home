@@ -1,6 +1,6 @@
 # Changelog
 
-**English** | [繁體中文](CHANGELOG.zh-Hant.md)
+**English** | [繁體中文](CHANGELOG.zh-Hant.md) | [简体中文](CHANGELOG.zh-Hans.md) | [日本語](CHANGELOG.ja.md)
 
 Notable user-visible changes are recorded here. Dates for published releases are in UTC. See [GitHub Releases](https://github.com/ame1973/nexa-home/releases) for versioned downloads and complete notes.
 

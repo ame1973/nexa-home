@@ -1,6 +1,6 @@
 # 備份、升級與復原
 
-[English](../backup-and-recovery.md) | **繁體中文**
+[English](../backup-and-recovery.md) | **繁體中文** | [简体中文](../zh-Hans/backup-and-recovery.md) | [日本語](../ja/backup-and-recovery.md)
 
 [匯出設定](#可攜式匯出與還原) · [完整封存](#停機後建立完整-docker-封存檔) · [復原 Docker run](#復原-docker-run-安裝) · [復原 Compose](#復原-compose-安裝) · [升級](#升級流程) · [回復舊版](#回復舊版) · [遺失密碼](#登入憑證遺失與資安事件復原)
 

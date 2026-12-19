@@ -1,6 +1,6 @@
 # 自架服務目錄
 
-[English](../service-catalog.md) | **繁體中文**
+[English](../service-catalog.md) | **繁體中文** | [简体中文](../zh-Hans/service-catalog.md) | [日本語](../ja/service-catalog.md)
 
 ## 套用範本
 

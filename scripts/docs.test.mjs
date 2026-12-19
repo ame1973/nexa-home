@@ -4,22 +4,33 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve, sep } from "node:path";
 import test from "node:test";
 
-const translations = [
-  ["readme.md", "readme.zh-Hant.md"],
-  ["readme.md", "readme.zh-Hans.md"],
-  ["readme.md", "readme.ja.md"],
-  ["SECURITY.md", "SECURITY.zh-Hant.md"],
-  ["CHANGELOG.md", "CHANGELOG.zh-Hant.md"],
-  ["docs/deployment.md", "docs/zh-Hant/deployment.md"],
-  ["docs/backup-and-recovery.md", "docs/zh-Hant/backup-and-recovery.md"],
-  ["docs/themes.md", "docs/zh-Hant/themes.md"],
-  ["docs/user-guide.md", "docs/zh-Hant/user-guide.md"],
-  ["docs/service-catalog.md", "docs/zh-Hant/service-catalog.md"],
-  ["docs/development.md", "docs/zh-Hant/development.md"],
-  ["docs/release-notes-1.0.0.md", "docs/zh-Hant/release-notes-1.0.0.md"],
-  ["licenses/readme.md", "licenses/readme.zh-Hant.md"],
+const languages = ["zh-Hant", "zh-Hans", "ja"];
+const guides = [
+  "deployment",
+  "backup-and-recovery",
+  "themes",
+  "user-guide",
+  "service-catalog",
+  "development",
+  "release-notes-1.0.0",
 ];
-const documents = [...new Set(translations.flat())];
+const documentGroups = [
+  ...["readme", "SECURITY", "CHANGELOG", "licenses/readme"].map((name) => [
+    `${name}.md`,
+    ...languages.map((locale) => `${name}.${locale}.md`),
+  ]),
+  ...guides.map((name) => [
+    `docs/${name}.md`,
+    ...languages.map((locale) => `docs/${locale}/${name}.md`),
+  ]),
+];
+const documents = documentGroups.flat();
+const deploymentGuides = documents.filter((name) =>
+  name.endsWith("/deployment.md"),
+);
+const backupGuides = documents.filter((name) =>
+  name.endsWith("/backup-and-recovery.md"),
+);
 
 function checkShellSyntax(body) {
   return spawnSync("sh", ["-n"], { input: body, encoding: "utf8" });
@@ -28,7 +39,7 @@ function checkShellSyntax(body) {
 function operationalExamples(source) {
   return [
     ...source.matchAll(
-      /^[ \t]*```(sh|yaml|dotenv|json|css)\n([\s\S]*?)^[ \t]*```/gm,
+      /^[ \t]*```(sh|yaml|dotenv|json|css|csv)\n([\s\S]*?)^[ \t]*```/gm,
     ),
   ].map(([, language, body]) => ({ language, body: body.trim() }));
 }
@@ -142,7 +153,7 @@ test("Every quick start uses a short loopback-only local-mode command", () => {
     assert.doesNotMatch(source, /ghcr\.io\/ame1973\/nexa-home:v?\d+\.\d+\.\d+/);
   }
   let hardenedOriginal;
-  for (const name of ["docs/deployment.md", "docs/zh-Hant/deployment.md"]) {
+  for (const name of deploymentGuides) {
     const examples = operationalExamples(readFileSync(name, "utf8"));
     assert.deepEqual(examples[0], original, name);
     const hardened = examples.find(({ body }) =>
@@ -208,6 +219,8 @@ test("Deployment guides explain the Docker run safety and operational options", 
   for (const [name, heading] of [
     ["docs/deployment.md", "## Docker run options"],
     ["docs/zh-Hant/deployment.md", "## Docker run 設定詳解"],
+    ["docs/zh-Hans/deployment.md", "## Docker run 设置详解"],
+    ["docs/ja/deployment.md", "## Docker run の設定"],
   ]) {
     const source = readFileSync(name, "utf8");
     const section = source.split(heading)[1]?.split("\n## ")[0];
@@ -276,10 +289,7 @@ printf 'Private backup directory: %s\n' "$backup_dir"`;
     "  --log-driver json-file --log-opt max-size=10m --log-opt max-file=3 \\",
     '  "$image"',
   ].join("\n");
-  for (const name of [
-    "docs/backup-and-recovery.md",
-    "docs/zh-Hant/backup-and-recovery.md",
-  ]) {
+  for (const name of backupGuides) {
     const examples = operationalExamples(readFileSync(name, "utf8"));
     const backup = examples.find(({ body }) =>
       body.includes("docker stop --time 40 nexa-home"),
@@ -366,11 +376,11 @@ test("READMEs focus on product usage rather than release operations", () => {
     "readme.ja.md",
   ]) {
     const source = readFileSync(name, "utf8");
-    assert.doesNotMatch(source, /docs\/(?:zh-Hant\/)?releases\.md/);
+    assert.doesNotMatch(source, /docs\/(?:[^/)\s]+\/)?releases\.md/);
   }
 });
 
-test("Changelog versions and published dates match in both languages", () => {
+test("Changelog versions and published dates match in every language", () => {
   const entries = (name) =>
     [
       ...readFileSync(name, "utf8").matchAll(
@@ -378,7 +388,9 @@ test("Changelog versions and published dates match in both languages", () => {
       ),
     ].map(([, version, date]) => [version, date]);
   const english = entries("CHANGELOG.md");
-  assert.deepEqual(entries("CHANGELOG.zh-Hant.md"), english);
+  for (const locale of languages) {
+    assert.deepEqual(entries(`CHANGELOG.${locale}.md`), english, locale);
+  }
   const known = [
     ["1.5.0", "2026-12-08"],
     ["1.4.0", "2026-12-07"],
@@ -408,6 +420,18 @@ test("Published release documentation sync is not listed as unreleased", () => {
       /(?:README|介紹網站|更新紀錄|文件).*(?:反映|同步).*(?:已發布|已發佈|v?\d+\.\d+\.\d+)/i,
       "更新 README 以反映已發布的 1.6.0 版本。",
     ],
+    [
+      "CHANGELOG.zh-Hans.md",
+      "## 尚未发行",
+      /(?:README|介绍网站|更新记录|文档).*(?:反映|同步).*(?:已发布|v?\d+\.\d+\.\d+)/i,
+      "同步 README 以反映已发布的 1.6.0 版本。",
+    ],
+    [
+      "CHANGELOG.ja.md",
+      "## 未リリース",
+      /(?:README|サイト|変更履歴|文書).*(?:公開済み|v?\d+\.\d+\.\d+).*(?:反映|同期)/i,
+      "README に公開済みの 1.6.0 を反映しました。",
+    ],
   ]) {
     assert.match(example, bookkeeping);
     const source = readFileSync(name, "utf8");
@@ -420,30 +444,27 @@ test("Published release documentation sync is not listed as unreleased", () => {
 });
 
 test("Translated documents retain language navigation, sections and exact operational examples", () => {
-  for (const [english, translated] of translations) {
+  for (const group of documentGroups) {
+    const [english] = group;
     const original = readFileSync(english, "utf8");
-    const localized = readFileSync(translated, "utf8");
-    const forward = relative(dirname(english), translated).split(sep).join("/");
-    const backward = relative(dirname(translated), english)
-      .split(sep)
-      .join("/");
-    assert.ok(
-      original.includes(`](${forward})`),
-      `${english}: missing translation link`,
-    );
-    assert.ok(
-      localized.includes(`](${backward})`),
-      `${translated}: missing English link`,
-    );
-    assert.equal(
-      (localized.match(/^#{1,6} /gm) || []).length,
-      (original.match(/^#{1,6} /gm) || []).length,
-      `${translated}: translated section structure`,
-    );
-    assert.deepEqual(
-      operationalExamples(localized),
-      operationalExamples(original),
-      `${translated}: commands and configuration must remain identical to English`,
-    );
+    for (const name of group) {
+      const source = readFileSync(name, "utf8");
+      for (const other of group) {
+        if (name === other) continue;
+        const link = relative(dirname(name), other).split(sep).join("/");
+        assert.ok(source.includes(`](${link})`), `${name}: missing ${link}`);
+      }
+      if (name === english) continue;
+      assert.deepEqual(
+        source.match(/^#{1,6} /gm),
+        original.match(/^#{1,6} /gm),
+        `${name}: translated section structure`,
+      );
+      assert.deepEqual(
+        operationalExamples(source),
+        operationalExamples(original),
+        `${name}: examples must match English`,
+      );
+    }
   }
 });

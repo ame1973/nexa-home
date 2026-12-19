@@ -1,6 +1,6 @@
 # 開發與驗證
 
-[English](../development.md) | **繁體中文**
+[English](../development.md) | **繁體中文** | [简体中文](../zh-Hans/development.md) | [日本語](../ja/development.md)
 
 ## 參與貢獻
 

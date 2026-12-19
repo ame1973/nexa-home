@@ -1,6 +1,6 @@
 # Backup, upgrade and recovery
 
-**English** | [繁體中文](zh-Hant/backup-and-recovery.md)
+**English** | [繁體中文](zh-Hant/backup-and-recovery.md) | [简体中文](zh-Hans/backup-and-recovery.md) | [日本語](ja/backup-and-recovery.md)
 
 [Export settings](#portable-export-and-restore) · [Archive all data](#complete-stopped-docker-archive) · [Recover Docker run](#recover-a-docker-run-installation) · [Recover Compose](#recover-a-compose-installation) · [Upgrade](#upgrade-protocol) · [Roll back](#rollback) · [Lost password](#credential-loss-and-incident-recovery)
 

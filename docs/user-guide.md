@@ -1,6 +1,6 @@
 # User guide
 
-**English** | [繁體中文](zh-Hant/user-guide.md)
+**English** | [繁體中文](zh-Hant/user-guide.md) | [简体中文](zh-Hans/user-guide.md) | [日本語](ja/user-guide.md)
 
 [Add a service](#use-the-launcher) · [Search](#search-and-shortcuts) · [Manage visibility](#organize-services-and-control-access) · [Import CSV](#import-services-from-csv) · [Monitor](#monitor-services) · [Appearance](#appearance-and-installation) · [Languages](#interface-languages) · [Backups](#backup-and-restore)
 

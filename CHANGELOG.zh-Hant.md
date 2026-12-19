@@ -1,6 +1,6 @@
 # 更新紀錄
 
-[English](CHANGELOG.md) | **繁體中文**
+[English](CHANGELOG.md) | **繁體中文** | [简体中文](CHANGELOG.zh-Hans.md) | [日本語](CHANGELOG.ja.md)
 
 此處記錄對使用者有影響的重要變更。已發布版本的日期採用 UTC。版本化下載與完整說明請見 [GitHub Releases](https://github.com/ame1973/nexa-home/releases)。
 

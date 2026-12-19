@@ -1,6 +1,6 @@
 # 保留的上游授權來源
 
-[English](readme.md) | **繁體中文**
+[English](readme.md) | **繁體中文** | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
 Nexa Home 自身的授權位於根目錄 [LICENSE](../LICENSE)。[THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) 保留重新散布所需的第三方版權聲明與授權文字。`npm run notices -- --check` 會驗證清單是否仍符合已安裝的鎖定依賴與已匯入的 Go 模組。
 

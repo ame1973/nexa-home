@@ -1,6 +1,6 @@
 # Development and verification
 
-**English** | [繁體中文](zh-Hant/development.md)
+**English** | [繁體中文](zh-Hant/development.md) | [简体中文](zh-Hans/development.md) | [日本語](ja/development.md)
 
 ## Contributing
 
