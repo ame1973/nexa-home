@@ -2,14 +2,26 @@
 
 **English** | [繁體中文](zh-Hant/deployment.md)
 
+| Goal | Start here |
+| --- | --- |
+| Try Nexa Home on this computer | [Run the prebuilt image](#prebuilt-image-quick-start) |
+| Keep a container running | [Docker run options](#docker-run-options) or [Compose quick start](#compose-alternative) |
+| Configure Compose | [Image, environment and storage](#docker-compose) |
+| Run a Linux binary | [Verify the download](#release-downloads-and-verification), then [run locally](#run-locally) |
+| Connect from another device | [HTTPS and proxy trust](#https-and-proxy-trust) |
+| Monitor containers across stacks | [Docker service health checks](#docker-service-health-checks) and [notifications](#optional-outage-notifications) |
+| Update an installation | [Back up and plan the upgrade](backup-and-recovery.md#upgrade-protocol), then [replace the container](#updating-a-docker-run-installation) |
+| Diagnose a problem | [Troubleshooting](#common-failures) |
+
 ## Prerequisites
 
-- A Linux `amd64` (x86-64) or `arm64` (AArch64) host, or Docker running Linux containers.
-- Docker Engine 28.0 or newer for the isolated loopback example. Older engines may expose localhost-published ports to the same network segment; upgrade or enforce network isolation independently. Docker Compose v2.24.4 or newer is needed only for the Compose examples/tests. The prebuilt-image quick start needs no Compose, source checkout, Node, Go or BuildKit. Source builds use BuildKit to obtain pinned Node/Go builder images automatically.
-- Private, writable, persistent **local** storage. Do not use live SQLite on NFS/SMB, a synchronized folder, or a shared multi-writer volume.
-- An HTTPS reverse proxy and a trusted certificate for remote access. A firewall must prevent bypassing that proxy.
+- **Host.** Use Linux `amd64` (x86-64) or `arm64` (AArch64), or Docker running Linux containers.
+- **Docker.** Use Engine 28.0 or newer for the loopback examples. Older engines may expose localhost ports to the same network segment. Upgrade or enforce network isolation independently.
+- **Compose.** The Compose examples and tests require v2.24.4 or newer. The prebuilt image runs with Docker alone.
+- **Storage.** Keep SQLite on private, writable, persistent local storage. Avoid NFS, SMB, synchronized folders and multi-writer volumes.
+- **Remote access.** Use an HTTPS reverse proxy with a trusted certificate. Block direct backend access with a firewall.
 
-Use the prebuilt quick start with a version that exists, or build from a reviewed source checkout and its dependency lockfiles. Local builds do not publish.
+Choose a published image or [build from source](development.md#build-from-source). Docker builds use BuildKit to fetch pinned Node and Go builder images. Local builds stay on your machine.
 
 ## Prebuilt image quick start
 
@@ -399,6 +411,17 @@ Doctor checks the known schema, SQLite integrity, foreign keys, stored icon and 
 
 ## Verification and troubleshooting
 
+### Common failures
+
+- **Setup appears after restart:** check the exact project/volume/data path. Preserve the old volume and stop before initializing a mistaken fresh one.
+- **Ownership error:** use the intended UID and private modes on the dedicated stopped data directory. Never use `chmod 777` or delete `.nexa.lock` as a workaround.
+- **Login does not persist:** verify HTTPS, origin and cookie policy. Do not turn on insecure cookies on a public endpoint.
+- **403 on mutations:** check the exact external origin, root-path proxying, active session/CSRF and client clock. Do not disable origin checks.
+- **Unhealthy/unknown schema:** inspect local restricted logs, stop the service and run offline doctor. Do not reset or overwrite the database.
+- **Trivy exits nonzero:** retain the current JSON report and assess the actual finding; when available, the scan also prints that report on failure. The old version-specific OpenPGP exception has been retired, and the current policy has no vulnerability exceptions. See [SECURITY.md](../SECURITY.md); do not suppress findings merely to make the gate pass.
+
+### Container verification
+
 ```sh
 # Build only the host's native architecture for the publication-format tests.
 docker buildx build --load --output type=docker,oci-mediatypes=true \
@@ -407,7 +430,7 @@ NEXA_TEST_IMAGE=nexa-home:local npm run test:container
 NEXA_TEST_IMAGE=nexa-home:local npm run scan:image
 ```
 
-Container tests require Node 24, locked npm dependencies, Docker/Compose, tar and OpenSSL. They create only isolated, uniquely named local projects, consume startup credentials in memory, and remove their own resources. They test real setup/login, icons/catalog, portable restore, replacement containers, stopped archive recovery to fresh storage, permissions, health, sessions and offline doctor. HTTPS validation uses a private test CA, not disabled TLS verification. A second test uses pinned official registry/Buildx images on the daemon's loopback network to exercise actual image save/load/push, OCI release annotations and exact `latest` promotion. It writes only to a temporary local registry, needs no registry credentials and mounts no daemon socket into a helper.
+Container tests require the Node.js version in [package.json](../package.json), locked npm dependencies, Docker/Compose, tar and OpenSSL. They create only isolated, uniquely named local projects, consume startup credentials in memory, and remove their own resources. They test real setup/login, icons/catalog, portable restore, replacement containers, stopped archive recovery to fresh storage, permissions, health, sessions and offline doctor. HTTPS validation uses a private test CA, not disabled TLS verification. A second test uses pinned official registry/Buildx images on the daemon's loopback network to exercise actual image save/load/push, OCI release annotations and exact `latest` promotion. It writes only to a temporary local registry, needs no registry credentials and mounts no daemon socket into a helper.
 
 To build a local dual-architecture index without publishing:
 
@@ -418,14 +441,5 @@ docker buildx build --platform linux/amd64,linux/arm64 --load \
 ```
 
 The publication-format roundtrip requires Docker's containerd image store to retain OCI media types; CI enables it automatically. Classic storage remains usable for ordinary single-platform runtime builds, but not this OCI publication-format gate. Multi-platform `--load` also requires containerd storage. Cross-compilation alone is not runtime acceptance: run `NEXA_TEST_IMAGE=nexa-home:local NEXA_TEST_PLATFORM=linux/arm64 npm run test:container` on an ARM64-capable engine. The optional `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` test setting mounts a user-mode interpreter read-only and prefixes the test entrypoint/healthcheck; it never enables privileged mode or registers host binfmt. The interpreter is not shipped in the image. CI defines native amd64 and arm64 jobs; merely having a workflow file does not mean a hosted run occurred.
-
-Common failures:
-
-- **Setup appears after restart:** check the exact project/volume/data path. Preserve the old volume and stop before initializing a mistaken fresh one.
-- **Ownership error:** use the intended UID and private modes on the dedicated stopped data directory. Never use `chmod 777` or delete `.nexa.lock` as a workaround.
-- **Login does not persist:** verify HTTPS, origin and cookie policy. Do not turn on insecure cookies on a public endpoint.
-- **403 on mutations:** check the exact external origin, root-path proxying, active session/CSRF and client clock. Do not disable origin checks.
-- **Unhealthy/unknown schema:** inspect local restricted logs, stop the service and run offline doctor. Do not reset or overwrite the database.
-- **Trivy exits nonzero:** retain the current JSON report and assess the actual finding; when available, the scan also prints that report on failure. The old version-specific OpenPGP exception has been retired, and the current policy has no vulnerability exceptions. See [SECURITY.md](../SECURITY.md); do not suppress findings merely to make the gate pass.
 
 Use [backup, upgrade and recovery](backup-and-recovery.md) before changing data paths, images or schemas. Never run a global Docker prune as an application maintenance step.

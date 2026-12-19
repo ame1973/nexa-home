@@ -2,14 +2,26 @@
 
 [English](../deployment.md) | **繁體中文**
 
+| 需求 | 操作指南 |
+| --- | --- |
+| 在這台電腦試用 | [啟動預建置映像](#預建置映像快速啟動) |
+| 長期執行容器 | [Docker run 設定](#docker-run-設定詳解)或 [Compose 快速啟動](#compose-替代方案) |
+| 調整 Compose 設定 | [映像、環境變數與儲存](#docker-compose) |
+| 執行 Linux 原生程式 | [驗證下載檔案](#發行版本下載與驗證)，再[於本機執行](#在本機執行) |
+| 從其他裝置連線 | [HTTPS 與代理信任](#https-與代理信任) |
+| 跨專案監控容器 | [Docker 服務健康檢查](#docker-服務健康檢查)與[故障通知](#可選的故障通知) |
+| 更新既有安裝 | [備份與升級流程](backup-and-recovery.md#升級流程)，再依 [Docker run 更新步驟](#更新-docker-run-安裝)替換容器 |
+| 排查問題 | [常見問題](#常見問題) |
+
 ## 先決條件
 
-- Linux `amd64`（x86-64）或 `arm64`（AArch64）主機，或執行 Linux 容器的 Docker。
-- 隔離回送位址範例需要 Docker Engine 28.0 或更新版本。較舊的引擎可能讓同一網段存取發布至 localhost 的連接埠；請升級或另行確保網路隔離。Compose 範例／測試才需要 Docker Compose v2.24.4 或更新版本。預建置映像快速啟動不需要 Compose、原始碼工作目錄、Node、Go 或 BuildKit；原始碼建置則會透過 BuildKit 自動取得固定版本的 Node／Go 建置器映像。
-- 私有、可寫入且持久保存的**本機**儲存空間。請勿將使用中的 SQLite 放在 NFS／SMB、同步資料夾或多寫入者共用資料卷。
-- 遠端存取需要 HTTPS 反向代理與可信任憑證，並以防火牆防止繞過代理。
+- **主機**可使用 Linux `amd64`（x86-64）、`arm64`（AArch64）或支援 Linux 容器的 Docker。
+- **Docker** 回送位址範例需要 Engine 28.0 或更新版本。舊版可能讓同一網段存取發布至 localhost 的連接埠，請升級或另行確保網路隔離。
+- **Compose** 範例與測試需要 v2.24.4 或更新版本。使用預建置映像時，只需 Docker 即可啟動。
+- **儲存空間**請使用私有、可寫入且持久保存的本機磁碟。請勿將使用中的 SQLite 放在 NFS、SMB、同步資料夾或多寫入者共用的資料卷。
+- **遠端存取**需要 HTTPS 反向代理與可信任憑證，並以防火牆防止直接連線至後端。
 
-可使用已存在版本的預建置映像快速啟動，或從經審查的原始碼工作目錄與相依套件鎖定檔建置。本機建置不會發布。
+可使用已發布的映像或[從原始碼建置](development.md#從原始碼建置)。以 Docker 建置時，BuildKit 會自動取得固定版本的 Node 與 Go 建置器映像。建置結果只會留在本機。
 
 ## 預建置映像快速啟動
 
@@ -399,6 +411,17 @@ NEXA_DATA_DIR="$PWD/data" ./bin/nexa-home doctor
 
 ## 驗證與疑難排解
 
+### 常見問題
+
+- **重啟後出現首次設定：** 檢查精確的專案／資料卷／資料路徑。保留舊資料卷，並在誤初始化新執行個體前先停止。
+- **擁有權錯誤：** 對已停止、專用的資料目錄使用預期 UID 與私有權限。請勿以 `chmod 777` 或刪除 `.nexa.lock` 作為替代方案。
+- **登入無法維持：** 檢查 HTTPS、Origin 與 Cookie 政策。不要在公開端點開啟非安全 Cookie。
+- **變更操作回傳 403：** 檢查精確外部 Origin、根路徑代理、有效工作階段／CSRF 與用戶端時鐘。請勿停用 Origin 檢查。
+- **不健康／未知結構版本：** 在本機檢查受限日誌、停止服務，再執行離線 doctor。請勿重設或覆寫資料庫。
+- **Trivy 以非零狀態結束：** 保留本次 JSON 報告並評估實際發現；若已產生報告，掃描失敗時也會輸出其內容。舊版特定版本的 OpenPGP 例外已移除，目前政策不含弱點例外。詳見[安全說明](../../SECURITY.zh-Hant.md)；請勿僅為通過閘門而抑制發現。
+
+### 驗證容器
+
 ```sh
 # Build only the host's native architecture for the publication-format tests.
 docker buildx build --load --output type=docker,oci-mediatypes=true \
@@ -407,7 +430,7 @@ NEXA_TEST_IMAGE=nexa-home:local npm run test:container
 NEXA_TEST_IMAGE=nexa-home:local npm run scan:image
 ```
 
-容器測試需要 Node 24、鎖定的 npm 相依套件、Docker／Compose、tar 與 OpenSSL。測試只建立隔離且名稱唯一的本機專案，在記憶體內使用啟動憑證，並移除自己的資源；涵蓋真實設定／登入、圖示／目錄、可攜式還原、替換容器、停機封存後復原至全新儲存空間、權限、健康檢查、工作階段與離線 doctor。HTTPS 驗證使用私人測試 CA，不會停用 TLS 驗證。第二個測試使用固定版本的官方 registry／Buildx 映像，在 daemon 的回送網路中，驗證實際映像儲存／載入／推送、OCI 發行註記及 `latest` 精確更新。它只會寫入暫存的本機登錄檔，不需要登錄檔憑證，也不會將 daemon socket 掛載給輔助容器。
+容器測試需要 [package.json](../../package.json) 指定的 Node.js 版本、鎖定的 npm 相依套件、Docker／Compose、tar 與 OpenSSL。測試只建立隔離且名稱唯一的本機專案，在記憶體內使用啟動憑證，並移除自己的資源；涵蓋真實設定／登入、圖示／目錄、可攜式還原、替換容器、停機封存後復原至全新儲存空間、權限、健康檢查、工作階段與離線 doctor。HTTPS 驗證使用私人測試 CA，不會停用 TLS 驗證。第二個測試使用固定版本的官方 registry／Buildx 映像，在 daemon 的回送網路中，驗證實際映像儲存／載入／推送、OCI 發行註記及 `latest` 精確更新。它只會寫入暫存的本機登錄檔，不需要登錄檔憑證，也不會將 daemon socket 掛載給輔助容器。
 
 若要建立本機雙架構索引，但不發布映像：
 
@@ -418,14 +441,5 @@ docker buildx build --platform linux/amd64,linux/arm64 --load \
 ```
 
 發布格式的往返驗證，需要 Docker 的 containerd 映像儲存來保留 OCI media type；CI 會自動啟用。傳統儲存方式仍可用於一般的單平台執行期建置，但不適用於此 OCI 發布格式閘門。多平台 `--load` 同樣需要 containerd 儲存。只有交叉編譯不等於執行期驗收：請在支援 ARM64 的引擎執行 `NEXA_TEST_IMAGE=nexa-home:local NEXA_TEST_PLATFORM=linux/arm64 npm run test:container`。可選的 `NEXA_TEST_QEMU=/absolute/path/to/qemu-aarch64` 測試設定，會以唯讀方式掛載使用者模式直譯器，並將它加到測試進入點／健康檢查之前；不會啟用特權模式或註冊主機 binfmt。直譯器不會隨映像提供。CI 定義原生 amd64 與 arm64 工作，但存在工作流程檔案不代表已在託管環境實際執行。
-
-常見問題：
-
-- **重啟後出現首次設定：** 檢查精確的專案／資料卷／資料路徑。保留舊資料卷，並在誤初始化新執行個體前先停止。
-- **擁有權錯誤：** 對已停止、專用的資料目錄使用預期 UID 與私有權限。請勿以 `chmod 777` 或刪除 `.nexa.lock` 作為替代方案。
-- **登入無法維持：** 檢查 HTTPS、Origin 與 Cookie 政策。不要在公開端點開啟非安全 Cookie。
-- **變更操作回傳 403：** 檢查精確外部 Origin、根路徑代理、有效工作階段／CSRF 與用戶端時鐘。請勿停用 Origin 檢查。
-- **不健康／未知結構版本：** 在本機檢查受限日誌、停止服務，再執行離線 doctor。請勿重設或覆寫資料庫。
-- **Trivy 以非零狀態結束：** 保留本次 JSON 報告並評估實際發現；若已產生報告，掃描失敗時也會輸出其內容。舊版特定版本的 OpenPGP 例外已移除，目前政策不含弱點例外。詳見[安全說明](../../SECURITY.zh-Hant.md)；請勿僅為通過閘門而抑制發現。
 
 變更資料路徑、映像或結構版本前，請先閱讀[備份、升級與復原](backup-and-recovery.md)。不要將全域 Docker prune 當成應用程式維護步驟。

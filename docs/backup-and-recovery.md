@@ -2,7 +2,9 @@
 
 **English** | [繁體中文](zh-Hant/backup-and-recovery.md)
 
-Keep at least one encrypted copy outside the application data directory and a second failure domain outside the NAS. Choose retention appropriate to your data and test recovery periodically in separate storage. A backup that has never been restored is not sufficient assurance.
+[Export settings](#portable-export-and-restore) · [Archive all data](#complete-stopped-docker-archive) · [Recover Docker run](#recover-a-docker-run-installation) · [Recover Compose](#recover-a-compose-installation) · [Upgrade](#upgrade-protocol) · [Roll back](#rollback) · [Lost password](#credential-loss-and-incident-recovery)
+
+Keep an encrypted copy outside the application data directory and another copy outside the NAS. Choose a retention period and test recovery regularly in separate storage.
 
 ## Two different backup types
 
@@ -18,23 +20,39 @@ Neither backup includes your Compose environment, reverse-proxy configuration or
 1. Sign in and open **Manage → Backup**.
 2. Leave **Include icons and site background** enabled and export. A metadata-only export is not restorable if it still references omitted icons or the background.
 3. Protect the downloaded UTF-8 JSON and copy it off the application/NAS storage.
-4. For a recovery test, create a fresh instance with separate storage, complete protected setup with a new administrator, and sign in.
-5. Select the JSON and validate it. In builds with the expanded preview, review the counts, access mode at validation and after restore, and every enabled health-check target, including hidden services. Review the settings-change warning, acknowledge replacement, and commit once.
-6. Verify service links, favorites/order, categories/tags, appearance, visibility/private mode and icon display. Cards use the primary link unless an authenticated administrator selects the LAN/WAN browser mode; missing alternatives fall back to primary. Exporting links does not enable automatic network detection.
 
-In builds with backup reminders, **Manage → Dashboard** and **Backup** show the time when this browser last started downloading a configuration export with images; after 30 days they suggest another export. Exports without images do not update the reminder. The browser stores only a local timestamp, not backup contents, and other browsers or devices have independent reminders. Clearing browser storage removes the record; unavailable storage, a damaged value or a future clock value produces an unknown reminder. The reminder does not verify that the download completed, the file is restorable, encrypted or stored off-site, and it does not cover complete stopped data archives. Maintain and test your own backup schedule.
+### Validate and restore
+
+> [!WARNING]
+> Restore only trusted backups. Once a version 3 or 4 restore succeeds, the server schedules enabled checks, including those for hidden services. Review the targets and [network access](../SECURITY.md#content-and-network-boundaries) before confirming. Validation alone makes no requests to those targets.
+
+1. For a recovery test, create a fresh instance with separate storage, complete protected setup with a new administrator, and sign in.
+2. Select the JSON and validate it. In builds with the expanded preview, review the counts, access mode at validation and after restore, and every enabled health-check target, including hidden services. Review the settings-change warning, acknowledge replacement, and commit once.
+3. Verify service links, favorites/order, categories/tags, appearance, visibility/private mode and icon display. Cards use the primary link unless an authenticated administrator selects the LAN/WAN browser mode; missing alternatives fall back to primary. Exporting links does not enable automatic network detection.
 
 Validation/preview does not replace data or contact the backup's health targets. The current access mode is a snapshot taken at validation and may change before the commit; the restored mode comes from the validated backup. The target list is available only to the administrator and can contain private addresses; do not share it. Its token is session-bound, valid for five minutes and consumed by a commit attempt even if that attempt fails. Validate again before retrying. A successful restore preserves validated globally unique UUIDv4 IDs and positions, refreshes timestamps/revision, and preserves the destination administrator, sessions, audit and rate limits. Existing settings drafts may conflict afterward and must be explicitly reloaded.
 
-In builds with portable-capacity reporting, **Manage → Backup** shows the current encoded size and remaining space for a complete export, including all stored icons and the shared background. It warns at 90% usage. This is a snapshot, not reserved space or proof that a backup file is valid; another session can change it before the next write. The transactional limit remains authoritative.
-
-The full restorable configuration is capped at **16 MiB including exact base64 icon and background expansion**. All accepted entity, icon and settings changes enforce this budget transactionally; overflow returns `409 LIMIT_EXCEEDED` without a partial write. Other caps are 5000 services/categories/tags each, 1024 icons, 1 MiB per icon and positions from 0 through 2147483647. A shared background is limited to 4 MiB, 4096 pixels per side and 8,847,360 pixels total. Do not edit away validation failures or reserialize damaged input to conceal duplicate JSON keys. Unsupported backup versions, unsafe content or missing referenced images must be corrected from a trusted source before import.
-
 Restoring appearance can change public/private mode and visibility. Check the warning and verify the resulting exposure before opening the instance to visitors. Private mode is not backup encryption.
 
-New exports use backup version 4 and include health-check configuration, shared palette/layout/background, custom token definition and advanced CSS; browser-only preferences, personal background images, library entries, health results and notification pauses remain excluded. Restoring clears active pauses; stopped archives include them. Versions 1–3 still import; versions 1 and 2 have health checks disabled, and version 1 also defaults missing style extensions to Future Glass without CSS. Older styles retain their corresponding legacy layout. Review imported CSS as trusted presentation: it may hide controls or change accessibility, even though CSP still blocks external resources and inline/eval scripts. `/?appearance=safe` disables custom styling and background images without bypassing authentication or changing saved data; see [themes and recovery](themes.md). Do not relabel a version 4 backup for an older application.
+### Export reminders and limits
 
-**Restore only trusted backups.** A successful version 3 or 4 restore immediately starts its enabled health checks and contacts their configured targets from the server or container, including reachable private networks. Validation alone does not start them. Review destinations and network access before confirming a restore; keep private endpoint URLs and backups protected. See [security and network boundaries](../SECURITY.md#content-and-network-boundaries).
+In builds with backup reminders, **Manage → Dashboard** and **Backup** show the time when this browser last started downloading a configuration export with images; after 30 days they suggest another export. Exports without images do not update the reminder. The browser stores only a local timestamp, not backup contents, and other browsers or devices have independent reminders. Clearing browser storage removes the record; unavailable storage, a damaged value or a future clock value produces an unknown reminder. The reminder does not verify that the download completed, the file is restorable, encrypted or stored off-site, and it does not cover complete stopped data archives. Maintain and test your own backup schedule.
+
+In builds with portable-capacity reporting, **Manage → Backup** shows the current encoded size and remaining space for a complete export, including all stored icons and the shared background. It warns at 90% usage. This is a snapshot, not reserved space or proof that a backup file is valid; another session can change it before the next write. The transactional limit remains authoritative.
+
+| Resource | Limit |
+| --- | --- |
+| Complete export | 16 MiB including base64 expansion of icons and background |
+| Services, categories and tags | 5,000 each |
+| Icons | 1,024 total, 1 MiB each |
+| Shared background | 4 MiB, 4,096 pixels per side, 8,847,360 pixels total |
+| Position | 0–2,147,483,647 |
+
+Writes enforce the budget transactionally. An overflow returns `409 LIMIT_EXCEEDED` and rolls back the change. Recover missing images, unsafe content or unsupported versions from a trusted source. Rewriting damaged JSON can hide duplicate keys.
+
+### Backup versions and appearance
+
+New exports use backup version 4 and include health-check configuration, shared palette/layout/background, custom token definition and advanced CSS; browser-only preferences, personal background images, library entries, health results and notification pauses remain excluded. Restoring clears active pauses; stopped archives include them. Versions 1–3 still import; versions 1 and 2 have health checks disabled, and version 1 also defaults missing style extensions to Future Glass without CSS. Older styles retain their corresponding legacy layout. Review imported CSS as trusted presentation: it may hide controls or change accessibility, even though CSP still blocks external resources and inline/eval scripts. `/?appearance=safe` disables custom styling and background images without bypassing authentication or changing saved data; see [themes and recovery](themes.md). Do not relabel a version 4 backup for an older application.
 
 ## Complete stopped Docker archive
 
@@ -185,9 +203,26 @@ Store local overrides under ignored `.local/` and include them consistently in s
 5. Check readiness, version, restricted logs, login, public/private behavior, icons and a fresh export. Confirm a graceful stop/start preserves data and expected sessions.
 6. Keep the previous backup/image until the new version is accepted. Do not discard evidence after only a successful healthcheck.
 
+### Rollback
+
 For rollback, first stop the target. Use an older executable only with a schema it supports. If the schema advanced, recover the **pre-upgrade complete backup** into separate storage with its compatible old image, verify it, then switch mounts while both instances are stopped. Never force `user_version`, edit the initial migration or overwrite only the database while leaving mismatched assets.
 
-The theme migration `002_themes.sql` advances schema 1 to 2; `003_service_health.sql` advances it to 3, `004_appearance.sql` to 4, `005_health_history.sql` to 5, and `006_service_order.sql` adds the global service order index in schema 6. `007_notification_maintenance.sql` adds temporary notification pauses and reconciles both stable and development schema 6 histories. Before upgrading an existing database to schema 7, startup writes a private `nexa.pre-migration-vN-to-v7.db` snapshot, where N is the starting schema (1–6). Earlier builds used their own destination-version snapshot names. Each on-volume snapshot includes committed WAL and authentication state, but not matching icon files or an off-volume copy. It is never overwritten. An existing destination while migration remains pending blocks startup; stop the service, inspect the failure and preserve/move that exact snapshot before a deliberate retry. Normal restarts after a successful upgrade do not create more snapshots. `doctor` uses a read-only connection and does not migrate supported schemas. Keep the complete pre-upgrade archive for an actual rollback.
+### Database migrations and snapshots
+
+When upgrading an existing database from schema 1–6 to 7, startup writes and syncs a private snapshot before migration. The file name records both versions. Earlier builds used their own target version.
+
+| Starting schema | First migration | Snapshot for this build |
+| --- | --- | --- |
+| 1 | `002_themes.sql` adds theme columns | `nexa.pre-migration-v1-to-v7.db` |
+| 2 | `003_service_health.sql` adds monitoring | `nexa.pre-migration-v2-to-v7.db` |
+| 3 | `004_appearance.sql` adds layouts and backgrounds | `nexa.pre-migration-v3-to-v7.db` |
+| 4 | `005_health_history.sql` adds health events | `nexa.pre-migration-v4-to-v7.db` |
+| 5 | `006_service_order.sql` indexes global service order | `nexa.pre-migration-v5-to-v7.db` |
+| 6 | `007_notification_maintenance.sql` adds notification pauses and reconciles both schema 6 histories | `nexa.pre-migration-v6-to-v7.db` |
+
+- **Storage.** The snapshot includes committed WAL data and sensitive authentication state. Keep the complete pre-upgrade archive off the volume for rollback, including matching icons.
+- **Blocked startup.** A pending migration stops if the snapshot already exists. Stop the service, investigate the failure and move that exact snapshot to private backup storage before retrying. Preserve the only recovery copy.
+- **Other starts.** Fresh installs and restarts after migration skip the snapshot. `doctor` opens supported schemas read-only. Startup rejects invalid or newer schemas before changing the journal.
 
 ## Credential loss and incident recovery
 
