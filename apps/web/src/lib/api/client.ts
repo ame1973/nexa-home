@@ -111,7 +111,7 @@ function expireSession(
   clearPrivateCollections();
   const active = hasSessionContext();
   if (active) {
-    queryClient.setQueryData(["session-expired"], true);
+    queryClient.setQueryData(["session-end-reason"], "expired");
     if (notify) announceSessionEnd();
   }
   csrfToken = "";
@@ -224,7 +224,7 @@ async function take<T>(
   }
 }
 
-export async function clearSession() {
+export async function clearSession(reason: "password" | null = null) {
   authGeneration++;
   if (hasSessionContext()) announceSessionEnd();
   clearPrivateCollections();
@@ -233,7 +233,7 @@ export async function clearSession() {
   queryClient.removeQueries({ queryKey: ["admin"] });
   queryClient.removeQueries({ queryKey: ["health"] });
   queryClient.getMutationCache().clear();
-  queryClient.setQueryData(["session-expired"], false);
+  queryClient.setQueryData(["session-end-reason"], reason);
   queryClient.setQueryData(["me"], null);
   queryClient.setQueryData(["bootstrap"], null);
   await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
@@ -253,7 +253,7 @@ export const api = {
     csrfToken = result.csrfToken;
     const me = await api.me();
     if (me === null) {
-      queryClient.setQueryData(["session-expired"], false);
+      queryClient.setQueryData(["session-end-reason"], null);
       throw new ApiError(401, "COOKIE_BLOCKED");
     }
     if (generation !== authGeneration)
@@ -263,7 +263,7 @@ export const api = {
     await queryClient.invalidateQueries({ queryKey: ["bootstrap"] });
     if (generation !== authGeneration)
       throw new ApiError(401, "UNAUTHENTICATED");
-    queryClient.setQueryData(["session-expired"], false);
+    queryClient.setQueryData(["session-end-reason"], null);
     queryClient.setQueryData(["me"], me);
     return me;
   },
@@ -317,7 +317,7 @@ export const api = {
         expireSession(true);
       throw error;
     }
-    await clearSession();
+    await clearSession("password");
   },
   async bootstrap(
     signal?: AbortSignal,

@@ -697,7 +697,7 @@ it("clears cached alternative URLs when the first session check expires", async 
   expect(
     screen.queryByRole("link", { name: "LAN URL: Synology Photos" }),
   ).not.toBeInTheDocument();
-  expect(queryClient.getQueryData(["session-expired"])).toBe(true);
+  expect(queryClient.getQueryData(["session-end-reason"])).toBe("expired");
 });
 
 it("opens alternative links in the same tab when the service requests it", async () => {

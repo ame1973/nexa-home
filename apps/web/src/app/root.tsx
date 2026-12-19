@@ -318,9 +318,10 @@ export function AdminLayout() {
       </main>
     );
   if (!me.data) {
-    const reason = queryClient.getQueryData(["session-expired"])
-      ? "&reason=expired"
-      : "";
+    const ended = queryClient.getQueryData(["session-end-reason"]);
+    if (ended === "password")
+      return <Navigate to="/login?reason=password" replace />;
+    const reason = ended === "expired" ? "&reason=expired" : "";
     return (
       <Navigate
         to={`/login?next=${encodeURIComponent(location.pathname + location.search)}${reason}`}
