@@ -1,20 +1,273 @@
-import { themeRu } from "./theme-messages";
-import { healthRu } from "./health-messages";
-import { batchRu } from "./batch-messages";
-import { installRu } from "./install-messages";
-import { notificationRu } from "./notification-messages";
-import { backupReminderRu } from "./backup-reminder-messages";
-import { servicePresetMessagesRu } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ru: Record<MessageKey, string> = {
-  ...themeRu,
-  ...healthRu,
-  ...batchRu,
-  ...installRu,
-  ...notificationRu,
-  ...backupReminderRu,
-  ...servicePresetMessagesRu,
+  paletteTitle: "Цветовая палитра",
+  paletteHint: "Цвета и расположение выбираются независимо.",
+  layoutTitle: "Вид главной страницы",
+  layoutHint: "Выберите расположение, не меняя цвета.",
+  layoutGrouped: "Группы карточек",
+  layoutIndex: "Компактный список",
+  layoutSide: "Боковые заголовки",
+  layoutShelves: "Полки категорий",
+  layoutGallery: "Галерея по центру",
+  backgroundTitle: "Фоновое изображение",
+  backgroundHint:
+    "PNG, JPEG или WebP: до 4 МиБ, 4096 пикселей на сторону и 8 847 360 пикселей всего.",
+  backgroundPersonalHint:
+    "Изображение остаётся в этом браузере и не входит в резервную копию сайта.",
+  backgroundSiteHint:
+    "Общее изображение видно посетителям и входит в полную резервную копию.",
+  backgroundChoose: "Выбрать изображение",
+  backgroundNone: "Без фонового изображения",
+  backgroundUseSite: "Использовать фон сайта",
+  backgroundSelected: "Выбранное фоновое изображение",
+  backgroundSiteActive: "Используется фон сайта",
+  backgroundNoneActive: "Фоновое изображение не выбрано",
+  backgroundInvalid:
+    "Выберите допустимый PNG, JPEG или WebP в указанных пределах.",
+  backgroundStorageError:
+    "Не удалось сохранить изображение в браузере. Черновик сохранён.",
+  backgroundCleanupError:
+    "Не удалось удалить неиспользуемое изображение из браузера. Чтобы удалить его, очистите данные этого сайта в браузере.",
+  themeStyles: "Стили оформления",
+  themeStylesHint:
+    "Выберите стиль. Светлый или тёмный режим, плотность и эффект стекла настраиваются отдельно.",
+  themeFutureGlass: "Стекло будущего",
+  themeGraphite: "Графит",
+  themeTide: "Прилив",
+  themeForest: "Лес",
+  themeDune: "Дюна",
+  customTheme: "Своя тема",
+  customizeTheme: "Настроить копию",
+  themeCopyName: "Копия «{name}»",
+  themeBackground: "Фон",
+  themeSurface: "Поверхность",
+  themeRadius: "Радиус углов",
+  themeShadow: "Тень",
+  shadowNone: "Нет",
+  shadowSoft: "Мягкая",
+  themeTokensHint:
+    "Выберите фон, поверхность и акцент для обеих версий. Цвета текста, элементов управления и фокуса вычисляются автоматически.",
+  invalidTheme:
+    "Используйте формат темы 1, имя из 1–80 символов, шестнадцатеричные цвета и поверхности с общим читаемым текстом (4.5:1).",
+  themeLibrary: "Сохранённые темы",
+  themeLibraryHint:
+    "До 10 цветовых тем только в этом браузере. CSS хранится отдельно.",
+  themeSaveLibrary: "Сохранить в библиотеку браузера",
+  themeUpdateLibrary: "Обновить сохранённую тему",
+  themeLibraryFull:
+    "В этом браузере уже 10 тем. Удалите одну, прежде чем добавлять новую.",
+  themeStorageError:
+    "Хранилище браузера недоступно или заполнено. Черновик сохранён; разрешите хранение и повторите попытку.",
+  themeLibrarySaved: "Тема сохранена в этом браузере.",
+  useSavedTheme: "Использовать {name}",
+  deleteSavedTheme: "Удалить {name}",
+  deleteThemeTitle: "Удалить сохранённую тему?",
+  deleteThemeHint:
+    "Будет удалена только копия в этом браузере. Текущее оформление и настройки сайта не изменятся.",
+  importTheme: "Импортировать JSON темы",
+  importThemeHint:
+    "Цветовой JSON в UTF-8, до 16 KiB; без CSS и неизвестных полей.",
+  confirmThemeImport: "Использовать импортированную тему",
+  invalidThemeFile:
+    "Выберите корректный JSON темы в UTF-8 размером до 16 KiB без повторяющихся и неизвестных полей.",
+  exportTheme: "Экспортировать JSON темы",
+  themeDownload: "Загрузка темы началась.",
+  advancedCSS: "Расширенный CSS",
+  cssWarning:
+    "CSS может скрыть элементы управления или нарушить доступность. Используйте только доверенный CSS и не храните в нём секреты. CSP по-прежнему блокирует JavaScript и внешние ресурсы.",
+  cssHint:
+    "Текст UTF-8, до 64 KiB. Селекторы и правила не ограничены; браузер игнорирует некорректный CSS.",
+  cssInvalid: "Используйте корректный CSS в UTF-8 без NUL размером до 64 KiB.",
+  importCSS: "Импортировать файл CSS",
+  confirmCSSImport: "Использовать импортированный CSS",
+  exportCSS: "Экспортировать файл CSS",
+  safeAppearance: "Безопасное оформление",
+  safeAppearanceHint:
+    "Если стиль скрывает элементы управления, откройте /?appearance=safe для отключения своих тем и CSS. Вход по-прежнему необходим.",
+  safeAppearanceActive:
+    "Включено безопасное оформление. Свои стили отключены на время этого сеанса страницы.",
+  leaveSafeAppearance: "Выйти из безопасного оформления",
+  themePreviewMode: "Режим предпросмотра страницы",
+  themePreviewApply: "Предпросмотр на странице",
+  themePreviewCancel: "Остановить предпросмотр",
+  themePreviewHint:
+    "Предпросмотр временный. Нажмите Escape для возврата оформления; изменения не сохраняются.",
+  personalAppearance: "Ваше оформление",
+  personalAppearanceHint:
+    "Применяется только в этом браузере. Личный стиль заменяет цвета и CSS сайта; режим не зависит от стиля.",
+  personalSave: "Использовать в этом браузере",
+  personalSaved: "Личное оформление сохранено.",
+  useSiteAppearance: "Использовать оформление сайта",
+  siteAppearanceHint:
+    "Общие настройки для браузеров без личного стиля. Расширенный CSS общедоступен и входит в резервные копии.",
+  healthTitle: "Проверка состояния",
+  healthOverview: "Обзор состояния",
+  healthNotificationState: "Подтверждённое состояние уведомления: {state}",
+  healthNotificationHint: "Это состояние не подтверждает доставку уведомления.",
+  healthOverviewIntro: "Последнее состояние всех сервисов, включая скрытые.",
+  healthFilter: "Фильтр по состоянию",
+  healthAllStatuses: "Все состояния",
+  healthOverviewHistoryHint:
+    "Последние 100 событий всех сервисов. Периоды без мониторинга неизвестны и не являются измеренным временем работы.",
+  healthEnable: "Отслеживать этот сервис",
+  healthDescription:
+    "После включения Nexa Home отправляет HTTP GET по указанному адресу. Доступность подтверждают только ответы 2xx; перенаправления не выполняются.",
+  healthUrl: "URL проверки состояния",
+  healthUrlHint:
+    "Укажите доверенный адрес, доступный серверу. Этот URL не публикуется, но включается в резервные копии.",
+  healthInterval: "Интервал проверки (секунды)",
+  healthIntervalHint:
+    "30–86400 секунд. При высокой нагрузке проверки могут задерживаться.",
+  invalidHealthUrl:
+    "Укажите корректный HTTP(S) URL без учётных данных и фрагмента.",
+  invalidHealthInterval: "Введите целое число от 30 до 86400.",
+  healthUp: "Доступен",
+  healthDown: "Недоступен",
+  healthUnknown: "Состояние неизвестно",
+  healthLastChecked: "Последняя проверка: {time}",
+  healthSavedStatus: "Состояние сохранённой проверки",
+  healthSavedHint:
+    "Состояние отражает сохранённые настройки, а не несохранённые изменения.",
+  healthDisabled: "Мониторинг отключён",
+  healthReasonHttp: "Неожиданный ответ HTTP",
+  healthReasonTimeout: "Время ожидания запроса истекло",
+  healthReasonDNS: "Не удалось разрешить DNS-имя",
+  healthReasonTLS: "Не удалось проверить сертификат TLS",
+  healthReasonNetwork: "Ошибка сетевого запроса",
+  healthHistory: "Последние события состояния",
+  healthHistoryHint:
+    "Показаны только недавние изменения. Периоды без мониторинга неизвестны; это не расчёт времени доступности.",
+  healthHistoryEmpty: "Недавних событий состояния нет.",
+  healthHistoryStarted: "Мониторинг запущен или перезапущен",
+  restoreAccessTransition:
+    "При проверке: {current}; после восстановления: {restored}.",
+  restoreHealthTargets: "Адреса проверки состояния ({count})",
+  healthRestoreWarning:
+    "Восстановленные проверки обратятся к настроенным адресам. Восстанавливайте только доверенные резервные копии.",
+  serviceImportTitle: "Импорт сервисов",
+  serviceImportIntro:
+    "Просмотрите CSV и добавьте новые допустимые сервисы. Они будут скрыты; обращения по адресам не выполняются.",
+  serviceImportFile: "Файл CSV",
+  serviceImportHelp:
+    "CSV UTF-8, не более 1 MiB и 5000 строк. Обязательные столбцы: name, url. Необязательные: category, tags. Метки разделяются точкой с запятой.",
+  serviceImportPreview: "Предпросмотр импорта",
+  serviceImportReady: "Готово: {count}",
+  serviceImportDuplicates: "Дублирующихся URL пропущено: {count}",
+  serviceImportInvalid: "Недопустимых строк пропущено: {count}",
+  serviceImportLine: "Строка {line}",
+  serviceImportReadyStatus: "Готово",
+  serviceImportDuplicateStatus: "Повтор URL",
+  serviceImportInvalidStatus: "Недопустимо",
+  serviceImportFieldCount: "Число столбцов не совпадает с заголовком.",
+  serviceImportInvalidField: "Недопустимое поле: {field}.",
+  serviceImportInvalidCSV:
+    "Недопустимый CSV. Проверьте заголовки, кавычки и кодировку UTF-8.",
+  serviceImportTooLarge: "Размер файла CSV не должен превышать 1 MiB.",
+  serviceImportConfirmTitle: "Импортировать сервисы: {count}?",
+  serviceImportConfirmDescription:
+    "Новые допустимые сервисы будут добавлены скрытыми, недостающие категории и метки будут созданы. Дубликаты и недопустимые строки пропускаются. Все добавления выполняются вместе либо отменяются.",
+  serviceImportDone: "Импортировано сервисов: {count}.",
+  serviceImportChanged:
+    "Конфигурация изменилась или возник конфликт. Повторите предпросмотр файла.",
+  serviceImportLimit:
+    "Импорт превышает предел сервисов, категорий, меток или порядка. Сервисы не добавлены.",
+  batchSelectPage: "Выбрать эту страницу",
+  batchSelectService: "Выбрать {name}",
+  batchSelected: "Выбрано: {count}",
+  batchAction: "Групповое действие",
+  batchShow: "Показать сервисы",
+  batchHide: "Скрыть сервисы",
+  batchAddTag: "Добавить метку",
+  batchRemoveTag: "Удалить метку",
+  batchTarget: "Назначение",
+  batchApply: "Применить к выбранным",
+  batchConfirmTitle: "Изменить выбранные сервисы?",
+  batchConfirmDescription:
+    "Будет изменено сервисов: {count}. Изменение видимости или категории может показать их на публичной странице.",
+  batchDone: "Выбранные сервисы обновлены.",
+  installApp: "Установить приложение",
+  installTitle: "Установить Nexa Home",
+  installBrowser:
+    "Используйте меню браузера, чтобы установить приложение или добавить его на главный экран. Доступные действия зависят от браузера.",
+  installApple:
+    "На iPhone или iPad откройте страницу в Safari, нажмите «Поделиться» и выберите «На экран Домой».",
+  installPrivacy:
+    "Этот ярлык не сохраняет сервисы для работы без сети. Подключение и, при необходимости, вход по-прежнему требуются.",
+  notificationIntro:
+    "Отправляйте сообщения о сбоях и восстановлении служб на доверенный webhook, настроенный на сервере.",
+  notificationEnabled: "Webhook настроен",
+  notificationThresholds:
+    "Сбой подтверждается после {failures} последовательных ошибок, восстановление — после {recoveries} успешных проверок подряд.",
+  notificationThresholdHint:
+    "Задайте общие значения через указанные ниже переменные окружения и перезапустите сервер. Текущее состояние и история показывают каждую проверку.",
+  notificationDisabled: "Уведомления отключены",
+  notificationConfigure:
+    "Задайте NEXA_NOTIFICATION_WEBHOOK в окружении сервера и перезапустите его. Требуется HTTPS, если HTTP явно не разрешён в доверенной сети.",
+  notificationPrivacy:
+    "Получатель узнает имена и ID отслеживаемых служб, включая скрытые. URL проверок и учётные данные браузера не отправляются. Токен в URL webhook передаётся получателю и может попасть в журналы доступа.",
+  notificationDelivery:
+    "Доставка не гарантируется и не повторяется; очередь и состояние теряются при перезапуске. Успешный ответ не гарантирует дальнейшую доставку.",
+  notificationPending: "Ожидают: {count}",
+  notificationDropped: "Отброшено из-за заполненной очереди: {count}",
+  notificationLast: "Последняя попытка: {time}",
+  notificationNone: "Попыток отправки ещё не было.",
+  notificationSent: "Получен успешный ответ",
+  notificationFailed: "Ошибка доставки",
+  notificationTest: "Отправить тестовое уведомление",
+  notificationConfirm:
+    "Отправить тестовое событие настроенному получателю? Оно не содержит сведений о службах.",
+  notificationQueued:
+    "Тест поставлен в очередь; проверьте состояние доставки ниже.",
+  backupReminderTitle: "Напоминание о резервной копии",
+  backupCapacityTitle: "Объём переносимой копии",
+  backupCapacityUsed: "Использовано",
+  backupCapacityRemaining: "Осталось",
+  backupCapacityHint:
+    "Включает закодированную конфигурацию, все сохранённые значки и общий фон. Сохранённая копия не проверяется.",
+  backupCapacityWarning:
+    "Свободного места почти не осталось. Удалите неиспользуемые значки или уменьшите общий фон перед добавлением данных.",
+  backupReminderEmpty:
+    "В этом браузере нет записи о резервной копии конфигурации с изображениями. Рекомендуется экспортировать её.",
+  backupReminderUnavailable:
+    "Браузеру не удалось сохранить или прочитать напоминание. Ведите собственное расписание резервного копирования.",
+  backupReminderLast:
+    "Последнее начало загрузки копии конфигурации с изображениями:",
+  backupReminderDue:
+    "Прошло не менее 30 дней; рекомендуется экспортировать новую копию.",
+  backupReminderHint:
+    "Браузер хранит только время начала загрузки. Он не может проверить, сохранён ли файл и хранится ли копия отдельно.",
+  backupReminderAction: "Открыть резервные копии",
+  commonServicePresets: "Каталог самостоятельно размещаемых приложений",
+  commonServicePresetsHint: "Найдите приложение в полном каталоге, чтобы заполнить название, локализованное описание и встроенный логотип. Локальный адрес укажите самостоятельно; сайт приложения не запрашивается.",
+  presetHomeAutomation: "Управление умным домом",
+  presetMediaServer: "Самостоятельно размещённый медиасервер",
+  presetPhotoLibrary: "Библиотека фото и видео",
+  presetCloudFiles: "Хранение файлов и совместная работа",
+  presetNAS: "Управление хранилищем NAS",
+  presetVirtualization: "Управление виртуализацией",
+  presetContainerManagement: "Управление контейнерами",
+  presetMetricsDashboard: "Метрики и панели мониторинга",
+  presetAvailabilityMonitoring: "Мониторинг доступности сервисов",
+  presetDNSFiltering: "Фильтрация DNS и блокировка рекламы",
+  presetGitHosting: "Самостоятельный хостинг Git",
+  presetPasswordManager: "Самостоятельный менеджер паролей",
+  presetDocumentManagement: "Управление документами",
+  presetFileSync: "Синхронизация файлов",
+  presetRSSReader: "Самостоятельный RSS-ридер",
+  presetReverseProxy: "Управление обратным прокси",
+  presetRecipeManager: "Самостоятельный менеджер рецептов",
+  presetDatabaseManagement: "Администрирование баз данных",
+  presetCollaboration: "Командное общение и совместная работа",
+  presetNetworkManagement: "Администрирование сетей и серверов",
+  presetDownloadTools: "Управление загрузками",
+  presetBackupRecovery: "Резервное копирование и восстановление",
+  presetGeneralSelfHosted: "Самостоятельно размещённый веб-сервис",
+  serviceCatalogCommercial: "В источнике указана коммерческая или проприетарная лицензия",
+  serviceCatalogOpenSource: "В источнике указана открытая лицензия",
+  serviceCatalogSearchHint: "Ищите другие приложения в каталоге.",
+  serviceCatalogUnverified: "Лицензия не проверена",
+  serviceCatalogTab: "Логотипы приложений",
   subtitleHint: "До 160 символов.",
   accentHint:
     "Текст и элементы управления подстраиваются для доступного контраста.",

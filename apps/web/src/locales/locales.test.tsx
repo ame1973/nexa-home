@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { en } from "./en";
-import { detectLocale, isLocale, localeRegistry, type Locale } from "./index";
+import { detectLocale, isLocale, localeRegistry, type Locale } from "../test/locales";
 import {
   PreferencesProvider,
   useI18n,

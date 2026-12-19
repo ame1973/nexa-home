@@ -234,7 +234,7 @@ export function IconPicker({
               upload.reset();
             }}
           >
-            <TabsList className="mb-4 w-full">
+            <TabsList className="mb-4 grid h-auto w-full grid-cols-2 sm:grid-cols-4 [&>button]:min-h-11 [&>button]:whitespace-normal">
               <TabsTrigger disabled={upload.isPending} value="lucide">
                 {t("lucide")}
               </TabsTrigger>

@@ -1,20 +1,270 @@
-import { themeKo } from "./theme-messages";
-import { healthKo } from "./health-messages";
-import { batchKo } from "./batch-messages";
-import { installKo } from "./install-messages";
-import { notificationKo } from "./notification-messages";
-import { backupReminderKo } from "./backup-reminder-messages";
-import { servicePresetMessagesKo } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
-  ...themeKo,
-  ...healthKo,
-  ...batchKo,
-  ...installKo,
-  ...notificationKo,
-  ...backupReminderKo,
-  ...servicePresetMessagesKo,
+  paletteTitle: "색상 팔레트",
+  paletteHint: "색상과 레이아웃을 따로 선택합니다.",
+  layoutTitle: "홈 레이아웃",
+  layoutHint: "색상을 바꾸지 않고 레이아웃을 선택합니다.",
+  layoutGrouped: "그룹 카드",
+  layoutIndex: "간결한 목록",
+  layoutSide: "측면 제목",
+  layoutShelves: "분류 선반",
+  layoutGallery: "중앙 갤러리",
+  backgroundTitle: "배경 이미지",
+  backgroundHint:
+    "PNG, JPEG 또는 WebP. 최대 4 MiB, 한 변 4096픽셀, 총 8,847,360픽셀.",
+  backgroundPersonalHint:
+    "이미지는 이 브라우저에만 저장되며 사이트 백업에 포함되지 않습니다.",
+  backgroundSiteHint:
+    "공유 이미지는 방문자에게 표시되며 전체 백업에 포함됩니다.",
+  backgroundChoose: "이미지 선택",
+  backgroundNone: "배경 이미지 없음",
+  backgroundUseSite: "사이트 배경 사용",
+  backgroundSelected: "선택한 배경 이미지",
+  backgroundSiteActive: "사이트 배경 사용 중",
+  backgroundNoneActive: "선택한 배경 이미지 없음",
+  backgroundInvalid: "제한에 맞는 PNG, JPEG 또는 WebP 이미지를 선택하세요.",
+  backgroundStorageError:
+    "이미지를 브라우저에 저장하지 못했습니다. 초안은 유지됩니다.",
+  backgroundCleanupError:
+    "사용하지 않는 이미지를 브라우저에서 삭제하지 못했습니다. 삭제하려면 이 사이트의 브라우저 데이터를 지우세요.",
+  themeStyles: "테마 스타일",
+  themeStylesHint:
+    "스타일을 선택하세요. 밝기 모드, 밀도, 유리 효과는 별도로 유지됩니다.",
+  themeFutureGlass: "퓨처 글라스",
+  themeGraphite: "그래파이트",
+  themeTide: "조수",
+  themeForest: "숲",
+  themeDune: "모래 언덕",
+  customTheme: "사용자 지정 테마",
+  customizeTheme: "사본 사용자 지정",
+  themeCopyName: "{name} 사본",
+  themeBackground: "배경",
+  themeSurface: "표면",
+  themeRadius: "모서리 반경",
+  themeShadow: "그림자",
+  shadowNone: "없음",
+  shadowSoft: "부드럽게",
+  themeTokensHint:
+    "밝은 버전과 어두운 버전의 배경, 표면, 강조색을 선택하세요. 텍스트, 컨트롤, 초점 색상은 자동으로 계산됩니다.",
+  invalidTheme:
+    "테마 형식 1, 1–80자 이름, 십육진수 색상과 읽기 쉬운 텍스트 색상을 공유하는 배경 및 표면(4.5:1)을 사용하세요.",
+  themeLibrary: "저장된 테마",
+  themeLibraryHint:
+    "이 브라우저에만 색상 테마를 최대 10개 저장합니다. CSS는 별도로 저장합니다.",
+  themeSaveLibrary: "이 브라우저의 라이브러리에 저장",
+  themeUpdateLibrary: "저장된 테마 업데이트",
+  themeLibraryFull:
+    "이 브라우저에 테마가 이미 10개 있습니다. 먼저 하나를 삭제하세요.",
+  themeStorageError:
+    "브라우저 저장 공간을 사용할 수 없거나 가득 찼습니다. 초안은 유지됩니다. 저장을 허용한 후 다시 시도하세요.",
+  themeLibrarySaved: "이 브라우저에 테마를 저장했습니다.",
+  useSavedTheme: "{name} 사용",
+  deleteSavedTheme: "{name} 삭제",
+  deleteThemeTitle: "저장된 테마를 삭제할까요?",
+  deleteThemeHint:
+    "이 브라우저의 사본만 삭제합니다. 현재 외관과 사이트 설정은 변경되지 않습니다.",
+  importTheme: "테마 JSON 가져오기",
+  importThemeHint:
+    "UTF-8 색상 JSON, 최대 16 KiB. CSS나 알 수 없는 필드는 허용되지 않습니다.",
+  confirmThemeImport: "가져온 테마 사용",
+  invalidThemeFile:
+    "유효한 UTF-8 테마 JSON 파일을 선택하세요. 최대 16 KiB이며 중복되거나 알 수 없는 필드는 허용되지 않습니다.",
+  exportTheme: "테마 JSON 내보내기",
+  themeDownload: "테마 다운로드를 시작했습니다.",
+  advancedCSS: "고급 CSS",
+  cssWarning:
+    "CSS는 컨트롤을 숨기거나 접근성을 해칠 수 있습니다. 신뢰할 수 있는 CSS만 사용하고 비밀 정보를 넣지 마세요. CSP는 JavaScript와 외부 리소스를 계속 차단합니다.",
+  cssHint:
+    "UTF-8 텍스트, 최대 64 KiB. 선택자와 규칙에는 제한이 없으며 잘못된 CSS는 브라우저가 무시합니다.",
+  cssInvalid: "NUL이 없는 유효한 UTF-8 CSS를 사용하세요. 최대 64 KiB입니다.",
+  importCSS: "CSS 파일 가져오기",
+  confirmCSSImport: "가져온 CSS 사용",
+  exportCSS: "CSS 파일 내보내기",
+  safeAppearance: "안전한 외관",
+  safeAppearanceHint:
+    "스타일이 컨트롤을 숨기면 /?appearance=safe를 열어 사용자 지정 테마와 CSS를 끄세요. 로그인은 여전히 필요합니다.",
+  safeAppearanceActive:
+    "안전한 외관이 활성화되었습니다. 이 페이지 세션에서는 사용자 지정 스타일이 적용되지 않습니다.",
+  leaveSafeAppearance: "안전한 외관 종료",
+  themePreviewMode: "페이지 미리 보기 모드",
+  themePreviewApply: "페이지에서 미리 보기",
+  themePreviewCancel: "미리 보기 중지",
+  themePreviewHint:
+    "미리 보기는 임시입니다. Escape를 누르면 원래 외관으로 돌아가며 변경 사항은 저장되지 않습니다.",
+  personalAppearance: "개인 외관",
+  personalAppearanceHint:
+    "이 브라우저에만 적용됩니다. 개인 스타일은 사이트의 색상과 CSS를 대체하며 밝기 모드는 별도로 유지됩니다.",
+  personalSave: "이 브라우저에서 사용",
+  personalSaved: "개인 외관을 저장했습니다.",
+  useSiteAppearance: "사이트 외관 사용",
+  siteAppearanceHint:
+    "개인 스타일을 선택하지 않은 브라우저에 적용되는 공유 기본값입니다. 고급 CSS는 공개되며 백업에 포함됩니다.",
+  healthTitle: "상태 확인",
+  healthOverview: "상태 개요",
+  healthNotificationState: "확정된 알림 상태: {state}",
+  healthNotificationHint: "이 상태가 알림 전달을 보장하지는 않습니다.",
+  healthOverviewIntro:
+    "숨겨진 서비스를 포함하여 모든 서비스의 최신 상태를 확인합니다.",
+  healthFilter: "상태별 필터",
+  healthAllStatuses: "모든 상태",
+  healthOverviewHistoryHint:
+    "전체 서비스의 최신 이벤트 100개를 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동 시간이 아닙니다.",
+  healthEnable: "이 서비스 모니터링",
+  healthDescription:
+    "활성화하면 Nexa Home이 지정한 주소로 HTTP GET을 보냅니다. 2xx 응답만 사용 가능으로 표시하며 리디렉션은 따르지 않습니다.",
+  healthUrl: "상태 확인 URL",
+  healthUrlHint:
+    "서버에서 연결할 수 있는 신뢰할 만한 주소를 사용하세요. 이 URL은 공개되지 않지만 백업에는 포함됩니다.",
+  healthInterval: "확인 간격(초)",
+  healthIntervalHint:
+    "30–86400초. 모니터링 작업이 많으면 확인이 지연될 수 있습니다.",
+  invalidHealthUrl:
+    "인증 정보나 프래그먼트가 없는 유효한 HTTP(S) URL을 입력하세요.",
+  invalidHealthInterval: "30부터 86400까지의 정수를 입력하세요.",
+  healthUp: "사용 가능",
+  healthDown: "사용 불가",
+  healthUnknown: "상태 알 수 없음",
+  healthLastChecked: "마지막 확인: {time}",
+  healthSavedStatus: "저장된 상태 확인 결과",
+  healthSavedHint:
+    "이 상태는 저장된 설정을 반영하며 저장하지 않은 변경 사항은 포함하지 않습니다.",
+  healthDisabled: "모니터링이 비활성화됨",
+  healthReasonHttp: "예상하지 못한 HTTP 응답",
+  healthReasonTimeout: "요청 시간이 초과됨",
+  healthReasonDNS: "DNS 조회 실패",
+  healthReasonTLS: "TLS 인증서 검증 실패",
+  healthReasonNetwork: "네트워크 요청 실패",
+  healthHistory: "최근 상태 이벤트",
+  healthHistoryHint:
+    "최근 상태 변화만 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동률 계산이 아닙니다.",
+  healthHistoryEmpty: "최근 상태 이벤트가 없습니다.",
+  healthHistoryStarted: "모니터링 시작 또는 재시작",
+  restoreAccessTransition: "검증 시: {current}. 복원 후: {restored}.",
+  restoreHealthTargets: "상태 확인 대상 ({count})",
+  healthRestoreWarning:
+    "복원된 상태 확인은 설정된 주소에 연결합니다. 신뢰할 수 있는 백업만 복원하세요.",
+  serviceImportTitle: "서비스 가져오기",
+  serviceImportIntro:
+    "CSV를 미리 본 뒤 유효한 새 서비스를 추가합니다. 가져온 서비스는 숨겨지며 주소에 접속하지 않습니다.",
+  serviceImportFile: "CSV 파일",
+  serviceImportHelp:
+    "UTF-8 CSV, 최대 1 MiB 및 5000행. 필수 열: name, url. 선택 열: category, tags. 태그는 세미콜론으로 구분합니다.",
+  serviceImportPreview: "가져오기 미리 보기",
+  serviceImportReady: "가져오기 가능 {count}개",
+  serviceImportDuplicates: "중복 URL {count}개 건너뜀",
+  serviceImportInvalid: "잘못된 행 {count}개 건너뜀",
+  serviceImportLine: "{line}행",
+  serviceImportReadyStatus: "가져오기 가능",
+  serviceImportDuplicateStatus: "중복 URL",
+  serviceImportInvalidStatus: "유효하지 않음",
+  serviceImportFieldCount: "열 수가 헤더와 일치하지 않습니다.",
+  serviceImportInvalidField: "유효하지 않은 필드: {field}.",
+  serviceImportInvalidCSV:
+    "CSV가 유효하지 않습니다. 헤더, 따옴표와 UTF-8 인코딩을 확인하세요.",
+  serviceImportTooLarge: "CSV 파일은 최대 1 MiB여야 합니다.",
+  serviceImportConfirmTitle: "서비스 {count}개를 가져올까요?",
+  serviceImportConfirmDescription:
+    "유효한 새 서비스는 숨김 상태로 추가되며 없는 분류와 태그가 생성됩니다. 중복 및 잘못된 행은 건너뜁니다. 추가 작업은 모두 성공하거나 모두 취소됩니다.",
+  serviceImportDone: "서비스 {count}개를 가져왔습니다.",
+  serviceImportChanged:
+    "구성이 변경되었거나 충돌했습니다. 파일을 다시 미리 보세요.",
+  serviceImportLimit:
+    "서비스, 분류, 태그 또는 순서 한도를 초과합니다. 서비스가 추가되지 않았습니다.",
+  batchSelectPage: "이 페이지 선택",
+  batchSelectService: "{name} 선택",
+  batchSelected: "{count}개 선택됨",
+  batchAction: "일괄 작업",
+  batchShow: "서비스 표시",
+  batchHide: "서비스 숨기기",
+  batchAddTag: "태그 추가",
+  batchRemoveTag: "태그 제거",
+  batchTarget: "대상",
+  batchApply: "선택 항목에 적용",
+  batchConfirmTitle: "선택한 서비스를 변경하시겠습니까?",
+  batchConfirmDescription:
+    "서비스 {count}개가 변경됩니다. 공개 여부나 분류를 변경하면 공개 홈페이지에 서비스가 표시될 수 있습니다.",
+  batchDone: "선택한 서비스를 업데이트했습니다.",
+  installApp: "앱 설치",
+  installTitle: "Nexa Home 설치",
+  installBrowser:
+    "브라우저 메뉴에서 앱을 설치하거나 홈 화면에 추가하세요. 사용 가능한 항목은 브라우저마다 다릅니다.",
+  installApple:
+    "iPhone 또는 iPad의 Safari에서 이 페이지를 열고 공유를 누른 다음 홈 화면에 추가를 선택하세요.",
+  installPrivacy:
+    "이 바로가기는 오프라인용 서비스 데이터를 저장하지 않습니다. 연결과 필요한 경우 로그인이 필요합니다.",
+  notificationIntro:
+    "서비스 장애와 복구를 서버에 설정한 신뢰할 수 있는 Webhook으로 보냅니다.",
+  notificationEnabled: "Webhook 설정됨",
+  notificationThresholds:
+    "연속 {failures}회 실패하면 장애, 연속 {recoveries}회 성공하면 복구로 확정합니다.",
+  notificationThresholdHint:
+    "아래 환경 변수로 전체 기준을 설정하고 다시 시작하세요. 현재 상태와 기록에는 각 확인 결과가 표시됩니다.",
+  notificationDisabled: "알림이 꺼져 있습니다",
+  notificationConfigure:
+    "서버 환경에 NEXA_NOTIFICATION_WEBHOOK을 설정하고 다시 시작하세요. 신뢰할 수 있는 네트워크에서 HTTP를 명시적으로 허용한 경우가 아니면 HTTPS가 필요합니다.",
+  notificationPrivacy:
+    "수신자는 숨겨진 서비스를 포함한 모니터링 서비스의 이름과 ID를 받습니다. 상태 확인 URL이나 브라우저 인증 정보는 전송되지 않습니다. Webhook URL의 토큰은 수신자에게 전달되며 접근 로그에 남을 수 있습니다.",
+  notificationDelivery:
+    "전송은 최선형이며 재시도하지 않습니다. 재시작하면 대기열과 상태가 지워집니다. 수신자의 성공 응답이 이후 전달을 보장하지는 않습니다.",
+  notificationPending: "대기 중: {count}",
+  notificationDropped: "대기열이 가득 차서 버림: {count}",
+  notificationLast: "마지막 시도: {time}",
+  notificationNone: "아직 전송을 시도하지 않았습니다.",
+  notificationSent: "수신자가 성공 응답을 보냄",
+  notificationFailed: "전송 실패",
+  notificationTest: "테스트 알림 보내기",
+  notificationConfirm:
+    "설정된 수신자에게 테스트 이벤트를 보낼까요? 서비스 세부 정보는 포함되지 않습니다.",
+  notificationQueued:
+    "테스트가 대기열에 추가되었습니다. 아래 전송 상태를 확인하세요.",
+  backupReminderTitle: "백업 알림",
+  backupCapacityTitle: "이동식 백업 용량",
+  backupCapacityUsed: "사용량",
+  backupCapacityRemaining: "남은 용량",
+  backupCapacityHint:
+    "인코딩된 설정, 저장된 모든 아이콘과 공유 배경이 포함됩니다. 저장된 백업은 검증하지 않습니다.",
+  backupCapacityWarning:
+    "용량이 거의 찼습니다. 더 추가하기 전에 사용하지 않는 아이콘을 삭제하거나 공유 배경을 줄이세요.",
+  backupReminderEmpty:
+    "이 브라우저에 이미지를 포함한 구성 백업 기록이 없습니다. 백업 내보내기를 고려하세요.",
+  backupReminderUnavailable:
+    "이 브라우저에서 알림을 저장하거나 읽을 수 없습니다. 별도로 백업 일정을 관리하세요.",
+  backupReminderLast: "이미지를 포함한 구성 백업의 마지막 다운로드 시작:",
+  backupReminderDue: "30일 이상 지났습니다. 새 백업을 내보내는 것이 좋습니다.",
+  backupReminderHint:
+    "이 브라우저에는 다운로드 시작 시간만 저장됩니다. 파일 저장이나 외부 보관 여부는 확인할 수 없습니다.",
+  backupReminderAction: "백업 열기",
+  commonServicePresets: "셀프 호스팅 앱 둘러보기",
+  commonServicePresetsHint: "전체 카탈로그에서 앱을 검색하고 선택하면 이름, 현지화된 설명, 포함된 로고가 입력됩니다. 로컬 주소는 직접 입력하세요. 앱 웹사이트에 연결하지 않습니다.",
+  presetHomeAutomation: "스마트 홈 자동화",
+  presetMediaServer: "셀프 호스팅 미디어 서버",
+  presetPhotoLibrary: "사진 및 동영상 라이브러리",
+  presetCloudFiles: "파일 저장 및 협업",
+  presetNAS: "NAS 저장소 관리",
+  presetVirtualization: "가상화 관리",
+  presetContainerManagement: "컨테이너 관리",
+  presetMetricsDashboard: "지표 및 대시보드",
+  presetAvailabilityMonitoring: "서비스 가용성 모니터링",
+  presetDNSFiltering: "DNS 필터링 및 광고 차단",
+  presetGitHosting: "셀프 호스팅 Git 저장소",
+  presetPasswordManager: "셀프 호스팅 비밀번호 관리자",
+  presetDocumentManagement: "문서 관리",
+  presetFileSync: "파일 동기화",
+  presetRSSReader: "셀프 호스팅 RSS 리더",
+  presetReverseProxy: "리버스 프록시 관리",
+  presetRecipeManager: "셀프 호스팅 레시피 관리",
+  presetDatabaseManagement: "데이터베이스 관리",
+  presetCollaboration: "팀 커뮤니케이션 및 협업",
+  presetNetworkManagement: "네트워크 및 서버 관리",
+  presetDownloadTools: "다운로드 관리",
+  presetBackupRecovery: "백업 및 복구",
+  presetGeneralSelfHosted: "셀프 호스팅 웹 서비스",
+  serviceCatalogCommercial: "출처에 상용 또는 독점으로 표시됨",
+  serviceCatalogOpenSource: "출처에 오픈 소스로 표시됨",
+  serviceCatalogSearchHint: "검색하여 카탈로그의 다른 앱을 찾으세요.",
+  serviceCatalogUnverified: "라이선스 확인 필요",
+  serviceCatalogTab: "앱 로고",
   subtitleHint: "최대 160자입니다.",
   accentHint: "텍스트와 컨트롤은 읽기 쉬운 대비를 유지하도록 조정됩니다.",
   reloadSettingsHint:

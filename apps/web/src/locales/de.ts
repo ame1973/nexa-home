@@ -1,20 +1,274 @@
-import { themeDe } from "./theme-messages";
-import { healthDe } from "./health-messages";
-import { batchDe } from "./batch-messages";
-import { installDe } from "./install-messages";
-import { notificationDe } from "./notification-messages";
-import { backupReminderDe } from "./backup-reminder-messages";
-import { servicePresetMessagesDe } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const de: Record<MessageKey, string> = {
-  ...themeDe,
-  ...healthDe,
-  ...batchDe,
-  ...installDe,
-  ...notificationDe,
-  ...backupReminderDe,
-  ...servicePresetMessagesDe,
+  paletteTitle: "Farbpalette",
+  paletteHint: "Farben und Layout werden unabhängig ausgewählt.",
+  layoutTitle: "Startseitenlayout",
+  layoutHint: "Wähle ein Layout, ohne die Farben zu ändern.",
+  layoutGrouped: "Gruppierte Karten",
+  layoutIndex: "Kompakte Übersicht",
+  layoutSide: "Seitliche Überschriften",
+  layoutShelves: "Regale",
+  layoutGallery: "Zentrierte Galerie",
+  backgroundTitle: "Hintergrundbild",
+  backgroundHint:
+    "PNG, JPEG oder WebP; höchstens 4 MiB, 4096 Pixel pro Seite und 8.847.360 Pixel insgesamt.",
+  backgroundPersonalHint:
+    "Das Bild bleibt in diesem Browser und ist nicht in Site-Backups enthalten.",
+  backgroundSiteHint:
+    "Das gemeinsame Bild ist für Besucher sichtbar und in vollständigen Backups enthalten.",
+  backgroundChoose: "Bild auswählen",
+  backgroundNone: "Kein Hintergrundbild",
+  backgroundUseSite: "Site-Hintergrund verwenden",
+  backgroundSelected: "Ausgewähltes Hintergrundbild",
+  backgroundSiteActive: "Site-Hintergrund wird verwendet",
+  backgroundNoneActive: "Kein Hintergrundbild ausgewählt",
+  backgroundInvalid:
+    "Wähle ein gültiges PNG-, JPEG- oder WebP-Bild innerhalb der Grenzen.",
+  backgroundStorageError:
+    "Das Bild konnte nicht im Browser gespeichert werden. Der Entwurf bleibt erhalten.",
+  backgroundCleanupError:
+    "Ein nicht mehr verwendetes Bild konnte nicht aus dem Browser gelöscht werden. Lösche die Browserdaten dieser Site, um es zu entfernen.",
+  themeStyles: "Designstile",
+  themeStylesHint:
+    "Wähle einen Stil. Hell-Dunkel-Modus, Dichte und Glaseffekt bleiben unabhängig.",
+  themeFutureGlass: "Future Glass",
+  themeGraphite: "Graphit",
+  themeTide: "Gezeiten",
+  themeForest: "Wald",
+  themeDune: "Düne",
+  customTheme: "Eigenes Design",
+  customizeTheme: "Kopie anpassen",
+  themeCopyName: "{name}-Kopie",
+  themeBackground: "Hintergrund",
+  themeSurface: "Fläche",
+  themeRadius: "Eckenradius",
+  themeShadow: "Schatten",
+  shadowNone: "Keiner",
+  shadowSoft: "Weich",
+  themeTokensHint:
+    "Wähle Hintergrund, Fläche und Akzent für beide Varianten. Text-, Steuerungs- und Fokusfarben werden automatisch berechnet.",
+  invalidTheme:
+    "Verwende Designformat 1, einen Namen mit 1–80 Zeichen, Hexfarben und Flächen mit gemeinsam lesbarem Text (4.5:1).",
+  themeLibrary: "Gespeicherte Designs",
+  themeLibraryHint:
+    "Bis zu 10 Farbdesigns nur in diesem Browser. CSS wird separat gespeichert.",
+  themeSaveLibrary: "In der Browserbibliothek speichern",
+  themeUpdateLibrary: "Gespeichertes Design aktualisieren",
+  themeLibraryFull:
+    "Dieser Browser enthält bereits 10 Designs. Lösche eines, bevor du ein weiteres hinzufügst.",
+  themeStorageError:
+    "Der Browserspeicher ist nicht verfügbar oder voll. Der Entwurf bleibt erhalten. Erlaube die Speicherung und versuche es erneut.",
+  themeLibrarySaved: "Design in diesem Browser gespeichert.",
+  useSavedTheme: "{name} verwenden",
+  deleteSavedTheme: "{name} löschen",
+  deleteThemeTitle: "Dieses gespeicherte Design löschen?",
+  deleteThemeHint:
+    "Nur die Kopie in diesem Browser wird entfernt. Aktuelles Erscheinungsbild und Website-Einstellungen bleiben unverändert.",
+  importTheme: "Design-JSON importieren",
+  importThemeHint:
+    "UTF-8-Farb-JSON, bis zu 16 KiB; ohne CSS oder unbekannte Felder.",
+  confirmThemeImport: "Importiertes Design verwenden",
+  invalidThemeFile:
+    "Wähle eine gültige UTF-8-Design-JSON-Datei mit höchstens 16 KiB, ohne doppelte oder unbekannte Felder.",
+  exportTheme: "Design-JSON exportieren",
+  themeDownload: "Design-Download gestartet.",
+  advancedCSS: "Erweitertes CSS",
+  cssWarning:
+    "CSS kann Bedienelemente verbergen oder die Barrierefreiheit beeinträchtigen. Nutze nur vertrauenswürdiges CSS; es ist nicht geheim. CSP blockiert weiterhin JavaScript und externe Ressourcen.",
+  cssHint:
+    "UTF-8-Text, bis zu 64 KiB. Selektoren und Regeln sind frei; ungültiges CSS wird vom Browser ignoriert.",
+  cssInvalid: "Verwende gültiges UTF-8-CSS ohne NUL mit höchstens 64 KiB.",
+  importCSS: "CSS-Datei importieren",
+  confirmCSSImport: "Importiertes CSS verwenden",
+  exportCSS: "CSS-Datei exportieren",
+  safeAppearance: "Sicheres Erscheinungsbild",
+  safeAppearanceHint:
+    "Falls ein Stil Bedienelemente verdeckt, öffne /?appearance=safe, um eigene Designs und CSS zu deaktivieren. Die Anmeldung bleibt erforderlich.",
+  safeAppearanceActive:
+    "Das sichere Erscheinungsbild ist aktiv. Eigene Stile sind für diese Seitensitzung deaktiviert.",
+  leaveSafeAppearance: "Sicheres Erscheinungsbild verlassen",
+  themePreviewMode: "Vorschaumodus der Seite",
+  themePreviewApply: "Auf der Seite ansehen",
+  themePreviewCancel: "Vorschau beenden",
+  themePreviewHint:
+    "Die Vorschau ist vorübergehend. Escape stellt dein Erscheinungsbild wieder her; Änderungen werden nicht gespeichert.",
+  personalAppearance: "Dein Erscheinungsbild",
+  personalAppearanceHint:
+    "Gilt nur für diesen Browser. Der persönliche Stil ersetzt Farben und CSS der Website; der Modus bleibt unabhängig.",
+  personalSave: "In diesem Browser verwenden",
+  personalSaved: "Persönliches Erscheinungsbild gespeichert.",
+  useSiteAppearance: "Website-Erscheinungsbild verwenden",
+  siteAppearanceHint:
+    "Gemeinsame Vorgaben für Browser ohne persönlichen Stil. Erweitertes CSS ist öffentlich und in Sicherungen enthalten.",
+  healthTitle: "Zustandsprüfung",
+  healthOverview: "Zustandsübersicht",
+  healthNotificationState: "Bestätigter Benachrichtigungszustand: {state}",
+  healthNotificationHint:
+    "Dieser Zustand bestätigt keine Zustellung einer Benachrichtigung.",
+  healthOverviewIntro:
+    "Aktueller Zustand aller Dienste, einschließlich ausgeblendeter Dienste.",
+  healthFilter: "Nach Zustand filtern",
+  healthAllStatuses: "Alle Zustände",
+  healthOverviewHistoryHint:
+    "Die neuesten 100 Ereignisse aller Dienste. Überwachungslücken sind unbekannt und keine gemessene Betriebszeit.",
+  healthEnable: "Diesen Dienst überwachen",
+  healthDescription:
+    "Wenn aktiviert, sendet Nexa Home eine HTTP-GET-Anfrage an diese Adresse. Nur 2xx-Antworten gelten als verfügbar; Weiterleitungen werden nicht verfolgt.",
+  healthUrl: "URL der Zustandsprüfung",
+  healthUrlHint:
+    "Verwende eine vertrauenswürdige Adresse, die der Server erreichen kann. Diese URL ist privat und in Sicherungen enthalten.",
+  healthInterval: "Prüfintervall (Sekunden)",
+  healthIntervalHint:
+    "30–86400 Sekunden. Bei hoher Auslastung können Prüfungen verzögert werden.",
+  invalidHealthUrl:
+    "Gib eine gültige HTTP(S)-URL ohne Zugangsdaten oder Fragment ein.",
+  invalidHealthInterval: "Gib eine ganze Zahl von 30 bis 86400 ein.",
+  healthUp: "Verfügbar",
+  healthDown: "Nicht verfügbar",
+  healthUnknown: "Status unbekannt",
+  healthLastChecked: "Zuletzt geprüft: {time}",
+  healthSavedStatus: "Status der gespeicherten Zustandsprüfung",
+  healthSavedHint:
+    "Dieser Status bezieht sich auf gespeicherte Einstellungen, nicht auf ungespeicherte Änderungen.",
+  healthDisabled: "Überwachung deaktiviert",
+  healthReasonHttp: "Unerwartete HTTP-Antwort",
+  healthReasonTimeout: "Zeitüberschreitung bei der Anfrage",
+  healthReasonDNS: "DNS-Auflösung fehlgeschlagen",
+  healthReasonTLS: "Prüfung des TLS-Zertifikats fehlgeschlagen",
+  healthReasonNetwork: "Netzwerkanfrage fehlgeschlagen",
+  healthHistory: "Letzte Zustandsereignisse",
+  healthHistoryHint:
+    "Nur jüngste Änderungen werden angezeigt. Zeiträume ohne Überwachung sind unbekannt; dies ist keine Verfügbarkeitsberechnung.",
+  healthHistoryEmpty: "Keine jüngsten Zustandsereignisse.",
+  healthHistoryStarted: "Überwachung gestartet oder neu gestartet",
+  restoreAccessTransition:
+    "Bei der Prüfung: {current}; nach der Wiederherstellung: {restored}.",
+  restoreHealthTargets: "Ziele der Zustandsprüfung ({count})",
+  healthRestoreWarning:
+    "Wiederhergestellte Zustandsprüfungen kontaktieren ihre konfigurierten Adressen. Stelle nur vertrauenswürdige Sicherungen wieder her.",
+  serviceImportTitle: "Dienste importieren",
+  serviceImportIntro:
+    "Prüfe eine CSV-Vorschau und füge gültige neue Dienste hinzu. Importierte Dienste sind ausgeblendet; keine Adresse wird kontaktiert.",
+  serviceImportFile: "CSV-Datei",
+  serviceImportHelp:
+    "UTF-8-CSV, bis zu 1 MiB und 5000 Zeilen. Erforderlich: name, url. Optional: category, tags. Schlagwörter mit Semikolon trennen.",
+  serviceImportPreview: "Importvorschau anzeigen",
+  serviceImportReady: "{count} bereit",
+  serviceImportDuplicates: "{count} doppelte URLs übersprungen",
+  serviceImportInvalid: "{count} ungültige Zeilen übersprungen",
+  serviceImportLine: "Zeile {line}",
+  serviceImportReadyStatus: "Bereit",
+  serviceImportDuplicateStatus: "Doppelte URL",
+  serviceImportInvalidStatus: "Ungültig",
+  serviceImportFieldCount: "Die Spaltenzahl stimmt nicht mit dem Kopf überein.",
+  serviceImportInvalidField: "Ungültiges Feld: {field}.",
+  serviceImportInvalidCSV:
+    "Ungültige CSV. Prüfe Kopfzeile, Anführungszeichen und UTF-8-Kodierung.",
+  serviceImportTooLarge: "Die CSV-Datei darf höchstens 1 MiB groß sein.",
+  serviceImportConfirmTitle: "{count} Dienste importieren?",
+  serviceImportConfirmDescription:
+    "Gültige neue Dienste werden ausgeblendet hinzugefügt und fehlende Kategorien und Schlagwörter erstellt. Doppelte und ungültige Zeilen werden übersprungen. Alle Ergänzungen gelingen zusammen oder werden zurückgerollt.",
+  serviceImportDone: "{count} Dienste importiert.",
+  serviceImportChanged:
+    "Die Konfiguration wurde geändert oder steht in Konflikt. Zeige die Dateivorschau erneut an.",
+  serviceImportLimit:
+    "Der Import überschreitet eine Grenze für Dienste, Kategorien, Schlagwörter oder Reihenfolge. Es wurden keine Dienste hinzugefügt.",
+  batchSelectPage: "Diese Seite auswählen",
+  batchSelectService: "{name} auswählen",
+  batchSelected: "{count} ausgewählt",
+  batchAction: "Sammelaktion",
+  batchShow: "Dienste anzeigen",
+  batchHide: "Dienste ausblenden",
+  batchAddTag: "Schlagwort hinzufügen",
+  batchRemoveTag: "Schlagwort entfernen",
+  batchTarget: "Ziel",
+  batchApply: "Auf Auswahl anwenden",
+  batchConfirmTitle: "Ausgewählte Dienste ändern?",
+  batchConfirmDescription:
+    "{count} Dienste werden geändert. Sichtbarkeit oder Kategorie können Dienste auf der öffentlichen Startseite anzeigen.",
+  batchDone: "Ausgewählte Dienste aktualisiert.",
+  installApp: "App installieren",
+  installTitle: "Nexa Home installieren",
+  installBrowser:
+    "Installiere die App über das Browsermenü oder füge sie zum Startbildschirm hinzu. Die Möglichkeiten hängen vom Browser ab.",
+  installApple:
+    "Öffne diese Seite auf dem iPhone oder iPad in Safari, tippe auf Teilen und wähle Zum Home-Bildschirm.",
+  installPrivacy:
+    "Diese Verknüpfung speichert keine Dienste für die Offline-Nutzung. Eine Verbindung und gegebenenfalls eine Anmeldung bleiben erforderlich.",
+  notificationIntro:
+    "Sende Ausfälle und Wiederherstellungen an einen vertrauenswürdigen, auf dem Server konfigurierten Webhook.",
+  notificationEnabled: "Webhook konfiguriert",
+  notificationThresholds:
+    "Ein Ausfall wird nach {failures} aufeinanderfolgenden Fehlschlägen und die Wiederherstellung nach {recoveries} Erfolgen bestätigt.",
+  notificationThresholdHint:
+    "Setze diese globalen Werte mit den folgenden Umgebungsvariablen und starte neu. Aktueller Zustand und Verlauf zeigen weiterhin jede Prüfung.",
+  notificationDisabled: "Benachrichtigungen sind aus",
+  notificationConfigure:
+    "Setze NEXA_NOTIFICATION_WEBHOOK in der Serverumgebung und starte neu. HTTPS ist erforderlich, außer HTTP wurde in einem vertrauenswürdigen Netz ausdrücklich erlaubt.",
+  notificationPrivacy:
+    "Der Empfänger erhält Namen und ID überwachter Dienste, auch versteckter Dienste. Prüf-URLs und Browser-Zugangsdaten werden nicht gesendet. Ein Token in der Webhook-URL gelangt zum Empfänger und kann in dessen Zugriffsprotokollen stehen.",
+  notificationDelivery:
+    "Die Zustellung erfolgt ohne Garantie und Wiederholung; Warteschlange und Status gehen beim Neustart verloren. Eine erfolgreiche Antwort garantiert keine weitere Zustellung.",
+  notificationPending: "Ausstehend: {count}",
+  notificationDropped: "Wegen voller Warteschlange verworfen: {count}",
+  notificationLast: "Letzter Versuch: {time}",
+  notificationNone: "Noch kein Zustellversuch.",
+  notificationSent: "Empfänger meldet Erfolg",
+  notificationFailed: "Zustellung fehlgeschlagen",
+  notificationTest: "Testbenachrichtigung senden",
+  notificationConfirm:
+    "Ein Testereignis an den konfigurierten Empfänger senden? Es enthält keine Dienstdetails.",
+  notificationQueued: "Test eingereiht; prüfe den Zustellstatus unten.",
+  backupReminderTitle: "Sicherungserinnerung",
+  backupCapacityTitle: "Kapazität der portablen Sicherung",
+  backupCapacityUsed: "Belegt",
+  backupCapacityRemaining: "Verfügbar",
+  backupCapacityHint:
+    "Enthält die kodierte Konfiguration, alle gespeicherten Symbole und den gemeinsamen Hintergrund. Eine gespeicherte Sicherung wird nicht geprüft.",
+  backupCapacityWarning:
+    "Die Kapazität ist fast erschöpft. Entferne ungenutzte Symbole oder verkleinere den gemeinsamen Hintergrund, bevor du weitere Inhalte hinzufügst.",
+  backupReminderEmpty:
+    "In diesem Browser ist keine Konfigurationssicherung mit Bildern verzeichnet. Erwäge einen Export.",
+  backupReminderUnavailable:
+    "Dieser Browser konnte die Erinnerung nicht speichern oder lesen. Verwalte deinen Sicherungsplan selbst.",
+  backupReminderLast:
+    "Letzter Downloadstart einer Konfigurationssicherung mit Bildern:",
+  backupReminderDue:
+    "Es sind mindestens 30 Tage vergangen; erwäge einen neuen Sicherungsexport.",
+  backupReminderHint:
+    "Dieser Browser speichert nur den Downloadstart. Er kann nicht prüfen, ob die Datei gespeichert oder extern aufbewahrt wurde.",
+  backupReminderAction: "Sicherung öffnen",
+  commonServicePresets: "Selbst gehostete Apps durchsuchen",
+  commonServicePresetsHint: "Durchsuche den gesamten Katalog und wähle eine App aus, um Name, lokalisierte Beschreibung und integriertes Logo einzutragen. Gib deine lokale Adresse selbst ein; die App-Website wird nicht kontaktiert.",
+  presetHomeAutomation: "Smart-Home-Automatisierung",
+  presetMediaServer: "Selbst gehosteter Medienserver",
+  presetPhotoLibrary: "Foto- und Videobibliothek",
+  presetCloudFiles: "Dateispeicher und Zusammenarbeit",
+  presetNAS: "NAS-Speicherverwaltung",
+  presetVirtualization: "Virtualisierungsverwaltung",
+  presetContainerManagement: "Containerverwaltung",
+  presetMetricsDashboard: "Messwerte und Dashboards",
+  presetAvailabilityMonitoring: "Überwachung der Dienstverfügbarkeit",
+  presetDNSFiltering: "DNS-Filterung und Werbeblocker",
+  presetGitHosting: "Selbst gehostetes Git-Hosting",
+  presetPasswordManager: "Selbst gehosteter Passwortmanager",
+  presetDocumentManagement: "Dokumentenverwaltung",
+  presetFileSync: "Dateisynchronisierung",
+  presetRSSReader: "Selbst gehosteter RSS-Reader",
+  presetReverseProxy: "Reverse-Proxy-Verwaltung",
+  presetRecipeManager: "Selbst gehosteter Rezeptmanager",
+  presetDatabaseManagement: "Datenbankverwaltung",
+  presetCollaboration: "Teamkommunikation und Zusammenarbeit",
+  presetNetworkManagement: "Netzwerk- und Serververwaltung",
+  presetDownloadTools: "Downloadverwaltung",
+  presetBackupRecovery: "Sicherung und Wiederherstellung",
+  presetGeneralSelfHosted: "Selbst gehosteter Webdienst",
+  serviceCatalogCommercial: "Laut Quelle kommerziell oder proprietär",
+  serviceCatalogOpenSource: "Laut Quelle Open-Source-Lizenz",
+  serviceCatalogSearchHint: "Suche nach weiteren Apps im Katalog.",
+  serviceCatalogUnverified: "Lizenz nicht verifiziert",
+  serviceCatalogTab: "App-Logos",
   subtitleHint: "Bis zu 160 Zeichen.",
   accentHint:
     "Text und Bedienelemente werden für einen barrierefreien Kontrast angepasst.",

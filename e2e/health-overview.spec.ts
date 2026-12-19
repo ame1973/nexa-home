@@ -4,7 +4,7 @@ import { test, expect, loginAPI, post } from "./fixtures";
 import { accessibility, layoutAndTargets } from "./accessibility";
 import { fixtureServices } from "../apps/web/src/test/fixtures";
 import { serviceInput } from "../apps/web/src/lib/forms";
-import { localeRegistry } from "../apps/web/src/locales";
+import { localeRegistry } from "../apps/web/src/test/locales";
 
 test("administrator overview combines current private status and bounded events", async ({
   page,

@@ -1,20 +1,269 @@
-import { themeHi } from "./theme-messages";
-import { healthHi } from "./health-messages";
-import { batchHi } from "./batch-messages";
-import { installHi } from "./install-messages";
-import { notificationHi } from "./notification-messages";
-import { backupReminderHi } from "./backup-reminder-messages";
-import { servicePresetMessagesHi } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
-  ...themeHi,
-  ...healthHi,
-  ...batchHi,
-  ...installHi,
-  ...notificationHi,
-  ...backupReminderHi,
-  ...servicePresetMessagesHi,
+  paletteTitle: "रंग पैलेट",
+  paletteHint: "रंग और लेआउट अलग-अलग चुने जाते हैं।",
+  layoutTitle: "मुखपृष्ठ लेआउट",
+  layoutHint: "रंग बदले बिना लेआउट चुनें।",
+  layoutGrouped: "समूहित कार्ड",
+  layoutIndex: "सघन सूची",
+  layoutSide: "किनारे के शीर्षक",
+  layoutShelves: "श्रेणी शेल्फ़",
+  layoutGallery: "बीच की गैलरी",
+  backgroundTitle: "पृष्ठभूमि चित्र",
+  backgroundHint:
+    "PNG, JPEG या WebP; अधिकतम 4 MiB, हर ओर 4096 पिक्सेल और कुल 8,847,360 पिक्सेल।",
+  backgroundPersonalHint:
+    "चित्र केवल इसी ब्राउज़र में रहता है और साइट बैकअप में शामिल नहीं होता।",
+  backgroundSiteHint:
+    "साझा चित्र आगंतुकों को दिखता है और पूरे बैकअप में शामिल होता है।",
+  backgroundChoose: "चित्र चुनें",
+  backgroundNone: "कोई पृष्ठभूमि चित्र नहीं",
+  backgroundUseSite: "साइट की पृष्ठभूमि उपयोग करें",
+  backgroundSelected: "चुना हुआ पृष्ठभूमि चित्र",
+  backgroundSiteActive: "साइट की पृष्ठभूमि उपयोग में है",
+  backgroundNoneActive: "कोई पृष्ठभूमि चित्र नहीं चुना गया",
+  backgroundInvalid: "दी गई सीमा के भीतर मान्य PNG, JPEG या WebP चित्र चुनें।",
+  backgroundStorageError:
+    "चित्र ब्राउज़र में सहेजा नहीं जा सका। ड्राफ़्ट सुरक्षित है।",
+  backgroundCleanupError:
+    "अप्रयुक्त चित्र ब्राउज़र से हटाया नहीं जा सका। इसे हटाने के लिए इस साइट का ब्राउज़र डेटा साफ़ करें।",
+  themeStyles: "थीम शैलियाँ",
+  themeStylesHint:
+    "एक शैली चुनें। हल्का या गहरा मोड, घनत्व और काँच का प्रभाव स्वतंत्र रहते हैं।",
+  themeFutureGlass: "भविष्य का काँच",
+  themeGraphite: "ग्रेफाइट",
+  themeTide: "ज्वार",
+  themeForest: "वन",
+  themeDune: "रेत के टीले",
+  customTheme: "कस्टम थीम",
+  customizeTheme: "एक कॉपी अनुकूलित करें",
+  themeCopyName: "{name} की कॉपी",
+  themeBackground: "पृष्ठभूमि",
+  themeSurface: "सतह",
+  themeRadius: "कोनों की त्रिज्या",
+  themeShadow: "छाया",
+  shadowNone: "कोई नहीं",
+  shadowSoft: "हल्की",
+  themeTokensHint:
+    "दोनों रूपों के लिए पृष्ठभूमि, सतह और मुख्य रंग चुनें। पाठ, नियंत्रण और फ़ोकस के रंग अपने आप निकाले जाते हैं।",
+  invalidTheme:
+    "थीम प्रारूप 1, 1–80 अक्षरों का नाम, हेक्स रंग और समान पठनीय पाठ वाली सतहें (4.5:1) उपयोग करें।",
+  themeLibrary: "सहेजी गई थीम",
+  themeLibraryHint:
+    "केवल इस ब्राउज़र में अधिकतम 10 रंग थीम। CSS अलग से सहेजा जाता है।",
+  themeSaveLibrary: "इस ब्राउज़र की लाइब्रेरी में सहेजें",
+  themeUpdateLibrary: "सहेजी गई थीम अपडेट करें",
+  themeLibraryFull:
+    "इस ब्राउज़र में पहले से 10 थीम हैं। नई जोड़ने से पहले एक हटाएँ।",
+  themeStorageError:
+    "ब्राउज़र स्टोरेज उपलब्ध नहीं है या भरा हुआ है। ड्राफ़्ट रखा गया है; स्टोरेज की अनुमति दें और फिर प्रयास करें।",
+  themeLibrarySaved: "थीम इस ब्राउज़र में सहेजी गई।",
+  useSavedTheme: "{name} उपयोग करें",
+  deleteSavedTheme: "{name} हटाएँ",
+  deleteThemeTitle: "यह सहेजी गई थीम हटाएँ?",
+  deleteThemeHint:
+    "केवल इस ब्राउज़र की कॉपी हटेगी। सक्रिय रूप और साइट सेटिंग नहीं बदलेंगे।",
+  importTheme: "थीम JSON आयात करें",
+  importThemeHint: "UTF-8 रंग JSON, अधिकतम 16 KiB; CSS या अज्ञात फ़ील्ड नहीं।",
+  confirmThemeImport: "आयातित थीम उपयोग करें",
+  invalidThemeFile:
+    "मान्य UTF-8 थीम JSON फ़ाइल चुनें, अधिकतम 16 KiB, बिना दोहराए गए या अज्ञात फ़ील्ड के।",
+  exportTheme: "थीम JSON निर्यात करें",
+  themeDownload: "थीम डाउनलोड शुरू हुआ।",
+  advancedCSS: "उन्नत CSS",
+  cssWarning:
+    "CSS नियंत्रण छिपा सकता है या सुलभता को नुकसान पहुँचा सकता है। केवल विश्वसनीय CSS उपयोग करें; इसमें गोपनीय जानकारी न रखें। CSP अब भी JavaScript और बाहरी संसाधन रोकता है।",
+  cssHint:
+    "UTF-8 पाठ, अधिकतम 64 KiB। चयनकर्ता और नियम स्वतंत्र हैं; ब्राउज़र अमान्य CSS को अनदेखा करता है।",
+  cssInvalid: "NUL के बिना मान्य UTF-8 CSS उपयोग करें, अधिकतम 64 KiB।",
+  importCSS: "CSS फ़ाइल आयात करें",
+  confirmCSSImport: "आयातित CSS उपयोग करें",
+  exportCSS: "CSS फ़ाइल निर्यात करें",
+  safeAppearance: "सुरक्षित रूप",
+  safeAppearanceHint:
+    "यदि शैली नियंत्रण छिपा दे, तो कस्टम थीम और CSS बंद करने के लिए /?appearance=safe खोलें। साइन इन अब भी आवश्यक है।",
+  safeAppearanceActive:
+    "सुरक्षित रूप सक्रिय है। इस पृष्ठ सत्र में कस्टम शैलियाँ बंद हैं।",
+  leaveSafeAppearance: "सुरक्षित रूप से बाहर निकलें",
+  themePreviewMode: "पृष्ठ पूर्वावलोकन मोड",
+  themePreviewApply: "पृष्ठ पर पूर्वावलोकन",
+  themePreviewCancel: "पूर्वावलोकन रोकें",
+  themePreviewHint:
+    "पूर्वावलोकन अस्थायी है। मूल रूप वापस पाने के लिए Escape दबाएँ; बदलाव सहेजे नहीं जाते।",
+  personalAppearance: "आपका रूप",
+  personalAppearanceHint:
+    "केवल इस ब्राउज़र पर लागू होता है। निजी शैली साइट के रंगों और CSS को बदलती है; मोड स्वतंत्र रहता है।",
+  personalSave: "इस ब्राउज़र में उपयोग करें",
+  personalSaved: "निजी रूप सहेजा गया।",
+  useSiteAppearance: "साइट का रूप उपयोग करें",
+  siteAppearanceHint:
+    "निजी शैली न चुनने वाले ब्राउज़र के लिए साझा डिफ़ॉल्ट। उन्नत CSS सार्वजनिक है और बैकअप में शामिल है।",
+  healthTitle: "स्थिति जाँच",
+  healthOverview: "स्थिति का अवलोकन",
+  healthNotificationState: "पुष्ट सूचना स्थिति: {state}",
+  healthNotificationHint: "यह स्थिति सूचना की डिलीवरी की पुष्टि नहीं करती।",
+  healthOverviewIntro: "छिपी सेवाओं सहित सभी सेवाओं की नवीनतम स्थिति देखें।",
+  healthFilter: "स्थिति के अनुसार फ़िल्टर करें",
+  healthAllStatuses: "सभी स्थितियाँ",
+  healthOverviewHistoryHint:
+    "सभी सेवाओं के नवीनतम 100 इवेंट। निगरानी के बिना अवधि अज्ञात है और मापा गया अपटाइम नहीं है।",
+  healthEnable: "इस सेवा की निगरानी करें",
+  healthDescription:
+    "सक्षम होने पर Nexa Home इस पते पर HTTP GET भेजता है। केवल 2xx प्रतिक्रियाएँ उपलब्ध मानी जाती हैं; रीडायरेक्ट का पालन नहीं किया जाता।",
+  healthUrl: "स्थिति जाँच URL",
+  healthUrlHint:
+    "ऐसा भरोसेमंद पता दें जिसे सर्वर एक्सेस कर सके। यह URL निजी है और बैकअप में शामिल होता है।",
+  healthInterval: "जाँच अंतराल (सेकंड)",
+  healthIntervalHint:
+    "30–86400 सेकंड। अधिक काम होने पर जाँच में देरी हो सकती है।",
+  invalidHealthUrl:
+    "क्रेडेंशियल या फ़्रैगमेंट के बिना मान्य HTTP(S) URL दर्ज करें।",
+  invalidHealthInterval: "30 से 86400 के बीच पूर्ण संख्या दर्ज करें।",
+  healthUp: "उपलब्ध",
+  healthDown: "अनुपलब्ध",
+  healthUnknown: "स्थिति अज्ञात",
+  healthLastChecked: "पिछली जाँच: {time}",
+  healthSavedStatus: "सहेजी गई स्थिति जाँच का नतीजा",
+  healthSavedHint:
+    "यह स्थिति सहेजी गई सेटिंग दिखाती है, बिना सहेजे बदलाव नहीं।",
+  healthDisabled: "निगरानी बंद है",
+  healthReasonHttp: "अप्रत्याशित HTTP प्रतिक्रिया",
+  healthReasonTimeout: "अनुरोध का समय समाप्त हुआ",
+  healthReasonDNS: "DNS खोज विफल हुई",
+  healthReasonTLS: "TLS प्रमाणपत्र की जाँच विफल हुई",
+  healthReasonNetwork: "नेटवर्क अनुरोध विफल हुआ",
+  healthHistory: "हाल के स्थिति इवेंट",
+  healthHistoryHint:
+    "केवल हाल के बदलाव दिखाए जाते हैं। निगरानी के बिना अवधि अज्ञात है; यह अपटाइम की गणना नहीं है।",
+  healthHistoryEmpty: "हाल का कोई स्थिति इवेंट नहीं है।",
+  healthHistoryStarted: "निगरानी शुरू या फिर से शुरू हुई",
+  restoreAccessTransition: "जाँच के समय: {current}; बहाली के बाद: {restored}।",
+  restoreHealthTargets: "स्थिति जाँच के पते ({count})",
+  healthRestoreWarning:
+    "बहाल की गई स्थिति जाँचें अपने निर्धारित पतों से जुड़ेंगी। केवल भरोसेमंद बैकअप बहाल करें।",
+  serviceImportTitle: "सेवाएँ आयात करें",
+  serviceImportIntro:
+    "CSV का पूर्वावलोकन करके मान्य नई सेवाएँ जोड़ें। आयातित सेवाएँ छिपी रहती हैं और किसी पते से संपर्क नहीं होता।",
+  serviceImportFile: "CSV फ़ाइल",
+  serviceImportHelp:
+    "UTF-8 CSV, अधिकतम 1 MiB और 5000 पंक्तियाँ। आवश्यक कॉलम: name, url। वैकल्पिक: category, tags। टैग अर्धविराम से अलग करें।",
+  serviceImportPreview: "आयात का पूर्वावलोकन",
+  serviceImportReady: "{count} तैयार",
+  serviceImportDuplicates: "{count} दोहराए URL छोड़े गए",
+  serviceImportInvalid: "{count} अमान्य पंक्तियाँ छोड़ी गईं",
+  serviceImportLine: "पंक्ति {line}",
+  serviceImportReadyStatus: "तैयार",
+  serviceImportDuplicateStatus: "दोहराया URL",
+  serviceImportInvalidStatus: "अमान्य",
+  serviceImportFieldCount: "कॉलम की संख्या शीर्षक से मेल नहीं खाती।",
+  serviceImportInvalidField: "अमान्य फ़ील्ड: {field}।",
+  serviceImportInvalidCSV:
+    "अमान्य CSV। शीर्षक, उद्धरण चिह्न और UTF-8 एन्कोडिंग जाँचें।",
+  serviceImportTooLarge: "CSV फ़ाइल अधिकतम 1 MiB होनी चाहिए।",
+  serviceImportConfirmTitle: "{count} सेवाएँ आयात करें?",
+  serviceImportConfirmDescription:
+    "मान्य नई सेवाएँ छिपी हुई जोड़ी जाएँगी और अनुपस्थित श्रेणियाँ व टैग बनाए जाएँगे। दोहराई और अमान्य पंक्तियाँ छोड़ दी जाएँगी। सभी जोड़ एक साथ सफल होंगे या सभी रद्द होंगे।",
+  serviceImportDone: "{count} सेवाएँ आयात की गईं।",
+  serviceImportChanged:
+    "कॉन्फ़िगरेशन बदल गया या टकराव हुआ। फ़ाइल का पूर्वावलोकन फिर करें।",
+  serviceImportLimit:
+    "आयात सेवा, श्रेणी, टैग या क्रम की सीमा से अधिक है। कोई सेवा नहीं जोड़ी गई।",
+  batchSelectPage: "यह पृष्ठ चुनें",
+  batchSelectService: "{name} चुनें",
+  batchSelected: "{count} चयनित",
+  batchAction: "सामूहिक कार्रवाई",
+  batchShow: "सेवाएँ दिखाएँ",
+  batchHide: "सेवाएँ छिपाएँ",
+  batchAddTag: "टैग जोड़ें",
+  batchRemoveTag: "टैग हटाएँ",
+  batchTarget: "लक्ष्य",
+  batchApply: "चयन पर लागू करें",
+  batchConfirmTitle: "चयनित सेवाओं को बदलें?",
+  batchConfirmDescription:
+    "{count} सेवाएँ बदली जाएँगी। दृश्यता या श्रेणी बदलने से सेवाएँ सार्वजनिक मुखपृष्ठ पर दिख सकती हैं।",
+  batchDone: "चयनित सेवाएँ अपडेट की गईं।",
+  installApp: "ऐप इंस्टॉल करें",
+  installTitle: "Nexa Home इंस्टॉल करें",
+  installBrowser:
+    "ऐप इंस्टॉल करने या उसे होम स्क्रीन पर जोड़ने के लिए ब्राउज़र मेनू का उपयोग करें। उपलब्ध विकल्प ब्राउज़र पर निर्भर हैं।",
+  installApple:
+    "iPhone या iPad पर यह पृष्ठ Safari में खोलें, शेयर पर टैप करें और होम स्क्रीन पर जोड़ें चुनें।",
+  installPrivacy:
+    "यह शॉर्टकट ऑफ़लाइन उपयोग के लिए सेवाओं का डेटा संग्रहित नहीं करता। कनेक्शन और आवश्यक होने पर साइन इन करना अब भी ज़रूरी है।",
+  notificationIntro:
+    "सेवा की विफलता और बहाली की सूचना सर्वर पर कॉन्फ़िगर किए गए विश्वसनीय Webhook को भेजें।",
+  notificationEnabled: "Webhook कॉन्फ़िगर है",
+  notificationThresholds:
+    "लगातार {failures} विफलताओं पर खराबी और लगातार {recoveries} सफलताओं पर बहाली की पुष्टि करें।",
+  notificationThresholdHint:
+    "नीचे दिए परिवेश चर से पूरे सर्वर की सीमा तय करें और पुनः आरंभ करें। वर्तमान स्थिति और इतिहास में हर जाँच दिखती है।",
+  notificationDisabled: "सूचनाएँ बंद हैं",
+  notificationConfigure:
+    "सर्वर परिवेश में NEXA_NOTIFICATION_WEBHOOK सेट करें और पुनः आरंभ करें। विश्वसनीय नेटवर्क पर HTTP को स्पष्ट अनुमति न हो तो HTTPS आवश्यक है।",
+  notificationPrivacy:
+    "प्राप्तकर्ता को छिपी सेवाओं सहित निगरानी वाली सेवाओं का नाम और ID मिलता है। स्वास्थ्य जाँच URL या ब्राउज़र क्रेडेंशियल नहीं भेजे जाते। Webhook URL में मौजूद टोकन प्राप्तकर्ता तक पहुँचता है और उसके एक्सेस लॉग में दिख सकता है।",
+  notificationDelivery:
+    "डिलीवरी का सर्वोत्तम प्रयास किया जाता है, दोबारा प्रयास नहीं होता; पुनः आरंभ पर कतार और स्थिति मिट जाती है। सफल जवाब आगे की डिलीवरी की गारंटी नहीं है।",
+  notificationPending: "प्रतीक्षा में: {count}",
+  notificationDropped: "कतार भरने पर छोड़ी गईं: {count}",
+  notificationLast: "पिछला प्रयास: {time}",
+  notificationNone: "अभी तक भेजने का प्रयास नहीं हुआ।",
+  notificationSent: "प्राप्तकर्ता ने सफल जवाब दिया",
+  notificationFailed: "डिलीवरी विफल",
+  notificationTest: "परीक्षण सूचना भेजें",
+  notificationConfirm:
+    "कॉन्फ़िगर प्राप्तकर्ता को परीक्षण घटना भेजें? इसमें सेवा का विवरण शामिल नहीं होगा।",
+  notificationQueued: "परीक्षण कतार में है; नीचे डिलीवरी स्थिति देखें।",
+  backupReminderTitle: "बैकअप अनुस्मारक",
+  backupCapacityTitle: "पोर्टेबल बैकअप क्षमता",
+  backupCapacityUsed: "उपयोग में",
+  backupCapacityRemaining: "शेष",
+  backupCapacityHint:
+    "इसमें एन्कोड किया गया कॉन्फ़िगरेशन, सभी सहेजे गए आइकन और साझा पृष्ठभूमि शामिल हैं। यह सहेजे गए बैकअप की जाँच नहीं करता।",
+  backupCapacityWarning:
+    "क्षमता लगभग भर गई है। और जोड़ने से पहले अप्रयुक्त आइकन हटाएँ या साझा पृष्ठभूमि का आकार घटाएँ।",
+  backupReminderEmpty:
+    "इस ब्राउज़र में चित्रों सहित कॉन्फ़िगरेशन बैकअप का कोई रिकॉर्ड नहीं है। बैकअप निर्यात करने पर विचार करें।",
+  backupReminderUnavailable:
+    "यह ब्राउज़र अनुस्मारक सहेज या पढ़ नहीं सका। अपना बैकअप कार्यक्रम अलग से रखें।",
+  backupReminderLast:
+    "चित्रों सहित कॉन्फ़िगरेशन बैकअप का पिछला डाउनलोड शुरू हुआ:",
+  backupReminderDue:
+    "कम से कम 30 दिन हो गए हैं; नया बैकअप निर्यात करने पर विचार करें।",
+  backupReminderHint:
+    "यह ब्राउज़र केवल डाउनलोड शुरू होने का समय रखता है। यह पुष्टि नहीं कर सकता कि फ़ाइल सहेजी गई या दूसरी जगह रखी गई है।",
+  backupReminderAction: "बैकअप खोलें",
+  commonServicePresets: "स्व-होस्ट किए गए ऐप ब्राउज़ करें",
+  commonServicePresetsHint: "पूरा कैटलॉग खोजें और ऐप चुनें; उसका नाम, स्थानीयकृत विवरण और शामिल लोगो भर जाएगा। अपना स्थानीय पता स्वयं दर्ज करें; ऐप वेबसाइट से संपर्क नहीं किया जाएगा।",
+  presetHomeAutomation: "स्मार्ट होम स्वचालन",
+  presetMediaServer: "स्व-होस्ट किया गया मीडिया सर्वर",
+  presetPhotoLibrary: "फ़ोटो और वीडियो लाइब्रेरी",
+  presetCloudFiles: "फ़ाइल संग्रहण और सहयोग",
+  presetNAS: "NAS संग्रहण प्रबंधन",
+  presetVirtualization: "वर्चुअलाइज़ेशन प्रबंधन",
+  presetContainerManagement: "कंटेनर प्रबंधन",
+  presetMetricsDashboard: "मेट्रिक्स और डैशबोर्ड",
+  presetAvailabilityMonitoring: "सेवा उपलब्धता निगरानी",
+  presetDNSFiltering: "DNS फ़िल्टरिंग और विज्ञापन अवरोधन",
+  presetGitHosting: "स्व-होस्ट किया गया Git होस्टिंग",
+  presetPasswordManager: "स्व-होस्ट किया गया पासवर्ड मैनेजर",
+  presetDocumentManagement: "दस्तावेज़ प्रबंधन",
+  presetFileSync: "फ़ाइल सिंक्रनाइज़ेशन",
+  presetRSSReader: "स्व-होस्ट किया गया RSS रीडर",
+  presetReverseProxy: "रिवर्स प्रॉक्सी प्रबंधन",
+  presetRecipeManager: "स्व-होस्ट किया गया रेसिपी मैनेजर",
+  presetDatabaseManagement: "डेटाबेस प्रबंधन",
+  presetCollaboration: "टीम संचार और सहयोग",
+  presetNetworkManagement: "नेटवर्क और सर्वर प्रबंधन",
+  presetDownloadTools: "डाउनलोड प्रबंधन",
+  presetBackupRecovery: "बैकअप और पुनर्प्राप्ति",
+  presetGeneralSelfHosted: "स्व-होस्ट की गई वेब सेवा",
+  serviceCatalogCommercial: "स्रोत में व्यावसायिक या स्वामित्व वाला बताया गया है",
+  serviceCatalogOpenSource: "स्रोत में ओपन-सोर्स लाइसेंस बताया गया है",
+  serviceCatalogSearchHint: "कैटलॉग में अन्य ऐप खोजने के लिए खोजें।",
+  serviceCatalogUnverified: "लाइसेंस सत्यापित नहीं",
+  serviceCatalogTab: "ऐप लोगो",
   subtitleHint: "अधिकतम 160 अक्षर।",
   accentHint:
     "पाठ और नियंत्रणों को पढ़ने योग्य कंट्रास्ट के लिए समायोजित किया जाता है।",

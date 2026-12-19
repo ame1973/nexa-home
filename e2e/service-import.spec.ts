@@ -2,7 +2,7 @@ import { once } from "node:events";
 import { createServer } from "node:http";
 import { test, expect, seed, loginAPI, post } from "./fixtures";
 import { accessibility, layoutAndTargets } from "./accessibility";
-import { localeRegistry } from "../apps/web/src/locales";
+import { localeRegistry } from "../apps/web/src/test/locales";
 
 test("CSV preview skips errors and duplicates, rejects stale plans, and adds hidden services atomically", async ({
   page,

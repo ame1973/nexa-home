@@ -1,7 +1,7 @@
 import { test, expect, loginUI, loginAPI } from "./fixtures";
 import { accessibility, layoutAndTargets } from "./accessibility";
 import { backupReminderKey } from "../apps/web/src/lib/backup-reminder";
-import { localeRegistry } from "../apps/web/src/locales";
+import { localeRegistry } from "../apps/web/src/test/locales";
 
 test("backup reminder records only started image-inclusive exports in this browser", async ({
   page,

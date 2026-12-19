@@ -1,39 +1,72 @@
-import { ar } from "./ar";
-import { de } from "./de";
-import { en, type MessageKey } from "./en";
-import { es } from "./es";
-import { fr } from "./fr";
-import { hi } from "./hi";
-import { ja } from "./ja";
-import { ko } from "./ko";
-import { ptBR } from "./pt-BR";
-import { ru } from "./ru";
-import { zhHant } from "./zh-Hant";
-import { zhHans } from "./zh-Hans";
+import type { MessageKey } from "./en";
 
 export const localeRegistry = {
-  "zh-Hant": { nativeName: "繁體中文", direction: "ltr", messages: zhHant },
-  "zh-Hans": { nativeName: "简体中文", direction: "ltr", messages: zhHans },
-  en: { nativeName: "English", direction: "ltr", messages: en },
-  ja: { nativeName: "日本語", direction: "ltr", messages: ja },
-  ko: { nativeName: "한국어", direction: "ltr", messages: ko },
-  es: { nativeName: "Español", direction: "ltr", messages: es },
-  fr: { nativeName: "Français", direction: "ltr", messages: fr },
-  de: { nativeName: "Deutsch", direction: "ltr", messages: de },
+  "zh-Hant": {
+    nativeName: "繁體中文",
+    direction: "ltr",
+    load: () => import("./zh-Hant").then((module) => module.zhHant),
+  },
+  "zh-Hans": {
+    nativeName: "简体中文",
+    direction: "ltr",
+    load: () => import("./zh-Hans").then((module) => module.zhHans),
+  },
+  en: {
+    nativeName: "English",
+    direction: "ltr",
+    load: () => import("./en").then((module) => module.en),
+  },
+  ja: {
+    nativeName: "日本語",
+    direction: "ltr",
+    load: () => import("./ja").then((module) => module.ja),
+  },
+  ko: {
+    nativeName: "한국어",
+    direction: "ltr",
+    load: () => import("./ko").then((module) => module.ko),
+  },
+  es: {
+    nativeName: "Español",
+    direction: "ltr",
+    load: () => import("./es").then((module) => module.es),
+  },
+  fr: {
+    nativeName: "Français",
+    direction: "ltr",
+    load: () => import("./fr").then((module) => module.fr),
+  },
+  de: {
+    nativeName: "Deutsch",
+    direction: "ltr",
+    load: () => import("./de").then((module) => module.de),
+  },
   "pt-BR": {
     nativeName: "Português (Brasil)",
     direction: "ltr",
-    messages: ptBR,
+    load: () => import("./pt-BR").then((module) => module.ptBR),
   },
-  ru: { nativeName: "Русский", direction: "ltr", messages: ru },
-  ar: { nativeName: "العربية", direction: "rtl", messages: ar },
-  hi: { nativeName: "हिन्दी", direction: "ltr", messages: hi },
+  ru: {
+    nativeName: "Русский",
+    direction: "ltr",
+    load: () => import("./ru").then((module) => module.ru),
+  },
+  ar: {
+    nativeName: "العربية",
+    direction: "rtl",
+    load: () => import("./ar").then((module) => module.ar),
+  },
+  hi: {
+    nativeName: "हिन्दी",
+    direction: "ltr",
+    load: () => import("./hi").then((module) => module.hi),
+  },
 } as const satisfies Record<
   string,
   {
     nativeName: string;
     direction: "ltr" | "rtl";
-    messages: Record<MessageKey, string>;
+    load: () => Promise<Record<MessageKey, string>>;
   }
 >;
 
@@ -58,4 +91,29 @@ export function detectLocale(
     }
   }
   return "zh-Hant";
+}
+
+type Messages = Record<MessageKey, string>;
+const messages = new Map<Locale, Messages>();
+const pending = new Map<Locale, Promise<Messages>>();
+
+export function cachedMessages(locale: Locale) {
+  return messages.get(locale);
+}
+
+export function loadMessages(locale: Locale): Promise<Messages> {
+  const current = pending.get(locale);
+  if (current) return current;
+  const request = localeRegistry[locale]
+    .load()
+    .then((dictionary) => {
+      messages.set(locale, dictionary);
+      return dictionary;
+    })
+    .catch((error) => {
+      if (locale === "zh-Hant") throw error;
+      return loadMessages("zh-Hant");
+    });
+  pending.set(locale, request);
+  return request;
 }

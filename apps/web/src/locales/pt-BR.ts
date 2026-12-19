@@ -1,20 +1,274 @@
-import { themePtBR } from "./theme-messages";
-import { healthPtBR } from "./health-messages";
-import { batchPtBR } from "./batch-messages";
-import { installPtBR } from "./install-messages";
-import { notificationPtBR } from "./notification-messages";
-import { backupReminderPtBR } from "./backup-reminder-messages";
-import { servicePresetMessagesPtBR } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
-  ...themePtBR,
-  ...healthPtBR,
-  ...batchPtBR,
-  ...installPtBR,
-  ...notificationPtBR,
-  ...backupReminderPtBR,
-  ...servicePresetMessagesPtBR,
+  paletteTitle: "Paleta de cores",
+  paletteHint: "Cores e layout são escolhidos separadamente.",
+  layoutTitle: "Layout da página inicial",
+  layoutHint: "Escolha o layout sem alterar as cores.",
+  layoutGrouped: "Cartões agrupados",
+  layoutIndex: "Índice compacto",
+  layoutSide: "Títulos laterais",
+  layoutShelves: "Prateleiras",
+  layoutGallery: "Galeria centralizada",
+  backgroundTitle: "Imagem de fundo",
+  backgroundHint:
+    "PNG, JPEG ou WebP; até 4 MiB, 4096 pixels por lado e 8.847.360 pixels no total.",
+  backgroundPersonalHint:
+    "A imagem permanece neste navegador e não entra nos backups do site.",
+  backgroundSiteHint:
+    "A imagem compartilhada é visível aos visitantes e incluída nos backups completos.",
+  backgroundChoose: "Escolher imagem",
+  backgroundNone: "Sem imagem de fundo",
+  backgroundUseSite: "Usar fundo do site",
+  backgroundSelected: "Imagem de fundo selecionada",
+  backgroundSiteActive: "Usando o fundo do site",
+  backgroundNoneActive: "Nenhuma imagem de fundo",
+  backgroundInvalid:
+    "Escolha um PNG, JPEG ou WebP válido dentro dos limites informados.",
+  backgroundStorageError:
+    "Não foi possível salvar a imagem no navegador. O rascunho foi mantido.",
+  backgroundCleanupError:
+    "Não foi possível remover uma imagem não utilizada do navegador. Limpe os dados deste site no navegador para removê-la.",
+  themeStyles: "Estilos de tema",
+  themeStylesHint:
+    "Escolha um estilo. O modo claro ou escuro, a densidade e o vidro são independentes.",
+  themeFutureGlass: "Vidro futuro",
+  themeGraphite: "Grafite",
+  themeTide: "Maré",
+  themeForest: "Floresta",
+  themeDune: "Duna",
+  customTheme: "Tema personalizado",
+  customizeTheme: "Personalizar uma cópia",
+  themeCopyName: "Cópia de {name}",
+  themeBackground: "Fundo",
+  themeSurface: "Superfície",
+  themeRadius: "Raio dos cantos",
+  themeShadow: "Sombra",
+  shadowNone: "Nenhuma",
+  shadowSoft: "Suave",
+  themeTokensHint:
+    "Escolha fundo, superfície e destaque para as duas variantes. As cores do texto, dos controles e do foco são calculadas automaticamente.",
+  invalidTheme:
+    "Use o formato de tema 1, um nome de 1–80 caracteres, cores hexadecimais e superfícies com texto legível em comum (4.5:1).",
+  themeLibrary: "Temas salvos",
+  themeLibraryHint:
+    "Até 10 temas de cores somente neste navegador. O CSS é salvo separadamente.",
+  themeSaveLibrary: "Salvar na biblioteca deste navegador",
+  themeUpdateLibrary: "Atualizar tema salvo",
+  themeLibraryFull:
+    "Este navegador já tem 10 temas. Exclua um antes de adicionar outro.",
+  themeStorageError:
+    "O armazenamento do navegador está indisponível ou cheio. O rascunho foi mantido; permita o armazenamento e tente novamente.",
+  themeLibrarySaved: "Tema salvo neste navegador.",
+  useSavedTheme: "Usar {name}",
+  deleteSavedTheme: "Excluir {name}",
+  deleteThemeTitle: "Excluir este tema salvo?",
+  deleteThemeHint:
+    "Somente a cópia deste navegador será removida. A aparência ativa e as configurações do site não mudam.",
+  importTheme: "Importar JSON de tema",
+  importThemeHint:
+    "JSON de cores UTF-8, até 16 KiB; sem CSS ou campos desconhecidos.",
+  confirmThemeImport: "Usar tema importado",
+  invalidThemeFile:
+    "Escolha um JSON de tema UTF-8 válido, com no máximo 16 KiB, sem campos duplicados ou desconhecidos.",
+  exportTheme: "Exportar JSON de tema",
+  themeDownload: "Download do tema iniciado.",
+  advancedCSS: "CSS avançado",
+  cssWarning:
+    "O CSS pode ocultar controles ou prejudicar a acessibilidade. Use apenas CSS confiável; ele não é secreto. A CSP continua bloqueando JavaScript e recursos externos.",
+  cssHint:
+    "Texto UTF-8, até 64 KiB. Seletores e regras são livres; o navegador ignora CSS inválido.",
+  cssInvalid: "Use CSS UTF-8 válido sem NUL, com no máximo 64 KiB.",
+  importCSS: "Importar arquivo CSS",
+  confirmCSSImport: "Usar CSS importado",
+  exportCSS: "Exportar arquivo CSS",
+  safeAppearance: "Aparência segura",
+  safeAppearanceHint:
+    "Se um estilo ocultar controles, abra /?appearance=safe para desativar temas personalizados e CSS. Ainda é necessário entrar.",
+  safeAppearanceActive:
+    "A aparência segura está ativa. Os estilos personalizados estão desativados nesta sessão de página.",
+  leaveSafeAppearance: "Sair da aparência segura",
+  themePreviewMode: "Modo de prévia da página",
+  themePreviewApply: "Visualizar na página",
+  themePreviewCancel: "Parar prévia",
+  themePreviewHint:
+    "A prévia é temporária. Pressione Escape para restaurar a aparência; nenhuma alteração é salva.",
+  personalAppearance: "Sua aparência",
+  personalAppearanceHint:
+    "Aplica-se apenas a este navegador. O estilo pessoal substitui as cores e o CSS do site; o modo é independente.",
+  personalSave: "Usar neste navegador",
+  personalSaved: "Aparência pessoal salva.",
+  useSiteAppearance: "Usar aparência do site",
+  siteAppearanceHint:
+    "Padrões compartilhados para navegadores sem estilo pessoal. O CSS avançado é público e incluído nos backups.",
+  healthTitle: "Verificação de integridade",
+  healthOverview: "Visão geral de integridade",
+  healthNotificationState: "Estado de notificação confirmado: {state}",
+  healthNotificationHint:
+    "Este estado não confirma a entrega de uma notificação.",
+  healthOverviewIntro:
+    "Estado mais recente de todos os serviços, incluindo os ocultos.",
+  healthFilter: "Filtrar por estado",
+  healthAllStatuses: "Todos os estados",
+  healthOverviewHistoryHint:
+    "Os 100 eventos mais recentes de todos os serviços. Períodos sem monitoramento são desconhecidos e não são tempo de atividade medido.",
+  healthEnable: "Monitorar este serviço",
+  healthDescription:
+    "Quando ativado, o Nexa Home envia uma solicitação HTTP GET para este endereço. Apenas respostas 2xx indicam disponibilidade; redirecionamentos não são seguidos.",
+  healthUrl: "URL de verificação",
+  healthUrlHint:
+    "Use um endereço confiável acessível pelo servidor. Esta URL é privada e incluída nos backups.",
+  healthInterval: "Intervalo de verificação (segundos)",
+  healthIntervalHint:
+    "30–86400 segundos. Uma carga elevada pode atrasar as verificações.",
+  invalidHealthUrl:
+    "Digite uma URL HTTP(S) válida sem credenciais ou fragmentos.",
+  invalidHealthInterval: "Digite um número inteiro entre 30 e 86400.",
+  healthUp: "Disponível",
+  healthDown: "Indisponível",
+  healthUnknown: "Estado desconhecido",
+  healthLastChecked: "Última verificação: {time}",
+  healthSavedStatus: "Estado da verificação salva",
+  healthSavedHint:
+    "Este estado reflete os ajustes salvos, não as alterações ainda não salvas.",
+  healthDisabled: "Monitoramento desativado",
+  healthReasonHttp: "Resposta HTTP inesperada",
+  healthReasonTimeout: "A solicitação excedeu o tempo limite",
+  healthReasonDNS: "Falha na consulta DNS",
+  healthReasonTLS: "Falha na verificação do certificado TLS",
+  healthReasonNetwork: "Falha na solicitação de rede",
+  healthHistory: "Eventos recentes de integridade",
+  healthHistoryHint:
+    "Somente alterações recentes são exibidas. Períodos sem monitoramento são desconhecidos; isto não calcula o tempo de atividade.",
+  healthHistoryEmpty: "Nenhum evento recente de integridade.",
+  healthHistoryStarted: "Monitoramento iniciado ou reiniciado",
+  restoreAccessTransition:
+    "Na validação: {current}; após restaurar: {restored}.",
+  restoreHealthTargets: "Destinos das verificações ({count})",
+  healthRestoreWarning:
+    "As verificações restauradas acessarão os endereços configurados. Restaure apenas backups confiáveis.",
+  serviceImportTitle: "Importar serviços",
+  serviceImportIntro:
+    "Visualize um CSV e adicione serviços novos válidos. Os serviços importados ficam ocultos e nenhum endereço é acessado.",
+  serviceImportFile: "Arquivo CSV",
+  serviceImportHelp:
+    "CSV UTF-8, até 1 MiB e 5000 linhas. Colunas obrigatórias: name, url. Opcionais: category, tags. Separe as etiquetas por ponto e vírgula.",
+  serviceImportPreview: "Visualizar importação",
+  serviceImportReady: "{count} prontos",
+  serviceImportDuplicates: "{count} URLs duplicadas ignoradas",
+  serviceImportInvalid: "{count} linhas inválidas ignoradas",
+  serviceImportLine: "Linha {line}",
+  serviceImportReadyStatus: "Pronto",
+  serviceImportDuplicateStatus: "URL duplicada",
+  serviceImportInvalidStatus: "Inválido",
+  serviceImportFieldCount: "O número de colunas não corresponde ao cabeçalho.",
+  serviceImportInvalidField: "Campo inválido: {field}.",
+  serviceImportInvalidCSV:
+    "CSV inválido. Verifique cabeçalhos, aspas e codificação UTF-8.",
+  serviceImportTooLarge: "O arquivo CSV deve ter no máximo 1 MiB.",
+  serviceImportConfirmTitle: "Importar {count} serviços?",
+  serviceImportConfirmDescription:
+    "Serviços novos válidos são adicionados como ocultos e categorias e etiquetas ausentes são criadas. Linhas duplicadas ou inválidas são ignoradas. Todas as adições são aplicadas juntas ou canceladas.",
+  serviceImportDone: "{count} serviços importados.",
+  serviceImportChanged:
+    "A configuração mudou ou houve conflito. Visualize o arquivo novamente.",
+  serviceImportLimit:
+    "A importação excede um limite de serviços, categorias, etiquetas ou ordem. Nenhum serviço foi adicionado.",
+  batchSelectPage: "Selecionar esta página",
+  batchSelectService: "Selecionar {name}",
+  batchSelected: "{count} selecionados",
+  batchAction: "Ação em lote",
+  batchShow: "Mostrar serviços",
+  batchHide: "Ocultar serviços",
+  batchAddTag: "Adicionar etiqueta",
+  batchRemoveTag: "Remover etiqueta",
+  batchTarget: "Destino",
+  batchApply: "Aplicar à seleção",
+  batchConfirmTitle: "Alterar os serviços selecionados?",
+  batchConfirmDescription:
+    "Serão alterados {count} serviços. Alterar a visibilidade ou categoria pode exibi-los na página pública.",
+  batchDone: "Serviços selecionados atualizados.",
+  installApp: "Instalar aplicativo",
+  installTitle: "Instalar o Nexa Home",
+  installBrowser:
+    "Use o menu do navegador para instalar o aplicativo ou adicioná-lo à tela inicial. As opções dependem do navegador.",
+  installApple:
+    "No iPhone ou iPad, abra esta página no Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.",
+  installPrivacy:
+    "Este atalho não armazena serviços para uso off-line. Uma conexão e, quando necessário, o acesso à conta continuam sendo exigidos.",
+  notificationIntro:
+    "Envie falhas e recuperações dos serviços a um webhook confiável configurado no servidor.",
+  notificationEnabled: "Webhook configurado",
+  notificationThresholds:
+    "Confirme uma falha após {failures} erros consecutivos e a recuperação após {recoveries} sucessos consecutivos.",
+  notificationThresholdHint:
+    "Defina esses valores globais com as variáveis de ambiente abaixo e reinicie. O estado atual e o histórico continuam exibindo cada verificação.",
+  notificationDisabled: "Notificações desativadas",
+  notificationConfigure:
+    "Defina NEXA_NOTIFICATION_WEBHOOK no ambiente do servidor e reinicie. HTTPS é obrigatório, a menos que HTTP seja explicitamente permitido em uma rede confiável.",
+  notificationPrivacy:
+    "O destinatário recebe o nome e o ID dos serviços monitorados, inclusive os ocultos. URLs de verificação e credenciais do navegador não são enviados. Um token na URL do webhook chega ao destinatário e pode aparecer nos registros de acesso.",
+  notificationDelivery:
+    "A entrega é de melhor esforço, sem novas tentativas; a fila e o estado são perdidos ao reiniciar. Uma resposta bem-sucedida não garante a entrega posterior.",
+  notificationPending: "Pendentes: {count}",
+  notificationDropped: "Descartadas por fila cheia: {count}",
+  notificationLast: "Última tentativa: {time}",
+  notificationNone: "Nenhuma tentativa de envio ainda.",
+  notificationSent: "O destinatário respondeu com sucesso",
+  notificationFailed: "Falha na entrega",
+  notificationTest: "Enviar notificação de teste",
+  notificationConfirm:
+    "Enviar um evento de teste ao destinatário configurado? Ele não inclui detalhes de serviços.",
+  notificationQueued: "Teste na fila; confira o estado da entrega abaixo.",
+  backupReminderTitle: "Lembrete de backup",
+  backupCapacityTitle: "Capacidade do backup portátil",
+  backupCapacityUsed: "Usado",
+  backupCapacityRemaining: "Disponível",
+  backupCapacityHint:
+    "Inclui a configuração, todos os ícones salvos e o fundo compartilhado após a codificação. Não verifica um backup salvo.",
+  backupCapacityWarning:
+    "A capacidade está quase cheia. Remova ícones não usados ou reduza o fundo compartilhado antes de adicionar mais.",
+  backupReminderEmpty:
+    "Não há registro neste navegador de um backup de configuração com imagens. Considere exportar um.",
+  backupReminderUnavailable:
+    "Este navegador não conseguiu salvar ou ler o lembrete. Mantenha seu próprio calendário de backups.",
+  backupReminderLast:
+    "Último início de download de backup de configuração com imagens:",
+  backupReminderDue:
+    "Já se passaram pelo menos 30 dias; considere exportar um novo backup.",
+  backupReminderHint:
+    "Este navegador armazena apenas o início do download. Ele não pode verificar se o arquivo foi salvo ou mantido fora do local.",
+  backupReminderAction: "Abrir backup",
+  commonServicePresets: "Explorar aplicativos auto-hospedados",
+  commonServicePresetsHint: "Pesquise em todo o catálogo e escolha um aplicativo para preencher o nome, a descrição localizada e o logotipo incluído. Informe seu endereço local; o site do aplicativo não é acessado.",
+  presetHomeAutomation: "Automação residencial",
+  presetMediaServer: "Servidor de mídia auto-hospedado",
+  presetPhotoLibrary: "Biblioteca de fotos e vídeos",
+  presetCloudFiles: "Armazenamento de arquivos e colaboração",
+  presetNAS: "Administração de armazenamento NAS",
+  presetVirtualization: "Gerenciamento de virtualização",
+  presetContainerManagement: "Gerenciamento de contêineres",
+  presetMetricsDashboard: "Métricas e painéis",
+  presetAvailabilityMonitoring: "Monitoramento da disponibilidade dos serviços",
+  presetDNSFiltering: "Filtragem de DNS e bloqueio de anúncios",
+  presetGitHosting: "Hospedagem Git auto-hospedada",
+  presetPasswordManager: "Gerenciador de senhas auto-hospedado",
+  presetDocumentManagement: "Gerenciamento de documentos",
+  presetFileSync: "Sincronização de arquivos",
+  presetRSSReader: "Leitor RSS auto-hospedado",
+  presetReverseProxy: "Gerenciamento de proxy reverso",
+  presetRecipeManager: "Gerenciador de receitas auto-hospedado",
+  presetDatabaseManagement: "Administração de bancos de dados",
+  presetCollaboration: "Comunicação e colaboração em equipe",
+  presetNetworkManagement: "Administração de redes e servidores",
+  presetDownloadTools: "Gerenciamento de downloads",
+  presetBackupRecovery: "Backup e recuperação",
+  presetGeneralSelfHosted: "Serviço web auto-hospedado",
+  serviceCatalogCommercial: "Indicada como comercial ou proprietária",
+  serviceCatalogOpenSource: "Licença indicada como código aberto",
+  serviceCatalogSearchHint: "Pesquise para encontrar outros aplicativos no catálogo.",
+  serviceCatalogUnverified: "Licença não verificada",
+  serviceCatalogTab: "Logos de apps",
   subtitleHint: "Até 160 caracteres.",
   accentHint:
     "O texto e os controles são ajustados para manter um contraste acessível.",

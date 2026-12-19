@@ -1,5 +1,7 @@
 import {
   createContext,
+  use,
+  startTransition,
   useContext,
   useCallback,
   useEffect,
@@ -22,7 +24,14 @@ import {
 } from "@/lib/themes";
 import { isBackgroundId, readPersonalBackground } from "@/lib/background";
 import type { MessageKey } from "@/locales/en";
-import { detectLocale, isLocale, localeRegistry, type Locale } from "@/locales";
+import {
+  cachedMessages,
+  loadMessages,
+  detectLocale,
+  isLocale,
+  localeRegistry,
+  type Locale,
+} from "@/locales";
 
 export { detectLocale } from "@/locales";
 export type { Locale } from "@/locales";
@@ -34,6 +43,7 @@ const subscribeSystem = (notify: () => void) => {
 };
 const Preferences = createContext<{
   locale: Locale;
+  messages: Record<MessageKey, string>;
   setLocale(value: Locale): void;
   direction: "ltr" | "rtl";
   theme: ThemeChoice;
@@ -57,10 +67,14 @@ export function PreferencesProvider({
   children: ReactNode;
   appearance?: Appearance;
 }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
+  const [requestedLocale, setLocaleState] = useState<Locale>(() => {
     const saved = preference("nexa.locale");
     return isLocale(saved) ? saved : detectLocale();
   });
+  const messages =
+    cachedMessages(requestedLocale) ?? use(loadMessages(requestedLocale));
+  const locale =
+    messages === cachedMessages(requestedLocale) ? requestedLocale : "zh-Hant";
   const [theme, setThemeState] = useState<ThemeChoice>(() => {
     const saved = preference("nexa.theme");
     return saved === "dark" || saved === "light" || saved === "system"
@@ -170,6 +184,7 @@ export function PreferencesProvider({
       <Preferences
         value={{
           locale,
+          messages,
           direction,
           theme,
           resolvedTheme,
@@ -184,7 +199,7 @@ export function PreferencesProvider({
           safeMode: window.NexaTheme.safeMode,
           setLocale(value) {
             persist("nexa.locale", value);
-            setLocaleState(value);
+            startTransition(() => setLocaleState(value));
           },
           setTheme(value) {
             persist("nexa.theme", value);
@@ -204,11 +219,11 @@ export function usePreferences() {
   return value;
 }
 export function useI18n() {
-  const { locale } = usePreferences();
+  const { locale, messages } = usePreferences();
   return {
     locale,
     t(key: MessageKey, values: Record<string, string | number> = {}) {
-      const template = localeRegistry[locale].messages[key];
+      const template = messages[key];
       return template.replace(/\{(\w+)\}/g, (_, name: string) =>
         String(values[name] ?? `{${name}}`),
       );

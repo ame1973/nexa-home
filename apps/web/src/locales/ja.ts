@@ -1,20 +1,272 @@
-import { themeJa } from "./theme-messages";
-import { healthJa } from "./health-messages";
-import { batchJa } from "./batch-messages";
-import { installJa } from "./install-messages";
-import { notificationJa } from "./notification-messages";
-import { backupReminderJa } from "./backup-reminder-messages";
-import { servicePresetMessagesJa } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
-  ...themeJa,
-  ...healthJa,
-  ...batchJa,
-  ...installJa,
-  ...notificationJa,
-  ...backupReminderJa,
-  ...servicePresetMessagesJa,
+  paletteTitle: "カラーパレット",
+  paletteHint: "色とレイアウトは個別に選択できます。",
+  layoutTitle: "ホームのレイアウト",
+  layoutHint: "色を変えずにレイアウトを選択します。",
+  layoutGrouped: "グループカード",
+  layoutIndex: "コンパクトな一覧",
+  layoutSide: "横の見出し",
+  layoutShelves: "分類棚",
+  layoutGallery: "中央揃えのギャラリー",
+  backgroundTitle: "背景画像",
+  backgroundHint:
+    "PNG、JPEG、WebP。最大 4 MiB、各辺 4096 ピクセル、合計 8,847,360 ピクセル。",
+  backgroundPersonalHint:
+    "画像はこのブラウザーにのみ保存され、サイトのバックアップには含まれません。",
+  backgroundSiteHint:
+    "共有画像は訪問者に表示され、完全バックアップに含まれます。",
+  backgroundChoose: "画像を選択",
+  backgroundNone: "背景画像なし",
+  backgroundUseSite: "サイトの背景を使用",
+  backgroundSelected: "選択した背景画像",
+  backgroundSiteActive: "サイトの背景を使用中",
+  backgroundNoneActive: "背景画像は未選択",
+  backgroundInvalid: "制限内の有効な PNG、JPEG、WebP 画像を選択してください。",
+  backgroundStorageError:
+    "画像をブラウザーに保存できませんでした。下書きは保持されます。",
+  backgroundCleanupError:
+    "不要な画像をブラウザーから削除できませんでした。削除するには、このサイトのブラウザーデータを消去してください。",
+  themeStyles: "テーマのスタイル",
+  themeStylesHint:
+    "スタイルを選択します。明暗モード、密度、ガラス効果は個別に設定できます。",
+  themeFutureGlass: "フューチャーグラス",
+  themeGraphite: "グラファイト",
+  themeTide: "潮流",
+  themeForest: "森林",
+  themeDune: "砂丘",
+  customTheme: "カスタムテーマ",
+  customizeTheme: "コピーをカスタマイズ",
+  themeCopyName: "{name} のコピー",
+  themeBackground: "背景",
+  themeSurface: "表面",
+  themeRadius: "角の丸み",
+  themeShadow: "影",
+  shadowNone: "なし",
+  shadowSoft: "柔らかい影",
+  themeTokensHint:
+    "明暗両方の背景、表面、アクセントを設定します。文字、コントロール、フォーカスの色は自動調整されます。",
+  invalidTheme:
+    "テーマ形式 1、1–80 文字の名前、十六進カラー、読みやすい文字色を共有できる背景と表面（4.5:1）を使用してください。",
+  themeLibrary: "保存したテーマ",
+  themeLibraryHint:
+    "このブラウザーに最大 10 個の配色テーマを保存できます。CSS は別に保存されます。",
+  themeSaveLibrary: "このブラウザーのライブラリに保存",
+  themeUpdateLibrary: "保存したテーマを更新",
+  themeLibraryFull:
+    "テーマがすでに 10 個あります。追加する前に削除してください。",
+  themeStorageError:
+    "ブラウザーの保存領域が利用できないか満杯です。下書きは保持されています。保存を許可して再試行してください。",
+  themeLibrarySaved: "このブラウザーにテーマを保存しました。",
+  useSavedTheme: "{name} を使用",
+  deleteSavedTheme: "{name} を削除",
+  deleteThemeTitle: "保存したテーマを削除しますか？",
+  deleteThemeHint:
+    "このブラウザーのコピーのみ削除します。現在の外観とサイト設定は変わりません。",
+  importTheme: "テーマ JSON をインポート",
+  importThemeHint:
+    "UTF-8 の配色 JSON、上限 16 KiB。CSS や未知のフィールドは使用できません。",
+  confirmThemeImport: "インポートしたテーマを使用",
+  invalidThemeFile:
+    "有効な UTF-8 テーマ JSON を選択してください。上限 16 KiB、重複や未知のフィールドは使用できません。",
+  exportTheme: "テーマ JSON をエクスポート",
+  themeDownload: "テーマのダウンロードを開始しました。",
+  advancedCSS: "詳細 CSS",
+  cssWarning:
+    "CSS は操作項目を隠したりアクセシビリティを損ねる場合があります。信頼できる CSS のみ使用し、機密情報は含めないでください。CSP による JavaScript と外部リソースの制限は維持されます。",
+  cssHint:
+    "UTF-8 テキスト、上限 64 KiB。セレクターや規則に制限はありません。無効な CSS はブラウザーが無視します。",
+  cssInvalid:
+    "NUL を含まない有効な UTF-8 CSS を使用してください。上限 64 KiB。",
+  importCSS: "CSS ファイルをインポート",
+  confirmCSSImport: "インポートした CSS を使用",
+  exportCSS: "CSS ファイルをエクスポート",
+  safeAppearance: "セーフ外観",
+  safeAppearanceHint:
+    "操作項目が隠れた場合は /?appearance=safe を開くとカスタムテーマと CSS を無効にできます。ログインは引き続き必要です。",
+  safeAppearanceActive:
+    "セーフ外観が有効です。このページのセッションではカスタムスタイルを適用しません。",
+  leaveSafeAppearance: "セーフ外観を終了",
+  themePreviewMode: "ページのプレビューモード",
+  themePreviewApply: "ページでプレビュー",
+  themePreviewCancel: "プレビューを停止",
+  themePreviewHint:
+    "プレビューは一時的です。Escape で元の外観に戻ります。変更は保存されません。",
+  personalAppearance: "個人の外観",
+  personalAppearanceHint:
+    "このブラウザーのみに適用します。個人のスタイルはサイトの配色と CSS を置き換えます。明暗モードは独立しています。",
+  personalSave: "このブラウザーで使用",
+  personalSaved: "個人の外観を保存しました。",
+  useSiteAppearance: "サイトの外観を使用",
+  siteAppearanceHint:
+    "個人のスタイルを選択していないブラウザーに適用する共通設定です。詳細 CSS は公開され、バックアップにも含まれます。",
+  healthTitle: "ヘルスチェック",
+  healthOverview: "状態の概要",
+  healthNotificationState: "確定した通知状態：{state}",
+  healthNotificationHint: "この状態は通知が配信されたことを意味しません。",
+  healthOverviewIntro:
+    "非表示のサービスを含む、すべてのサービスの最新状態を確認できます。",
+  healthFilter: "状態で絞り込み",
+  healthAllStatuses: "すべての状態",
+  healthOverviewHistoryHint:
+    "全サービスの最新 100 件を表示します。監視していない期間は不明であり、稼働時間には含まれません。",
+  healthEnable: "このサービスを監視",
+  healthDescription:
+    "有効にすると、Nexa Home は指定先に HTTP GET を送信します。2xx 応答のみを稼働中とし、リダイレクトは追跡しません。",
+  healthUrl: "ヘルスチェック URL",
+  healthUrlHint:
+    "サーバーから到達できる信頼済みのアドレスを指定してください。この URL は非公開ですが、バックアップに含まれます。",
+  healthInterval: "チェック間隔（秒）",
+  healthIntervalHint:
+    "30–86400 秒。監視対象が多い場合、チェックが遅れることがあります。",
+  invalidHealthUrl:
+    "認証情報とフラグメントを含まない有効な HTTP(S) URL を入力してください。",
+  invalidHealthInterval: "30 から 86400 までの整数を入力してください。",
+  healthUp: "稼働中",
+  healthDown: "利用不可",
+  healthUnknown: "状態不明",
+  healthLastChecked: "最終確認：{time}",
+  healthSavedStatus: "保存済みヘルスチェックの状態",
+  healthSavedHint:
+    "この状態は保存済みの設定を反映し、未保存の変更は含みません。",
+  healthDisabled: "監視は無効です",
+  healthReasonHttp: "予期しない HTTP 応答",
+  healthReasonTimeout: "リクエストがタイムアウトしました",
+  healthReasonDNS: "DNS の名前解決に失敗しました",
+  healthReasonTLS: "TLS 証明書の検証に失敗しました",
+  healthReasonNetwork: "ネットワークリクエストに失敗しました",
+  healthHistory: "最近の状態イベント",
+  healthHistoryHint:
+    "最近の状態変化のみを表示します。監視されていない期間は不明で、稼働率の計算ではありません。",
+  healthHistoryEmpty: "最近の状態イベントはありません。",
+  healthHistoryStarted: "監視を開始または再開しました",
+  restoreAccessTransition: "検証時：{current}。復元後：{restored}。",
+  restoreHealthTargets: "ヘルスチェックの対象（{count}）",
+  healthRestoreWarning:
+    "復元されたヘルスチェックは設定先に接続します。信頼できるバックアップのみを復元してください。",
+  serviceImportTitle: "サービスをインポート",
+  serviceImportIntro:
+    "CSV をプレビューし、有効な新規サービスを追加します。追加したサービスは非表示で、アドレスへの接続は行いません。",
+  serviceImportFile: "CSV ファイル",
+  serviceImportHelp:
+    "UTF-8 CSV、最大 1 MiB、5000 行。必須列：name、url。任意列：category、tags。タグはセミコロンで区切ります。",
+  serviceImportPreview: "インポートをプレビュー",
+  serviceImportReady: "インポート可能：{count} 件",
+  serviceImportDuplicates: "重複 URL をスキップ：{count} 件",
+  serviceImportInvalid: "無効な行をスキップ：{count} 件",
+  serviceImportLine: "{line} 行目",
+  serviceImportReadyStatus: "インポート可能",
+  serviceImportDuplicateStatus: "URL が重複",
+  serviceImportInvalidStatus: "無効",
+  serviceImportFieldCount: "列数がヘッダーと一致しません。",
+  serviceImportInvalidField: "無効な項目：{field}。",
+  serviceImportInvalidCSV:
+    "CSV が無効です。ヘッダー、引用符、UTF-8 エンコードを確認してください。",
+  serviceImportTooLarge: "CSV ファイルは 1 MiB 以下にしてください。",
+  serviceImportConfirmTitle: "{count} 件のサービスをインポートしますか？",
+  serviceImportConfirmDescription:
+    "有効な新規サービスを非表示で追加し、不足するカテゴリとタグを作成します。重複行と無効な行はスキップされ、追加はすべて成功するか取り消されます。",
+  serviceImportDone: "{count} 件のサービスをインポートしました。",
+  serviceImportChanged:
+    "設定が変更されたか競合しました。ファイルを再度プレビューしてください。",
+  serviceImportLimit:
+    "サービス、カテゴリ、タグまたは順序の上限を超えます。サービスは追加されませんでした。",
+  batchSelectPage: "このページを選択",
+  batchSelectService: "{name} を選択",
+  batchSelected: "{count} 件選択中",
+  batchAction: "一括操作",
+  batchShow: "サービスを表示",
+  batchHide: "サービスを非表示",
+  batchAddTag: "タグを追加",
+  batchRemoveTag: "タグを削除",
+  batchTarget: "対象",
+  batchApply: "選択項目に適用",
+  batchConfirmTitle: "選択したサービスを変更しますか？",
+  batchConfirmDescription:
+    "{count} 件のサービスを変更します。表示設定やカテゴリを変更すると、公開ホームページに表示される場合があります。",
+  batchDone: "選択したサービスを更新しました。",
+  installApp: "アプリをインストール",
+  installTitle: "Nexa Home をインストール",
+  installBrowser:
+    "ブラウザーのメニューからアプリをインストールするか、ホーム画面に追加します。利用できる項目はブラウザーによって異なります。",
+  installApple:
+    "iPhone または iPad では、Safari でこのページを開き、共有から「ホーム画面に追加」を選びます。",
+  installPrivacy:
+    "このショートカットはオフライン用にサービスデータを保存しません。接続と、必要に応じたログインが必要です。",
+  notificationIntro:
+    "サービスの障害と復旧を、サーバーに設定した信頼できる Webhook に送信します。",
+  notificationEnabled: "Webhook 設定済み",
+  notificationThresholds:
+    "{failures} 回連続で失敗すると障害、{recoveries} 回連続で成功すると復旧を確定します。",
+  notificationThresholdHint:
+    "以下の環境変数で全体のしきい値を設定し、再起動してください。現在の状態と履歴には各チェックの結果を表示します。",
+  notificationDisabled: "通知はオフです",
+  notificationConfigure:
+    "サーバー環境で NEXA_NOTIFICATION_WEBHOOK を設定し、再起動してください。信頼できるネットワークで明示的に HTTP を許可した場合を除き、HTTPS が必要です。",
+  notificationPrivacy:
+    "受信先には非表示サービスを含む監視対象の名前と ID が送られます。ヘルスチェック URL やブラウザーの認証情報は送られません。Webhook URL のトークンは受信先に送信され、アクセスログに記録される場合があります。",
+  notificationDelivery:
+    "送信はベストエフォートで、再試行はありません。再起動時にキューと状態は消去されます。受信先の成功応答はその後の配信を保証しません。",
+  notificationPending: "送信待ち：{count}",
+  notificationDropped: "キュー満杯で破棄：{count}",
+  notificationLast: "最終試行：{time}",
+  notificationNone: "送信はまだ試行されていません。",
+  notificationSent: "受信先が成功を返しました",
+  notificationFailed: "送信に失敗しました",
+  notificationTest: "テスト通知を送信",
+  notificationConfirm:
+    "設定済みの受信先にテストイベントを送信しますか？サービスの詳細は含まれません。",
+  notificationQueued:
+    "テストをキューに追加しました。下の送信状態を確認してください。",
+  backupReminderTitle: "バックアップのリマインダー",
+  backupCapacityTitle: "ポータブルバックアップの容量",
+  backupCapacityUsed: "使用量",
+  backupCapacityRemaining: "残り",
+  backupCapacityHint:
+    "エンコード後の設定、保存済みの全アイコン、共有背景を含みます。保存済みバックアップの検証は行いません。",
+  backupCapacityWarning:
+    "容量の残りがわずかです。追加する前に未使用のアイコンを削除するか、共有背景を小さくしてください。",
+  backupReminderEmpty:
+    "このブラウザーに画像を含む設定バックアップの記録はありません。エクスポートを検討してください。",
+  backupReminderUnavailable:
+    "このブラウザーではリマインダーを保存または読み取れません。別途バックアップの予定を管理してください。",
+  backupReminderLast: "画像を含む設定バックアップの前回のダウンロード開始：",
+  backupReminderDue:
+    "30 日以上経過しています。新しいバックアップのエクスポートを検討してください。",
+  backupReminderHint:
+    "このブラウザーにはダウンロード開始時刻のみを保存します。ファイルの保存や遠隔地での保管は確認できません。",
+  backupReminderAction: "バックアップを開く",
+  commonServicePresets: "セルフホスト型アプリを検索",
+  commonServicePresetsHint: "カタログ全体を検索してアプリを選ぶと、名前・ローカライズされた説明・同梱ロゴが入力されます。ローカルのアドレスはご自身で入力してください。アプリのウェブサイトには接続しません。",
+  presetHomeAutomation: "スマートホーム自動化",
+  presetMediaServer: "セルフホスト型メディアサーバー",
+  presetPhotoLibrary: "写真・動画ライブラリ",
+  presetCloudFiles: "ファイル保存と共同作業",
+  presetNAS: "NAS ストレージ管理",
+  presetVirtualization: "仮想化管理",
+  presetContainerManagement: "コンテナ管理",
+  presetMetricsDashboard: "メトリクスとダッシュボード",
+  presetAvailabilityMonitoring: "サービス稼働状況の監視",
+  presetDNSFiltering: "DNS フィルタリングと広告ブロック",
+  presetGitHosting: "セルフホスト型 Git ホスティング",
+  presetPasswordManager: "セルフホスト型パスワード管理",
+  presetDocumentManagement: "ドキュメント管理",
+  presetFileSync: "ファイル同期",
+  presetRSSReader: "セルフホスト型 RSS リーダー",
+  presetReverseProxy: "リバースプロキシ管理",
+  presetRecipeManager: "セルフホスト型レシピ管理",
+  presetDatabaseManagement: "データベース管理",
+  presetCollaboration: "チームのコミュニケーションと共同作業",
+  presetNetworkManagement: "ネットワークとサーバーの管理",
+  presetDownloadTools: "ダウンロード管理",
+  presetBackupRecovery: "バックアップと復元",
+  presetGeneralSelfHosted: "セルフホスト型ウェブサービス",
+  serviceCatalogCommercial: "ソース記載の商用またはプロプライエタリ",
+  serviceCatalogOpenSource: "ソース記載のオープンソースライセンス",
+  serviceCatalogSearchHint: "検索してカタログ内の他のアプリを表示します。",
+  serviceCatalogUnverified: "ライセンス未確認",
+  serviceCatalogTab: "アプリのロゴ",
   subtitleHint: "160 文字以内。",
   accentHint: "読みやすいコントラストになるよう文字と操作部品を調整します。",
   reloadSettingsHint:

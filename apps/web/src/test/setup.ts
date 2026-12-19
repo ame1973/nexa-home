@@ -10,6 +10,9 @@ import {
   Headers as NodeHeaders,
 } from "undici";
 import { server } from "./server";
+import { loadMessages, localeRegistry, type Locale } from "@/locales";
+
+await Promise.all((Object.keys(localeRegistry) as Locale[]).map(loadMessages));
 
 // Keep multipart bodies on the same native Web API implementation as Node fetch;
 // jsdom's File lacks Blob.stream(), which otherwise aborts valid upload tests.

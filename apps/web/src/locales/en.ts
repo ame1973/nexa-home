@@ -1,19 +1,268 @@
-import { themeEn } from "./theme-messages";
-import { healthEn } from "./health-messages";
-import { batchEn } from "./batch-messages";
-import { installEn } from "./install-messages";
-import { notificationEn } from "./notification-messages";
-import { backupReminderEn } from "./backup-reminder-messages";
-import { servicePresetMessagesEn } from "./service-preset-messages";
-
 export const en = {
-  ...themeEn,
-  ...healthEn,
-  ...batchEn,
-  ...installEn,
-  ...notificationEn,
-  ...backupReminderEn,
-  ...servicePresetMessagesEn,
+  paletteTitle: "Color palette",
+  paletteHint: "Colors and layout are selected independently.",
+  layoutTitle: "Homepage layout",
+  layoutHint: "Choose a layout without changing the colors.",
+  layoutGrouped: "Grouped cards",
+  layoutIndex: "Compact index",
+  layoutSide: "Side headings",
+  layoutShelves: "Shelves",
+  layoutGallery: "Centered gallery",
+  backgroundTitle: "Background image",
+  backgroundHint:
+    "PNG, JPEG or WebP; up to 4 MiB, 4096 pixels per side and 8,847,360 pixels total.",
+  backgroundPersonalHint:
+    "This image stays in this browser and is not included in site backups.",
+  backgroundSiteHint:
+    "The shared image is available to visitors and included in full backups.",
+  backgroundChoose: "Choose image",
+  backgroundNone: "No background image",
+  backgroundUseSite: "Use site background",
+  backgroundSelected: "Selected background",
+  backgroundSiteActive: "Using site background",
+  backgroundNoneActive: "No background selected",
+  backgroundInvalid:
+    "Choose a valid PNG, JPEG or WebP within the stated limits.",
+  backgroundStorageError:
+    "The image could not be saved in browser storage. Your draft is kept.",
+  backgroundCleanupError:
+    "An unused image could not be removed from browser storage. Clear this site's browser data to remove it.",
+  themeStyles: "Theme styles",
+  themeStylesHint:
+    "Choose a style. Light/dark mode, density and glass stay independent.",
+  themeFutureGlass: "Future Glass",
+  themeGraphite: "Graphite",
+  themeTide: "Tide",
+  themeForest: "Forest",
+  themeDune: "Dune",
+  customTheme: "Custom theme",
+  customizeTheme: "Customize a copy",
+  themeCopyName: "{name} copy",
+  themeBackground: "Background",
+  themeSurface: "Surface",
+  themeRadius: "Corner radius",
+  themeShadow: "Shadow",
+  shadowNone: "None",
+  shadowSoft: "Soft",
+  themeTokensHint:
+    "Choose background, surface and accent for both variants. Text, control and focus colors are derived automatically.",
+  invalidTheme:
+    "Use theme schema 1, a name of 1–80 characters, hex colors and surfaces that share readable text (4.5:1).",
+  themeLibrary: "Saved themes",
+  themeLibraryHint:
+    "Up to 10 token themes in this browser only. CSS is stored separately.",
+  themeSaveLibrary: "Save to this browser's library",
+  themeUpdateLibrary: "Update saved theme",
+  themeLibraryFull:
+    "This browser already has 10 themes. Delete one before adding another.",
+  themeStorageError:
+    "Browser storage is unavailable or full. Your draft is kept; allow storage and try again.",
+  themeLibrarySaved: "Theme saved to this browser.",
+  useSavedTheme: "Use {name}",
+  deleteSavedTheme: "Delete {name}",
+  deleteThemeTitle: "Delete this saved theme?",
+  deleteThemeHint:
+    "Only this browser copy is removed. The active appearance and site settings stay unchanged.",
+  importTheme: "Import theme JSON",
+  importThemeHint: "UTF-8 token JSON, up to 16 KiB; no CSS or unknown fields.",
+  confirmThemeImport: "Use imported theme",
+  invalidThemeFile:
+    "Choose a valid UTF-8 theme JSON file, at most 16 KiB, without duplicate or unknown fields.",
+  exportTheme: "Export theme JSON",
+  themeDownload: "Theme download started.",
+  advancedCSS: "Advanced CSS",
+  cssWarning:
+    "CSS can hide controls or impair accessibility. Only use trusted CSS; it is not secret. JavaScript and external resources remain blocked by CSP.",
+  cssHint:
+    "UTF-8 text, up to 64 KiB. Selectors and rules are unrestricted; the browser ignores invalid CSS.",
+  cssInvalid: "Use valid UTF-8 CSS without NUL, at most 64 KiB.",
+  importCSS: "Import CSS file",
+  confirmCSSImport: "Use imported CSS",
+  exportCSS: "Export CSS file",
+  safeAppearance: "Safe appearance",
+  safeAppearanceHint:
+    "If a style hides controls, open /?appearance=safe to disable custom themes and CSS. Sign-in is still required.",
+  safeAppearanceActive:
+    "Safe appearance is active. Custom styles are disabled for this page session.",
+  leaveSafeAppearance: "Leave safe appearance",
+  themePreviewMode: "Page preview mode",
+  themePreviewApply: "Preview on page",
+  themePreviewCancel: "Stop preview",
+  themePreviewHint:
+    "Preview is temporary. Press Escape to restore your appearance; it never saves changes.",
+  personalAppearance: "Your appearance",
+  personalAppearanceHint:
+    "Applies only to this browser. A personal style replaces the site's tokens and CSS; mode remains independent.",
+  personalSave: "Use in this browser",
+  personalSaved: "Personal appearance saved.",
+  useSiteAppearance: "Use site appearance",
+  siteAppearanceHint:
+    "Shared defaults apply to browsers without a personal style. Advanced CSS is public and included in backups.",
+  healthTitle: "Health check",
+  healthOverview: "Health overview",
+  healthNotificationState: "Confirmed notification state: {state}",
+  healthNotificationHint:
+    "This is not confirmation that a notification was delivered.",
+  healthOverviewIntro:
+    "Latest health status for every service, including hidden services.",
+  healthFilter: "Filter by status",
+  healthAllStatuses: "All statuses",
+  healthOverviewHistoryHint:
+    "The newest 100 events across services. Monitoring gaps are unknown, not measured uptime.",
+  healthEnable: "Monitor this service",
+  healthDescription:
+    "When enabled, Nexa Home sends an HTTP GET to this address. Only 2xx responses are available; redirects are not followed.",
+  healthUrl: "Health check URL",
+  healthUrlHint:
+    "Use a trusted address reachable by the server. This URL is private and included in backups.",
+  healthInterval: "Check interval (seconds)",
+  healthIntervalHint: "30–86400 seconds. Heavy workloads may delay checks.",
+  invalidHealthUrl:
+    "Enter a valid HTTP(S) URL without credentials or fragments.",
+  invalidHealthInterval: "Enter a whole number from 30 to 86400.",
+  healthUp: "Available",
+  healthDown: "Unavailable",
+  healthUnknown: "Status unknown",
+  healthLastChecked: "Last checked: {time}",
+  healthSavedStatus: "Saved health check status",
+  healthSavedHint: "This status reflects saved settings, not unsaved changes.",
+  healthDisabled: "Monitoring disabled",
+  healthReasonHttp: "Unexpected HTTP response",
+  healthReasonTimeout: "Request timed out",
+  healthReasonDNS: "DNS lookup failed",
+  healthReasonTLS: "TLS certificate verification failed",
+  healthReasonNetwork: "Network request failed",
+  healthHistory: "Recent health events",
+  healthHistoryHint:
+    "Only recent changes are shown. Gaps in monitoring are unknown; this is not an uptime calculation.",
+  healthHistoryEmpty: "No recent health events.",
+  healthHistoryStarted: "Monitoring started or restarted",
+  restoreAccessTransition:
+    "At validation: {current}; after restore: {restored}.",
+  restoreHealthTargets: "Health check targets ({count})",
+  healthRestoreWarning:
+    "Restored health checks will contact their configured addresses. Restore only trusted backups.",
+  serviceImportTitle: "Import services",
+  serviceImportIntro:
+    "Preview a CSV file, then add valid new services. Imported services are hidden, and no addresses are contacted.",
+  serviceImportFile: "CSV file",
+  serviceImportHelp:
+    "UTF-8 CSV, up to 1 MiB and 5000 rows. Required columns: name, url. Optional: category, tags. Separate tags with semicolons.",
+  serviceImportPreview: "Preview import",
+  serviceImportReady: "{count} ready",
+  serviceImportDuplicates: "{count} duplicate URLs skipped",
+  serviceImportInvalid: "{count} invalid rows skipped",
+  serviceImportLine: "Line {line}",
+  serviceImportReadyStatus: "Ready",
+  serviceImportDuplicateStatus: "Duplicate URL",
+  serviceImportInvalidStatus: "Invalid",
+  serviceImportFieldCount: "Column count does not match the header.",
+  serviceImportInvalidField: "Invalid field: {field}.",
+  serviceImportInvalidCSV:
+    "Invalid CSV. Check the headers, quoting and UTF-8 encoding.",
+  serviceImportTooLarge: "The CSV file must be at most 1 MiB.",
+  serviceImportConfirmTitle: "Import {count} services?",
+  serviceImportConfirmDescription:
+    "Valid new services are added as hidden. Missing categories and tags are created; duplicate and invalid rows are skipped. All additions succeed together or none do.",
+  serviceImportDone: "{count} services imported.",
+  serviceImportChanged:
+    "The configuration changed or conflicted. Preview the file again.",
+  serviceImportLimit:
+    "The import exceeds a catalog or position limit. No services were added.",
+  batchSelectPage: "Select this page",
+  batchSelectService: "Select {name}",
+  batchSelected: "{count} selected",
+  batchAction: "Batch action",
+  batchShow: "Show services",
+  batchHide: "Hide services",
+  batchAddTag: "Add tag",
+  batchRemoveTag: "Remove tag",
+  batchTarget: "Target",
+  batchApply: "Apply to selected",
+  batchConfirmTitle: "Apply changes to selected services?",
+  batchConfirmDescription:
+    "This changes {count} services. Changing visibility or category can expose services on a public homepage.",
+  batchDone: "Selected services updated.",
+  installApp: "Install app",
+  installTitle: "Install Nexa Home",
+  installBrowser:
+    "Use your browser menu to install this app or add it to your home screen. Availability depends on the browser.",
+  installApple:
+    "On iPhone or iPad, open this page in Safari, tap Share, then choose Add to Home Screen.",
+  installPrivacy:
+    "This shortcut does not cache services for offline use. A connection and any required sign-in are still needed.",
+  notificationIntro:
+    "Send service outages and recoveries to a trusted webhook configured on the server.",
+  notificationEnabled: "Webhook configured",
+  notificationThresholds:
+    "Confirm an outage after {failures} consecutive failures and recovery after {recoveries} consecutive successes.",
+  notificationThresholdHint:
+    "Set these server-wide values using the environment variables below and restart. Current status and history still show individual checks.",
+  notificationDisabled: "Notifications are off",
+  notificationConfigure:
+    "Set NEXA_NOTIFICATION_WEBHOOK in the server environment and restart. HTTPS is required unless HTTP is explicitly allowed on a trusted network.",
+  notificationPrivacy:
+    "The receiver gets the name and ID of monitored services, including hidden services. Health URLs and browser credentials are not sent. A token in the webhook URL reaches the receiver and may appear in its access logs.",
+  notificationDelivery:
+    "Delivery is best-effort: there are no retries, and queued events and status are lost on restart. A successful response does not guarantee downstream delivery.",
+  notificationPending: "Pending: {count}",
+  notificationDropped: "Dropped because the queue was full: {count}",
+  notificationLast: "Last attempt: {time}",
+  notificationNone: "No delivery attempted yet.",
+  notificationSent: "Receiver returned success",
+  notificationFailed: "Delivery failed",
+  notificationTest: "Send test notification",
+  notificationConfirm:
+    "Send a test event to the configured receiver? This does not include service details.",
+  notificationQueued: "Test queued; check the delivery status below.",
+  backupReminderTitle: "Backup reminder",
+  backupCapacityTitle: "Portable backup capacity",
+  backupCapacityUsed: "Used",
+  backupCapacityRemaining: "Remaining",
+  backupCapacityHint:
+    "Includes configuration, all saved icons and the shared background after encoding. It does not verify a saved backup.",
+  backupCapacityWarning:
+    "Capacity is nearly full. Remove unused icons or reduce the shared background before adding more.",
+  backupReminderEmpty:
+    "No configuration backup with images is recorded in this browser. Consider exporting one.",
+  backupReminderUnavailable:
+    "This browser could not store or read the reminder. Keep your own backup schedule.",
+  backupReminderLast: "Last configuration backup with images started:",
+  backupReminderDue:
+    "It has been at least 30 days; consider exporting a new backup.",
+  backupReminderHint:
+    "Only the download start time is stored in this browser. It cannot verify that a file was saved or kept off-site.",
+  backupReminderAction: "Open backup",
+  commonServicePresets: "Browse self-hosted apps",
+  commonServicePresetsHint: "Search the full catalog and choose an app to prefill its name, localized description and bundled logo. Enter your own local address; nothing is fetched from the app website.",
+  presetHomeAutomation: "Smart home automation",
+  presetMediaServer: "Self-hosted media server",
+  presetPhotoLibrary: "Photo and video library",
+  presetCloudFiles: "File storage and collaboration",
+  presetNAS: "NAS storage administration",
+  presetVirtualization: "Virtualization management",
+  presetContainerManagement: "Container management",
+  presetMetricsDashboard: "Metrics and dashboards",
+  presetAvailabilityMonitoring: "Service availability monitoring",
+  presetDNSFiltering: "DNS filtering and ad blocking",
+  presetGitHosting: "Self-hosted Git hosting",
+  presetPasswordManager: "Self-hosted password manager",
+  presetDocumentManagement: "Document management",
+  presetFileSync: "File synchronization",
+  presetRSSReader: "Self-hosted RSS reader",
+  presetReverseProxy: "Reverse proxy management",
+  presetRecipeManager: "Self-hosted recipe manager",
+  presetDatabaseManagement: "Database administration",
+  presetCollaboration: "Team communication and collaboration",
+  presetNetworkManagement: "Network and server administration",
+  presetDownloadTools: "Download management",
+  presetBackupRecovery: "Backup and recovery",
+  presetGeneralSelfHosted: "Self-hosted web service",
+  serviceCatalogCommercial: "Reported commercial or proprietary",
+  serviceCatalogOpenSource: "Reported open-source license",
+  serviceCatalogSearchHint: "Search to find more apps in the catalog.",
+  serviceCatalogUnverified: "License unverified",
+  serviceCatalogTab: "App logos",
   subtitleHint: "Up to 160 characters.",
   accentHint: "Text and controls are adjusted for accessible contrast.",
   reloadSettingsHint:

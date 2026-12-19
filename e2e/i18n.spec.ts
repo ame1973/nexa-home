@@ -9,7 +9,7 @@ import {
   password,
 } from "./fixtures";
 import { accessibility, layoutAndTargets } from "./accessibility";
-import { localeRegistry, type Locale } from "../apps/web/src/locales";
+import { localeRegistry, type Locale } from "../apps/web/src/test/locales";
 
 async function chooseLanguage(page: Page, current: Locale, next: Locale) {
   await page
@@ -339,6 +339,8 @@ test.describe("Arabic right-to-left interaction", () => {
         exact: true,
       });
       await lucide.focus();
+      await page.keyboard.press("ArrowLeft");
+      await expect(page.getByRole("tab", { name: messages.serviceCatalogTab, exact: true })).toHaveAttribute("aria-selected", "true");
       await page.keyboard.press("ArrowLeft");
       await expect(
         page.getByRole("tab", { name: messages.upload, exact: true }),

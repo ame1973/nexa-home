@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import catalogEntries from "./service-catalog.json";
-import { localeRegistry, type Locale } from "@/locales";
+import { localeRegistry, type Locale } from "@/test/locales";
 import { servicePresets, type ServiceCategoryDescriptionKey } from "./service-presets";
 
 it("keeps the full catalog searchable with unique IDs and bundled logo records", () => {

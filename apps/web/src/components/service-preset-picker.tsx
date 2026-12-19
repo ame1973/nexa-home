@@ -59,7 +59,7 @@ export function ServicePresetPicker({
           <Button
             type="button"
             variant="outline"
-            className="w-full justify-start"
+            className="h-auto min-h-10 w-full justify-start py-2 text-start whitespace-normal"
           >
             <ServiceCatalogLogo name="catalog-homeassistant" size={20} />
             {t("commonServicePresets")}

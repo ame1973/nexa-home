@@ -1,21 +1,270 @@
-import { themeAr } from "./theme-messages";
-import { healthAr } from "./health-messages";
-import { batchAr } from "./batch-messages";
-import { installAr } from "./install-messages";
-import { notificationAr } from "./notification-messages";
-import { backupReminderAr } from "./backup-reminder-messages";
-import { servicePresetMessagesAr } from "./service-preset-messages";
 import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
-  ...themeAr,
-  ...healthAr,
-  ...batchAr,
-  ...installAr,
-  ...notificationAr,
-  ...backupReminderAr,
-  ...servicePresetMessagesAr,
+  paletteTitle: "لوحة الألوان",
+  paletteHint: "يمكن اختيار الألوان والتخطيط كلٌّ على حدة.",
+  layoutTitle: "تخطيط الصفحة الرئيسية",
+  layoutHint: "اختر التخطيط دون تغيير الألوان.",
+  layoutGrouped: "بطاقات مجمّعة",
+  layoutIndex: "فهرس مضغوط",
+  layoutSide: "عناوين جانبية",
+  layoutShelves: "رفوف الفئات",
+  layoutGallery: "معرض في المنتصف",
+  backgroundTitle: "صورة الخلفية",
+  backgroundHint:
+    "PNG أو JPEG أو WebP؛ حتى \u{2066}4 MiB\u{2069} و\u{2066}4096\u{2069} بكسل لكل ضلع و\u{2066}8,847,360\u{2069} بكسل إجمالًا.",
+  backgroundPersonalHint:
+    "تبقى الصورة في هذا المتصفح ولا تدخل في نسخ الموقع الاحتياطية.",
+  backgroundSiteHint:
+    "تظهر الصورة المشتركة للزوار وتُدرج في النسخ الاحتياطية الكاملة.",
+  backgroundChoose: "اختيار صورة",
+  backgroundNone: "بلا صورة خلفية",
+  backgroundUseSite: "استخدام خلفية الموقع",
+  backgroundSelected: "صورة الخلفية المختارة",
+  backgroundSiteActive: "خلفية الموقع مستخدمة",
+  backgroundNoneActive: "لم تُختر صورة خلفية",
+  backgroundInvalid: "اختر صورة PNG أو JPEG أو WebP صالحة ضمن الحدود المذكورة.",
+  backgroundStorageError: "تعذر حفظ الصورة في المتصفح. تم الاحتفاظ بالمسودة.",
+  backgroundCleanupError:
+    "تعذر حذف صورة غير مستخدمة من المتصفح. امسح بيانات هذا الموقع في المتصفح لحذفها.",
+  themeStyles: "أنماط السمات",
+  themeStylesHint:
+    "اختر نمطًا. يظل وضع الإضاءة والكثافة والتأثير الزجاجي مستقلًا.",
+  themeFutureGlass: "زجاج المستقبل",
+  themeGraphite: "الغرافيت",
+  themeTide: "المدّ",
+  themeForest: "الغابة",
+  themeDune: "الكثبان",
+  customTheme: "سمة مخصصة",
+  customizeTheme: "تخصيص نسخة",
+  themeCopyName: "نسخة من {name}",
+  themeBackground: "الخلفية",
+  themeSurface: "السطح",
+  themeRadius: "استدارة الزوايا",
+  themeShadow: "الظل",
+  shadowNone: "بلا ظل",
+  shadowSoft: "ناعم",
+  themeTokensHint:
+    "اختر الخلفية والسطح ولون التمييز لكلا الوضعين. تُشتق ألوان النص وعناصر التحكم والتركيز تلقائيًا.",
+  invalidTheme:
+    "استخدم تنسيق السمة 1 واسمًا بطول \u{2066}1–80\u{2069} حرفًا وألوانًا سداسية وأسطحًا تشترك في نص مقروء بنسبة \u{2066}4.5:1\u{2069}.",
+  themeLibrary: "السمات المحفوظة",
+  themeLibraryHint:
+    "حتى 10 سمات ألوان في هذا المتصفح فقط. يُحفظ CSS بشكل منفصل.",
+  themeSaveLibrary: "حفظ في مكتبة هذا المتصفح",
+  themeUpdateLibrary: "تحديث السمة المحفوظة",
+  themeLibraryFull:
+    "يحتوي هذا المتصفح على 10 سمات بالفعل. احذف واحدة قبل إضافة أخرى.",
+  themeStorageError:
+    "تخزين المتصفح غير متاح أو ممتلئ. تبقى المسودة محفوظة؛ اسمح بالتخزين وحاول مجددًا.",
+  themeLibrarySaved: "حُفظت السمة في هذا المتصفح.",
+  useSavedTheme: "استخدام {name}",
+  deleteSavedTheme: "حذف {name}",
+  deleteThemeTitle: "حذف هذه السمة المحفوظة؟",
+  deleteThemeHint:
+    "تُحذف نسخة هذا المتصفح فقط. لا يتغير المظهر الحالي أو إعدادات الموقع.",
+  importTheme: "استيراد سمة JSON",
+  importThemeHint:
+    "ألوان JSON بترميز \u{2066}UTF-8\u{2069}، بحد أقصى \u{2066}16 KiB\u{2069}؛ دون CSS أو حقول غير معروفة.",
+  confirmThemeImport: "استخدام السمة المستوردة",
+  invalidThemeFile:
+    "اختر ملف سمة JSON صالحًا بترميز \u{2066}UTF-8\u{2069} وحجم أقصاه \u{2066}16 KiB\u{2069}، دون حقول مكررة أو غير معروفة.",
+  exportTheme: "تصدير سمة JSON",
+  themeDownload: "بدأ تنزيل السمة.",
+  advancedCSS: "CSS متقدم",
+  cssWarning:
+    "قد يخفي CSS عناصر التحكم أو يضر بإمكانية الوصول. استخدم CSS موثوقًا فقط ولا تضع فيه أسرارًا. تستمر CSP في حظر JavaScript والموارد الخارجية.",
+  cssHint:
+    "نص بترميز \u{2066}UTF-8\u{2069}، بحد أقصى \u{2066}64 KiB\u{2069}. المحددات والقواعد غير مقيدة؛ يتجاهل المتصفح CSS غير الصالح.",
+  cssInvalid:
+    "استخدم CSS صالحًا بترميز \u{2066}UTF-8\u{2069} دون NUL وبحجم أقصاه \u{2066}64 KiB\u{2069}.",
+  importCSS: "استيراد ملف CSS",
+  confirmCSSImport: "استخدام CSS المستورد",
+  exportCSS: "تصدير ملف CSS",
+  safeAppearance: "المظهر الآمن",
+  safeAppearanceHint:
+    "إذا أخفى النمط عناصر التحكم، افتح \u{2066}/?appearance=safe\u{2069} لتعطيل السمات المخصصة وCSS. يظل تسجيل الدخول مطلوبًا.",
+  safeAppearanceActive:
+    "المظهر الآمن مفعّل. الأنماط المخصصة معطلة طوال جلسة هذه الصفحة.",
+  leaveSafeAppearance: "مغادرة المظهر الآمن",
+  themePreviewMode: "وضع معاينة الصفحة",
+  themePreviewApply: "معاينة على الصفحة",
+  themePreviewCancel: "إيقاف المعاينة",
+  themePreviewHint:
+    "المعاينة مؤقتة. اضغط Escape لاستعادة المظهر؛ لا تُحفظ التغييرات.",
+  personalAppearance: "مظهرك",
+  personalAppearanceHint:
+    "يُطبق على هذا المتصفح فقط. يستبدل النمط الشخصي ألوان الموقع وCSS؛ يظل وضع الإضاءة مستقلًا.",
+  personalSave: "استخدام في هذا المتصفح",
+  personalSaved: "حُفظ المظهر الشخصي.",
+  useSiteAppearance: "استخدام مظهر الموقع",
+  siteAppearanceHint:
+    "إعدادات مشتركة للمتصفحات التي لا تستخدم نمطًا شخصيًا. CSS المتقدم علني ويُضمّن في النسخ الاحتياطية.",
+  healthTitle: "فحص الحالة",
+  healthOverview: "نظرة عامة على الحالة",
+  healthNotificationState: "حالة الإشعار المؤكدة: {state}",
+  healthNotificationHint: "هذه الحالة لا تؤكد تسليم الإشعار.",
+  healthOverviewIntro: "أحدث حالة لجميع الخدمات، بما فيها الخدمات المخفية.",
+  healthFilter: "التصفية حسب الحالة",
+  healthAllStatuses: "كل الحالات",
+  healthOverviewHistoryHint:
+    "أحدث \u{2066}100\u{2069} حدث لجميع الخدمات. فترات انقطاع المراقبة مجهولة وليست وقت تشغيل مقاساً.",
+  healthEnable: "مراقبة هذه الخدمة",
+  healthDescription:
+    "عند التفعيل، يرسل Nexa Home طلب \u{2066}HTTP GET\u{2069} إلى هذا العنوان. تشير استجابات \u{2066}2xx\u{2069} فقط إلى التوفر؛ ولا تُتبع إعادة التوجيه.",
+  healthUrl: "عنوان فحص الحالة",
+  healthUrlHint:
+    "استخدم عنوانًا موثوقًا يمكن للخادم الوصول إليه. هذا العنوان خاص ويُدرج في النسخ الاحتياطية.",
+  healthInterval: "الفاصل بين الفحوص (بالثواني)",
+  healthIntervalHint:
+    "\u{2066}30–86400\u{2069} ثانية. قد تتأخر الفحوص عند ارتفاع الحمل.",
+  invalidHealthUrl:
+    "أدخل عنوان \u{2066}HTTP(S)\u{2069} صالحًا دون بيانات اعتماد أو جزء مرجعي.",
+  invalidHealthInterval:
+    "أدخل عددًا صحيحًا من \u{2066}30\u{2069} إلى \u{2066}86400\u{2069}.",
+  healthUp: "متاح",
+  healthDown: "غير متاح",
+  healthUnknown: "الحالة غير معروفة",
+  healthLastChecked: "آخر فحص: {time}",
+  healthSavedStatus: "حالة فحص الإعدادات المحفوظة",
+  healthSavedHint:
+    "تعكس هذه الحالة الإعدادات المحفوظة، وليس التغييرات غير المحفوظة.",
+  healthDisabled: "المراقبة معطّلة",
+  healthReasonHttp: "استجابة \u{2066}HTTP\u{2069} غير متوقعة",
+  healthReasonTimeout: "انتهت مهلة الطلب",
+  healthReasonDNS: "فشل البحث عن \u{2066}DNS\u{2069}",
+  healthReasonTLS: "فشل التحقق من شهادة \u{2066}TLS\u{2069}",
+  healthReasonNetwork: "فشل طلب الشبكة",
+  healthHistory: "أحداث الحالة الأخيرة",
+  healthHistoryHint:
+    "تُعرض التغييرات الأخيرة فقط. الفترات دون مراقبة غير معروفة؛ وهذا ليس حسابًا لمدة التوفر.",
+  healthHistoryEmpty: "لا توجد أحداث حالة حديثة.",
+  healthHistoryStarted: "بدأت المراقبة أو أُعيد تشغيلها",
+  restoreAccessTransition: "عند التحقق: {current}؛ بعد الاستعادة: {restored}.",
+  restoreHealthTargets: "عناوين فحص الحالة (\u{2066}{count}\u{2069})",
+  healthRestoreWarning:
+    "ستتصل فحوص الحالة المستعادة بالعناوين المحددة لها. استعد النسخ الاحتياطية الموثوقة فقط.",
+  serviceImportTitle: "استيراد الخدمات",
+  serviceImportIntro:
+    "عاين ملف CSV ثم أضف الخدمات الجديدة الصالحة. تكون الخدمات المستوردة مخفية ولا يُتصل بأي عنوان.",
+  serviceImportFile: "ملف CSV",
+  serviceImportHelp:
+    "CSV بترميز UTF-8، حتى \u{2066}1 MiB\u{2069} و5000 صف. الأعمدة المطلوبة: name، url. الاختيارية: category، tags. افصل الوسوم بفاصلة منقوطة.",
+  serviceImportPreview: "معاينة الاستيراد",
+  serviceImportReady: "جاهز: {count}",
+  serviceImportDuplicates: "عناوين مكررة متجاوزة: {count}",
+  serviceImportInvalid: "صفوف غير صالحة متجاوزة: {count}",
+  serviceImportLine: "السطر {line}",
+  serviceImportReadyStatus: "جاهز",
+  serviceImportDuplicateStatus: "عنوان مكرر",
+  serviceImportInvalidStatus: "غير صالح",
+  serviceImportFieldCount: "عدد الأعمدة لا يطابق الترويسة.",
+  serviceImportInvalidField: "حقل غير صالح: {field}.",
+  serviceImportInvalidCSV:
+    "ملف CSV غير صالح. تحقق من الترويسات وعلامات الاقتباس وترميز UTF-8.",
+  serviceImportTooLarge: "يجب ألا يتجاوز ملف CSV حجم \u{2066}1 MiB\u{2069}.",
+  serviceImportConfirmTitle: "استيراد {count} خدمة؟",
+  serviceImportConfirmDescription:
+    "تُضاف الخدمات الجديدة الصالحة مخفية وتُنشأ التصنيفات والوسوم الناقصة. تُتجاوز الصفوف المكررة وغير الصالحة. تنجح الإضافات كلها معاً أو تُلغى كلها.",
+  serviceImportDone: "تم استيراد {count} خدمة.",
+  serviceImportChanged: "تغيّرت الإعدادات أو حدث تعارض. أعد معاينة الملف.",
+  serviceImportLimit:
+    "يتجاوز الاستيراد حد الخدمات أو التصنيفات أو الوسوم أو الترتيب. لم تُضف أي خدمة.",
+  batchSelectPage: "تحديد هذه الصفحة",
+  batchSelectService: "تحديد {name}",
+  batchSelected: "المحدد: {count}",
+  batchAction: "إجراء جماعي",
+  batchShow: "إظهار الخدمات",
+  batchHide: "إخفاء الخدمات",
+  batchAddTag: "إضافة وسم",
+  batchRemoveTag: "إزالة وسم",
+  batchTarget: "الوجهة",
+  batchApply: "تطبيق على المحدد",
+  batchConfirmTitle: "تطبيق التغييرات على الخدمات المحددة؟",
+  batchConfirmDescription:
+    "سيتم تغيير {count} من الخدمات. قد يؤدي تغيير الظهور أو الفئة إلى إظهار الخدمات في الصفحة العامة.",
+  batchDone: "تم تحديث الخدمات المحددة.",
+  installApp: "تثبيت التطبيق",
+  installTitle: "تثبيت Nexa Home",
+  installBrowser:
+    "استخدم قائمة المتصفح لتثبيت التطبيق أو إضافته إلى الشاشة الرئيسية. تختلف الخيارات حسب المتصفح.",
+  installApple:
+    "على iPhone أو iPad، افتح الصفحة في Safari، واضغط مشاركة، ثم اختر الإضافة إلى الشاشة الرئيسية.",
+  installPrivacy:
+    "لا يخزن هذا الاختصار بيانات الخدمات للاستخدام دون اتصال. يظل الاتصال وتسجيل الدخول عند الحاجة ضروريين.",
+  notificationIntro:
+    "أرسل أحداث تعطل الخدمات وتعافيها إلى Webhook موثوق مُعدّ على الخادم.",
+  notificationEnabled: "تم إعداد Webhook",
+  notificationThresholds:
+    "يُؤكَّد التعطل بعد {failures} حالات فشل متتالية، والتعافي بعد {recoveries} حالات نجاح متتالية.",
+  notificationThresholdHint:
+    "اضبط هذه القيم العامة بمتغيرات البيئة أدناه وأعد التشغيل. تظل الحالة الحالية والسجل يعرضان كل فحص.",
+  notificationDisabled: "الإشعارات متوقفة",
+  notificationConfigure:
+    "اضبط ⁦NEXA_NOTIFICATION_WEBHOOK⁩ في بيئة الخادم وأعد تشغيله. يلزم ⁦HTTPS⁩ ما لم يُسمح بـ ⁦HTTP⁩ صراحةً على شبكة موثوقة.",
+  notificationPrivacy:
+    "يتلقى المستلم اسم الخدمات المراقبة ومعرّفها، بما فيها المخفية. لا تُرسل عناوين فحص الحالة أو بيانات اعتماد المتصفح. يصل الرمز الموجود في عنوان Webhook إلى المستلم وقد يظهر في سجلات الوصول لديه.",
+  notificationDelivery:
+    "الإرسال غير مضمون ولا يُعاد تلقائياً؛ تُفقد قائمة الانتظار والحالة عند إعادة التشغيل. استجابة النجاح لا تضمن التسليم اللاحق.",
+  notificationPending: "قيد الانتظار: {count}",
+  notificationDropped: "المستبعدة لامتلاء القائمة: {count}",
+  notificationLast: "آخر محاولة: {time}",
+  notificationNone: "لم تُجرَ أي محاولة إرسال بعد.",
+  notificationSent: "أعاد المستلم استجابة نجاح",
+  notificationFailed: "فشل الإرسال",
+  notificationTest: "إرسال إشعار تجريبي",
+  notificationConfirm:
+    "هل تريد إرسال حدث تجريبي إلى المستلم المُعدّ؟ لا يتضمن تفاصيل الخدمات.",
+  notificationQueued:
+    "أُضيف الاختبار إلى القائمة؛ تحقّق من حالة الإرسال أدناه.",
+  backupReminderTitle: "تذكير النسخ الاحتياطي",
+  backupCapacityTitle: "سعة النسخة الاحتياطية المحمولة",
+  backupCapacityUsed: "المستخدم",
+  backupCapacityRemaining: "المتبقي",
+  backupCapacityHint:
+    "تشمل الإعدادات وجميع الأيقونات المحفوظة والخلفية المشتركة بعد الترميز. لا تتحقق من النسخة المحفوظة.",
+  backupCapacityWarning:
+    "السعة على وشك الامتلاء. احذف الأيقونات غير المستخدمة أو قلّل حجم الخلفية المشتركة قبل إضافة المزيد.",
+  backupReminderEmpty:
+    "لا يوجد في هذا المتصفح سجل لنسخة إعدادات احتياطية مع الصور. يُنصح بتصدير نسخة.",
+  backupReminderUnavailable:
+    "تعذّر على المتصفح حفظ التذكير أو قراءته. احتفظ بجدول نسخ احتياطي خاص بك.",
+  backupReminderLast: "آخر بدء تنزيل لنسخة الإعدادات مع الصور:",
+  backupReminderDue: "مرّ 30 يوماً على الأقل؛ يُنصح بتصدير نسخة جديدة.",
+  backupReminderHint:
+    "يحفظ هذا المتصفح وقت بدء التنزيل فقط، ولا يمكنه التحقق من حفظ الملف أو وجود نسخة خارج الموقع.",
+  backupReminderAction: "فتح النسخ الاحتياطي",
+  commonServicePresets: "استعراض التطبيقات المستضافة ذاتياً",
+  commonServicePresetsHint: "ابحث في الكتالوج الكامل واختر تطبيقاً لملء الاسم والوصف المترجم والشعار المضمّن. أدخل العنوان المحلي بنفسك؛ لن يتم الاتصال بموقع التطبيق.",
+  presetHomeAutomation: "أتمتة المنزل الذكي",
+  presetMediaServer: "خادم وسائط مستضاف ذاتياً",
+  presetPhotoLibrary: "مكتبة الصور والفيديو",
+  presetCloudFiles: "تخزين الملفات والتعاون",
+  presetNAS: "إدارة تخزين NAS",
+  presetVirtualization: "إدارة المحاكاة الافتراضية",
+  presetContainerManagement: "إدارة الحاويات",
+  presetMetricsDashboard: "المقاييس ولوحات المعلومات",
+  presetAvailabilityMonitoring: "مراقبة إتاحة الخدمات",
+  presetDNSFiltering: "تصفية DNS وحظر الإعلانات",
+  presetGitHosting: "استضافة Git ذاتية",
+  presetPasswordManager: "مدير كلمات مرور مستضاف ذاتياً",
+  presetDocumentManagement: "إدارة المستندات",
+  presetFileSync: "مزامنة الملفات",
+  presetRSSReader: "قارئ RSS مستضاف ذاتياً",
+  presetReverseProxy: "إدارة الوكيل العكسي",
+  presetRecipeManager: "مدير وصفات مستضاف ذاتياً",
+  presetDatabaseManagement: "إدارة قواعد البيانات",
+  presetCollaboration: "التواصل والتعاون بين الفرق",
+  presetNetworkManagement: "إدارة الشبكات والخوادم",
+  presetDownloadTools: "إدارة التنزيلات",
+  presetBackupRecovery: "النسخ الاحتياطي والاستعادة",
+  presetGeneralSelfHosted: "خدمة ويب مستضافة ذاتياً",
+  serviceCatalogCommercial: "مصدر الترخيص يذكر أنه تجاري أو مملوك",
+  serviceCatalogOpenSource: "مصدر الترخيص يذكر أنه مفتوح المصدر",
+  serviceCatalogSearchHint: "ابحث للعثور على المزيد من التطبيقات في الكتالوج.",
+  serviceCatalogUnverified: "الترخيص غير متحقق منه",
+  serviceCatalogTab: "شعارات التطبيقات",
   subtitleHint: "بحد أقصى 160 حرفًا.",
   accentHint: "يُضبط النص وعناصر التحكم للحفاظ على تباين يسهل قراءته.",
   reloadSettingsHint:
