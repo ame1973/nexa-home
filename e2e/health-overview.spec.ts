@@ -78,7 +78,7 @@ test("administrator overview combines current private status and bounded events"
       localStorage.setItem("nexa.locale", "en");
       localStorage.setItem("nexa.theme", "light");
     });
-    await page.goto(`${app.url}/admin/health`);
+    expect((await page.goto(`${app.url}/admin/health`))?.status()).toBe(200);
     const services = page.getByRole("region", { name: "Health overview" });
     await expect(services.getByText("Hidden NAS")).toBeVisible();
     await expect(services.getByText("Hidden", { exact: true })).toBeVisible();
@@ -105,7 +105,7 @@ test.describe("Arabic health overview", () => {
   test("keeps controls accessible on a small screen", async ({ page, app }) => {
     await loginAPI(page, app);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${app.url}/admin/health`);
+    expect((await page.goto(`${app.url}/admin/health`))?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(
       page.getByRole("heading", {
