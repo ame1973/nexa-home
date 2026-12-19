@@ -121,7 +121,7 @@ CSS 使用獨立的 `style` 元素，帶有目前 HTML 回應的 nonce，並以�
 
 [OpenAPI 契約](../../api/openapi.yaml)中的 `theme` 維持為 `dark | light | system`；`themePreset` 與 `layoutPreset` 彼此獨立，可為 null 的 `customTheme` 與 `customCSS` 承載風格。更新仍使用 `expectedRevision`；省略舊版風格擴充或 `layoutPreset` 時，會保留目前值。省略 `backgroundUpload` 會保留共用圖片，傳送 `null` 會移除，或提供標準 base64 於同一交易中取代。`backgroundImage` 是僅供回應的雜湊值，不是上傳欄位。完整 16 MiB 可攜式預算包含 JSON 跳脫，以及圖示／背景 base64 的精確展開；超限寫入會回傳 `409 LIMIT_EXCEEDED`，不會部分寫入。
 
-目前的可攜式匯出使用**備份版本 4**，包含共用版面、背景圖片、色彩／CSS 與可選的健康檢查設定。仍支援匯入**版本 1–3**；版本 1 與 2 不包含健康檢查，較舊風格會保留原本對應的版面。版本 1 缺少風格擴充時，使用未來玻璃且不套用自訂 CSS。不能只修改版本標記，就讓舊應用程式還原版本 4。主題 JSON 格式 1、備份版本 4 與資料庫結構版本 5 是不同的版本編號。
+目前的可攜式匯出使用**備份版本 4**，包含共用版面、背景圖片、色彩／CSS 與可選的健康檢查設定。仍支援匯入**版本 1–3**；版本 1 與 2 不包含健康檢查，較舊風格會保留原本對應的版面。版本 1 缺少風格擴充時，使用未來玻璃且不套用自訂 CSS。不能只修改版本標記，就讓舊應用程式還原版本 4。主題 JSON 格式 1、備份版本 4 與資料庫結構版本 6 是不同的版本編號。
 
 資料庫遷移 `002_themes.sql` 只新增欄位，不修改初始遷移、既有偏好、修訂版本、憑證、工作階段、稽核或速率限制狀態；`003_service_health.sql` 加入可選監控，`004_appearance.sql` 加入獨立版面與共用背景，`005_health_history.sql` 加入有上限的健康事件。`006_service_order.sql` 新增服務全域排序索引。目前的建置將既有結構版本 1–5 升至 6 前，啟動流程會依起始版本建立私有且已 fsync 的 **`nexa.pre-migration-v1-to-v6.db`**、**`nexa.pre-migration-v2-to-v6.db`**、**`nexa.pre-migration-v3-to-v6.db`**、**`nexa.pre-migration-v4-to-v6.db`** 或 **`nexa.pre-migration-v5-to-v6.db`**，包含已提交的 WAL 與驗證狀態。較早建置則使用各自目的版本的快照名稱。全新安裝不會建立此快照；`doctor` 會以唯讀方式開啟既有、受支援的結構，絕不執行升級。未來或無效結構會在變更 journal 前被拒絕。
 
