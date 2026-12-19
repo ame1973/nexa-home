@@ -26,9 +26,19 @@ var files embed.FS
 
 const nonceMarker = "__NEXA_STYLE_NONCE__"
 
+type representation struct {
+	data []byte
+	etag string
+}
+
+func variant(data []byte) representation {
+	hash := sha256.Sum256(data)
+	return representation{data, `"` + hex.EncodeToString(hash[:]) + `"`}
+}
+
 type resource struct {
-	data              []byte
-	contentType, etag string
+	plain, compressed representation
+	contentType       string
 }
 type Handler struct {
 	index     []byte
@@ -81,8 +91,16 @@ func newHandler(source fs.FS) (*Handler, error) {
 		if path.Ext(name) == ".webmanifest" {
 			mime = "application/manifest+json"
 		}
-		hash := sha256.Sum256(data)
-		h.resources["/"+name] = resource{data, mime, `"` + hex.EncodeToString(hash[:]) + `"`}
+		file := resource{plain: variant(data), contentType: mime}
+		if path.Ext(name) == ".js" || path.Ext(name) == ".css" {
+			compressed, err := fs.ReadFile(source, "dist/"+name+".gz")
+			if err == nil {
+				file.compressed = variant(compressed)
+			} else if !errors.Is(err, fs.ErrNotExist) {
+				return err
+			}
+		}
+		h.resources["/"+name] = file
 		return nil
 	})
 	if err != nil {
@@ -112,6 +130,29 @@ func serviceCatalogLogoPath(name string) bool {
 	return true
 }
 
+// Explicit gzip preferences take precedence over a wildcard.
+func acceptsGzip(header []string) bool {
+	wildcard := false
+	for _, line := range header {
+		for _, item := range strings.Split(line, ",") {
+			coding, params, hasParams := strings.Cut(item, ";")
+			enabled := true
+			if hasParams {
+				key, value, _ := strings.Cut(params, "=")
+				q, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+				enabled = strings.EqualFold(strings.TrimSpace(key), "q") && err == nil && q > 0 && q <= 1
+			}
+			switch strings.ToLower(strings.TrimSpace(coding)) {
+			case "gzip":
+				return enabled
+			case "*":
+				wildcard = enabled
+			}
+		}
+	}
+	return wildcard
+}
+
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	security.Headers(w)
 	if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -127,13 +168,22 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	if file, ok := h.resources[r.URL.Path]; ok {
 		r.Pattern = "GET /{static-file}"
 		w.Header().Set("Content-Type", file.contentType)
-		w.Header().Set("ETag", file.etag)
+		body := file.plain
+		if file.compressed.data != nil {
+			w.Header().Add("Vary", "Accept-Encoding")
+			if acceptsGzip(r.Header.Values("Accept-Encoding")) && r.Header.Get("Range") == "" {
+				body = file.compressed
+				w.Header().Set("Content-Encoding", "gzip")
+				w.Header().Set("Content-Length", strconv.Itoa(len(body.data)))
+			}
+		}
+		w.Header().Set("ETag", body.etag)
 		cache := "public, max-age=0, must-revalidate"
 		if strings.HasPrefix(name, "static/") {
 			cache = "public, max-age=31536000, immutable"
 		}
 		w.Header().Set("Cache-Control", cache)
-		http.ServeContent(w, r, path.Base(name), time.Time{}, bytes.NewReader(file.data))
+		http.ServeContent(w, r, path.Base(name), time.Time{}, bytes.NewReader(body.data))
 		return
 	}
 	first, _, _ := strings.Cut(name, "/")

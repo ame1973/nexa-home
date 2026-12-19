@@ -2,8 +2,10 @@ package web
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
 	"image/png"
+	"io"
 	"net/http/httptest"
 	"regexp"
 	"strings"
@@ -193,5 +195,37 @@ func TestRejectsIncompleteOrUntrustedBuildMetadata(t *testing.T) {
 	}
 	if _, err := New(); err != nil {
 		t.Fatal("actual compiled frontend", err)
+	}
+}
+
+func TestPrecompressedAssets(t *testing.T) {
+	h, err := New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	request := func(encoding, tag string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest("GET", "/theme-init.js", nil)
+		r.Header.Set("Accept-Encoding", encoding)
+		r.Header.Set("If-None-Match", tag)
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w
+	}
+	plain := request("*, gzip;q=0", "")
+	compressed := request("br, GZip; q=0.8", plain.Header().Get("ETag"))
+	if plain.Header().Get("Content-Encoding") != "" || plain.Header().Get("Vary") != "Accept-Encoding" || compressed.Code != 200 || compressed.Header().Get("Content-Encoding") != "gzip" {
+		t.Fatal(plain.Header(), compressed.Header())
+	}
+	reader, err := gzip.NewReader(compressed.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	data, err := io.ReadAll(reader)
+	if err != nil || !bytes.Equal(plain.Body.Bytes(), data) {
+		t.Fatal("invalid compressed representation", err)
+	}
+	if request("gzip", compressed.Header().Get("ETag")).Code != 304 {
+		t.Fatal("compressed ETag did not revalidate")
 	}
 }
