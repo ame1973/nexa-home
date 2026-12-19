@@ -31,6 +31,15 @@ func pruneHealthHistory(ctx context.Context, tx *sql.Tx, now time.Time) error {
 	return err
 }
 
+func recordHealthStarts(ctx context.Context, tx *sql.Tx) error {
+	now := time.Now()
+	if _, err := tx.ExecContext(ctx, `INSERT INTO service_health_events(service_id,status,reason,occurred_at)
+ SELECT service_id,'unknown','started',? FROM service_health_checks`, db.Timestamp(now)); err != nil {
+		return err
+	}
+	return pruneHealthHistory(ctx, tx, now)
+}
+
 func insertHealthEvent(ctx context.Context, tx *sql.Tx, id, status, reason string, httpStatus int, now time.Time) error {
 	var reasonValue any
 	var httpValue any

@@ -103,6 +103,7 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
     NEXA_NOTIFICATION_ALLOW_HTTP: "false",
     NEXA_NOTIFICATION_FAILURE_THRESHOLD: "1",
     NEXA_NOTIFICATION_RECOVERY_THRESHOLD: "1",
+    NEXA_HEALTH_CONCURRENCY: "16",
     NEXA_LOG_LEVEL: "info",
   });
 });

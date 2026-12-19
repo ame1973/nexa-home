@@ -4,7 +4,7 @@ import "testing"
 
 func TestLoad(t *testing.T) {
 	defaults, err := Load(func(string) string { return "" })
-	if err != nil || defaults.Listen != "0.0.0.0:8080" || defaults.AllowHTTPCookie || defaults.DataDir != "/data" || defaults.NotificationFailureThreshold != 1 || defaults.NotificationRecoveryThreshold != 1 {
+	if err != nil || defaults.HealthConcurrency != 16 || defaults.Listen != "0.0.0.0:8080" || defaults.AllowHTTPCookie || defaults.DataDir != "/data" || defaults.NotificationFailureThreshold != 1 || defaults.NotificationRecoveryThreshold != 1 {
 		t.Fatalf("unsafe defaults: %+v, %v", defaults, err)
 	}
 	thresholds, err := Load(func(key string) string {
@@ -39,6 +39,9 @@ func TestLoad(t *testing.T) {
 		{"negative notification recoveries", map[string]string{"NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "-1"}, false},
 		{"too many notification failures", map[string]string{"NEXA_NOTIFICATION_FAILURE_THRESHOLD": "11"}, false},
 		{"nonnumeric notification recoveries", map[string]string{"NEXA_NOTIFICATION_RECOVERY_THRESHOLD": "yes"}, false},
+		{"health workers", map[string]string{"NEXA_HEALTH_CONCURRENCY": "64"}, true},
+		{"zero workers", map[string]string{"NEXA_HEALTH_CONCURRENCY": "0"}, false},
+		{"too many workers", map[string]string{"NEXA_HEALTH_CONCURRENCY": "65"}, false},
 		{"invalid log", map[string]string{"NEXA_LOG_LEVEL": "trace"}, false},
 		{"debug", map[string]string{"NEXA_LOG_LEVEL": "debug"}, true},
 		{"warn", map[string]string{"NEXA_LOG_LEVEL": "warn"}, true},

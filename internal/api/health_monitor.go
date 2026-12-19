@@ -12,11 +12,13 @@ import (
 	"time"
 
 	"nexa-home/internal/auth"
+	"nexa-home/internal/config"
 	"nexa-home/internal/db"
+	"nexa-home/internal/health"
 )
 
 const (
-	maxConcurrentHealthChecks = 16
+	maxConcurrentHealthChecks = config.DefaultHealthConcurrency
 	healthCheckTimeout        = 5 * time.Second
 )
 
@@ -34,21 +36,25 @@ type monitoredService struct {
 }
 
 type healthMonitor struct {
-	ctx           context.Context
-	cancel        context.CancelFunc
+	scheduler     *health.Scheduler
 	database      *sql.DB
 	gate          *sync.Mutex
 	logger        *slog.Logger
 	notifications *notificationDispatcher
 	transport     *http.Transport
 	client        *http.Client
-	slots         chan struct{}
-	mu            sync.RWMutex
-	services      map[string]*monitoredService
-	workers       sync.WaitGroup
+
+	mu       sync.RWMutex
+	services map[string]*monitoredService
 }
 
-func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notificationDispatcher) (*healthMonitor, error) {
+func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notificationDispatcher, concurrency int) (*healthMonitor, error) {
+	if concurrency == 0 {
+		concurrency = maxConcurrentHealthChecks
+	}
+	if concurrency < 1 || concurrency > config.MaxHealthConcurrency {
+		return nil, errors.New("invalid health concurrency")
+	}
 	rows, err := database.QueryContext(ctx, "SELECT service_id,url,interval_seconds FROM service_health_checks")
 	if err != nil {
 		return nil, err
@@ -78,7 +84,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 	if err != nil {
 		return nil, err
 	}
-	if err := pruneHealthHistory(ctx, tx, time.Now()); err != nil {
+	if err := recordHealthStarts(ctx, tx); err != nil {
 		tx.Rollback()
 		return nil, err
 	}
@@ -86,7 +92,6 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		return nil, err
 	}
 
-	workerContext, cancel := context.WithCancel(ctx)
 	transport := &http.Transport{
 		Proxy:                  nil,
 		DisableKeepAlives:      true,
@@ -96,7 +101,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		TLSHandshakeTimeout:    healthCheckTimeout,
 	}
 	monitor := &healthMonitor{
-		ctx: workerContext, cancel: cancel, database: database, gate: gate, logger: logger, notifications: notifications, transport: transport,
+		scheduler: health.NewScheduler(ctx, concurrency), database: database, gate: gate, logger: logger, notifications: notifications, transport: transport,
 		client: &http.Client{
 			Transport: transport,
 			Timeout:   healthCheckTimeout,
@@ -104,24 +109,36 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 				return http.ErrUseLastResponse
 			},
 		},
-		slots: make(chan struct{}, maxConcurrentHealthChecks), services: make(map[string]*monitoredService),
+		services: make(map[string]*monitoredService),
 	}
+	monitor.mu.Lock()
 	for id, check := range checks {
-		monitor.set(id, &check)
+		monitor.startLocked(id, check, true)
 	}
+	monitor.mu.Unlock()
 	return monitor, nil
 }
 
-// ponytail: one worker per enabled service (at most 5000); use a shared timer heap if profiling shows memory pressure.
-func (m *healthMonitor) startLocked(id string, check HealthCheck) {
-	if m.ctx.Err() != nil {
-		return
+func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
+	entry := &monitoredService{config: check, status: "unknown", notificationState: "unknown"}
+	var delay time.Duration
+	if bulk {
+		// Starts were recorded together. Spread the first probes over up to
+		// five seconds to avoid a burst when loading a large configuration.
+		entry.recordedStatus = "unknown"
+		delay = min(time.Duration(len(m.services))*time.Millisecond, 5*time.Second)
 	}
-	ctx, cancel := context.WithCancel(m.ctx)
-	entry := &monitoredService{config: check, cancel: cancel, status: "unknown", notificationState: "unknown"}
 	m.services[id] = entry
-	m.workers.Add(1)
-	go m.run(ctx, id, entry)
+	first := !bulk
+	entry.cancel = m.scheduler.Schedule(delay, time.Duration(check.IntervalSeconds)*time.Second, func(ctx context.Context, lag time.Duration) {
+		if first {
+			m.observe(ctx, id, entry, "unknown", "started", 0, true)
+			first = false
+		}
+		started := time.Now()
+		m.probe(ctx, id, entry)
+		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", time.Since(started).Milliseconds())
+	})
 }
 
 func (m *healthMonitor) set(id string, check *HealthCheck) {
@@ -135,7 +152,7 @@ func (m *healthMonitor) set(id string, check *HealthCheck) {
 		delete(m.services, id)
 	}
 	if check != nil {
-		m.startLocked(id, *check)
+		m.startLocked(id, *check, false)
 	}
 }
 
@@ -148,7 +165,7 @@ func (m *healthMonitor) replace(services []Service) {
 	clear(m.services)
 	for _, service := range services {
 		if service.HealthCheck != nil {
-			m.startLocked(service.ID, *service.HealthCheck)
+			m.startLocked(service.ID, *service.HealthCheck, true)
 		}
 	}
 }
@@ -279,46 +296,30 @@ func (m *healthMonitor) storeObservation(ctx context.Context, id string, check H
 	return found, nil
 }
 
-func (m *healthMonitor) run(ctx context.Context, id string, entry *monitoredService) {
-	defer m.workers.Done()
-	m.observe(ctx, id, entry, "unknown", "started", 0, true)
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case m.slots <- struct{}{}:
-		}
-		status, reason, httpStatus := "down", "network", 0
-		request, err := http.NewRequestWithContext(ctx, http.MethodGet, entry.config.URL, nil)
-		if err == nil {
-			request.Header.Set("User-Agent", "Nexa-Home-Health-Check")
-			response, requestErr := m.client.Do(request)
-			if requestErr == nil {
-				httpStatus, reason = response.StatusCode, "http"
-				if response.StatusCode >= 200 && response.StatusCode < 300 {
-					status, reason = "up", ""
-				}
-				response.Body.Close()
-			} else {
-				reason = healthFailureReason(requestErr)
+func (m *healthMonitor) probe(ctx context.Context, id string, entry *monitoredService) {
+	status, reason, httpStatus := "down", "network", 0
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, entry.config.URL, nil)
+	if err == nil {
+		request.Header.Set("User-Agent", "Nexa-Home-Health-Check")
+		response, requestErr := m.client.Do(request)
+		if requestErr == nil {
+			httpStatus, reason = response.StatusCode, "http"
+			if response.StatusCode >= 200 && response.StatusCode < 300 {
+				status, reason = "up", ""
 			}
+			response.Body.Close()
 		} else {
-			reason = healthFailureReason(err)
+			reason = healthFailureReason(requestErr)
 		}
-		<-m.slots
-		if ctx.Err() != nil {
-			return
-		}
-		m.observe(ctx, id, entry, status, reason, httpStatus, false)
-
-		timer := time.NewTimer(time.Duration(entry.config.IntervalSeconds) * time.Second)
-		select {
-		case <-ctx.Done():
-			timer.Stop()
-			return
-		case <-timer.C:
-		}
+	} else {
+		reason = healthFailureReason(err)
 	}
+
+	if ctx.Err() != nil {
+		return
+	}
+	m.observe(ctx, id, entry, status, reason, httpStatus, false)
+
 }
 
 func (m *healthMonitor) status(id string, check HealthCheck) HealthStatus {
@@ -365,8 +366,7 @@ func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, st
 }
 
 func (m *healthMonitor) close() {
-	m.cancel()
-	m.workers.Wait()
+	m.scheduler.Close()
 	m.transport.CloseIdleConnections()
 }
 

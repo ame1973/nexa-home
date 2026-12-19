@@ -96,7 +96,7 @@ func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Lo
 		store.Close()
 		return nil, "", err
 	}
-	s.health, err = newHealthMonitor(ctx, database, &s.healthMu, logger, s.notifications)
+	s.health, err = newHealthMonitor(ctx, database, &s.healthMu, logger, s.notifications, c.HealthConcurrency)
 	if err != nil {
 		s.notifications.close()
 		store.Close()

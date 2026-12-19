@@ -44,7 +44,7 @@ func run(ctx context.Context, args []string, getenv func(string) string, output 
 	}
 	switch command {
 	case "help", "--help", "-h":
-		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|serve-local|healthcheck|doctor|version|help]\nserve-local enables HTTP cookies for isolated loopback access only.\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE, NEXA_LOG_LEVEL, NEXA_NOTIFICATION_WEBHOOK, NEXA_NOTIFICATION_ALLOW_HTTP, NEXA_NOTIFICATION_FAILURE_THRESHOLD and NEXA_NOTIFICATION_RECOVERY_THRESHOLD through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
+		_, err := fmt.Fprintln(output, "Usage: nexa-home [serve|serve-local|healthcheck|doctor|version|help]\nserve-local enables HTTP cookies for isolated loopback access only.\nConfigure NEXA_LISTEN, NEXA_DATA_DIR, NEXA_PUBLIC_ORIGIN, NEXA_TRUSTED_PROXY_CIDRS, NEXA_ALLOW_HTTP_COOKIE, NEXA_LOG_LEVEL, NEXA_HEALTH_CONCURRENCY, NEXA_NOTIFICATION_WEBHOOK, NEXA_NOTIFICATION_ALLOW_HTTP, NEXA_NOTIFICATION_FAILURE_THRESHOLD and NEXA_NOTIFICATION_RECOVERY_THRESHOLD through the environment.\nThe Linux data directory must be private and owned by the process user. doctor requires the server to be stopped.")
 		return err
 	case "version", "--version":
 		_, err := fmt.Fprintln(output, "Nexa Home "+version)

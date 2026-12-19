@@ -367,6 +367,7 @@ HTTP 工作階段 Cookie 僅是隔離可信任 LAN 或回送測試的明確例�
 | `NEXA_ALLOW_HTTP_COOKIE`               | `false`        | 僅供明確隔離的 HTTP 使用情境允許非安全 Cookie                                |
 | `NEXA_NOTIFICATION_WEBHOOK`            | 空白           | 可選的可信任 HTTPS Webhook；網址可能包含機密                                 |
 | `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | 僅在隔離的可信任網路允許 HTTP Webhook                                        |
+| `NEXA_HEALTH_CONCURRENCY`              | `16`           | 同時執行的健康檢查數（1–64）。偵錯日誌會記錄排隊與檢查耗時。 |
 | `NEXA_NOTIFICATION_FAILURE_THRESHOLD`  | `1`            | 確認故障所需的連續失敗次數，範圍為 1 至 10                                   |
 | `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1`            | 確認復原所需的連續成功次數，範圍為 1 至 10                                   |
 | `NEXA_LOG_LEVEL`                       | `info`         | `debug`、`info`、`warn` 或 `error`                                           |

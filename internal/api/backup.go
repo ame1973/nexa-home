@@ -371,7 +371,10 @@ func (s *Server) commitBackup(w http.ResponseWriter, r *http.Request, session au
 		}
 		revision = current.Revision + 1
 		refreshImportTimes(&pending.backup, revision, time.Now())
-		return replaceConfiguration(r.Context(), tx, pending.backup, pending.images, pending.background)
+		if err := replaceConfiguration(r.Context(), tx, pending.backup, pending.images, pending.background); err != nil {
+			return err
+		}
+		return recordHealthStarts(r.Context(), tx)
 	})
 	if err != nil {
 		return cleanup(err)

@@ -13,7 +13,13 @@ import (
 	"strings"
 )
 
+const (
+	DefaultHealthConcurrency = 16
+	MaxHealthConcurrency     = 64
+)
+
 type Config struct {
+	HealthConcurrency             int
 	Listen                        string
 	DataDir                       string
 	PublicOrigin                  string
@@ -27,7 +33,14 @@ type Config struct {
 }
 
 func Load(getenv func(string) string) (Config, error) {
-	c := Config{Listen: "0.0.0.0:8080", DataDir: "/data", LogLevel: slog.LevelInfo, NotificationFailureThreshold: 1, NotificationRecoveryThreshold: 1}
+	c := Config{HealthConcurrency: DefaultHealthConcurrency, Listen: "0.0.0.0:8080", DataDir: "/data", LogLevel: slog.LevelInfo, NotificationFailureThreshold: 1, NotificationRecoveryThreshold: 1}
+	if value := getenv("NEXA_HEALTH_CONCURRENCY"); value != "" {
+		concurrency, err := strconv.Atoi(value)
+		if err != nil || concurrency < 1 || concurrency > MaxHealthConcurrency {
+			return c, fmt.Errorf("NEXA_HEALTH_CONCURRENCY must be between 1 and %d", MaxHealthConcurrency)
+		}
+		c.HealthConcurrency = concurrency
+	}
 	if value := getenv("NEXA_LISTEN"); value != "" {
 		c.Listen = value
 	}
