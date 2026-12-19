@@ -105,7 +105,10 @@ test("desktop cross-category drag submits both complete scopes including hidden 
   expect(updated.status()).toBe(200);
   const scopes: { categoryId: string | null; ids: string[] }[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname === "/api/v1/admin/services/reorder")
+    if (
+      request.method() === "PUT" &&
+      new URL(request.url()).pathname === "/api/v1/admin/services/reorder"
+    )
       scopes.push(
         request.postDataJSON() as { categoryId: string | null; ids: string[] },
       );
