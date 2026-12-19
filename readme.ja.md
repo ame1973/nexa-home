@@ -1,37 +1,27 @@
 <div align="center">
 
-<img src="site/images/nexa-home-logo.svg" alt="" width="180" height="180">
+<img src="site/images/nexa-home-logo.svg" alt="" width="128" height="128">
 
 # Nexa Home
 
-**セルフホストのサービスに、ひとつの居場所を。**
+**NAS や自宅サーバーのサービス、よく使うリンクをまとめるセルフホスト型ダッシュボード。**<br>
+Web UI を組み込んだ単一の Go 実行ファイルで動作し、データはローカルの SQLite に保存します。
 
-NAS、Homelab、普段使いのリンクのためのシンプルな個人用ランチャー。<br>
-Go の単一プロセスとローカル SQLite で動作し、別途データベースサービスは必要ありません。
-
-**[最新リリース](https://github.com/ame1973/nexa-home/releases/latest)** · 一括管理、最近のヘルスイベント、任意の通知、インストール可能なショートカット。
+[![Release](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml/badge.svg?branch=master)](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml)
+[![GitHub Release](https://img.shields.io/github/v/release/ame1973/nexa-home)](https://github.com/ame1973/nexa-home/releases)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](readme.md) | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | **日本語**
 
-[紹介サイト](https://nexa.huanxiang.io/ja.html) · [主な機能](#主な機能) · [クイックスタート](#クイックスタート) · [ドキュメント](#ドキュメント) · [リリース](https://github.com/ame1973/nexa-home/releases)
+[公式サイト](https://nexa.huanxiang.io/ja.html) · [クイックスタート](#クイックスタート) · [主な機能](#主な機能) · [ドキュメント](#ドキュメント) · [コントリビュート](#コントリビュート) · [最新リリース](https://github.com/ame1973/nexa-home/releases/latest)
 
 </div>
 
 ![サンプルサービスを表示した Nexa Home のデスクトップ画面](site/images/home-ja.png)
 
-## 主な機能
-
-- お気に入り、カテゴリ、タグ、複製、一括変更、キーボードで使える検索でサービスを整理。
-- 5 種類のレイアウトと配色、背景、ガラス効果、安全に復旧できる高度な CSS を選択。
-- 信頼できる HTTP(S) エンドポイントの任意の監視、最近のヘルスイベント、通知に対応。
-- 公開／非公開ホーム、検証済みアイコンのアップロード、画像を含むポータブルバックアップ。
-- アラビア語の右から左の表示を含む 12 の表示言語に対応。ホーム画面に追加できますが、オフライン利用やログインの省略はできません。
-
-詳しい操作と制限は[ユーザーガイド（英語）](docs/user-guide.md)を参照してください。
-
 ## クイックスタート
 
-**新規インストール**には Docker Engine 28.0 以降と、`serve-local` に対応した公開済みの Linux amd64／arm64 イメージを使用します。古いイメージはこのモードに対応していません。Compose、ソースのチェックアウト、Node、Go、ローカルビルドは不要です。ブラウザーを使用する同じホストで実行してください。
+**この端末に初めてインストールする場合**は、ブラウザーを使う端末で次のコマンドを実行します。Docker Engine 28.0 以降と、`serve-local` に対応した Linux amd64 または arm64 のイメージが必要です。
 
 ```sh
 docker run -d --pull always \
@@ -42,12 +32,21 @@ docker run -d --pull always \
   serve-local
 ```
 
-`docker ps` でコンテナーが正常と表示されたら、そのホストで **http://127.0.0.1:8080/setup** を開き、`docker logs nexa-home` でワンタイムトークンをローカルで確認して管理者を作成します。既定のアカウントやパスワードはありません。トークンは 30 分で失効します。トークンや起動ログを共有しないでください。
+1. `docker ps` に `healthy` と表示されたら、<http://127.0.0.1:8080/setup> を開きます。
+2. 端末で `docker logs nexa-home` を実行し、ワンタイムトークンを使って管理者を作成します。初期パスワードはありません。トークンの有効期限は 30 分です。トークンと起動ログは非公開にしてください。
+3. ログイン後に「**管理 → サービス → サービスを追加**」を開き、テンプレートを選んで自分のサービスの URL を入力し、保存します。
 
 > [!WARNING]
-> `serve-local` はローカルアクセス専用に HTTP Cookie を明示的に有効にします。既定の Docker ネットワーク上の他のコンテナーや Docker／ホストの管理者はバックエンドにアクセスできます。リモートアクセスには HTTPS とセキュア Cookie を使用し、この HTTP 設定をインターネットに公開しないでください。ネットワーク分離と詳細設定は[デプロイガイド（英語）](docs/deployment.md)を参照してください。
+> `serve-local` はローカル用に HTTP Cookie を有効にします。既定のブリッジ上の他のコンテナーと Docker やホストの管理者もバックエンドに接続できます。他の端末から利用する前に [HTTPS とセキュア Cookie を設定](docs/ja/deployment.md#https-とプロキシの信頼設定)してください。
 
-`latest` タグはリリースに伴い変わることがあります。新しいイメージを取得しても、既存のコンテナーは自動更新されません。`nexa-home-data` ボリュームはデータを永続化し、付属の Compose ボリュームとは**異なります**。既存のインストールを切り替える、またはアップグレードする前にバックアップを作成し、旧サービスを停止してから、[デプロイ](docs/deployment.md)と[バックアップのガイド（英語）](docs/backup-and-recovery.md)に従ってください。1 つのボリュームに対して 2 つの書き込み元を同時に実行しないでください。
+**更新や Compose への移行を行う場合**は、[バックアップ](docs/ja/backup-and-recovery.md#アップグレード手順)を取り、[ボリュームを確認](docs/ja/deployment.md#docker-run-で導入した環境の更新)してください。上のコマンドは `nexa-home-data`、付属の Compose は `nexa-home_nexa_data` を使用します。再利用する前に旧インスタンスを停止します。`latest` を取得した後、新しいイメージを適用するにはコンテナーを作り直します。
+
+## 主な機能
+
+- **整理と検索**。お気に入り、カテゴリー、タグで分類し、サービスの複製、CSV からの取り込みや一括編集ができます。<kbd>/</kbd> で検索を開始します。
+- **稼働状況の確認**。信頼できる HTTP(S) エンドポイントを監視し、直近のイベントを確認できます。Webhook 通知も設定できます。
+- **ホームのカスタマイズ**。公開範囲を選び、5 種類のレイアウトに配色、背景、独自の CSS を組み合わせます。
+- **他の端末での利用**。画像を含むバックアップ、12 言語の UI、ホーム画面への追加に対応します。ショートカットの利用には接続が必要で、通常のログイン設定が適用されます。
 
 ## スクリーンショット
 
@@ -55,17 +54,27 @@ docker run -d --pull always \
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | ![サンプルサービスを表示した Nexa Home の管理画面](site/images/management-ja.png) | ![サンプルサービスを表示した Nexa Home のスマートフォン画面](site/images/home-mobile-ja.png) |
 
-スクリーンショットは実際のアプリケーションで撮影し、サンプルデータを使用しています。
-
 ## ドキュメント
 
-- [ユーザーガイド（英語）](docs/user-guide.md) — サービス、言語、監視、使用上の制限。
-- [デプロイ（英語）](docs/deployment.md) — Docker Compose、リモート HTTPS、設定、ネイティブ実行ファイル。
-- [バックアップと復旧（英語）](docs/backup-and-recovery.md) — ポータブルエクスポート、停止後のアーカイブ、アップグレード、ロールバック。
-- [テーマと高度な CSS（英語）](docs/themes.md) — 外観、カスタムスタイル、安全な復旧。
-- [開発と検証（英語）](docs/development.md) — ソースビルド、テスト、ローカルブラウザーでの検証。
-- [セキュリティ（英語）](SECURITY.md) · [変更履歴（英語）](CHANGELOG.md) · [HTTP API](api/openapi.yaml)
+| ガイド | 内容 |
+| --- | --- |
+| [ユーザーガイド](docs/ja/user-guide.md) | サービスの追加、検索、CSV の取り込み、アクセス設定 |
+| [サービスカタログ](docs/ja/service-catalog.md) | 700 種類以上のテンプレートの利用と追加 |
+| [デプロイ](docs/ja/deployment.md) | Docker Compose、HTTPS、Linux 実行ファイル、トラブルシューティング |
+| [バックアップと復旧](docs/ja/backup-and-recovery.md) | データの書き出し、更新、ロールバック |
+| [テーマ](docs/ja/themes.md) | 外観設定、CSS の編集、表示の復旧 |
+| [開発ガイド](docs/ja/development.md) | ソースからのビルドとテスト |
+
+[HTTP API](api/openapi.yaml) · [変更履歴](CHANGELOG.ja.md) · [セキュリティ](SECURITY.ja.md)
+
+## コントリビュート
+
+ドキュメントや翻訳の修正、サービスの追加、コードの改善を歓迎します。[貢献ガイド](docs/ja/development.md#コントリビュート)で対象ファイルとテスト手順を確認できます。
+
+不具合や機能の提案は [GitHub Issues](https://github.com/ame1973/nexa-home/issues) で受け付けています。不具合にはバージョン、導入方法、架空のデータでの再現手順を添えてください。
+
+脆弱性は[セキュリティポリシー](SECURITY.ja.md)に従い、非公開でご報告ください。
 
 ## ライセンス
 
-Nexa Home は [MIT ライセンス](LICENSE)の下で提供されます。第三者の依存関係にはそれぞれのライセンスが適用されます。再配布する際は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を保持してください。実行時イメージには両ファイルが `/usr/share/licenses/nexa-home/` に含まれます。ライセンスの原文は翻訳によって変更されません。[第三者ライセンスの出典（英語）](licenses/readme.md)を参照してください。
+Nexa Home は [MIT ライセンス](LICENSE)の下で提供されます。第三者の依存関係にはそれぞれのライセンスが適用されます。再配布する際は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) を保持してください。実行時イメージには両ファイルが `/usr/share/licenses/nexa-home/` に含まれます。ライセンスの原文は翻訳によって変更されません。[第三者ライセンスの出典](licenses/readme.ja.md)を参照してください。

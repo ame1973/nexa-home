@@ -1,37 +1,27 @@
 <div align="center">
 
-<img src="site/images/nexa-home-logo.svg" alt="" width="180" height="180">
+<img src="site/images/nexa-home-logo.svg" alt="" width="128" height="128">
 
 # Nexa Home
 
-**讓自架服務，有一個共同的家。**
+**為 NAS、家用伺服器與常用連結打造的自架首頁。**<br>
+單一 Go 執行檔內嵌網頁介面，資料儲存在本機 SQLite。
 
-為 NAS、Homelab 與日常連結打造的簡潔個人啟動器。<br>
-單一 Go 程序、本機 SQLite，不必另外架設資料庫服務。
-
-**[最新發行版本](https://github.com/ame1973/nexa-home/releases/latest)** · 提供批次管理、近期健康事件、可選通知與可安裝捷徑。
+[![Release](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml/badge.svg?branch=master)](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml)
+[![GitHub Release](https://img.shields.io/github/v/release/ame1973/nexa-home)](https://github.com/ame1973/nexa-home/releases)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 [English](readme.md) | **繁體中文** | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[介紹網站](https://nexa.huanxiang.io/zh-Hant.html) · [核心功能](#核心功能) · [快速開始](#快速開始) · [文件導覽](#文件導覽) · [發行版本](https://github.com/ame1973/nexa-home/releases)
+[官方網站](https://nexa.huanxiang.io/zh-Hant.html) · [快速開始](#快速開始) · [核心功能](#核心功能) · [文件導覽](#文件導覽) · [參與貢獻](#參與貢獻) · [最新版本](https://github.com/ame1973/nexa-home/releases/latest)
 
 </div>
 
 ![Nexa Home 桌面啟動器，顯示範例服務](site/images/home-zh-Hant.png)
 
-## 核心功能
-
-- 使用我的最愛、分類、標籤、複製、批次變更及支援鍵盤的搜尋整理服務；新增服務時可搜尋自架服務目錄並套用本地化服務描述與內建標誌。
-- 選擇五種版面與色盤、背景、玻璃效果，以及可安全復原的進階 CSS。
-- 可選擇監控可信任的 HTTP(S) 端點、查看近期健康事件及設定通知。
-- 選擇公開或私人首頁、上傳經驗證的圖示，並匯出含圖片的可攜式備份。
-- 支援 12 種介面語言，包含阿拉伯文由右至左排版；可安裝主畫面捷徑，但不提供離線存取或繞過登入。
-
-詳細操作與限制請見[使用指南](docs/zh-Hant/user-guide.md)；新增服務範本與目錄來源請見[自架服務目錄說明](docs/zh-Hant/service-catalog.md)。
-
 ## 快速開始
 
-**全新安裝**可使用 Docker Engine 28.0 或更新版本，以及支援 `serve-local` 的已發布 Linux amd64／arm64 映像；較舊映像不支援此模式。不需要 Compose、原始碼工作目錄、Node、Go 或本機建置。請在瀏覽器所在的同一主機執行：
+**首次在本機安裝**時，請在瀏覽器所在的電腦執行以下命令。使用 Docker Engine 28.0 以上版本，搭配支援 `serve-local` 的 Linux amd64 或 arm64 容器映像。
 
 ```sh
 docker run -d --pull always \
@@ -42,31 +32,49 @@ docker run -d --pull always \
   serve-local
 ```
 
-待 `docker ps` 顯示容器健康後，在該主機開啟 **http://127.0.0.1:8080/setup**，透過 `docker logs nexa-home` 在本機讀取一次性權杖並建立管理員。系統沒有預設帳戶或密碼。權杖 30 分鐘後到期；請勿分享權杖或啟動日誌。
+1. 等待 `docker ps` 顯示 `healthy`，再開啟 <http://127.0.0.1:8080/setup>。
+2. 在本機執行 `docker logs nexa-home`，用一次性權杖建立管理員。系統沒有預設密碼。權杖有效期為 30 分鐘，請勿分享權杖或啟動日誌。
+3. 登入後開啟「**管理 → 服務 → 新增服務**」，選擇範本，填入自己部署的服務網址並儲存。
 
 > [!WARNING]
-> `serve-local` 明確啟用 HTTP Cookie，僅供本機存取；預設 Docker 網路中的其他容器及 Docker／主機管理員仍可連到後端。遠端存取須設定 HTTPS 與安全 Cookie，不可將此 HTTP 設定暴露至網際網路。網路隔離與進階設定請見[部署指南](docs/zh-Hant/deployment.md)。
+> `serve-local` 會啟用 HTTP Cookie，僅供本機使用。預設橋接網路中的其他容器及 Docker 或主機管理員仍可連到後端。從其他裝置存取前，請先[設定 HTTPS 與安全 Cookie](docs/zh-Hant/deployment.md#https-與代理信任)。
 
-`latest` 標籤可能隨發行版本變動；拉取新映像不會自動更新既有容器。`nexa-home-data` 資料卷會持久保存資料，且與提供的 Compose 資料卷**不同**。切換或升級既有安裝前，請先備份、停止舊服務，並依照[部署](docs/zh-Hant/deployment.md)與[備份指南](docs/zh-Hant/backup-and-recovery.md)操作。不可讓兩個寫入者共用一個資料卷。
+**升級或改用 Compose？** 請先[備份](docs/zh-Hant/backup-and-recovery.md#升級流程)並[核對資料卷](docs/zh-Hant/deployment.md#更新-docker-run-安裝)。上述命令使用 `nexa-home-data`，隨附的 Compose 專案使用 `nexa-home_nexa_data`。沿用資料卷前請先停止舊執行個體。拉取 `latest` 後仍需重新建立容器才會套用新映像。
 
-## 畫面
+## 核心功能
+
+- **整理服務**。使用我的最愛、分類與標籤，支援複製服務、CSV 匯入、批次編輯及 <kbd>/</kbd> 快速搜尋。
+- **監控狀態**。檢查可信任的 HTTP(S) 端點、檢視近期事件，也可啟用 Webhook 通知。
+- **自訂首頁**。選擇公開或私人模式，搭配五種版面、色盤、背景及自訂 CSS。
+- **跨裝置使用**。支援含圖片的可攜式備份、12 種介面語言及主畫面捷徑。捷徑需連線並遵循登入設定。
+
+## 介面截圖
 
 | 管理服務                                                                | 手機畫面                                                                   |
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | ![Nexa Home 管理畫面，顯示範例服務](site/images/management-zh-Hant.png) | ![Nexa Home 手機啟動器，顯示範例服務](site/images/home-mobile-zh-Hant.png) |
 
-截圖來自實際應用程式，服務資料均為範例。
-
 ## 文件導覽
 
-- [使用指南](docs/zh-Hant/user-guide.md) — 服務、語言、監控及使用限制。
-- [自架服務目錄](docs/zh-Hant/service-catalog.md) — 範本來源、授權標示與本地化描述維護方式。
-- [部署](docs/zh-Hant/deployment.md) — Docker Compose、遠端 HTTPS、設定及原生執行檔。
-- [備份與復原](docs/zh-Hant/backup-and-recovery.md) — 可攜式匯出、停機封存、升級與版本回復。
-- [主題與進階 CSS](docs/zh-Hant/themes.md) — 外觀、自訂樣式及安全復原。
-- [開發與驗證](docs/zh-Hant/development.md) — 原始碼建置、測試及本機瀏覽器檢查。
-- [安全說明](SECURITY.zh-Hant.md) · [更新紀錄](CHANGELOG.zh-Hant.md) · [HTTP API](api/openapi.yaml)
+| 指南 | 內容 |
+| --- | --- |
+| [使用指南](docs/zh-Hant/user-guide.md) | 新增服務、搜尋、匯入 CSV 與管理存取權 |
+| [服務目錄](docs/zh-Hant/service-catalog.md) | 使用 700 多種範本或新增範本 |
+| [部署](docs/zh-Hant/deployment.md) | Docker Compose、HTTPS、Linux 執行檔與疑難排解 |
+| [備份與復原](docs/zh-Hant/backup-and-recovery.md) | 匯出資料、升級與回復舊版 |
+| [主題](docs/zh-Hant/themes.md) | 調整外觀、編輯 CSS 與復原版面 |
+| [開發指南](docs/zh-Hant/development.md) | 從原始碼建置與執行測試 |
+
+[HTTP API](api/openapi.yaml) · [更新紀錄](CHANGELOG.zh-Hant.md) · [安全政策](SECURITY.zh-Hant.md)
+
+## 參與貢獻
+
+歡迎改善文件、翻譯、服務目錄或程式碼。[貢獻指南](docs/zh-Hant/development.md#參與貢獻)列出相關檔案與測試方式。
+
+歡迎透過 [GitHub Issues](https://github.com/ame1973/nexa-home/issues) 回報錯誤或提出功能建議。回報錯誤時，請附上版本、部署方式及使用範例資料重現問題的步驟。
+
+安全漏洞請依[安全政策](SECURITY.zh-Hant.md)私下通報。
 
 ## 授權
 
-Nexa Home 採用 [MIT 授權](LICENSE)。第三方相依套件保留各自的授權；重新散布時請保留 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。執行期映像在 `/usr/share/licenses/nexa-home/` 包含這兩份檔案。授權原文不因翻譯而變更，詳見[第三方授權來源說明](licenses/readme.zh-Hant.md)。
+Nexa Home 採用 [MIT 授權](LICENSE)。第三方相依套件保留各自的授權。重新散布時請保留 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。執行期映像在 `/usr/share/licenses/nexa-home/` 包含這兩份檔案。授權原文不因翻譯而變更，詳見[第三方授權來源說明](licenses/readme.zh-Hant.md)。
