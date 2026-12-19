@@ -250,9 +250,22 @@ function verifyPage(file, locale, source) {
       quickStart,
       `${file}: changed installation commands`,
     );
-    const guide = locale.startsWith("zh")
-      ? "docs/zh-Hant/deployment.md"
-      : "docs/deployment.md";
+    const docsPath = locale === "en" ? "docs" : `docs/${locale}`;
+    const guide = `${docsPath}/deployment.md`;
+    const suffix = locale === "en" ? "" : `.${locale}`;
+    for (const path of [
+      `${docsPath}/user-guide.md`,
+      `${docsPath}/backup-and-recovery.md`,
+      `${docsPath}/themes.md`,
+      `SECURITY${suffix}.md`,
+      `CHANGELOG${suffix}.md`,
+    ]) {
+      const href = `https://github.com/ame1973/nexa-home/blob/master/${path}`;
+      assert.ok(
+        document.querySelector(`a[href="${href}"]`),
+        `${file}: missing ${path}`,
+      );
+    }
     assert.equal(
       document.querySelector("#quick-start .guide-link")?.getAttribute("href"),
       `https://github.com/ame1973/nexa-home/blob/master/${guide}`,
