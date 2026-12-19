@@ -31,6 +31,10 @@ func TestHistoryMigrationPreservesVersionFourAndSnapshot(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer database.Close()
+	var columns string
+	if err := database.QueryRow("SELECT group_concat(name, ',') FROM pragma_index_info('idx_services_position')").Scan(&columns); err != nil || columns != "position,id" {
+		t.Fatal("missing global service order index", columns, err)
+	}
 	var services, sessions, events int
 	if err := database.QueryRow(`SELECT (SELECT COUNT(*) FROM services),(SELECT COUNT(*) FROM admin_sessions),(SELECT COUNT(*) FROM service_health_events)`).Scan(&services, &sessions, &events); err != nil || services != 1 || sessions != 1 || events != 0 {
 		t.Fatal("history migration changed existing data", err)
