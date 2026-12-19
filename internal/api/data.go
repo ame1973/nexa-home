@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"nexa-home/internal/backup"
 	"nexa-home/internal/db"
 )
 
@@ -31,7 +32,7 @@ func (s *Server) mutate(r *http.Request, action, targetType, targetID string, fn
 		// Cascading deletes only shrink the export. Recount on the next write.
 		switch action {
 		case "category.delete", "service.delete", "tag.delete", "asset.delete":
-			if _, err := tx.ExecContext(r.Context(), "DROP TABLE IF EXISTS temp.portable_budget"); err != nil {
+			if err := backup.Invalidate(r.Context(), tx); err != nil {
 				return err
 			}
 		default:

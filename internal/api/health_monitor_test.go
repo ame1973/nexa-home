@@ -66,7 +66,7 @@ func TestHealthMonitorOutcomesVisibilityAndNetworkBoundaries(t *testing.T) {
 	h.request("GET", "/api/v1/public/health", nil, 403)
 	h.initialize()
 	h.login()
-	if h.server.health.transport.Proxy != nil || h.server.health.client.Jar != nil {
+	if h.server.health.client.Transport.(*http.Transport).Proxy != nil || h.server.health.client.Jar != nil {
 		t.Fatal("checks must not use environment proxies or a cookie jar")
 	}
 	input := serviceInput("Visible monitored")
@@ -261,7 +261,7 @@ func TestHealthMonitorAcceptsTrustedTLS(t *testing.T) {
 	h := adminHarness(t)
 	roots := x509.NewCertPool()
 	roots.AddCert(target.Certificate())
-	h.server.health.transport.TLSClientConfig = &tls.Config{RootCAs: roots}
+	h.server.health.client.Transport.(*http.Transport).TLSClientConfig = &tls.Config{RootCAs: roots}
 	input := serviceInput("Trusted TLS endpoint")
 	input.HealthCheck = &HealthCheck{URL: target.URL, IntervalSeconds: 30}
 	service := h.service(input)

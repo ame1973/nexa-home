@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"io"
-	"log"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
@@ -14,29 +13,8 @@ import (
 	"time"
 
 	"nexa-home/internal/config"
+	"nexa-home/internal/notification"
 )
-
-func TestNotificationConfigurationDoesNotDiscloseDestination(t *testing.T) {
-	for _, test := range []struct {
-		url       string
-		allowHTTP bool
-		valid     bool
-	}{
-		{"", false, true},
-		{"https://example.test/hook?secret=private", false, true},
-		{"http://127.0.0.1/hook", false, false},
-		{"http://127.0.0.1/hook", true, true},
-		{"https://user:private@example.test/hook", false, false},
-		{"https://example.test/hook#private", false, false},
-		{"https://example.test/%0aprivate", false, false},
-		{"file:///private", false, false},
-	} {
-		err := ValidateNotificationConfig(config.Config{NotificationWebhook: test.url, NotificationAllowHTTP: test.allowHTTP})
-		if (err == nil) != test.valid || (err != nil && strings.Contains(err.Error(), "private")) {
-			t.Fatalf("configuration validation mismatch for case %q", test.url[:min(len(test.url), 5)])
-		}
-	}
-}
 
 func configuredNotificationHarness(t *testing.T, destination string) *harness {
 	t.Helper()
@@ -61,25 +39,25 @@ func configuredNotificationHarnessWithThresholds(t *testing.T, destination strin
 	return h
 }
 
-func receiveNotification(t *testing.T, events <-chan notificationEvent) notificationEvent {
+func receiveNotification(t *testing.T, events <-chan notification.Event) notification.Event {
 	t.Helper()
 	select {
 	case event := <-events:
 		return event
 	case <-time.After(5 * time.Second):
 		t.Fatal("notification was not delivered")
-		return notificationEvent{}
+		return notification.Event{}
 	}
 }
 
 func TestNotificationsTransitionsAndPrivateStatus(t *testing.T) {
-	events := make(chan notificationEvent, 10)
+	events := make(chan notification.Event, 10)
 	var unwantedHeaders atomic.Bool
 	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost || r.Header.Get("Cookie") != "" || r.Header.Get("Authorization") != "" || r.Header.Get("Referer") != "" || r.Header.Get("Content-Type") != "application/json" {
 			unwantedHeaders.Store(true)
 		}
-		var event notificationEvent
+		var event notification.Event
 		if err := json.NewDecoder(io.LimitReader(r.Body, 4096)).Decode(&event); err != nil {
 			unwantedHeaders.Store(true)
 		}
@@ -164,9 +142,9 @@ func TestNotificationsTransitionsAndPrivateStatus(t *testing.T) {
 }
 
 func TestNotificationFirstDownAndNoInitialRecovery(t *testing.T) {
-	events := make(chan notificationEvent, 3)
+	events := make(chan notification.Event, 3)
 	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var event notificationEvent
+		var event notification.Event
 		if json.NewDecoder(r.Body).Decode(&event) == nil {
 			events <- event
 		}
@@ -196,7 +174,7 @@ func TestNotificationFirstDownAndNoInitialRecovery(t *testing.T) {
 
 func TestNotificationsDisabledAndRedirects(t *testing.T) {
 	h := adminHarness(t)
-	status := readResponse[notificationStatus](t, h.request("GET", "/api/v1/admin/notifications", nil, 200))
+	status := readResponse[notification.Status](t, h.request("GET", "/api/v1/admin/notifications", nil, 200))
 	if status.Enabled || status.Pending != 0 || status.LastResult != "none" {
 		t.Fatal("notifications must be disabled by default")
 	}
@@ -208,19 +186,19 @@ func TestNotificationsDisabledAndRedirects(t *testing.T) {
 		http.Redirect(w, r, other.URL, http.StatusTemporaryRedirect)
 	}))
 	t.Cleanup(redirect.Close)
-	dispatcher, err := newNotificationDispatcher(context.Background(), config.Config{NotificationWebhook: redirect.URL, NotificationAllowHTTP: true})
+	dispatcher, err := notification.New(context.Background(), config.Config{NotificationWebhook: redirect.URL, NotificationAllowHTTP: true})
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer dispatcher.close()
-	if err := dispatcher.test(); err != nil {
+	defer dispatcher.Close()
+	if err := dispatcher.Test(); err != nil {
 		t.Fatal(err)
 	}
 	deadline := time.Now().Add(5 * time.Second)
-	for dispatcher.snapshot().LastResult == "none" && time.Now().Before(deadline) {
+	for dispatcher.Snapshot().LastResult == "none" && time.Now().Before(deadline) {
 		time.Sleep(10 * time.Millisecond)
 	}
-	status = dispatcher.snapshot()
+	status = dispatcher.Snapshot()
 	if status.LastResult != "failed" || status.HTTPStatus == nil || *status.HTTPStatus != 307 || redirected.Load() != 0 {
 		t.Fatal("redirect must fail without contacting its destination")
 	}
@@ -240,127 +218,16 @@ func TestNotificationFailureDoesNotExposeWebhookQuery(t *testing.T) {
 	h := configuredNotificationHarness(t, receiver.URL+"/private-path?token=private-query")
 	h.request("POST", "/api/v1/admin/notifications/test", nil, 202)
 	deadline := time.Now().Add(5 * time.Second)
-	for h.server.notifications.snapshot().LastResult == "none" && time.Now().Before(deadline) {
+	for h.server.notifications.Snapshot().LastResult == "none" && time.Now().Before(deadline) {
 		time.Sleep(10 * time.Millisecond)
 	}
 	status := h.request("GET", "/api/v1/admin/notifications", nil, 200)
-	if h.server.notifications.snapshot().LastResult != "failed" || followed.Load() != 0 {
+	if h.server.notifications.Snapshot().LastResult != "failed" || followed.Load() != 0 {
 		t.Fatal("redirected notification did not fail closed")
 	}
 	for _, value := range []string{"private-path", "private-query", receiver.URL} {
 		if strings.Contains(status.Body.String(), value) || strings.Contains(h.logs.String(), value) {
 			t.Fatal("webhook URL was disclosed by failure handling")
 		}
-	}
-}
-
-func TestNotificationTLSVerificationAndDeliveryPacing(t *testing.T) {
-	var accepted atomic.Int32
-	tlsReceiver := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		accepted.Add(1)
-		w.WriteHeader(204)
-	}))
-	tlsReceiver.Config.ErrorLog = log.New(io.Discard, "", 0)
-	tlsReceiver.StartTLS()
-	t.Cleanup(tlsReceiver.Close)
-	tlsDispatcher, err := newNotificationDispatcher(context.Background(), config.Config{NotificationWebhook: tlsReceiver.URL})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer tlsDispatcher.close()
-	if tlsDispatcher.transport.Proxy != nil {
-		t.Fatal("webhook transport unexpectedly uses a proxy")
-	}
-	if err := tlsDispatcher.test(); err != nil {
-		t.Fatal(err)
-	}
-	deadline := time.Now().Add(5 * time.Second)
-	for tlsDispatcher.snapshot().LastResult == "none" && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
-	if status := tlsDispatcher.snapshot(); status.LastResult != "failed" || status.HTTPStatus != nil || accepted.Load() != 0 {
-		t.Fatal("an untrusted TLS certificate was accepted")
-	}
-
-	times := make(chan time.Time, 2)
-	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		times <- time.Now()
-		w.WriteHeader(204)
-	}))
-	t.Cleanup(receiver.Close)
-	dispatcher, err := newNotificationDispatcher(context.Background(), config.Config{NotificationWebhook: receiver.URL, NotificationAllowHTTP: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer dispatcher.close()
-	if !dispatcher.enqueue(notificationEvent{Event: "test"}) || !dispatcher.enqueue(notificationEvent{Event: "test"}) {
-		t.Fatal("could not enqueue pacing test")
-	}
-	var first time.Time
-	select {
-	case first = <-times:
-	case <-time.After(5 * time.Second):
-		t.Fatal("first paced notification was not sent")
-	}
-	select {
-	case second := <-times:
-		if second.Sub(first) < 900*time.Millisecond {
-			t.Fatal("notifications were sent without the global interval")
-		}
-	case <-time.After(5 * time.Second):
-		t.Fatal("second paced notification was not sent")
-	}
-}
-
-func TestNotificationQueueIsBoundedAndShutdownCancels(t *testing.T) {
-	started := make(chan struct{})
-	cancelled := make(chan struct{})
-	release := make(chan struct{})
-	defer close(release)
-	receiver := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
-		_, _ = io.Copy(io.Discard, r.Body)
-		close(started)
-		select {
-		case <-r.Context().Done():
-			close(cancelled)
-		case <-release:
-		}
-	}))
-	t.Cleanup(receiver.Close)
-	dispatcher, err := newNotificationDispatcher(context.Background(), config.Config{NotificationWebhook: receiver.URL, NotificationAllowHTTP: true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !dispatcher.enqueue(notificationEvent{Event: "test"}) {
-		t.Fatal("first enqueue failed")
-	}
-	select {
-	case <-started:
-	case <-time.After(5 * time.Second):
-		t.Fatal("request did not start")
-	}
-	for range notificationQueueSize {
-		if !dispatcher.enqueue(notificationEvent{Event: "test"}) {
-			t.Fatal("queue filled too early")
-		}
-	}
-	if dispatcher.enqueue(notificationEvent{Event: "test"}) {
-		t.Fatal("queue exceeded its bound")
-	}
-	status := dispatcher.snapshot()
-	if status.Pending != notificationQueueSize+1 || status.Dropped != 1 {
-		t.Fatal("incorrect queue accounting")
-	}
-	done := make(chan struct{})
-	go func() { dispatcher.close(); close(done) }()
-	select {
-	case <-done:
-	case <-time.After(2 * time.Second):
-		t.Fatal("shutdown did not cancel the request")
-	}
-	select {
-	case <-cancelled:
-	case <-time.After(2 * time.Second):
-		t.Fatal("receiver did not observe cancellation")
 	}
 }

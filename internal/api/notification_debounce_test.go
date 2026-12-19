@@ -7,39 +7,14 @@ import (
 	"net/http/httptest"
 	"testing"
 	"time"
+
+	"nexa-home/internal/notification"
 )
 
-func TestNotificationDebounceTransitions(t *testing.T) {
-	initial := &monitoredService{notificationState: "unknown"}
-	if initial.notificationTransition("down", 2, 3) != "" || initial.notificationState != "unknown" || initial.notificationTransition("down", 2, 3) != "down" {
-		t.Fatal("initial failures did not require confirmation")
-	}
-	entry := &monitoredService{notificationState: "unknown"}
-	for _, step := range []struct{ status, event, state string }{
-		{"up", "", "up"},
-		{"down", "", "up"},
-		{"up", "", "up"},
-		{"down", "", "up"},
-		{"down", "down", "down"},
-		{"down", "", "down"},
-		{"up", "", "down"},
-		{"up", "", "down"},
-		{"down", "", "down"},
-		{"up", "", "down"},
-		{"up", "", "down"},
-		{"up", "recovered", "up"},
-		{"up", "", "up"},
-	} {
-		if event := entry.notificationTransition(step.status, 2, 3); event != step.event || entry.notificationState != step.state {
-			t.Fatalf("status %s: event=%s state=%s", step.status, event, entry.notificationState)
-		}
-	}
-}
-
 func TestNotificationDebounceWithHealthAndRestart(t *testing.T) {
-	events := make(chan notificationEvent, 10)
+	events := make(chan notification.Event, 10)
 	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		var event notificationEvent
+		var event notification.Event
 		if json.NewDecoder(r.Body).Decode(&event) == nil {
 			events <- event
 		}
@@ -66,13 +41,13 @@ func TestNotificationDebounceWithHealthAndRestart(t *testing.T) {
 	diagnostic := func() HealthDiagnostic {
 		return readResponse[HealthDiagnostic](t, h.request("GET", "/api/v1/admin/services/"+service.ID+"/health", nil, 200))
 	}
-	state := readResponse[notificationStatus](t, h.request("GET", "/api/v1/admin/notifications", nil, 200))
+	state := readResponse[notification.Status](t, h.request("GET", "/api/v1/admin/notifications", nil, 200))
 	if state.FailureThreshold != 2 || state.RecoveryThreshold != 3 {
 		t.Fatal("configured thresholds were not reported")
 	}
 	observe("down")
 	first := diagnostic()
-	if first.Status != "down" || first.NotificationState == nil || *first.NotificationState != "up" || h.server.notifications.snapshot().Pending != 0 {
+	if first.Status != "down" || first.NotificationState == nil || *first.NotificationState != "up" || h.server.notifications.Snapshot().Pending != 0 {
 		t.Fatal("first failure incorrectly confirmed an outage")
 	}
 	observe("up")

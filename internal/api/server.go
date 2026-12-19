@@ -19,6 +19,7 @@ import (
 	"nexa-home/internal/assets"
 	"nexa-home/internal/auth"
 	"nexa-home/internal/config"
+	"nexa-home/internal/notification"
 	"nexa-home/internal/security"
 
 	"github.com/google/uuid"
@@ -36,7 +37,7 @@ type Server struct {
 	mux           *http.ServeMux
 	assets        *assets.Store
 	health        *healthMonitor
-	notifications *notificationDispatcher
+	notifications *notification.Dispatcher
 	healthMu      sync.Mutex
 	assetMu       sync.Mutex
 	importMu      sync.Mutex
@@ -68,7 +69,7 @@ var safeRequestID = regexp.MustCompile(`^[A-Za-z0-9._:-]{1,64}$`)
 
 // New does not log or retain the returned setup token; main prints it locally once.
 func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Logger, frontend http.Handler) (*Server, string, error) {
-	if err := ValidateNotificationConfig(c); err != nil {
+	if err := notification.ValidateConfig(c); err != nil {
 		return nil, "", err
 	}
 	definition, err := contract.New()
@@ -91,14 +92,14 @@ func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Lo
 		store.Close()
 		return nil, "", err
 	}
-	s.notifications, err = newNotificationDispatcher(ctx, c)
+	s.notifications, err = notification.New(ctx, c)
 	if err != nil {
 		store.Close()
 		return nil, "", err
 	}
 	s.health, err = newHealthMonitor(ctx, database, &s.healthMu, logger, s.notifications, c.HealthConcurrency)
 	if err != nil {
-		s.notifications.close()
+		s.notifications.Close()
 		store.Close()
 		return nil, "", err
 	}
@@ -130,7 +131,7 @@ func (s *Server) Close() error {
 	}
 	s.closed = true
 	s.health.close()
-	s.notifications.close()
+	s.notifications.Close()
 	s.importMu.Lock()
 	for _, pending := range s.imports {
 		pending.timer.Stop()

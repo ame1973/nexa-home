@@ -20,6 +20,7 @@ import (
 	"nexa-home/internal/config"
 	"nexa-home/internal/db"
 	"nexa-home/internal/lifecycle"
+	"nexa-home/internal/notification"
 	"nexa-home/internal/web"
 )
 
@@ -101,7 +102,7 @@ func doctor(ctx context.Context, c config.Config, output io.Writer) (err error) 
 }
 
 func serve(ctx context.Context, c config.Config, logger *slog.Logger, output io.Writer) (err error) {
-	if err := api.ValidateNotificationConfig(c); err != nil {
+	if err := notification.ValidateConfig(c); err != nil {
 		return err
 	}
 	frontend, err := web.New()

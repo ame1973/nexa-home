@@ -2,11 +2,9 @@ package api
 
 import (
 	"context"
-	"crypto/tls"
 	"database/sql"
 	"errors"
 	"log/slog"
-	"net"
 	"net/http"
 	"sync"
 	"time"
@@ -15,24 +13,20 @@ import (
 	"nexa-home/internal/config"
 	"nexa-home/internal/db"
 	"nexa-home/internal/health"
+	"nexa-home/internal/notification"
 )
 
-const (
-	maxConcurrentHealthChecks = config.DefaultHealthConcurrency
-	healthCheckTimeout        = 5 * time.Second
-)
+const maxConcurrentHealthChecks = config.DefaultHealthConcurrency
 
 type monitoredService struct {
-	config            HealthCheck
-	cancel            context.CancelFunc
-	status            string
-	recordedStatus    string
-	notificationState string
-	failureStreak     int
-	recoveryStreak    int
-	checkedAt         time.Time
-	reason            string
-	httpStatus        int
+	config         HealthCheck
+	cancel         context.CancelFunc
+	status         string
+	recordedStatus string
+	tracker        notification.Tracker
+	checkedAt      time.Time
+	reason         string
+	httpStatus     int
 }
 
 type healthMonitor struct {
@@ -40,15 +34,14 @@ type healthMonitor struct {
 	database      *sql.DB
 	gate          *sync.Mutex
 	logger        *slog.Logger
-	notifications *notificationDispatcher
-	transport     *http.Transport
+	notifications *notification.Dispatcher
 	client        *http.Client
 
 	mu       sync.RWMutex
 	services map[string]*monitoredService
 }
 
-func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notificationDispatcher, concurrency int) (*healthMonitor, error) {
+func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, logger *slog.Logger, notifications *notification.Dispatcher, concurrency int) (*healthMonitor, error) {
 	if concurrency == 0 {
 		concurrency = maxConcurrentHealthChecks
 	}
@@ -92,24 +85,14 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		return nil, err
 	}
 
-	transport := &http.Transport{
-		Proxy:                  nil,
-		DisableKeepAlives:      true,
-		DisableCompression:     true,
-		MaxResponseHeaderBytes: 16 << 10,
-		ResponseHeaderTimeout:  healthCheckTimeout,
-		TLSHandshakeTimeout:    healthCheckTimeout,
-	}
 	monitor := &healthMonitor{
-		scheduler: health.NewScheduler(ctx, concurrency), database: database, gate: gate, logger: logger, notifications: notifications, transport: transport,
-		client: &http.Client{
-			Transport: transport,
-			Timeout:   healthCheckTimeout,
-			CheckRedirect: func(*http.Request, []*http.Request) error {
-				return http.ErrUseLastResponse
-			},
-		},
-		services: make(map[string]*monitoredService),
+		scheduler:     health.NewScheduler(ctx, concurrency),
+		database:      database,
+		gate:          gate,
+		logger:        logger,
+		notifications: notifications,
+		client:        health.NewClient(),
+		services:      make(map[string]*monitoredService),
 	}
 	monitor.mu.Lock()
 	for id, check := range checks {
@@ -120,7 +103,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 }
 
 func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
-	entry := &monitoredService{config: check, status: "unknown", notificationState: "unknown"}
+	entry := &monitoredService{config: check, status: "unknown", tracker: m.notifications.NewTracker()}
 	var delay time.Duration
 	if bulk {
 		// Starts were recorded together. Spread the first probes over up to
@@ -136,7 +119,11 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
 			first = false
 		}
 		started := time.Now()
-		m.probe(ctx, id, entry)
+		status, reason, httpStatus := health.Probe(ctx, m.client, entry.config.URL)
+		if ctx.Err() != nil {
+			return
+		}
+		m.observe(ctx, id, entry, status, reason, httpStatus, false)
 		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", time.Since(started).Milliseconds())
 	})
 }
@@ -170,50 +157,6 @@ func (m *healthMonitor) replace(services []Service) {
 	}
 }
 
-func healthFailureReason(err error) string {
-	var networkError net.Error
-	if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &networkError) && networkError.Timeout()) {
-		return "timeout"
-	}
-	var dnsError *net.DNSError
-	if errors.As(err, &dnsError) {
-		return "dns"
-	}
-	var certificateError *tls.CertificateVerificationError
-	if errors.As(err, &certificateError) {
-		return "tls"
-	}
-	return "network"
-}
-
-func (entry *monitoredService) notificationTransition(status string, failureThreshold, recoveryThreshold int) string {
-	if status == "down" {
-		entry.recoveryStreak = 0
-		if entry.notificationState == "down" {
-			return ""
-		}
-		entry.failureStreak++
-		if entry.failureStreak >= failureThreshold {
-			entry.failureStreak = 0
-			entry.notificationState = "down"
-			return "down"
-		}
-	} else if status == "up" {
-		entry.failureStreak = 0
-		if entry.notificationState != "down" {
-			entry.notificationState = "up"
-			return ""
-		}
-		entry.recoveryStreak++
-		if entry.recoveryStreak >= recoveryThreshold {
-			entry.recoveryStreak = 0
-			entry.notificationState = "up"
-			return "recovered"
-		}
-	}
-	return ""
-}
-
 // observe serializes against configuration replacement without holding the monitor
 // mutex while waiting for SQLite. Public reads acquire the database before that mutex.
 func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool) {
@@ -243,19 +186,19 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 		m.mu.Unlock()
 		return
 	}
-	notification := ""
+	transition := ""
 	if stored {
 		entry.recordedStatus = status
 	}
 	if !started {
 		if !entry.checkedAt.IsZero() && now.Sub(entry.checkedAt) > max(2*time.Duration(entry.config.IntervalSeconds)*time.Second, 2*time.Minute) {
-			entry.failureStreak, entry.recoveryStreak = 0, 0
+			entry.tracker.ResetStreaks()
 		}
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
-		notification = entry.notificationTransition(status, m.notifications.failureThreshold, m.notifications.recoveryThreshold)
+		transition = entry.tracker.Observe(status)
 	}
 	m.mu.Unlock()
-	if notification != "" && m.notifications.url != "" {
+	if transition != "" && m.notifications.Enabled() {
 		var name string
 		err := m.database.QueryRowContext(ctx, "SELECT name FROM services WHERE id=?", id).Scan(&name)
 		if err != nil {
@@ -264,14 +207,14 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 			}
 			return
 		}
-		event := notificationEvent{Event: notification, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
-		if notification == "down" && reason != "" {
+		event := notification.Event{Event: transition, ServiceID: &id, ServiceName: &name, OccurredAt: db.Timestamp(now)}
+		if transition == "down" && reason != "" {
 			event.Reason = &reason
 		}
 		if httpStatus != 0 {
 			event.HTTPStatus = &httpStatus
 		}
-		m.notifications.enqueue(event)
+		m.notifications.Enqueue(event)
 	}
 }
 
@@ -296,32 +239,6 @@ func (m *healthMonitor) storeObservation(ctx context.Context, id string, check H
 	return found, nil
 }
 
-func (m *healthMonitor) probe(ctx context.Context, id string, entry *monitoredService) {
-	status, reason, httpStatus := "down", "network", 0
-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, entry.config.URL, nil)
-	if err == nil {
-		request.Header.Set("User-Agent", "Nexa-Home-Health-Check")
-		response, requestErr := m.client.Do(request)
-		if requestErr == nil {
-			httpStatus, reason = response.StatusCode, "http"
-			if response.StatusCode >= 200 && response.StatusCode < 300 {
-				status, reason = "up", ""
-			}
-			response.Body.Close()
-		} else {
-			reason = healthFailureReason(requestErr)
-		}
-	} else {
-		reason = healthFailureReason(err)
-	}
-
-	if ctx.Err() != nil {
-		return
-	}
-	m.observe(ctx, id, entry, status, reason, httpStatus, false)
-
-}
-
 func (m *healthMonitor) status(id string, check HealthCheck) HealthStatus {
 	status, _, _, _ := m.snapshot(id, check)
 	return status
@@ -342,7 +259,7 @@ func (m *healthMonitor) diagnostic(id string, check HealthCheck) HealthDiagnosti
 func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, string, int, *string) {
 	result := HealthStatus{ServiceID: id, Status: "unknown"}
 	var notificationState *string
-	if m.notifications.url != "" {
+	if m.notifications.Enabled() {
 		unknown := "unknown"
 		notificationState = &unknown
 	}
@@ -357,7 +274,7 @@ func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, st
 	if time.Since(entry.checkedAt) <= max(2*time.Duration(check.IntervalSeconds)*time.Second, 2*time.Minute) {
 		result.Status = entry.status
 		if notificationState != nil {
-			state := entry.notificationState
+			state := entry.tracker.State()
 			notificationState = &state
 		}
 		return result, entry.reason, entry.httpStatus, notificationState
@@ -367,7 +284,7 @@ func (m *healthMonitor) snapshot(id string, check HealthCheck) (HealthStatus, st
 
 func (m *healthMonitor) close() {
 	m.scheduler.Close()
-	m.transport.CloseIdleConnections()
+	m.client.CloseIdleConnections()
 }
 
 func (s *Server) adminServiceHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {

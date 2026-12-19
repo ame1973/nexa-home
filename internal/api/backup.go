@@ -14,11 +14,12 @@ import (
 
 	"nexa-home/internal/assets"
 	"nexa-home/internal/auth"
+	"nexa-home/internal/backup"
 	"nexa-home/internal/db"
 )
 
 const (
-	MaxBackupBytes    = 16 << 20
+	MaxBackupBytes    = backup.MaxBytes
 	MaxCatalogEntries = 5000
 	MaxPosition       = 1<<31 - 1
 	MaxPendingImports = 2
@@ -141,10 +142,7 @@ func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 	if err != nil {
 		return err
 	}
-	if err := prepareBudget(ctx, tx); err != nil {
-		return err
-	}
-	return recordBudget(ctx, tx, size)
+	return budgetError(backup.Store(ctx, tx, size))
 }
 
 type backupCapacity struct {
