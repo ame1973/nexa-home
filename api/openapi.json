@@ -2310,6 +2310,14 @@
                         "$ref": "#/components/schemas/Service"
                       }
                     },
+                    "previousId": {
+                      "type": "string",
+                      "description": "Previous service in the same category across the page boundary"
+                    },
+                    "nextId": {
+                      "type": "string",
+                      "description": "Next service in the same category across the page boundary"
+                    },
                     "total": {
                       "type": "integer"
                     },
@@ -2426,6 +2434,53 @@
             "schema": {
               "type": "string",
               "maxLength": 100
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "description": "Manual groups by category. Specifying sort enables word-by-word search.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "category",
+            "description": "Category ID or none for unassigned services",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "tag",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "visibility",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "visible",
+                "hidden"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "locale",
+            "description": "Language tag for name ordering",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -3482,6 +3537,114 @@
       }
     },
     "/api/v1/admin/services/reorder": {
+      "get": {
+        "tags": [
+          "services"
+        ],
+        "summary": "Read ordered service IDs including hidden entries in one category",
+        "operationId": "getServiceOrder",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "description": "Category ID or none",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordered IDs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not permitted / CSRF failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Sanitized internal error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "services"

@@ -69,17 +69,30 @@ export function RootLayout() {
     queryFn: api.setupStatus,
     staleTime: Infinity,
   });
+  const admin = useLocation().pathname.startsWith("/admin");
+  const session = useMe(admin && setup.data?.initialized === true);
+  const settings = useQuery({
+    queryKey: ["admin", "settings"],
+    queryFn: api.settings,
+    enabled: admin && !!session.data,
+  });
   const bootstrap = useQuery({
     queryKey: ["bootstrap"],
     queryFn: ({ signal }) => api.bootstrap(signal),
-    enabled: setup.data?.initialized === true,
+    enabled: !admin && setup.data?.initialized === true,
   });
   return (
-    <PreferencesProvider appearance={bootstrap.data?.settings}>
+    <PreferencesProvider
+      appearance={admin ? settings.data : bootstrap.data?.settings}
+    >
       <AppData value={{ setup, bootstrap }}>
         <TooltipProvider delayDuration={300}>
           <div className="app-background">
-            <Chrome />
+            <Chrome
+              title={
+                (admin ? settings.data : bootstrap.data?.settings)?.siteTitle
+              }
+            />
             <SafeAppearanceNotice />
             {setup.isPending ? (
               <main id="main" className="page">
@@ -114,14 +127,13 @@ function Footer() {
     </footer>
   );
 }
-function Chrome() {
+function Chrome({ title }: { title?: string }) {
   const { t } = useI18n();
   const preferences = usePreferences();
-  const { bootstrap } = useAppData();
   const location = useLocation();
   useEffect(() => {
-    document.title = bootstrap.data?.settings.siteTitle ?? "Nexa Home";
-  }, [bootstrap.data?.settings.siteTitle]);
+    document.title = title ?? "Nexa Home";
+  }, [title]);
   useEffect(() => {
     const main = document.getElementById("main");
     main?.setAttribute("tabindex", "-1");
@@ -129,7 +141,7 @@ function Chrome() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
   const admin = location.pathname.startsWith("/admin");
-  const me = useMe(admin);
+  const me = useMe(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [logout, setLogout] = useState(false);
   const ThemeIcon = preferences.resolvedTheme === "dark" ? Moon : Sun;
@@ -184,7 +196,7 @@ function Chrome() {
                 <img src="/favicon.svg" width={28} height={28} alt="" />
               </span>
               <span className="brand-name" dir="auto">
-                {bootstrap.data?.settings.siteTitle ?? "Nexa Home"}
+                {title ?? "Nexa Home"}
               </span>
             </Link>
           </div>
@@ -285,7 +297,7 @@ export function AdminLayout() {
   const { t } = useI18n();
   const [collapsed, setCollapsed] = useState(false);
   const { setup } = useAppData();
-  const me = useMe();
+  const me = useMe(false);
   const location = useLocation();
   if (!setup.data?.initialized) return <Navigate to="/setup" replace />;
   if (me.isPending || (me.isFetching && me.data === undefined))

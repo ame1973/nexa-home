@@ -157,9 +157,20 @@ test("5000-service management loads every page without losing entries", async ({
       medianMs: samples[1],
     }),
   );
+  const pages: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/api/v1/admin/services")
+      pages.push(url.searchParams.get("page") + "/" + url.searchParams.get("pageSize"));
+    if (url.pathname === "/api/v1/public/bootstrap") pages.push("bootstrap");
+  });
   await page.goto(`${app.url}/admin?view=services`);
   await expect(page.getByRole("status")).toHaveText("5000 services");
   await expect(page.locator("table tbody tr")).toHaveCount(50);
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByText("Page 2 of 100", { exact: true })).toBeVisible();
+  await expect(page.locator("table tbody tr")).toHaveCount(50);
+  expect(pages.slice(0, 2)).toEqual(["1/50", "2/50"]);
+  expect(pages).not.toContain("bootstrap");
+  expect(pages.length).toBeLessThanOrEqual(3);
 });

@@ -414,6 +414,8 @@ it("sends whole category scopes including hidden services for keyboard reorder",
   const services = fixtureServices(4);
   services[3]!.isVisible = false;
   server.use(
+    http.get(apiURL(`/admin/services/${services[1]!.id}`), () => HttpResponse.json(services[1]!)),
+    http.get(apiURL("/admin/services/reorder"), () => HttpResponse.json([services[1]!.id,services[3]!.id])),
     http.get(apiURL("/admin/services"), () =>
       HttpResponse.json({
         items: services,
@@ -523,14 +525,18 @@ it("reads a fresh full service before changing only a flag", async () => {
 it("paginates the complete catalog and resets the page when changing sort", async () => {
   const services = fixtureServices(51);
   server.use(
-    http.get(apiURL("/admin/services"), () =>
-      HttpResponse.json({
-        items: services,
+    http.get(apiURL("/admin/services"), ({request}) => {
+      const params = new URL(request.url).searchParams;
+      const page = Number(params.get("page"));
+      expect(params.get("pageSize")).toBe("50");
+      if (params.get("sort")==="desc") services.sort((a,b)=>b.name.localeCompare(a.name));
+      return HttpResponse.json({
+        items: services.slice(50*(page-1),50*page),
         total: services.length,
-        page: 1,
-        pageSize: 200,
-      }),
-    ),
+        page,
+        pageSize: 50,
+      });
+    }),
   );
   const { user } = renderRoutes(routes, "/admin");
   const table = await screen.findByRole("table", { name: "Services" });
@@ -601,14 +607,18 @@ it("confirms atomic batch changes and preserves the selection on conflict", asyn
 it("keeps batch selection across pages and supports selecting the current page", async () => {
   const services = fixtureServices(51);
   server.use(
-    http.get(apiURL("/admin/services"), () =>
-      HttpResponse.json({
-        items: services,
+    http.get(apiURL("/admin/services"), ({request}) => {
+      const params = new URL(request.url).searchParams;
+      const page = Number(params.get("page"));
+      expect(params.get("pageSize")).toBe("50");
+      if (params.get("sort")==="desc") services.sort((a,b)=>b.name.localeCompare(a.name));
+      return HttpResponse.json({
+        items: services.slice(50*(page-1),50*page),
         total: services.length,
-        page: 1,
-        pageSize: 200,
-      }),
-    ),
+        page,
+        pageSize: 50,
+      });
+    }),
   );
   const { user } = renderRoutes(routes, "/admin");
   await user.click(
@@ -629,6 +639,10 @@ it("supports cross-category dragging into empty groups and retries both partial 
   let puts = 0;
   const scopes: unknown[] = [];
   server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () => HttpResponse.json(current)),
+    http.get(apiURL("/admin/services/reorder"), ({request}) =>
+      HttpResponse.json(new URL(request.url).searchParams.get("category") === current.categoryId ? [current.id] : []),
+    ),
     http.get(apiURL("/admin/services"), () =>
       HttpResponse.json({ items: [current], total: 1, page: 1, pageSize: 200 }),
     ),
@@ -677,6 +691,9 @@ it("finishes both scopes after a partial cross-category edit without resubmittin
   server.use(
     http.get(apiURL(`/admin/services/${current.id}`), () =>
       HttpResponse.json(current),
+    ),
+    http.get(apiURL("/admin/services/reorder"), ({request}) =>
+      HttpResponse.json(new URL(request.url).searchParams.get("category") === current.categoryId ? [current.id] : []),
     ),
     http.get(apiURL("/admin/services"), () =>
       HttpResponse.json({ items: [current], total: 1, page: 1, pageSize: 200 }),

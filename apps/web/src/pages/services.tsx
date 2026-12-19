@@ -1,11 +1,12 @@
 import {
   useDeferredValue,
+  useEffect,
   useMemo,
   useRef,
   useState,
   type DragEvent,
 } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowDown,
@@ -24,11 +25,11 @@ import {
   api,
   ApiError,
   invalidateConfiguration,
+  queryClient,
   type Service,
 } from "@/lib/api/client";
 import { serviceInput } from "@/lib/forms";
 import { categoryIds, finishCategoryMove, moveId } from "@/lib/ordering";
-import { filterServices, searchIndex } from "@/lib/search";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -79,13 +80,19 @@ type PendingMove = {
   target: string | null;
   anchor?: string;
 };
+type PageFilter = Parameters<typeof api.servicePage>[0];
+
+function servicePage(filters: PageFilter, page: number) {
+  return {
+    queryKey: ["admin", "services", filters, page],
+    queryFn: ({ signal }: { signal: AbortSignal }) =>
+      api.servicePage({ ...filters, page, pageSize: 50 }, signal),
+  };
+}
+
 export function ServicesPage() {
   const { t, locale } = useI18n();
   const [params] = useSearchParams();
-  const services = useQuery({
-    queryKey: ["admin", "services"],
-    queryFn: ({ signal }) => api.services(signal),
-  });
   const categories = useQuery({
     queryKey: ["admin", "categories"],
     queryFn: api.categories,
@@ -109,49 +116,49 @@ export function ServicesPage() {
   const [dragOver, setDragOver] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [partial, setPartial] = useState<PendingMove | null>(null);
-  const index = useMemo(
-    () =>
-      searchIndex({
-        services: services.data ?? [],
-        categories: categories.data ?? [],
-        tags: tags.data ?? [],
-      }),
-    [services.data, categories.data, tags.data],
+  const filters = useMemo<PageFilter>(
+    () => ({
+      q: deferred.trim() || undefined,
+      category: category === "all" ? undefined : category,
+      tag: tag === "all" ? undefined : tag,
+      visibility:
+        visibility === "visible" || visibility === "hidden"
+          ? visibility
+          : undefined,
+      sort: sort === "asc" || sort === "desc" ? sort : "manual",
+      locale,
+    }),
+    [category, deferred, locale, sort, tag, visibility],
   );
-  const rows = useMemo(() => {
-    const result = filterServices(index, deferred).filter(
-      (service) =>
-        (category === "all" ||
-          service.categoryId === (category === "none" ? null : category)) &&
-        (tag === "all" || service.tagIds.includes(tag)) &&
-        (visibility === "all" ||
-          service.isVisible === (visibility === "visible")),
-    );
-    const ranks = new Map(
-      categories.data?.map((item, index) => [item.id, index]),
-    );
-    const collator = new Intl.Collator(locale, {
-      sensitivity: "base",
-      numeric: true,
-    });
-    return result.sort((a, b) =>
-      sort === "manual"
-        ? (ranks.get(a.categoryId ?? "") ?? ranks.size) -
-            (ranks.get(b.categoryId ?? "") ?? ranks.size) ||
-          a.position - b.position ||
-          a.id.localeCompare(b.id)
-        : collator.compare(a.name, b.name) * (sort === "desc" ? -1 : 1) ||
-          a.id.localeCompare(b.id),
-    );
+  const services = useQuery({
+    ...servicePage(filters, page),
+    placeholderData: keepPreviousData,
+  });
+  const total = services.data?.total ?? 0;
+  const pages = Math.max(1, Math.ceil(total / 50));
+  const currentPage = Math.min(page, pages);
+  const shown = services.data?.items ?? [];
+  if (services.data && !services.isPlaceholderData && page > pages)
+    setPage(pages);
+  useEffect(() => {
+    if (
+      !services.data ||
+      services.isPlaceholderData ||
+      services.isError ||
+      page >= pages
+    )
+      return;
+    const timer = window.setTimeout(() => {
+      void queryClient.prefetchQuery(servicePage(filters, page + 1));
+    }, 250);
+    return () => window.clearTimeout(timer);
   }, [
-    index,
-    deferred,
-    category,
-    tag,
-    visibility,
-    sort,
-    categories.data,
-    locale,
+    page,
+    pages,
+    services.data,
+    services.isPlaceholderData,
+    services.isError,
+    filters,
   ]);
   const toggle = useMutation({
     mutationFn: async ({
@@ -167,17 +174,27 @@ export function ServicesPage() {
       return api.saveService({ ...serviceInput(current), [field]: value }, id);
     },
     onSuccess: async () => {
-      await invalidateConfiguration();
+      await queryClient.invalidateQueries({
+        predicate: ({ queryKey: [area, key] }) =>
+          area === "bootstrap" ||
+          area === "health" ||
+          (area === "admin" &&
+            (key === "services" ||
+              key === "service" ||
+              key === "health-overview" ||
+              key === "backup")),
+      });
       toast.success(t("serviceSaved"));
     },
   });
   const order = useMutation({
     mutationFn: async ({ id, target, anchor }: Move) => {
-      const fresh = await api.services();
-      const service = fresh.find((item) => item.id === id);
+      const service = await api.service(id);
       if (!service) throw new ApiError(404, "NOT_FOUND");
       if (service.categoryId === target) {
-        const ids = categoryIds(fresh, target);
+        const ids = await api.serviceOrder(target);
+        if (!ids.includes(id) || (anchor && !ids.includes(anchor)))
+          throw new ApiError(409, "CONFLICT");
         await api.reorderServices(
           target,
           anchor
@@ -229,19 +246,19 @@ export function ServicesPage() {
     },
   });
   const busy =
+    services.isPlaceholderData ||
+    query !== deferred ||
     toggle.isPending ||
     order.isPending ||
     retryOrder.isPending ||
     partial !== null;
   const canOrder =
+    !deferred.trim() &&
     sort === "manual" &&
     query.trim() === "" &&
     tag === "all" &&
     visibility === "all" &&
     !busy;
-  const pages = Math.max(1, Math.ceil(rows.length / 50));
-  const currentPage = Math.min(page, pages);
-  const shown = rows.slice((currentPage - 1) * 50, currentPage * 50);
   const selectedOnPage = shown.filter((service) =>
     selected.has(service.id),
   ).length;
@@ -338,6 +355,7 @@ export function ServicesPage() {
           type="search"
           aria-label={t("search")}
           placeholder={t("searchPlaceholder")}
+          maxLength={100}
           value={query}
           onChange={(event) => changeFilter(setQuery, event.target.value)}
         />
@@ -402,7 +420,7 @@ export function ServicesPage() {
         </Select>
       </div>
       <p role="status" aria-live="polite" className="muted mb-3">
-        {t("totalServices", { count: rows.length })}
+        {t("totalServices", { count: total })}
       </p>
       {selected.size > 0 && (
         <div className="table-tools" aria-label={t("batchAction")}>
@@ -486,13 +504,17 @@ export function ServicesPage() {
           ))}
         </div>
       )}
-      {services.data.length === 0 ? (
+      {total === 0 &&
+      !filters.q &&
+      !filters.category &&
+      !filters.visibility &&
+      !filters.tag ? (
         <EmptyState title={t("emptyHome")} description={t("emptyHomeHint")}>
           <Button asChild>
             <Link to="/admin/services/new">{t("addService")}</Link>
           </Button>
         </EmptyState>
-      ) : rows.length === 0 ? (
+      ) : total === 0 ? (
         <EmptyState title={t("noResults")} description={t("noResultsHint")}>
           <Button
             variant="outline"
@@ -554,7 +576,17 @@ export function ServicesPage() {
               </TableHeader>
               <TableBody>
                 {shown.map((service) => {
-                  const scope = categoryIds(services.data!, service.categoryId);
+                  const scope = categoryIds(shown, service.categoryId);
+                  if (
+                    service.categoryId === shown[0]?.categoryId &&
+                    services.data?.previousId
+                  )
+                    scope.unshift(services.data.previousId);
+                  if (
+                    service.categoryId === shown.at(-1)?.categoryId &&
+                    services.data?.nextId
+                  )
+                    scope.push(services.data.nextId);
                   const index = scope.indexOf(service.id);
                   const categoryName =
                     categories.data?.find(
@@ -778,7 +810,7 @@ export function ServicesPage() {
           <div className="pagination">
             <Button
               variant="outline"
-              disabled={currentPage <= 1}
+              disabled={services.isPlaceholderData || currentPage <= 1}
               onClick={() => setPage(currentPage - 1)}
             >
               {t("previous")}
@@ -788,7 +820,7 @@ export function ServicesPage() {
             </span>
             <Button
               variant="outline"
-              disabled={currentPage >= pages}
+              disabled={services.isPlaceholderData || currentPage >= pages}
               onClick={() => setPage(currentPage + 1)}
             >
               {t("next")}

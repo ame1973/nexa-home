@@ -435,6 +435,19 @@ export const api = {
         signal,
       }),
     ),
+  servicePage: (
+    query: NonNullable<
+      paths["/api/v1/admin/services"]["get"]["parameters"]["query"]
+    >,
+    signal?: AbortSignal,
+  ) =>
+    take(client.GET("/api/v1/admin/services", { params: { query }, signal })),
+  serviceOrder: (category: string | null) =>
+    take(
+      client.GET("/api/v1/admin/services/reorder", {
+        params: { query: { category: category ?? "none" } },
+      }),
+    ),
   async services(signal?: AbortSignal): Promise<Service[]> {
     const first = await take(
       client.GET("/api/v1/admin/services", {

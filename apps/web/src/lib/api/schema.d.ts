@@ -464,7 +464,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** Read ordered service IDs including hidden entries in one category */
+        get: operations["getServiceOrder"];
         /** Reorder exactly one category including hidden services */
         put: operations["putApiV1AdminServicesReorder"];
         post?: never;
@@ -2692,6 +2693,14 @@ export interface operations {
                 page?: number;
                 pageSize?: number;
                 q?: string;
+                /** @description Manual groups by category. Specifying sort enables word-by-word search. */
+                sort?: "manual" | "asc" | "desc";
+                /** @description Category ID or none for unassigned services */
+                category?: string;
+                tag?: string;
+                visibility?: "visible" | "hidden";
+                /** @description Language tag for name ordering */
+                locale?: string;
             };
             header?: never;
             path?: never;
@@ -2707,6 +2716,10 @@ export interface operations {
                 content: {
                     "application/json": {
                         items: components["schemas"]["Service"][];
+                        /** @description Previous service in the same category across the page boundary */
+                        previousId?: string;
+                        /** @description Next service in the same category across the page boundary */
+                        nextId?: string;
                         total: number;
                         page: number;
                         pageSize: number;
@@ -3565,6 +3578,92 @@ export interface operations {
             };
             /** @description Payload too large */
             413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Sanitized internal error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getServiceOrder: {
+        parameters: {
+            query: {
+                /** @description Category ID or none */
+                category: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Ordered IDs */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": string[];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not permitted / CSRF failure */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Conflict */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

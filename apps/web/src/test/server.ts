@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
+import { filterServices, searchIndex } from '../lib/search';
 import { bootstrap } from './fixtures';
 
 export const apiURL = (path: string) => `${window.location.origin}/api/v1${path}`;
@@ -15,7 +16,11 @@ export const server = setupServer(
   http.get(apiURL('/admin/notifications'), () => HttpResponse.json({ enabled: false, pending: 0, dropped: 0, lastResult: 'none', lastAttempt: null, httpStatus: null, failureThreshold: 1, recoveryThreshold: 1 })),
   http.get(apiURL('/admin/health'), () => HttpResponse.json({ services: [], events: [] })),
   http.get(apiURL('/admin/backup/capacity'), () => HttpResponse.json({ usedBytes: 1024, limitBytes: 16 * 1024 * 1024 })),
-  http.get(apiURL('/admin/services'), () => HttpResponse.json({ items: bootstrap.services, total: bootstrap.services.length, page: 1, pageSize: 200 })),
+  http.get(apiURL('/admin/services'), ({request}) => {
+    const query = new URL(request.url).searchParams.get('q') ?? '';
+    const items = filterServices(searchIndex(bootstrap), query);
+    return HttpResponse.json({ items, total: items.length, page: 1, pageSize: 50 });
+  }),
   http.get(apiURL('/admin/services/:id/health'), ({ params }) => HttpResponse.json({ serviceId: params.id, status: 'unknown', checkedAt: null, reason: null, httpStatus: null, notificationState: null })),
   http.get(apiURL('/admin/services/:id/health/history'), () => HttpResponse.json([])),
 );

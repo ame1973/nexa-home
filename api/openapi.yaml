@@ -902,6 +902,12 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Service'
+                  previousId:
+                    type: string
+                    description: Previous service in the same category across the page boundary
+                  nextId:
+                    type: string
+                    description: Next service in the same category across the page boundary
                   total:
                     type: integer
                   page:
@@ -941,6 +947,24 @@ paths:
         schema:
           type: string
           maxLength: 100
+      - in: query
+        name: sort
+        description: Manual groups by category. Specifying sort enables word-by-word search.
+        schema: { type: string, enum: [manual, asc, desc] }
+      - in: query
+        name: category
+        description: Category ID or none for unassigned services
+        schema: { type: string }
+      - in: query
+        name: tag
+        schema: { type: string }
+      - in: query
+        name: visibility
+        schema: { type: string, enum: [visible, hidden] }
+      - in: query
+        name: locale
+        description: Language tag for name ordering
+        schema: { type: string }
       operationId: getApiV1AdminServices
     post:
       tags:
@@ -1291,6 +1315,38 @@ paths:
           type: string
       operationId: postApiV1AdminServicesImportCommit
   /api/v1/admin/services/reorder:
+    get:
+      tags: [services]
+      summary: Read ordered service IDs including hidden entries in one category
+      operationId: getServiceOrder
+      security:
+      - cookieAuth: []
+      parameters:
+      - in: query
+        name: category
+        required: true
+        description: Category ID or none
+        schema: { type: string }
+      responses:
+        '200':
+          description: Ordered IDs
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: string }
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '404': *id003
+        '409': *id006
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
     put:
       tags:
       - services

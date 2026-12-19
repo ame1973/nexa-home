@@ -50,6 +50,7 @@ func (s *Server) serviceRoutes() {
 	})
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health", s.adminServiceHealth)
 	s.passiveAuthenticatedGet("/api/v1/admin/services/{id}/health/history", s.adminHealthHistory)
+	s.route("GET", "/api/v1/admin/services/reorder", true, s.serviceOrder)
 	s.route("PUT", "/api/v1/admin/services/reorder", true, s.reorderServices)
 	s.route("POST", "/api/v1/admin/services/batch", true, s.batchServices)
 	s.route("POST", "/api/v1/admin/services/import/preview", true, s.previewServiceCSV)
@@ -77,7 +78,7 @@ func queries(r *http.Request, allowed ...string) (url.Values, error) {
 }
 
 func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
-	query, err := queries(r, "page", "pageSize", "q")
+	query, err := queries(r, "page", "pageSize", "q", "category", "tag", "sort", "visibility", "locale")
 	if err != nil {
 		return err
 	}
@@ -100,7 +101,7 @@ func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Ses
 	term := strings.ToLower(strings.TrimSpace(query.Get("q")))
 	result := ServicePage{Items: make([]Service, 0), Page: page, PageSize: size}
 	err = s.withTx(r.Context(), func(tx *sql.Tx) error {
-		if term == "" {
+		if term == "" && !query.Has("category") && !query.Has("tag") && !query.Has("sort") && !query.Has("visibility") && !query.Has("locale") {
 			if err := tx.QueryRowContext(r.Context(), "SELECT COUNT(*) FROM services").Scan(&result.Total); err != nil {
 				return err
 			}
@@ -115,49 +116,7 @@ func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Ses
 			}
 			return nil
 		}
-		values, err := readServices(r.Context(), tx, "")
-		if err != nil {
-			return err
-		}
-		categories, err := readCategories(r.Context(), tx)
-		if err != nil {
-			return err
-		}
-		tags, err := readTags(r.Context(), tx)
-		if err != nil {
-			return err
-		}
-		categoryNames := make(map[string]string)
-		tagNames := make(map[string]string)
-		for _, category := range categories {
-			categoryNames[category.ID] = category.Name
-		}
-		for _, tag := range tags {
-			tagNames[tag.ID] = tag.Name
-		}
-		filtered := make([]Service, 0)
-		for _, value := range values {
-			parts := []string{value.Name, value.Description}
-			if value.CategoryID != nil {
-				parts = append(parts, categoryNames[*value.CategoryID])
-			}
-			for _, tagID := range value.TagIDs {
-				parts = append(parts, tagNames[tagID])
-			}
-			for _, part := range parts {
-				if strings.Contains(strings.ToLower(part), term) {
-					filtered = append(filtered, value)
-					break
-				}
-			}
-		}
-		result.Total = len(filtered)
-		if page-1 <= result.Total/size {
-			start := (page - 1) * size
-			end := min(start+size, result.Total)
-			result.Items = filtered[start:end]
-		}
-		return nil
+		return filteredServices(r.Context(), tx, query, &result)
 	})
 	if err != nil {
 		return err

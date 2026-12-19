@@ -86,9 +86,36 @@ func readServices(ctx context.Context, tx *sql.Tx, id string) ([]Service, error)
 }
 
 func readServicesLimited(ctx context.Context, tx *sql.Tx, id string, limit, offset int) ([]Service, error) {
+	return selectServices(ctx, tx, id, limit, offset, nil)
+}
+
+func readServicePage(ctx context.Context, tx *sql.Tx, ids []string) ([]Service, error) {
+	services, err := selectServices(ctx, tx, "", len(ids), 0, ids)
+	if err != nil {
+		return nil, err
+	}
+	if len(services) != len(ids) {
+		return nil, sql.ErrNoRows
+	}
+	index := make(map[string]Service, len(ids))
+	for _, service := range services {
+		index[service.ID] = service
+	}
+	for i, id := range ids {
+		services[i] = index[id]
+	}
+	return services, nil
+}
+
+func selectServices(ctx context.Context, tx *sql.Tx, id string, limit, offset int, ids []string) ([]Service, error) {
 	where, childrenWhere := "", ""
 	var args []any
-	if id != "" {
+	if len(ids) > 0 {
+		where = " WHERE s.id IN (" + strings.TrimSuffix(strings.Repeat("?,", len(ids)), ",") + ")"
+		for _, key := range ids {
+			args = append(args, key)
+		}
+	} else if id != "" {
 		where = " WHERE s.id=?"
 		childrenWhere = " WHERE service_id=?"
 		args = []any{id}

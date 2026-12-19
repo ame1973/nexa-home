@@ -132,3 +132,33 @@ func BenchmarkAdminServicesAllPages(b *testing.B) {
 		}
 	}
 }
+
+func TestFilteredServicePageAndOrder(t *testing.T) {
+	h := adminHarness(t)
+	group := h.category("Media", true)
+	tag := h.tag("Home")
+	var ids []string
+	for i, name := range []string{"NAS 10", "NAS 2", "NAS 3"} {
+		input := serviceInput(name)
+		input.CategoryID = &group.ID
+		input.IsVisible = i != 2
+		input.TagIDs = []string{tag.ID}
+		ids = append(ids, h.service(input).ID)
+	}
+	const path = "/api/v1/admin/services"
+	scope := readResponse[[]string](t, h.request("GET", path+"/reorder?category="+group.ID, nil, 200))
+	if !reflect.DeepEqual(scope, ids) {
+		t.Fatal(scope)
+	}
+	page := readResponse[ServicePage](t, h.request("GET", path+"?page=2&pageSize=1&sort=manual", nil, 200))
+	if page.PreviousID != ids[0] || page.NextID != ids[2] || page.Items[0].ID != ids[1] {
+		t.Fatal(page)
+	}
+	page = readResponse[ServicePage](t, h.request("GET", path+"?sort=asc&locale=en&visibility=visible&q=nas+home&tag="+tag.ID+"&category="+group.ID, nil, 200))
+	if page.Total != 2 || page.Items[0].ID != ids[1] {
+		t.Fatal(page)
+	}
+	for _, q := range []string{"sort=wrong", "category=bad", "tag=bad", "visibility=yes"} {
+		h.request("GET", path+"?"+q, nil, 400)
+	}
+}

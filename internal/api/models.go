@@ -106,10 +106,12 @@ type Service struct {
 	Links     []Link `json:"links"`
 }
 type ServicePage struct {
-	Items    []Service `json:"items"`
-	Total    int       `json:"total"`
-	Page     int       `json:"page"`
-	PageSize int       `json:"pageSize"`
+	PreviousID string    `json:"previousId,omitempty"`
+	NextID     string    `json:"nextId,omitempty"`
+	Items      []Service `json:"items"`
+	Total      int       `json:"total"`
+	Page       int       `json:"page"`
+	PageSize   int       `json:"pageSize"`
 }
 type HealthStatus struct {
 	ServiceID string  `json:"serviceId"`
