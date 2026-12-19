@@ -4,7 +4,7 @@ import { useI18n } from '@/app/preferences';
 import type { HealthStatus, ServiceInput } from '@/lib/api/client';
 import { isColor, validURL } from '@/lib/forms';
 import { Icon } from '@/lib/icons';
-import { isCatalogIcon } from '@/lib/service-presets';
+import { isCatalogIcon } from '@/lib/service-icons';
 import { ServiceCatalogLogo } from '@/components/service-catalog-logo';
 import { highlightParts } from '@/lib/search';
 import { Card } from './ui/card';

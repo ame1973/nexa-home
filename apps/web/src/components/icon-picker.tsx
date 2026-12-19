@@ -10,7 +10,8 @@ import {
   type ServiceInput,
 } from "@/lib/api/client";
 import { Icon, iconNames } from "@/lib/icons";
-import { isCatalogIcon, serviceDescription, sortServicePresets } from "@/lib/service-presets";
+import { isCatalogIcon } from "@/lib/service-icons";
+import { serviceDescription, sortServicePresets } from "@/lib/service-presets";
 import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";

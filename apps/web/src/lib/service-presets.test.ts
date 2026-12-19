@@ -1,3 +1,4 @@
+import { catalogIcon } from "./service-icons";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
@@ -41,3 +42,9 @@ it.each(Object.entries(localeRegistry))(
     }
   },
 );
+
+it("keeps the homepage icon index in sync with editor presets", () => {
+  for (const { icon, id, iconFile } of servicePresets)
+    expect(catalogIcon(icon)).toEqual({ id, iconFile });
+  expect(catalogIcon("catalog-missing")).toBeUndefined();
+});
