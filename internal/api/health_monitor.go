@@ -25,10 +25,12 @@ type monitoredService struct {
 	recordedStatus string
 	tracker        notification.Tracker
 	wakeup         func()
-	generation     uint64
-	checkedAt      time.Time
-	reason         string
-	httpStatus     int
+	// Pause changes invalidate queued notifications; only ending a pause invalidates probes.
+	notificationGeneration uint64
+	probeGeneration        uint64
+	checkedAt              time.Time
+	reason                 string
+	httpStatus             int
 }
 
 type maintenanceWindow struct {
@@ -171,14 +173,14 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
 			first = false
 		}
 		m.mu.RLock()
-		generation := entry.generation
+		probeGeneration := entry.probeGeneration
 		m.mu.RUnlock()
 		started := time.Now()
 		status, reason, httpStatus := health.Probe(ctx, m.client, entry.config.URL)
 		if ctx.Err() != nil {
 			return
 		}
-		m.observeGeneration(ctx, id, entry, status, reason, httpStatus, false, &generation)
+		m.observeWithProbeGeneration(ctx, id, entry, status, reason, httpStatus, false, &probeGeneration)
 		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", time.Since(started).Milliseconds())
 	})
 }
@@ -222,17 +224,17 @@ func (m *healthMonitor) replace(services []Service) {
 // observe serializes against configuration replacement without holding the monitor
 // mutex while waiting for SQLite. Public reads acquire the database before that mutex.
 func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool) {
-	m.observeGeneration(ctx, id, entry, status, reason, httpStatus, started, nil)
+	m.observeWithProbeGeneration(ctx, id, entry, status, reason, httpStatus, started, nil)
 }
 
-func (m *healthMonitor) observeGeneration(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool, generation *uint64) {
+func (m *healthMonitor) observeWithProbeGeneration(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool, probeGeneration *uint64) {
 	m.gate.Lock()
 	defer m.gate.Unlock()
 	if ctx.Err() != nil {
 		return
 	}
 	m.mu.RLock()
-	current := m.services[id] == entry && (generation == nil || entry.generation == *generation)
+	current := m.services[id] == entry && (probeGeneration == nil || entry.probeGeneration == *probeGeneration)
 	previousRecorded := entry.recordedStatus
 	m.mu.RUnlock()
 	if !current {
@@ -266,7 +268,7 @@ func (m *healthMonitor) observeGeneration(ctx context.Context, id string, entry 
 			transition = ""
 		}
 	}
-	eventGeneration := entry.generation
+	eventGeneration := entry.notificationGeneration
 	m.mu.Unlock()
 	if transition != "" && m.notifications.Enabled() {
 		var name string

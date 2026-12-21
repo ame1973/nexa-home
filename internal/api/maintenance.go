@@ -22,7 +22,7 @@ func (m *healthMonitor) allowNotification(id string, source *monitoredService, g
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	entry := m.services[id]
-	return entry != nil && entry == source && entry.generation == generation && m.maintenance[id] == nil
+	return entry != nil && entry == source && entry.notificationGeneration == generation && m.maintenance[id] == nil
 }
 
 func (m *healthMonitor) maintenancePrior(id string) bool {
@@ -44,7 +44,7 @@ func (m *healthMonitor) scheduleMaintenance(id string, until time.Time, priorDow
 		previous.cancel()
 	}
 	if entry := m.services[id]; entry != nil {
-		entry.generation++ // Invalidate previously queued notifications, even after expiry.
+		entry.notificationGeneration++ // Invalidate previously queued notifications, even after expiry.
 	}
 	ctx, cancel := context.WithCancel(m.ctx)
 	window := &maintenanceWindow{until: until, priorDown: priorDown, cancel: cancel}
@@ -106,7 +106,8 @@ func (m *healthMonitor) finishMaintenance(id string, reconcile bool) {
 	window.cancel()
 	delete(m.maintenance, id)
 	if entry := m.services[id]; reconcile && entry != nil {
-		entry.generation++ // Reject probes that began before this window ended.
+		entry.notificationGeneration++
+		entry.probeGeneration++ // Reject probes that began before this window ended.
 		entry.tracker.Reconcile(window.priorDown)
 		entry.wakeup()
 	}

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -157,7 +158,7 @@ func TestMaintenanceReconcilesRecoveryAndRejectsStaleQueuedEvents(t *testing.T) 
 	waitDiagnostic(t, h, service.ID, "up")
 	h.server.health.mu.RLock()
 	entry := h.server.health.services[service.ID]
-	staleGeneration := entry.generation
+	staleGeneration := entry.notificationGeneration
 	h.server.health.mu.RUnlock()
 	status.Store(http.StatusServiceUnavailable)
 	h.server.health.observe(context.Background(), service.ID, entry, "down", "http", 503, false)
@@ -361,7 +362,7 @@ func TestMaintenanceDiscardsProbeStartedBeforePauseEnded(t *testing.T) {
 	h.request("PUT", path, maintenanceUntil(time.Hour), 200)
 	h.server.health.mu.RLock()
 	entry := h.server.health.services[service.ID]
-	oldGeneration, oldCheckedAt := entry.generation, entry.checkedAt
+	oldProbeGeneration, oldCheckedAt := entry.probeGeneration, entry.checkedAt
 	h.server.health.mu.RUnlock()
 	h.request("DELETE", path, nil, 204)
 	deadline := time.Now().Add(5 * time.Second)
@@ -380,8 +381,149 @@ func TestMaintenanceDiscardsProbeStartedBeforePauseEnded(t *testing.T) {
 	if !checked {
 		t.Fatal("ending the pause did not trigger a fresh check")
 	}
-	h.server.health.observeGeneration(context.Background(), service.ID, entry, "down", "http", 503, false, &oldGeneration)
+	h.server.health.observeWithProbeGeneration(context.Background(), service.ID, entry, "down", "http", 503, false, &oldProbeGeneration)
 	if diagnostic := waitDiagnostic(t, h, service.ID, "up"); diagnostic.Status != "up" {
 		t.Fatal("a probe from before the pause ended overwrote the fresh status")
+	}
+}
+
+func TestMaintenanceKeepsInFlightProbeWhenPauseStartsOrExtends(t *testing.T) {
+	for _, test := range []struct {
+		name   string
+		extend bool
+	}{
+		{name: "start"},
+		{name: "extend", extend: true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			receiver, events := maintenanceReceiver(t)
+			started := make(chan struct{})
+			release := make(chan struct{})
+			var calls atomic.Int32
+			var signalStarted, releaseProbe sync.Once
+			target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if calls.Add(1) == 1 {
+					w.WriteHeader(http.StatusNoContent)
+					return
+				}
+				signalStarted.Do(func() { close(started) })
+				select {
+				case <-release:
+					w.WriteHeader(http.StatusServiceUnavailable)
+				case <-r.Context().Done():
+				}
+			}))
+			t.Cleanup(target.Close)
+			h := configuredNotificationHarness(t, receiver.URL)
+			t.Cleanup(func() { releaseProbe.Do(func() { close(release) }) })
+			input := serviceInput("Monitored service")
+			input.HealthCheck = &HealthCheck{URL: target.URL, IntervalSeconds: 30}
+			service := h.service(input)
+			waitDiagnostic(t, h, service.ID, "up")
+			path := maintenancePath(service.ID)
+			if test.extend {
+				h.request("PUT", path, maintenanceUntil(time.Hour), 200)
+			}
+
+			h.server.health.mu.RLock()
+			entry := h.server.health.services[service.ID]
+			h.server.health.mu.RUnlock()
+			entry.wakeup()
+			select {
+			case <-started:
+			case <-time.After(5 * time.Second):
+				t.Fatal("health probe did not start")
+			}
+			h.request("PUT", path, maintenanceUntil(2*time.Hour), 200)
+			releaseProbe.Do(func() { close(release) })
+			if result := waitDiagnostic(t, h, service.ID, "down"); result.Status != "down" {
+				t.Fatal("in-flight probe did not update the health status")
+			}
+			var recorded int
+			if err := h.database.QueryRow("SELECT COUNT(*) FROM service_health_events WHERE service_id=? AND status='down'", service.ID).Scan(&recorded); err != nil || recorded != 1 {
+				t.Fatalf("in-flight probe did not record health history: count=%d err=%v", recorded, err)
+			}
+			select {
+			case event := <-events:
+				t.Fatalf("notification escaped maintenance: %s", event.Event)
+			case <-time.After(200 * time.Millisecond):
+			}
+		})
+	}
+}
+
+func TestMaintenanceEndRejectsInFlightProbeAndRechecks(t *testing.T) {
+	receiver, events := maintenanceReceiver(t)
+	started := make(chan struct{})
+	release := make(chan struct{})
+	rechecked := make(chan struct{})
+	var calls atomic.Int32
+	var releaseProbe, signalRecheck sync.Once
+	target := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch calls.Add(1) {
+		case 1:
+			w.WriteHeader(http.StatusNoContent)
+		case 2:
+			close(started)
+			select {
+			case <-release:
+				w.WriteHeader(http.StatusServiceUnavailable)
+			case <-r.Context().Done():
+			}
+		default:
+			signalRecheck.Do(func() { close(rechecked) })
+			w.WriteHeader(http.StatusNoContent)
+		}
+	}))
+	t.Cleanup(target.Close)
+	h := configuredNotificationHarness(t, receiver.URL)
+	t.Cleanup(func() { releaseProbe.Do(func() { close(release) }) })
+	input := serviceInput("Monitored service")
+	input.HealthCheck = &HealthCheck{URL: target.URL, IntervalSeconds: 30}
+	service := h.service(input)
+	waitDiagnostic(t, h, service.ID, "up")
+	path := maintenancePath(service.ID)
+	h.request("PUT", path, maintenanceUntil(time.Hour), 200)
+	h.server.health.mu.RLock()
+	entry := h.server.health.services[service.ID]
+	oldCheckedAt := entry.checkedAt
+	h.server.health.mu.RUnlock()
+	entry.wakeup()
+	select {
+	case <-started:
+	case <-time.After(5 * time.Second):
+		t.Fatal("health probe did not start")
+	}
+	h.request("DELETE", path, nil, 204)
+	releaseProbe.Do(func() { close(release) })
+	select {
+	case <-rechecked:
+	case <-time.After(5 * time.Second):
+		t.Fatal("ending maintenance did not trigger a fresh check")
+	}
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		h.server.health.mu.RLock()
+		checked := entry.checkedAt.After(oldCheckedAt)
+		h.server.health.mu.RUnlock()
+		if checked {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	h.server.health.mu.RLock()
+	checked, status := entry.checkedAt.After(oldCheckedAt), entry.status
+	h.server.health.mu.RUnlock()
+	if !checked || status != "up" {
+		t.Fatalf("fresh probe not applied: checked=%v status=%s", checked, status)
+	}
+	var recorded int
+	if err := h.database.QueryRow("SELECT COUNT(*) FROM service_health_events WHERE service_id=? AND status='down'", service.ID).Scan(&recorded); err != nil || recorded != 0 {
+		t.Fatalf("stale probe changed health history: count=%d err=%v", recorded, err)
+	}
+	select {
+	case event := <-events:
+		t.Fatalf("stale probe produced a notification: %s", event.Event)
+	case <-time.After(200 * time.Millisecond):
 	}
 }
