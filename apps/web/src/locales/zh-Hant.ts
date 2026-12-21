@@ -123,6 +123,10 @@ export const zhHant: Record<MessageKey, string> = {
   healthAllStatuses: "所有狀態",
   healthOverviewHistoryHint:
     "顯示所有服務最新的 100 筆事件。未監控的期間為未知，不是已測量的 uptime。",
+  healthTest: "測試健康檢查",
+  healthTesting: "正在測試健康檢查…",
+  healthTestHint: "從伺服器執行一次檢查，不會儲存設定或啟用監控。",
+  healthTestResult: "測試結果",
   healthEnable: "監控此服務",
   healthDescription:
     "啟用後，Nexa Home 會對指定網址傳送 HTTP GET；只有 2xx 回應視為可用，不會跟隨重新導向。",

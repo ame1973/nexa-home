@@ -8,6 +8,7 @@ Notable user-visible changes are recorded here. Dates for published releases are
 
 ### Added
 
+- Test an unsaved health-check configuration from the server before enabling monitoring.
 - Duplicate a service into a hidden, unmonitored draft and choose primary, LAN or WAN card links manually in the signed-in browser.
 - Pause notifications for a monitored service until a chosen time while checks continue; recheck and reconcile notifications when the pause ends.
 - Start a loopback-only HTTP installation with the explicit `serve-local` mode; ordinary serving retains its existing secure defaults.

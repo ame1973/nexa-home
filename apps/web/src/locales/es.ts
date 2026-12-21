@@ -136,6 +136,10 @@ export const es: Record<MessageKey, string> = {
   healthAllStatuses: "Todos los estados",
   healthOverviewHistoryHint:
     "Los 100 eventos más recientes de todos los servicios. Los períodos sin supervisión son desconocidos y no son tiempo de actividad medido.",
+  healthTest: "Probar comprobación de salud",
+  healthTesting: "Probando comprobación de salud…",
+  healthTestHint: "El servidor realiza una comprobación sin guardar ajustes ni activar la monitorización.",
+  healthTestResult: "Resultado de la prueba",
   healthEnable: "Supervisar este servicio",
   healthDescription:
     "Al activarlo, Nexa Home envía una petición HTTP GET a esta dirección. Solo las respuestas 2xx indican disponibilidad; no se siguen redirecciones.",

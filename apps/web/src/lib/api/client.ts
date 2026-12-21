@@ -15,6 +15,7 @@ export type CategoryInput = components["schemas"]["CategoryInput"];
 export type Service = components["schemas"]["Service"];
 export type ServiceInput = components["schemas"]["ServiceInput"];
 export type HealthStatus = components["schemas"]["HealthStatus"];
+export type HealthCheck = components["schemas"]["HealthCheck"];
 export type Tag = components["schemas"]["Tag"];
 export type Asset = components["schemas"]["Asset"];
 export type Backup = components["schemas"]["Backup"];
@@ -349,6 +350,14 @@ export const api = {
     take(client.GET("/api/v1/public/health", { signal })),
   healthOverview: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/admin/health", { signal })),
+  testHealthCheck: (body: HealthCheck, signal?: AbortSignal) =>
+    take(
+      client.POST("/api/v1/admin/health/test", {
+        params: { header: { "X-CSRF-Token": csrfToken } },
+        body,
+        signal,
+      }),
+    ),
   notifications: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/admin/notifications", { signal })),
   testNotification: () =>

@@ -135,6 +135,10 @@ export const ja: Record<MessageKey, string> = {
   healthAllStatuses: "すべての状態",
   healthOverviewHistoryHint:
     "全サービスの最新 100 件を表示します。監視していない期間は不明であり、稼働時間には含まれません。",
+  healthTest: "ヘルスチェックをテスト",
+  healthTesting: "ヘルスチェックをテスト中…",
+  healthTestHint: "サーバーから一度だけ確認します。設定は保存されず、監視も有効になりません。",
+  healthTestResult: "テスト結果",
   healthEnable: "このサービスを監視",
   healthDescription:
     "有効にすると、Nexa Home は指定先に HTTP GET を送信します。2xx 応答のみを稼働中とし、リダイレクトは追跡しません。",

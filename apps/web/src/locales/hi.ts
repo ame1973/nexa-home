@@ -132,6 +132,10 @@ export const hi: Record<MessageKey, string> = {
   healthAllStatuses: "सभी स्थितियाँ",
   healthOverviewHistoryHint:
     "सभी सेवाओं के नवीनतम 100 इवेंट। निगरानी के बिना अवधि अज्ञात है और मापा गया अपटाइम नहीं है।",
+  healthTest: "स्वास्थ्य जाँच का परीक्षण करें",
+  healthTesting: "स्वास्थ्य जाँच का परीक्षण हो रहा है…",
+  healthTestHint: "सर्वर एक बार जाँच करेगा; सेटिंग सहेजी नहीं जाएगी और निगरानी चालू नहीं होगी।",
+  healthTestResult: "परीक्षण का परिणाम",
   healthEnable: "इस सेवा की निगरानी करें",
   healthDescription:
     "सक्षम होने पर Nexa Home इस पते पर HTTP GET भेजता है। केवल 2xx प्रतिक्रियाएँ उपलब्ध मानी जाती हैं; रीडायरेक्ट का पालन नहीं किया जाता।",

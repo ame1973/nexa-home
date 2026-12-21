@@ -212,6 +212,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/health/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test an unsaved health check from the server
+         * @description Performs one bounded HTTP GET using the same validation, timeout and no-redirect policy as monitoring. Does not save settings, create health history or send notifications. The response omits target URLs and raw errors.
+         */
+        post: operations["postApiV1AdminHealthTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/notifications": {
         parameters: {
             query?: never;
@@ -747,6 +767,13 @@ export interface components {
             httpStatus: number | null;
             /** @description Confirmed notification state, unknown when the latest check is stale; null if no webhook or monitoring is disabled. This is not delivery confirmation. */
             notificationState: ("unknown" | "up" | "down") | null;
+        };
+        /** @description Result of one server-side health test; excludes target URLs, response bodies and raw errors. */
+        HealthTestResult: {
+            /** @enum {string} */
+            status: "up" | "down";
+            reason: ("http" | "timeout" | "dns" | "tls" | "network") | null;
+            httpStatus: number | null;
         };
         MaintenanceWindow: {
             until: string | null;
@@ -1908,6 +1935,86 @@ export interface operations {
             };
             /** @description Not permitted / CSRF failure */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Too many requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Sanitized internal error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    postApiV1AdminHealthTest: {
+        parameters: {
+            query?: never;
+            header: {
+                "X-CSRF-Token": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HealthCheck"];
+            };
+        };
+        responses: {
+            /** @description Sanitized one-shot check result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthTestResult"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not authenticated */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Not permitted / CSRF failure */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Payload too large */
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };

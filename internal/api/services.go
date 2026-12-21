@@ -17,6 +17,7 @@ import (
 
 func (s *Server) serviceRoutes() {
 	s.passiveAuthenticatedGet("/api/v1/admin/health", s.adminHealthOverview)
+	s.route("POST", "/api/v1/admin/health/test", true, s.testHealthCheck)
 	s.route("GET", "/api/v1/admin/services", true, s.listServices)
 	s.route("POST", "/api/v1/admin/services", true, s.saveService)
 	s.route("PUT", "/api/v1/admin/services/{id}", true, s.saveService)

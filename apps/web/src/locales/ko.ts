@@ -134,6 +134,10 @@ export const ko: Record<MessageKey, string> = {
   healthAllStatuses: "모든 상태",
   healthOverviewHistoryHint:
     "전체 서비스의 최신 이벤트 100개를 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동 시간이 아닙니다.",
+  healthTest: "상태 확인 테스트",
+  healthTesting: "상태 확인 테스트 중…",
+  healthTestHint: "서버에서 한 번 확인하며 설정을 저장하거나 모니터링을 활성화하지 않습니다.",
+  healthTestResult: "테스트 결과",
   healthEnable: "이 서비스 모니터링",
   healthDescription:
     "활성화하면 Nexa Home이 지정한 주소로 HTTP GET을 보냅니다. 2xx 응답만 사용 가능으로 표시하며 리디렉션은 따르지 않습니다.",

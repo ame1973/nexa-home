@@ -167,6 +167,199 @@ it("enables a health check only with a valid endpoint and interval", async () =>
   });
 });
 
+it("tests an unsaved health configuration without requiring the rest of the service", async () => {
+  let checked: unknown;
+  let saves = 0;
+  server.use(
+    http.post(apiURL("/admin/health/test"), async ({ request }) => {
+      checked = await request.json();
+      return HttpResponse.json({ status: "up", reason: null, httpStatus: 204 });
+    }),
+    http.post(apiURL("/admin/services"), () => {
+      saves++;
+      return denied(500, "INTERNAL_ERROR");
+    }),
+  );
+  const { user, router } = renderRoutes(routes, "/admin/services/new");
+  await user.click(
+    await screen.findByRole("switch", { name: "Monitor this service" }),
+  );
+  const button = screen.getByRole("button", { name: "Test health check" });
+  expect(button).toBeDisabled();
+  const address = screen.getByLabelText("Health check URL");
+  const interval = screen.getByLabelText("Check interval (seconds)");
+  fireEvent.change(address, {
+    target: { value: "https://nas.example.test/check" },
+  });
+  expect(button).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Save changes" })).toBeDisabled();
+  await user.click(button);
+  expect(await screen.findByText("Test result: Available")).toBeVisible();
+  expect(screen.getByText("HTTP 204")).toBeVisible();
+  expect(checked).toEqual({
+    url: "https://nas.example.test/check",
+    intervalSeconds: 60,
+  });
+  expect(saves).toBe(0);
+  expect(router.state.location.pathname).toBe("/admin/services/new");
+
+  fireEvent.change(interval, { target: { value: "29" } });
+  expect(screen.queryByText("Test result: Available")).not.toBeInTheDocument();
+  expect(button).toBeDisabled();
+  fireEvent.change(interval, { target: { value: "60" } });
+  fireEvent.change(address, {
+    target: { value: "https://nas.example.test/check#fragment" },
+  });
+  expect(button).toBeDisabled();
+});
+
+it("cancels a stale health test when the draft changes and shows the latest failure", async () => {
+  let calls = 0;
+  let aborted = false;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  server.use(
+    http.post(apiURL("/admin/health/test"), async ({ request }) => {
+      calls++;
+      if (calls === 1) {
+        request.signal.addEventListener("abort", () => {
+          aborted = true;
+        });
+        await pending;
+        return HttpResponse.json({
+          status: "up",
+          reason: null,
+          httpStatus: 204,
+        });
+      }
+      return HttpResponse.json({
+        status: "down",
+        reason: "http",
+        httpStatus: 503,
+      });
+    }),
+  );
+  const { user } = renderRoutes(routes, "/admin/services/new");
+  await user.click(
+    await screen.findByRole("switch", { name: "Monitor this service" }),
+  );
+  const address = screen.getByLabelText("Health check URL");
+  const button = screen.getByRole("button", { name: "Test health check" });
+  fireEvent.change(address, {
+    target: { value: "https://old.example.test/check" },
+  });
+  await user.click(button);
+  expect(await screen.findByText("Testing health check…")).toBeVisible();
+  expect(button).toBeDisabled();
+  try {
+    fireEvent.change(address, {
+      target: { value: "https://new.example.test/check" },
+    });
+    await waitFor(() => expect(aborted).toBe(true));
+    expect(screen.queryByText("Testing health check…")).not.toBeInTheDocument();
+    await user.click(button);
+    expect(await screen.findByText("Test result: Unavailable")).toBeVisible();
+    expect(screen.getByText("Unexpected HTTP response")).toBeVisible();
+    expect(screen.getByText("HTTP 503")).toBeVisible();
+    release();
+    await waitFor(() =>
+      expect(screen.getByText("Test result: Unavailable")).toBeVisible(),
+    );
+    expect(
+      screen.queryByText("Test result: Available"),
+    ).not.toBeInTheDocument();
+  } finally {
+    release();
+  }
+});
+
+it.each([
+  ["timeout", "Request timed out"],
+  ["dns", "DNS lookup failed"],
+  ["tls", "TLS certificate verification failed"],
+  ["network", "Network request failed"],
+] as const)(
+  "shows a sanitized %s health-test failure",
+  async (reason, message) => {
+    server.use(
+      http.post(apiURL("/admin/health/test"), () =>
+        HttpResponse.json({ status: "down", reason, httpStatus: null }),
+      ),
+    );
+    const { user } = renderRoutes(routes, "/admin/services/new");
+    await user.click(
+      await screen.findByRole("switch", { name: "Monitor this service" }),
+    );
+    fireEvent.change(screen.getByLabelText("Health check URL"), {
+      target: { value: "https://nas.example.test/check" },
+    });
+    await user.click(screen.getByRole("button", { name: "Test health check" }));
+    expect(await screen.findByText("Test result: Unavailable")).toBeVisible();
+    expect(screen.getByText(message)).toBeVisible();
+    expect(screen.queryByText(/^HTTP \d/)).not.toBeInTheDocument();
+  },
+);
+
+it("tests changed health settings without saving or replacing the saved diagnostic", async () => {
+  const current = {
+    ...fixtureServices(1)[0]!,
+    healthCheck: {
+      url: "https://saved.example.test/check",
+      intervalSeconds: 60,
+    },
+  };
+  let checked: unknown;
+  let saves = 0;
+  server.use(
+    http.get(apiURL(`/admin/services/${current.id}`), () =>
+      HttpResponse.json(current),
+    ),
+    http.post(apiURL("/admin/health/test"), async ({ request }) => {
+      checked = await request.json();
+      return HttpResponse.json({ status: "up", reason: null, httpStatus: 200 });
+    }),
+    http.put(apiURL(`/admin/services/${current.id}`), () => {
+      saves++;
+      return denied(500, "INTERNAL_ERROR");
+    }),
+  );
+  const { user } = renderRoutes(routes, `/admin/services/${current.id}`);
+  expect(await screen.findByText("Saved health check status")).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Health check URL"), {
+    target: { value: "https://draft.example.test/check" },
+  });
+  await user.click(screen.getByRole("button", { name: "Test health check" }));
+  expect(await screen.findByText("Test result: Available")).toBeVisible();
+  expect(
+    screen.getByText(
+      "This status reflects saved settings, not unsaved changes.",
+    ),
+  ).toBeVisible();
+  expect(checked).toEqual({
+    url: "https://draft.example.test/check",
+    intervalSeconds: 60,
+  });
+  expect(saves).toBe(0);
+});
+
+it("shows a request error for a rate-limited health test", async () => {
+  server.use(
+    http.post(apiURL("/admin/health/test"), () => denied(429, "RATE_LIMITED")),
+  );
+  const { user } = renderRoutes(routes, "/admin/services/new");
+  await user.click(
+    await screen.findByRole("switch", { name: "Monitor this service" }),
+  );
+  fireEvent.change(screen.getByLabelText("Health check URL"), {
+    target: { value: "https://nas.example.test/check" },
+  });
+  await user.click(screen.getByRole("button", { name: "Test health check" }));
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.queryByText("Test result: Available")).not.toBeInTheDocument();
+});
+
 it("shows the saved health diagnostic for a hidden service without exposing raw errors", async () => {
   const current = {
     ...fixtureServices(1)[0]!,

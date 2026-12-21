@@ -136,6 +136,10 @@ export const ptBR: Record<MessageKey, string> = {
   healthAllStatuses: "Todos os estados",
   healthOverviewHistoryHint:
     "Os 100 eventos mais recentes de todos os serviços. Períodos sem monitoramento são desconhecidos e não são tempo de atividade medido.",
+  healthTest: "Testar verificação de saúde",
+  healthTesting: "Testando verificação de saúde…",
+  healthTestHint: "O servidor faz uma verificação sem salvar as configurações nem ativar o monitoramento.",
+  healthTestResult: "Resultado do teste",
   healthEnable: "Monitorar este serviço",
   healthDescription:
     "Quando ativado, o Nexa Home envia uma solicitação HTTP GET para este endereço. Apenas respostas 2xx indicam disponibilidade; redirecionamentos não são seguidos.",

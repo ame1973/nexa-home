@@ -133,6 +133,10 @@ export const ar: Record<MessageKey, string> = {
   healthAllStatuses: "كل الحالات",
   healthOverviewHistoryHint:
     "أحدث \u{2066}100\u{2069} حدث لجميع الخدمات. فترات انقطاع المراقبة مجهولة وليست وقت تشغيل مقاساً.",
+  healthTest: "اختبار فحص الحالة",
+  healthTesting: "جارٍ اختبار فحص الحالة…",
+  healthTestHint: "يُجري الخادم فحصًا واحدًا دون حفظ الإعدادات أو تفعيل المراقبة.",
+  healthTestResult: "نتيجة الاختبار",
   healthEnable: "مراقبة هذه الخدمة",
   healthDescription:
     "عند التفعيل، يرسل Nexa Home طلب \u{2066}HTTP GET\u{2069} إلى هذا العنوان. تشير استجابات \u{2066}2xx\u{2069} فقط إلى التوفر؛ ولا تُتبع إعادة التوجيه.",

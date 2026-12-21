@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import {
   ApiError,
   invalidateConfiguration,
   type Category,
+  type HealthCheck,
   type Service,
   type ServiceInput,
   type Tag,
@@ -125,6 +126,17 @@ function ServiceForm({
     retry: false,
   });
   const formRef = useRef<HTMLFormElement>(null);
+  const healthTestController = useRef<AbortController | null>(null);
+  useEffect(() => () => healthTestController.current?.abort(), []);
+  const healthTest = useMutation({
+    mutationFn: ({
+      check,
+      signal,
+    }: {
+      check: HealthCheck;
+      signal: AbortSignal;
+    }) => api.testHealthCheck(check, signal),
+  });
   const draft = useDraft(
     copyFrom
       ? {
@@ -183,6 +195,11 @@ function ServiceForm({
   });
   const busy = mutation.isPending || retry.isPending;
   const errors = serviceErrors(value);
+  const testedCheck = healthTest.variables?.check;
+  const isCurrentHealthTest =
+    value.healthCheck != null &&
+    testedCheck?.url === value.healthCheck.url &&
+    testedCheck.intervalSeconds === value.healthCheck.intervalSeconds;
   const error = retry.error ?? mutation.error;
   const errorFor = (name: string) => {
     const own = errors[name];
@@ -213,6 +230,11 @@ function ServiceForm({
     name: K,
     next: ServiceInput[K],
   ) => {
+    if (name === "healthCheck") {
+      healthTestController.current?.abort();
+      healthTestController.current = null;
+      healthTest.reset();
+    }
     draft.update({ ...value, [name]: next });
     mutation.reset();
   };
@@ -432,6 +454,67 @@ function ServiceForm({
                       }
                     />
                   </Field>
+                  <div className="grid min-w-0 gap-2">
+                    <p className="field-hint">{t("healthTestHint")}</p>
+                    <div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        className="h-auto min-h-11 max-w-full whitespace-normal py-2 text-start"
+                        disabled={
+                          healthTest.isPending ||
+                          !!errors["healthCheck.url"] ||
+                          !!errors["healthCheck.intervalSeconds"]
+                        }
+                        onClick={() => {
+                          if (!value.healthCheck) return;
+                          const controller = new AbortController();
+                          healthTestController.current?.abort();
+                          healthTestController.current = controller;
+                          healthTest.mutate(
+                            {
+                              check: { ...value.healthCheck },
+                              signal: controller.signal,
+                            },
+                            {
+                              onSettled: () => {
+                                if (healthTestController.current === controller)
+                                  healthTestController.current = null;
+                              },
+                            },
+                          );
+                        }}
+                      >
+                        {t("healthTest")}
+                      </Button>
+                    </div>
+                    {isCurrentHealthTest && healthTest.isPending && (
+                      <p role="status">{t("healthTesting")}</p>
+                    )}
+                    {isCurrentHealthTest && healthTest.error && (
+                      <ErrorState error={healthTest.error} />
+                    )}
+                    {isCurrentHealthTest && healthTest.data && (
+                      <div role="status" className="notice grid gap-1">
+                        <strong>
+                          {t("healthTestResult")}:{" "}
+                          {t(
+                            healthTest.data.status === "up"
+                              ? "healthUp"
+                              : "healthDown",
+                          )}
+                        </strong>
+                        {healthTest.data.reason && (
+                          <p>{t(healthReasons[healthTest.data.reason])}</p>
+                        )}
+                        {healthTest.data.httpStatus !== null && (
+                          <code dir="ltr">
+                            HTTP {healthTest.data.httpStatus}
+                          </code>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </>
               )}
               {original?.healthCheck && (

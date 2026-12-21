@@ -136,6 +136,10 @@ export const de: Record<MessageKey, string> = {
   healthAllStatuses: "Alle Zustände",
   healthOverviewHistoryHint:
     "Die neuesten 100 Ereignisse aller Dienste. Überwachungslücken sind unbekannt und keine gemessene Betriebszeit.",
+  healthTest: "Gesundheitsprüfung testen",
+  healthTesting: "Gesundheitsprüfung wird getestet…",
+  healthTestHint: "Der Server führt eine Prüfung aus, ohne Einstellungen zu speichern oder die Überwachung zu aktivieren.",
+  healthTestResult: "Testergebnis",
   healthEnable: "Diesen Dienst überwachen",
   healthDescription:
     "Wenn aktiviert, sendet Nexa Home eine HTTP-GET-Anfrage an diese Adresse. Nur 2xx-Antworten gelten als verfügbar; Weiterleitungen werden nicht verfolgt.",

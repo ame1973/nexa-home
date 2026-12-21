@@ -549,6 +549,49 @@ paths:
       security:
       - cookieAuth: []
       operationId: getApiV1AdminHealth
+  /api/v1/admin/health/test:
+    post:
+      tags: [services]
+      summary: Test an unsaved health check from the server
+      description: Performs one bounded HTTP GET using the same validation, timeout and no-redirect policy as monitoring. Does not save settings, create health history or send notifications. The response omits target URLs and raw errors.
+      responses:
+        '200':
+          description: Sanitized one-shot check result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthTestResult'
+        '400': *id001
+        '401': *id005
+        '403': *id002
+        '413':
+          description: Payload too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429': *id004
+        '500':
+          description: Sanitized internal error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      security:
+      - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HealthCheck'
+      parameters:
+      - in: header
+        name: X-CSRF-Token
+        required: true
+        schema:
+          type: string
+      operationId: postApiV1AdminHealthTest
   /api/v1/admin/notifications:
     get:
       tags:
@@ -2259,6 +2302,26 @@ components:
           oneOf:
           - type: string
             enum: [unknown, up, down]
+          - type: 'null'
+    HealthTestResult:
+      type: object
+      description: Result of one server-side health test; excludes target URLs, response bodies and raw errors.
+      additionalProperties: false
+      required: [status, reason, httpStatus]
+      properties:
+        status:
+          type: string
+          enum: [up, down]
+        reason:
+          oneOf:
+          - type: string
+            enum: [http, timeout, dns, tls, network]
+          - type: 'null'
+        httpStatus:
+          oneOf:
+          - type: integer
+            minimum: 100
+            maximum: 999
           - type: 'null'
     MaintenanceWindow:
       type: object

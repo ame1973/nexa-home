@@ -16,7 +16,10 @@ import (
 	"nexa-home/internal/notification"
 )
 
-const maxConcurrentHealthChecks = config.DefaultHealthConcurrency
+const (
+	maxConcurrentHealthChecks = config.DefaultHealthConcurrency
+	maxConcurrentHealthTests  = 4
+)
 
 type monitoredService struct {
 	config         HealthCheck
@@ -48,6 +51,7 @@ type healthMonitor struct {
 	logger        *slog.Logger
 	notifications *notification.Dispatcher
 	client        *http.Client
+	testSlots     chan struct{}
 
 	mu          sync.RWMutex
 	services    map[string]*monitoredService
@@ -139,6 +143,7 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 		logger:        logger,
 		notifications: notifications,
 		client:        health.NewClient(),
+		testSlots:     make(chan struct{}, maxConcurrentHealthTests),
 		services:      make(map[string]*monitoredService),
 		maintenance:   make(map[string]*maintenanceWindow),
 	}

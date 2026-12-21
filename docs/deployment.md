@@ -367,7 +367,7 @@ The setup token is printed only to local startup output, including when the conf
 | `NEXA_ALLOW_HTTP_COOKIE`               | `false`        | Permit insecure cookies only for explicitly isolated HTTP use                           |
 | `NEXA_NOTIFICATION_WEBHOOK`            | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
 | `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
-| `NEXA_HEALTH_CONCURRENCY`              | `16`           | Concurrent health probes (1–64). Debug logs include queue delay and probe duration. |
+| `NEXA_HEALTH_CONCURRENCY`              | `16`           | Concurrent scheduled health probes (1–64); up to four manual tests run separately. Debug logs include queue delay and probe duration. |
 | `NEXA_NOTIFICATION_FAILURE_THRESHOLD`  | `1`            | Consecutive failures required to confirm an outage, from 1 to 10                        |
 | `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1`            | Consecutive successes required to confirm recovery, from 1 to 10                        |
 | `NEXA_LOG_LEVEL`                       | `info`         | `debug`, `info`, `warn`, or `error`                                                     |

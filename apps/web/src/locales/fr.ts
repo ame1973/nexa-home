@@ -136,6 +136,10 @@ export const fr: Record<MessageKey, string> = {
   healthAllStatuses: "Tous les états",
   healthOverviewHistoryHint:
     "Les 100 derniers événements de tous les services. Les périodes sans surveillance sont inconnues et ne constituent pas une disponibilité mesurée.",
+  healthTest: "Tester la vérification de santé",
+  healthTesting: "Test de la vérification en cours…",
+  healthTestHint: "Le serveur effectue une vérification sans enregistrer les paramètres ni activer la surveillance.",
+  healthTestResult: "Résultat du test",
   healthEnable: "Surveiller ce service",
   healthDescription:
     "Une fois activé, Nexa Home envoie une requête HTTP GET à cette adresse. Seules les réponses 2xx indiquent une disponibilité ; les redirections ne sont pas suivies.",

@@ -122,6 +122,10 @@ export const zhHans: Record<MessageKey, string> = {
   healthAllStatuses: "所有状态",
   healthOverviewHistoryHint:
     "显示所有服务最新的 100 条事件。未监控的时段为未知，不是已测量的运行时间。",
+  healthTest: "测试健康检查",
+  healthTesting: "正在测试健康检查…",
+  healthTestHint: "从服务器执行一次检查，不会保存设置或启用监控。",
+  healthTestResult: "测试结果",
   healthEnable: "监控此服务",
   healthDescription:
     "启用后，Nexa Home 会向指定地址发送 HTTP GET；只有 2xx 响应视为可用，不会跟随重定向。",
