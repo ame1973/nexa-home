@@ -9,24 +9,24 @@
   // background, surface, elevated, text, secondary text, accent, control border.
   const palettes = {
     'future-glass': {
-      dark: ['#090e1a', '#111a2a', '#182338', '#f3f6ff', '#a5b1c7', '#8b9fff', '#71809b'],
-      light: ['#f5f7fc', '#ffffff', '#eef2fb', '#182033', '#536078', '#5369d7', '#66748d'],
+      dark: ['#0b0c1d', '#15182f', '#202441', '#f3f6ff', '#a5b1c7', '#8b9fff', '#71809b'],
+      light: ['#f2f2ff', '#ffffff', '#eef2fb', '#182033', '#536078', '#5369d7', '#66748d'],
     },
     graphite: {
-      dark: ['#121518', '#1c2025', '#272d34', '#f4f5f7', '#b2bcc8', '#c2ccdc', '#748295'],
-      light: ['#f4f5f6', '#ffffff', '#e9edf1', '#1b222b', '#535e6c', '#344154', '#65717e'],
+      dark: ['#101010', '#1a1a1a', '#262626', '#f4f5f7', '#b2bcc8', '#f3f3ef', '#748295'],
+      light: ['#f4f5f6', '#ffffff', '#e9edf1', '#1b222b', '#535e6c', '#202124', '#65717e'],
     },
     tide: {
-      dark: ['#0c1b22', '#132d38', '#1b3a46', '#eaf6f8', '#abc5cd', '#6bd3cc', '#7195a2'],
-      light: ['#f0f7f8', '#ffffff', '#e2eff1', '#15333d', '#486671', '#006c73', '#557d86'],
+      dark: ['#031c26', '#07303c', '#1b3a46', '#eaf6f8', '#abc5cd', '#43e9dd', '#7195a2'],
+      light: ['#e0f8f6', '#ffffff', '#e2eff1', '#15333d', '#486671', '#006c73', '#557d86'],
     },
     forest: {
-      dark: ['#132019', '#1b3024', '#26402f', '#f0f6ee', '#b4c9b2', '#a2d49f', '#7e9b7e'],
-      light: ['#f2f6ef', '#fcfefa', '#e7eee1', '#1c3223', '#4c6650', '#34633f', '#688264'],
+      dark: ['#121f16', '#1b3024', '#26402f', '#f0f6ee', '#b4c9b2', '#c6e68a', '#7e9b7e'],
+      light: ['#f0f3dd', '#fefff4', '#e7eee1', '#1c3223', '#4c6650', '#34633f', '#688264'],
     },
     dune: {
-      dark: ['#201d18', '#2c2821', '#3a342a', '#faf3e8', '#c9baa4', '#e3bf7f', '#9b8a6e'],
-      light: ['#f8f5ef', '#fffdfa', '#f0e8d9', '#392f23', '#6d5c46', '#865c22', '#8c7758'],
+      dark: ['#281619', '#392124', '#492f2e', '#faf3e8', '#c9baa4', '#ffa47a', '#9b8a6e'],
+      light: ['#fff0dd', '#fffaf0', '#f8e2cc', '#392f23', '#6d5c46', '#a43c1d', '#86604e'],
     },
   };
   const materials = {
