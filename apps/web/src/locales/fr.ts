@@ -344,6 +344,7 @@ export const fr: Record<MessageKey, string> = {
   serviceFilters: "Filtres",
   filteredServices: "Services filtrés",
   clearFilters: "Effacer les filtres",
+  jumpSection: "Aller à la section",
   dashboardIntro:
     "Gérez les services, catégories et étiquettes et consultez les rappels de sauvegarde.",
   dashboard: "Tableau de bord",

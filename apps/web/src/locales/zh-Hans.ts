@@ -310,6 +310,7 @@ export const zhHans: Record<MessageKey, string> = {
   serviceFilters: "筛选",
   filteredServices: "筛选结果",
   clearFilters: "清除筛选",
+  jumpSection: "跳转到分区",
   dashboardIntro: "管理服务、分类和标签，查看备份提醒。",
   dashboard: "概览",
   english: "English",

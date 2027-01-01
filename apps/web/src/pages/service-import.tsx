@@ -131,7 +131,7 @@ export function ServiceImportPage() {
           <Link to="/admin?view=services">{t("back")}</Link>
         </Button>
       </PageHeading>
-      <div className="form-stack">
+      <div className="form-stack import-panels">
         {imported !== null && (
           <p role="status" className="notice">
             {t("serviceImportDone", { count: number(imported) })}

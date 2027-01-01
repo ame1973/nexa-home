@@ -335,6 +335,7 @@ export const en = {
   serviceFilters: "Filters",
   filteredServices: "Filtered services",
   clearFilters: "Clear filters",
+  jumpSection: "Jump to section",
   dashboardIntro:
     "Manage services, categories and tags, and review backup reminders.",
   dashboard: "Dashboard",

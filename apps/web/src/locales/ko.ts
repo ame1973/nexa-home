@@ -337,6 +337,7 @@ export const ko: Record<MessageKey, string> = {
   serviceFilters: "필터",
   filteredServices: "필터링된 서비스",
   clearFilters: "필터 지우기",
+  jumpSection: "섹션으로 이동",
   dashboardIntro: "서비스, 카테고리, 태그를 관리하고 백업 알림을 확인하세요.",
   dashboard: "대시보드",
   english: "English",

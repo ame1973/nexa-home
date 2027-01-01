@@ -339,6 +339,7 @@ export const ja: Record<MessageKey, string> = {
   serviceFilters: "絞り込み",
   filteredServices: "絞り込み結果",
   clearFilters: "絞り込みを解除",
+  jumpSection: "セクションに移動",
   dashboardIntro:
     "サービス、カテゴリー、タグを管理し、バックアップの通知を確認します。",
   dashboard: "ダッシュボード",

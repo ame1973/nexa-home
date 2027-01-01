@@ -337,6 +337,7 @@ export const hi: Record<MessageKey, string> = {
   serviceFilters: "फ़िल्टर",
   filteredServices: "फ़िल्टर की गई सेवाएँ",
   clearFilters: "फ़िल्टर हटाएँ",
+  jumpSection: "अनुभाग पर जाएँ",
   dashboardIntro:
     "सेवाएँ, श्रेणियाँ और टैग प्रबंधित करें और बैकअप रिमाइंडर देखें।",
   dashboard: "डैशबोर्ड",

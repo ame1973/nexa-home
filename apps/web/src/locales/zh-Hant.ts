@@ -312,6 +312,7 @@ export const zhHant: Record<MessageKey, string> = {
   serviceFilters: "篩選",
   filteredServices: "篩選結果",
   clearFilters: "清除篩選",
+  jumpSection: "跳至區段",
   dashboardIntro: "管理服務、分類和標籤，查看備份提醒。",
   dashboard: "總覽",
   english: "English",

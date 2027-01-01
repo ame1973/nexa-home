@@ -343,6 +343,7 @@ export const ptBR: Record<MessageKey, string> = {
   serviceFilters: "Filtros",
   filteredServices: "Serviços filtrados",
   clearFilters: "Limpar filtros",
+  jumpSection: "Ir para a seção",
   dashboardIntro:
     "Gerencie serviços, categorias e etiquetas e confira os lembretes de backup.",
   dashboard: "Painel",

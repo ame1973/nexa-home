@@ -342,6 +342,7 @@ export const de: Record<MessageKey, string> = {
   serviceFilters: "Filter",
   filteredServices: "Gefilterte Dienste",
   clearFilters: "Filter löschen",
+  jumpSection: "Zum Abschnitt",
   dashboardIntro:
     "Dienste, Kategorien und Tags verwalten und Sicherungshinweise prüfen.",
   dashboard: "Übersicht",

@@ -207,7 +207,12 @@ export function ThemeControls({
   return (
     <div className="theme-controls form-stack">
       <section className="form-section">
-        <h2>{t("paletteTitle")}</h2>
+        <h2
+          id={personal ? undefined : "section-paletteTitle"}
+          tabIndex={personal ? undefined : -1}
+        >
+          {t("paletteTitle")}
+        </h2>
         <p>{t("paletteHint")}</p>
         <div
           className="theme-presets palette-choices"
@@ -341,7 +346,12 @@ export function ThemeControls({
       </section>
 
       <section className="form-section">
-        <h2>{t("layoutTitle")}</h2>
+        <h2
+          id={personal ? undefined : "section-layoutTitle"}
+          tabIndex={personal ? undefined : -1}
+        >
+          {t("layoutTitle")}
+        </h2>
         <p>{t("layoutHint")}</p>
         <div
           className="theme-presets layout-choices"
@@ -690,7 +700,12 @@ export function ThemeControls({
       )}
 
       <section className="form-section" aria-label={t("preview")}>
-        <h2>{t("preview")}</h2>
+        <h2
+          id={personal ? undefined : "section-preview"}
+          tabIndex={personal ? undefined : -1}
+        >
+          {t("preview")}
+        </h2>
         <div className="theme-samples">
           <ThemeSample value={{ ...appearance, ...value }} mode="light" />
           <ThemeSample value={{ ...appearance, ...value }} mode="dark" />

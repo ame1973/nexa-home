@@ -336,6 +336,7 @@ export const ar: Record<MessageKey, string> = {
   serviceFilters: "عوامل التصفية",
   filteredServices: "الخدمات المصفّاة",
   clearFilters: "مسح عوامل التصفية",
+  jumpSection: "الانتقال إلى قسم",
   dashboardIntro:
     "إدارة الخدمات والفئات والوسوم ومراجعة تذكيرات النسخ الاحتياطي.",
   dashboard: "لوحة التحكم",

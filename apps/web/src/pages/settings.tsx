@@ -26,6 +26,7 @@ import {
   validPassword,
   validText,
 } from "@/lib/forms";
+import { SectionLinks } from "@/components/section-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -216,11 +217,23 @@ function AppearanceForm({ settings }: { settings: Settings }) {
         ref={form}
         noValidate
         onSubmit={submit}
-        className="form-stack max-w-2xl"
+        className="form-stack appearance-form"
       >
+        <SectionLinks
+          sections={[
+            "globalSettings",
+            "theme",
+            "backgroundTitle",
+            "paletteTitle",
+            "layoutTitle",
+            "preview",
+          ]}
+        />
         <fieldset disabled={busy} className="form-stack">
           <section className="form-section">
-            <h2>{t("globalSettings")}</h2>
+            <h2 id="section-globalSettings" tabIndex={-1}>
+              {t("globalSettings")}
+            </h2>
             <Field
               name="siteTitle"
               label={t("siteTitle")}
@@ -248,7 +261,9 @@ function AppearanceForm({ settings }: { settings: Settings }) {
             </Field>
           </section>
           <section className="form-section">
-            <h2>{t("theme")}</h2>
+            <h2 id="section-theme" tabIndex={-1}>
+              {t("theme")}
+            </h2>
             <Select
               value={value.theme}
               onValueChange={(next) => {
@@ -459,7 +474,7 @@ function SecurityForm({ settings }: { settings: Settings }) {
   return (
     <>
       <PageHeading title={t("security")} description={t("securityIntro")} />
-      <div className="form-stack max-w-2xl">
+      <div className="form-stack security-panels">
         <form
           noValidate
           className="form-stack"

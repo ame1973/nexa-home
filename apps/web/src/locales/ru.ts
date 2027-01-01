@@ -342,6 +342,7 @@ export const ru: Record<MessageKey, string> = {
   serviceFilters: "Фильтры",
   filteredServices: "Отобранные сервисы",
   clearFilters: "Сбросить фильтры",
+  jumpSection: "Перейти к разделу",
   dashboardIntro:
     "Управляйте сервисами, категориями и тегами и проверяйте напоминания о резервных копиях.",
   dashboard: "Обзор",

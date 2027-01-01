@@ -34,7 +34,12 @@ export function BackgroundPicker({
           : currentURL;
   return (
     <section className="form-section background-picker">
-      <h2>{t("backgroundTitle")}</h2>
+      <h2
+        id={scope === "site" ? "section-backgroundTitle" : undefined}
+        tabIndex={scope === "site" ? -1 : undefined}
+      >
+        {t("backgroundTitle")}
+      </h2>
       <p>{t("backgroundHint")}</p>
       <p>
         {t(scope === "site" ? "backgroundSiteHint" : "backgroundPersonalHint")}

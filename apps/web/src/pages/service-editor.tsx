@@ -15,6 +15,7 @@ import {
 } from "@/lib/api/client";
 import { isColor, serviceErrors, serviceInput, useDraft } from "@/lib/forms";
 import { finishCategoryMove } from "@/lib/ordering";
+import { SectionLinks } from "@/components/section-links";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -301,6 +302,16 @@ function ServiceForm({
           </h2>
           <ServiceTile service={value} preview />
           <p className="field-hint mt-3">{t("previewHint")}</p>
+          <SectionLinks
+            sections={[
+              "basics",
+              "links",
+              "healthTitle",
+              "icon",
+              "classification",
+              "behavior",
+            ]}
+          />
         </aside>
         <form
           ref={formRef}
@@ -314,7 +325,9 @@ function ServiceForm({
             aria-busy={busy}
           >
             <section className="form-section">
-              <h2>{t("basics")}</h2>
+              <h2 id="section-basics" tabIndex={-1}>
+                {t("basics")}
+              </h2>
               {!original && !copyFrom && (
                 <ServicePresetPicker onSelect={applyPreset} />
               )}
@@ -348,7 +361,9 @@ function ServiceForm({
               </Field>
             </section>
             <section className="form-section">
-              <h2>{t("links")}</h2>
+              <h2 id="section-links" tabIndex={-1}>
+                {t("links")}
+              </h2>
               {(
                 [
                   { label: "primary", key: "primaryUrl" },
@@ -392,7 +407,9 @@ function ServiceForm({
               <p className="field-hint">{t("secondaryLinksHint")}</p>
             </section>
             <section className="form-section">
-              <h2>{t("healthTitle")}</h2>
+              <h2 id="section-healthTitle" tabIndex={-1}>
+                {t("healthTitle")}
+              </h2>
               <p>{t("healthDescription")}</p>
               <label className="check-field">
                 <Switch
@@ -668,7 +685,9 @@ function ServiceForm({
               )}
             </section>
             <section className="form-section">
-              <h2>{t("icon")}</h2>
+              <h2 id="section-icon" tabIndex={-1}>
+                {t("icon")}
+              </h2>
               <IconPicker
                 value={value}
                 onChange={(choice) => {
@@ -702,7 +721,9 @@ function ServiceForm({
               </div>
             </section>
             <section className="form-section">
-              <h2>{t("classification")}</h2>
+              <h2 id="section-classification" tabIndex={-1}>
+                {t("classification")}
+              </h2>
               <Select
                 value={value.categoryId ?? "none"}
                 onValueChange={(next) =>
@@ -761,7 +782,9 @@ function ServiceForm({
               </div>
             </section>
             <section className="form-section">
-              <h2>{t("behavior")}</h2>
+              <h2 id="section-behavior" tabIndex={-1}>
+                {t("behavior")}
+              </h2>
               <Select
                 value={value.openMode}
                 onValueChange={(next) => {
