@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	contract "nexa-home/api"
@@ -30,6 +31,10 @@ import (
 const JSONLimit = 128 << 10
 
 type Server struct {
+	stopBackups   context.CancelFunc
+	backupWorkers sync.WaitGroup
+	backupState   atomic.Pointer[scheduledBackup]
+
 	searchIndex   catalog.Index
 	publicChecks  []publicCheck
 	database      *sql.DB
@@ -121,6 +126,7 @@ func New(ctx context.Context, c config.Config, database *sql.DB, logger *slog.Lo
 		}
 		s.fail(w, r, missing())
 	})
+	s.startBackups(ctx)
 	return s, token, nil
 }
 
@@ -133,6 +139,10 @@ func (s *Server) Close() error {
 		return nil
 	}
 	s.closed = true
+	if s.stopBackups != nil {
+		s.stopBackups()
+		s.backupWorkers.Wait()
+	}
 	s.health.close()
 	s.notifications.Close()
 	s.importMu.Lock()

@@ -4872,6 +4872,13 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        schedule?: {
+                            /** @enum {string} */
+                            frequency: "daily" | "weekly" | "monthly";
+                            keep: number;
+                            /** @enum {string} */
+                            lastResult: "waiting" | "ready" | "failed";
+                        };
                         usedBytes: number;
                         /** @constant */
                         limitBytes: 16777216;

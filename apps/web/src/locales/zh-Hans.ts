@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const zhHans: Record<MessageKey, string> = {
+  backupError: "备份失败",
+  backupReady: "已就绪",
+  backupKeep: "保留 {count} 份",
+  monthly: "每月",
+  weekly: "每周",
+  daily: "每天",
+  scheduledBackup: "定时备份",
   lastRecovery: "上次恢复与故障时长",
   probeTime: "平均响应时间",
   probeRate: "检查成功率",

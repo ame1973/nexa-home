@@ -1,4 +1,11 @@
 export const en = {
+  backupError: "Backup failed",
+  backupReady: "Ready",
+  backupKeep: "Keep {count}",
+  monthly: "Monthly",
+  weekly: "Weekly",
+  daily: "Daily",
+  scheduledBackup: "Scheduled backups",
   lastRecovery: "Last recovery and outage duration",
   probeTime: "Mean response",
   probeRate: "Successful checks",

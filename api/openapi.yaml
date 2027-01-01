@@ -1851,6 +1851,14 @@ paths:
                 additionalProperties: false
                 required: [usedBytes, limitBytes]
                 properties:
+                  schedule:
+                    type: object
+                    additionalProperties: false
+                    required: [frequency, keep, lastResult]
+                    properties:
+                      frequency: { type: string, enum: [daily, weekly, monthly] }
+                      keep: { type: integer, minimum: 1, maximum: 100 }
+                      lastResult: { type: string, enum: [waiting, ready, failed] }
                   usedBytes:
                     type: integer
                     minimum: 0

@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
+  backupError: "बैकअप विफल",
+  backupReady: "तैयार",
+  backupKeep: "{count} रखें",
+  monthly: "मासिक",
+  weekly: "साप्ताहिक",
+  daily: "प्रतिदिन",
+  scheduledBackup: "निर्धारित बैकअप",
   lastRecovery: "अंतिम बहाली और रुकावट की अवधि",
   probeTime: "औसत प्रतिक्रिया",
   probeRate: "सफल जाँच",

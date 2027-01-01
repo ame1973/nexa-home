@@ -3,6 +3,8 @@ package api
 import (
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -29,6 +31,10 @@ func TestHealthConditionalVisibilityAndSamples(t *testing.T) {
 	check()
 	h.server.health.flushMetrics(t.Context())
 	check()
+	body, err := h.server.exportJSON(t.Context(), true)
+	if err != nil || verifySnapshot(body) != nil || strings.Contains(string(body), "elapsedUs") {
+		t.Fatal("portable export", err)
+	}
 	const url = "/api/v1/public/health"
 	tag := h.request("GET", url, nil, 200).Header().Get("ETag")
 	conditional := func(want int) {
@@ -80,4 +86,56 @@ func TestSearchRefresh(t *testing.T) {
 	search(1)
 	h.request("PUT", "/api/v1/admin/services/"+service.ID, serviceInput("other"), 200)
 	search(0)
+}
+
+func TestScheduledBackupRestart(t *testing.T) {
+	h := adminHarness(t)
+	h.service(serviceInput("Scheduled service"))
+	cfg := h.server.config
+	if err := h.server.Close(); err != nil {
+		t.Fatal(err)
+	}
+	cfg.BackupSchedule = "monthly"
+	cfg.BackupKeep = 1
+	cfg.BackupDir = filepath.Join(t.TempDir(), "snapshots")
+	start := func(want string) {
+		t.Helper()
+		server, _, err := New(t.Context(), cfg, h.database, nil, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer server.Close()
+		deadline := time.Now().Add(5 * time.Second)
+		for {
+			state := server.backupState.Load()
+			if state != nil && state.LastResult == want {
+				return
+			}
+			if state == nil || state.LastResult != "waiting" || time.Now().After(deadline) {
+				t.Fatalf("expected %s, got %+v", want, state)
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
+	start("ready")
+	entries, err := os.ReadDir(cfg.BackupDir)
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("expected one scheduled file, got %d: %v", len(entries), err)
+	}
+	path := filepath.Join(cfg.BackupDir, entries[0].Name())
+	body, err := os.ReadFile(path)
+	if err != nil || verifySnapshot(body) != nil || !strings.Contains(string(body), "Scheduled service") {
+		t.Fatal("scheduled snapshot is incomplete", err)
+	}
+	old := filepath.Join(cfg.BackupDir, "nexa-auto-monthly-20000101.json")
+	if err := os.WriteFile(old, body, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("{}"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	start("failed")
+	if saved, err := os.ReadFile(old); err != nil || string(saved) != string(body) {
+		t.Fatal("damaged current file caused removal of a good snapshot")
+	}
 }

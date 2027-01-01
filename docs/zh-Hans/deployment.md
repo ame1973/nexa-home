@@ -380,10 +380,15 @@ HTTP 会话 Cookie 仅是隔离可信任 LAN 或环回测试的明确例外。�
 | `NEXA_NOTIFICATION_WEBHOOK`            | 空白           | 可选的可信任 HTTPS Webhook；网址可能包含敏感信息                                 |
 | `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | 仅在隔离的可信任网络允许 HTTP Webhook                                        |
 | `NEXA_HEALTH_CONCURRENCY`              | `16`           | 并发的定时健康检查数（1–64）。手动测试独立运行，最多并发 4 个请求。调试日志会记录排队与检查耗时。 |
+| `NEXA_BACKUP_SCHEDULE` | — | 便携式备份周期 |
+| `NEXA_BACKUP_KEEP` | `7` | 每种周期保留的份数（1–100） |
+| `NEXA_BACKUP_DIR` | `/data/backups` | 容器内的绝对路径 |
 | `NEXA_NOTIFICATION_FAILURE_THRESHOLD`  | `1`            | 确认故障所需的连续失败次数，范围为 1 至 10                                   |
 | `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1`            | 确认恢复所需的连续成功次数，范围为 1 至 10                                   |
 | `NEXA_LOG_LEVEL`                       | `info`         | `debug`、`info`、`warn` 或 `error`                                           |
 | `TZ`                                   | 主机设置       | 不影响日志时间戳；日志一律使用 UTC                                         |
+
+定时备份默认关闭。将 `NEXA_BACKUP_SCHEDULE` 设为 `daily`（每天）、`weekly`（周一）或 `monthly`（每月首日）。服务在启动时及每十分钟检查一次，初始化后每个 UTC 周期只生成一份当前快照。发布前会按导入规则校验包含图片的导出，并回读核对文件内容。请使用支持硬链接的可写卷和独立的私有目录（0700）。文件未加密，`nexa-auto-<period>-YYYYMMDD.json` 命名仅供本实例使用。请另存异机副本和停机归档以便完整恢复。管理端备份页显示计划和状态。连续失败仅首次触发 `backup_failed`。
 
 公开 Origin 不可包含应用程序路径或查询字符串。代理部署必须将应用程序发布在 Origin 根路径。转发的主机／协议请求头不会改变应用程序信任的 Origin。只有经设置的可信任代理链尾段，才可提供转发的客户端 IP；信任所有地址的设置会被拒绝。程序不提供宽松的 CORS 设置。
 

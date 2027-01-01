@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const zhHant: Record<MessageKey, string> = {
+  backupError: "備份失敗",
+  backupReady: "已就緒",
+  backupKeep: "保留 {count} 份",
+  monthly: "每月",
+  weekly: "每週",
+  daily: "每日",
+  scheduledBackup: "定期備份",
   lastRecovery: "上次恢復與故障時長",
   probeTime: "平均回應時間",
   probeRate: "檢查成功率",

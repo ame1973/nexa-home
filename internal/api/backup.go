@@ -146,8 +146,9 @@ func (s *Server) ensurePortable(ctx context.Context, tx *sql.Tx) error {
 }
 
 type backupCapacity struct {
-	UsedBytes  int `json:"usedBytes"`
-	LimitBytes int `json:"limitBytes"`
+	Schedule   *scheduledBackup `json:"schedule,omitempty"`
+	UsedBytes  int              `json:"usedBytes"`
+	LimitBytes int              `json:"limitBytes"`
 }
 
 func (s *Server) backupRoutes() {
@@ -161,7 +162,7 @@ func (s *Server) backupCapacity(w http.ResponseWriter, r *http.Request, _ auth.S
 	if _, err := queries(r); err != nil {
 		return err
 	}
-	result := backupCapacity{LimitBytes: MaxBackupBytes}
+	result := backupCapacity{LimitBytes: MaxBackupBytes, Schedule: s.backupState.Load()}
 	err := s.withTx(r.Context(), func(tx *sql.Tx) error {
 		value, icons, background, err := configuration(r.Context(), tx)
 		if err != nil {
@@ -188,50 +189,14 @@ func (s *Server) exportBackup(w http.ResponseWriter, r *http.Request, _ auth.Ses
 		}
 		include = query.Get("includeAssets") == "true"
 	}
-	var value Backup
-	err = s.withTx(r.Context(), func(tx *sql.Tx) error {
-		var icons []storedAsset
-		var background *backgroundMetadata
-		var err error
-		value, icons, background, err = configuration(r.Context(), tx)
-		if err != nil {
-			return err
-		}
-		if !include {
-			value.Assets = make([]BackupAsset, 0)
-			value.Background = nil
-			return nil
-		}
-		for i, icon := range icons {
-			data, err := s.assets.Read(icon.Path, icon.SHA256, icon.ByteSize)
-			if err != nil {
-				return err
-			}
-			value.Assets[i].Base64 = base64.StdEncoding.EncodeToString(data)
-		}
-		if background != nil {
-			data, err := readBackgroundBytes(r.Context(), tx, background)
-			if err != nil {
-				return err
-			}
-			value.Background.Base64 = base64.StdEncoding.EncodeToString(data)
-		}
-		return nil
-	})
+	body, err := s.exportJSON(r.Context(), include)
 	if err != nil {
 		return err
-	}
-	body, err := json.Marshal(value)
-	if err != nil {
-		return err
-	}
-	if len(body)+1 > MaxBackupBytes {
-		return &problem{status: 409, code: "LIMIT_EXCEEDED", message: "Configuration exceeds the portable backup budget"}
 	}
 	w.Header().Set("Content-Disposition", `attachment; filename="nexa-home-`+time.Now().UTC().Format("20060102")+`.json"`)
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(200)
-	_, _ = w.Write(append(body, '\n'))
+	_, _ = w.Write(body)
 	return nil
 }
 
@@ -456,4 +421,48 @@ func replaceConfiguration(ctx context.Context, tx *sql.Tx, value Backup, images 
 		}
 	}
 	return nil
+}
+
+func (s *Server) exportJSON(ctx context.Context, include bool) ([]byte, error) {
+	var value Backup
+	err := s.withTx(ctx, func(tx *sql.Tx) error {
+		var icons []storedAsset
+		var background *backgroundMetadata
+		var err error
+		value, icons, background, err = configuration(ctx, tx)
+		if err != nil {
+			return err
+		}
+		if !include {
+			value.Assets = make([]BackupAsset, 0)
+			value.Background = nil
+			return nil
+		}
+		for i, icon := range icons {
+			data, err := s.assets.Read(icon.Path, icon.SHA256, icon.ByteSize)
+			if err != nil {
+				return err
+			}
+			value.Assets[i].Base64 = base64.StdEncoding.EncodeToString(data)
+		}
+		if background != nil {
+			data, err := readBackgroundBytes(ctx, tx, background)
+			if err != nil {
+				return err
+			}
+			value.Background.Base64 = base64.StdEncoding.EncodeToString(data)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	body, err := json.Marshal(value)
+	if err != nil {
+		return nil, err
+	}
+	if len(body)+1 > MaxBackupBytes {
+		return nil, &problem{status: 409, code: "LIMIT_EXCEEDED", message: "Configuration exceeds the portable backup budget"}
+	}
+	return append(body, '\n'), nil
 }

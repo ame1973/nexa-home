@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
+  backupError: "백업 실패",
+  backupReady: "준비 완료",
+  backupKeep: "{count}개 보관",
+  monthly: "매월",
+  weekly: "매주",
+  daily: "매일",
+  scheduledBackup: "예약 백업",
   lastRecovery: "마지막 복구 및 중단 시간",
   probeTime: "평균 응답 시간",
   probeRate: "점검 성공률",

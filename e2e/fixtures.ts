@@ -113,6 +113,9 @@ export const test = base.extend<{
       NEXA_PUBLIC_ORIGIN: url,
       NEXA_ALLOW_HTTP_COOKIE: "true",
       NEXA_TRUSTED_PROXY_CIDRS: "",
+      NEXA_BACKUP_SCHEDULE: "",
+      NEXA_BACKUP_DIR: "",
+      NEXA_BACKUP_KEEP: "",
       NEXA_NOTIFICATION_WEBHOOK: webhook?.url ?? "",
       NEXA_NOTIFICATION_ALLOW_HTTP: webhook ? "true" : "false",
       NEXA_NOTIFICATION_FAILURE_THRESHOLD: String(

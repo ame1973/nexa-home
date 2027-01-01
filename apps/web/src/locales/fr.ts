@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const fr: Record<MessageKey, string> = {
+  backupError: "Échec de la sauvegarde",
+  backupReady: "Prête",
+  backupKeep: "Conserver {count}",
+  monthly: "Chaque mois",
+  weekly: "Chaque semaine",
+  daily: "Chaque jour",
+  scheduledBackup: "Sauvegardes planifiées",
   lastRecovery: "Dernier rétablissement et durée de panne",
   probeTime: "Réponse moyenne",
   probeRate: "Contrôles réussis",

@@ -366,10 +366,15 @@ NEXA_ALLOW_HTTP_COOKIE=true \
 | `NEXA_NOTIFICATION_WEBHOOK` | 空 | 信頼する HTTPS URL。秘密情報として扱う |
 | `NEXA_NOTIFICATION_ALLOW_HTTP` | `false` | 隔離ネットワークで HTTP 通知を許可 |
 | `NEXA_HEALTH_CONCURRENCY` | `16` | 定期監視の同時実行数 1～64。手動テストは別枠で同時 4 件まで。デバッグログに待ち時間と所要時間を記録 |
+| `NEXA_BACKUP_SCHEDULE` | — | ポータブルバックアップの周期 |
+| `NEXA_BACKUP_KEEP` | `7` | 周期別の保持件数（1～100） |
+| `NEXA_BACKUP_DIR` | `/data/backups` | コンテナ内の絶対パス |
 | `NEXA_NOTIFICATION_FAILURE_THRESHOLD` | `1` | 障害確定の連続失敗回数 1～10 |
 | `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1` | 復旧確定の連続成功回数 1～10 |
 | `NEXA_LOG_LEVEL` | `info` | `debug`、`info`、`warn`、`error` |
 | `TZ` | ホスト設定 | ログ時刻は常に UTC |
+
+定期バックアップは初期状態では無効です。`NEXA_BACKUP_SCHEDULE` は `daily`（毎日）、`weekly`（月曜）、`monthly`（月初）から選びます。起動時と 10 分ごとに確認し、初期設定後に UTC の各期間につき 1 件作成します。画像を含むデータのインポート検証と書き込み後の照合を行います。ハードリンクが使える書き込み可能なボリューム内の専用ディレクトリ（0700）を指定してください。ファイルは暗号化されません。`nexa-auto-<period>-YYYYMMDD.json` はこのインスタンス専用です。別ホストにもコピーし、完全復旧用に停止時のアーカイブを残してください。管理画面で周期と状態を確認できます。連続失敗の初回に `backup_failed` を送ります。
 
 オリジンにパスやクエリは含めません。転送元 IP は設定した信頼区間のみを採用します。全アドレスの信頼は拒否され、任意の CORS 設定もできません。
 

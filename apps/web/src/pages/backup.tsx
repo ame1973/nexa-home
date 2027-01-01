@@ -190,6 +190,19 @@ export function BackupPage() {
           )}
           {capacity.data && !capacity.isError && (
             <>
+              {capacity.data.schedule && (
+                <p role="status">
+                  {t("scheduledBackup")} · {t(capacity.data.schedule.frequency)}{" "}
+                  · {t("backupKeep", { count: capacity.data.schedule.keep })} ·{" "}
+                  {t(
+                    capacity.data.schedule.lastResult === "ready"
+                      ? "backupReady"
+                      : capacity.data.schedule.lastResult === "failed"
+                        ? "backupError"
+                        : "loading",
+                  )}
+                </p>
+              )}
               <dl className="result-summary">
                 <div className="flex flex-wrap gap-2">
                   <dt>{t("backupCapacityUsed")}:</dt>

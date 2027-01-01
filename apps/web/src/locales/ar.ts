@@ -2,6 +2,13 @@ import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
+  backupError: "فشل النسخ الاحتياطي",
+  backupReady: "جاهز",
+  backupKeep: "الاحتفاظ بـ {count}",
+  monthly: "شهريًا",
+  weekly: "أسبوعيًا",
+  daily: "يوميًا",
+  scheduledBackup: "النسخ الاحتياطية المجدولة",
   lastRecovery: "آخر تعافٍ ومدة الانقطاع",
   probeTime: "متوسط الاستجابة",
   probeRate: "الفحوص الناجحة",

@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
+  backupError: "バックアップ失敗",
+  backupReady: "準備完了",
+  backupKeep: "{count} 件保持",
+  monthly: "毎月",
+  weekly: "毎週",
+  daily: "毎日",
+  scheduledBackup: "定期バックアップ",
   lastRecovery: "前回の復旧と停止時間",
   probeTime: "平均応答時間",
   probeRate: "チェック成功率",

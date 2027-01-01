@@ -380,10 +380,15 @@ The setup token is printed only to local startup output, including when the conf
 | `NEXA_NOTIFICATION_WEBHOOK`            | empty          | Optional trusted HTTPS webhook; its URL may contain a secret                            |
 | `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | Permit HTTP webhooks only on an isolated trusted network                                |
 | `NEXA_HEALTH_CONCURRENCY`              | `16`           | Concurrent scheduled health probes (1–64); up to four manual tests run separately. Debug logs include queue delay and probe duration. |
+| `NEXA_BACKUP_SCHEDULE` | — | Portable backup period |
+| `NEXA_BACKUP_KEEP` | `7` | Snapshots per period type (1–100) |
+| `NEXA_BACKUP_DIR` | `/data/backups` | Absolute path inside the container |
 | `NEXA_NOTIFICATION_FAILURE_THRESHOLD`  | `1`            | Consecutive failures required to confirm an outage, from 1 to 10                        |
 | `NEXA_NOTIFICATION_RECOVERY_THRESHOLD` | `1`            | Consecutive successes required to confirm recovery, from 1 to 10                        |
 | `NEXA_LOG_LEVEL`                       | `info`         | `debug`, `info`, `warn`, or `error`                                                     |
 | `TZ`                                   | host setting   | Does not change log timestamps; logs are always UTC                                     |
+
+Portable snapshots are off by default. Set `NEXA_BACKUP_SCHEDULE` to `daily`, `weekly` (Monday) or `monthly` (first day). The server checks at startup and every ten minutes, writing once per current UTC period after setup. It validates the export including images and compares the file bytes before publication. Use a dedicated private directory (0700) on a writable volume supporting hard links. Files are unencrypted. Reserve the `nexa-auto-<period>-YYYYMMDD.json` names for this instance. Keep an independent off-host copy and a stopped archive for full recovery. The admin backup page shows the schedule and status. The first failure in a series emits `backup_failed`.
 
 Use the public origin without an application path or query. Proxy deployments must publish the application at the origin root. Forwarded host/protocol headers do not change the application's trusted origin. Client IP forwarding is honored only through the configured trusted proxy suffix; trusting every address is rejected. There is no permissive CORS configuration.
 

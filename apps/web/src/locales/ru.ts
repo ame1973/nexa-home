@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const ru: Record<MessageKey, string> = {
+  backupError: "Ошибка резервного копирования",
+  backupReady: "Готово",
+  backupKeep: "Хранить {count}",
+  monthly: "Ежемесячно",
+  weekly: "Еженедельно",
+  daily: "Ежедневно",
+  scheduledBackup: "Резервные копии по расписанию",
   lastRecovery: "Последнее восстановление и время сбоя",
   probeTime: "Среднее время ответа",
   probeRate: "Успешные проверки",

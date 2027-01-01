@@ -19,6 +19,10 @@ const (
 )
 
 type Config struct {
+	BackupDir      string
+	BackupSchedule string
+	BackupKeep     int
+
 	HealthConcurrency             int
 	Listen                        string
 	DataDir                       string
@@ -87,6 +91,27 @@ func Load(getenv func(string) string) (Config, error) {
 		if c.PublicOrigin == "" {
 			return c, errors.New("trusted reverse proxies require NEXA_PUBLIC_ORIGIN")
 		}
+	}
+	c.BackupSchedule = getenv("NEXA_BACKUP_SCHEDULE")
+	switch c.BackupSchedule {
+	case "", "daily", "weekly", "monthly":
+	default:
+		return c, errors.New("NEXA_BACKUP_SCHEDULE must be daily, weekly, monthly or empty")
+	}
+	c.BackupDir = getenv("NEXA_BACKUP_DIR")
+	if c.BackupDir == "" {
+		c.BackupDir = filepath.Join(c.DataDir, "backups")
+	}
+	if !filepath.IsAbs(c.BackupDir) {
+		return c, errors.New("NEXA_BACKUP_DIR must be absolute")
+	}
+	c.BackupKeep = 7
+	if value := getenv("NEXA_BACKUP_KEEP"); value != "" {
+		keep, err := strconv.Atoi(value)
+		if err != nil || keep < 1 || keep > 100 {
+			return c, errors.New("NEXA_BACKUP_KEEP must be between 1 and 100")
+		}
+		c.BackupKeep = keep
 	}
 	c.NotificationWebhook = getenv("NEXA_NOTIFICATION_WEBHOOK")
 	if value := getenv("NEXA_NOTIFICATION_ALLOW_HTTP"); value != "" {
