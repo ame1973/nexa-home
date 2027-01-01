@@ -3,6 +3,7 @@ import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
 import {
   Globe,
+  House,
   LogOut,
   Menu,
   Moon,
@@ -14,6 +15,7 @@ import {
 } from "lucide-react";
 import { api, queryClient, type Bootstrap } from "@/lib/api/client";
 import { PreferencesProvider, useI18n, usePreferences } from "./preferences";
+import { persist, preference } from "@/lib/themes";
 import { isLocale, localeRegistry } from "@/locales";
 import { ManagementNavigation } from "./navigation";
 import { Button } from "@/components/ui/button";
@@ -131,6 +133,9 @@ function Chrome({ title }: { title?: string }) {
   const { t } = useI18n();
   const preferences = usePreferences();
   const location = useLocation();
+  const servicesView =
+    location.pathname === "/admin" &&
+    new URLSearchParams(location.search).get("view") === "services";
   useEffect(() => {
     document.title = title ?? "Nexa Home";
   }, [title]);
@@ -139,7 +144,7 @@ function Chrome({ title }: { title?: string }) {
     main?.setAttribute("tabindex", "-1");
     main?.focus();
     window.scrollTo(0, 0);
-  }, [location.pathname]);
+  }, [location.pathname, servicesView]);
   const admin = location.pathname.startsWith("/admin");
   const me = useMe(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -170,10 +175,10 @@ function Chrome({ title }: { title?: string }) {
                   showCloseButton={false}
                 >
                   <SheetHeader className="pe-14">
-                    <SheetTitle>Nexa Home</SheetTitle>
+                    <SheetTitle>{title ?? "Nexa Home"}</SheetTitle>
                     <SheetDescription>{t("navigation")}</SheetDescription>
                   </SheetHeader>
-                  <div className="mobile-navigation px-4">
+                  <div className="mobile-navigation">
                     <ManagementNavigation
                       onNavigate={() => setMenuOpen(false)}
                     />
@@ -191,7 +196,11 @@ function Chrome({ title }: { title?: string }) {
                 </SheetContent>
               </Sheet>
             )}
-            <Link to="/" className="brand">
+            <Link
+              to="/"
+              className="brand"
+              title={admin ? t("home") : undefined}
+            >
               <span className="brand-symbol">
                 <img src="/favicon.svg" width={28} height={28} alt="" />
               </span>
@@ -201,6 +210,12 @@ function Chrome({ title }: { title?: string }) {
             </Link>
           </div>
           <div className="header-actions">
+            {admin && me.data && (
+              <Link className="admin-home-link" to="/">
+                <House size={17} aria-hidden="true" />
+                {t("home")}
+              </Link>
+            )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label={t("language")}>
@@ -295,7 +310,9 @@ function Chrome({ title }: { title?: string }) {
 
 export function AdminLayout() {
   const { t } = useI18n();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(
+    () => preference("nexa.sidebarCollapsed") === "true",
+  );
   const { setup } = useAppData();
   const me = useMe(false);
   const location = useLocation();
@@ -339,12 +356,16 @@ export function AdminLayout() {
         <Button
           variant="ghost"
           size="icon"
-          className="mb-4 w-full"
+          className="sidebar-toggle"
           aria-label={t(collapsed ? "expandNavigation" : "collapseNavigation")}
           aria-expanded={!collapsed}
           aria-controls="admin-sidebar-links"
-          onClick={() => setCollapsed((value) => !value)}
+          onClick={() => {
+            persist("nexa.sidebarCollapsed", collapsed ? null : "true");
+            setCollapsed(!collapsed);
+          }}
         >
+          {!collapsed && <span>{t("desktopNavigation")}</span>}
           {collapsed ? (
             <PanelLeftOpen size={19} className="rtl:scale-x-[-1]" />
           ) : (
