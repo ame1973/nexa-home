@@ -4,6 +4,9 @@ export const hi: Record<MessageKey, string> = {
   widgets: "विजेट",
   sortTiles: "सेवाओं का क्रम बदलें",
   clockWidget: "घड़ी",
+  clearVisits: "इतिहास मिटाएँ",
+  frequentVisits: "सर्वाधिक देखी गई",
+  recentVisits: "हाल में खोली गई",
   boardPrivate: "पृष्ठ छोड़ने पर निजी बदलाव मिट जाते हैं।",
   boardLocal:
     "इस ब्राउज़र में सहेजा जाता है। हाल की और बार-बार खोली गई सेवाएँ स्थानीय इतिहास पर आधारित हैं।",

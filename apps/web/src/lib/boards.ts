@@ -4,6 +4,8 @@ export const widgets = [
   "favorites",
   "clockWidget",
   "healthOverview",
+  "recentVisits",
+  "frequentVisits",
 ] as const;
 type Widget = (typeof widgets)[number];
 export type Board = {
@@ -12,6 +14,7 @@ export type Board = {
   tag: string;
   order: string[];
   widgets: Widget[];
+  visits: { id: string; count: number }[];
 };
 export type Boards = { active: number; items: Board[] };
 export const boardKey = "nexa.boards.v1";
@@ -22,6 +25,7 @@ export function emptyBoard(name = ""): Board {
     tag: "",
     order: [],
     widgets: ["favorites"],
+    visits: [],
   };
 }
 export function readBoards(isPublic: boolean): Boards {
@@ -49,6 +53,12 @@ export function readBoards(isPublic: boolean): Boards {
         tag: id(b.tag) ? b.tag : "",
         order: b.order.filter(id).slice(0, 5000),
         widgets: widgets.filter((k) => b.widgets.includes(k)),
+        visits: b.visits
+          .filter(
+            (v) => id(v.id) && Number.isSafeInteger(v.count) && v.count > 0,
+          )
+          .slice(0, 100)
+          .map(({ id, count }) => ({ id, count })),
       })),
     };
   } catch {
@@ -96,4 +106,19 @@ export function moveService(
   ids.splice(b, 0, from);
   let i = 0;
   return all.map((s) => (slots.has(s.id) ? ids[i++]! : s.id));
+}
+export function recordVisit(board: Board, id: string) {
+  if (
+    !board.widgets.includes("recentVisits") &&
+    !board.widgets.includes("frequentVisits")
+  )
+    return board;
+  const count = board.visits.find((v) => v.id === id)?.count ?? 0;
+  return {
+    ...board,
+    visits: [
+      { id, count: Math.min(count + 1, 1e9) },
+      ...board.visits.filter((v) => v.id !== id),
+    ].slice(0, 100),
+  };
 }

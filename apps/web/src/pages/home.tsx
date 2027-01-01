@@ -37,6 +37,7 @@ import {
   boardServices,
   readBoards,
   saveBoards,
+  recordVisit,
   type Boards,
   type Board,
 } from "@/lib/boards";
@@ -318,6 +319,16 @@ function HomeContent() {
         ? "goodAfternoon"
         : "goodEvening";
   const { favorites, groups } = collections;
+  const visit = (event: React.MouseEvent) => {
+    if (event.button > 1 || !(event.target instanceof Element)) return;
+    const id = event.target.closest<HTMLAnchorElement>(
+      "a[data-service-id][href]",
+    )?.dataset.serviceId;
+    if (!id || !services.some((s) => s.id === id)) return;
+    const next = recordVisit(board, id);
+    if (next !== board) update(next);
+  };
+
   const renderTile = (service: Service) => (
     <ServiceTile
       key={service.id}
@@ -350,7 +361,12 @@ function HomeContent() {
       />
     );
   return (
-    <main id="main" className="page home-page">
+    <main
+      id="main"
+      className="page home-page"
+      onClickCapture={visit}
+      onAuxClickCapture={visit}
+    >
       <section className="hero">
         <div className="hero-copy">
           <h1>{t(greeting)}</h1>
@@ -509,6 +525,7 @@ function HomeContent() {
           services={services}
           statuses={statuses}
           board={board}
+          grid={grid}
         />
       )}
       {hasAlternatives &&

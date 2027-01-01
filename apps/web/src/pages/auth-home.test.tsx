@@ -864,12 +864,16 @@ it("keeps dashboard search, widgets and ordering independent", async () => {
   await user.type(dialog.getByLabelText("Name"), "Cinema");
   await user.click(dialog.getByLabelText("Media"));
   await user.click(dialog.getByLabelText("Clock"));
+  await user.click(dialog.getByLabelText("Recently opened"));
   await user.click(dialog.getByRole("button", { name: "Save changes" }));
   expect(screen.getByRole("button", { name: "Cinema" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
   expect(screen.queryByText("Jellyfin")).toBeNull();
+  expect(
+    screen.getByRole("heading", { name: "Recently opened" }),
+  ).toBeVisible();
   await user.click(screen.getByRole("button", { name: "Arrange services" }));
   await user.click(
     screen.getByRole("button", { name: "Move down Synology Photos" }),
@@ -881,6 +885,7 @@ it("keeps dashboard search, widgets and ordering independent", async () => {
   ).toHaveTextContent("Home Assistant");
   await user.click(screen.getByRole("button", { name: "Homepage" }));
   expect(screen.getAllByText("Jellyfin").length).toBeGreaterThan(0);
+  expect(screen.queryByRole("heading", { name: "Recently opened" })).toBeNull();
 });
 
 it("searches beyond rendered batches and advances keyboard focus across them", async () => {

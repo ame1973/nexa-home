@@ -4,6 +4,9 @@ export const ja: Record<MessageKey, string> = {
   widgets: "ウィジェット",
   sortTiles: "サービスを並べ替え",
   clockWidget: "時計",
+  clearVisits: "履歴を消去",
+  frequentVisits: "よく使う項目",
+  recentVisits: "最近開いた項目",
   boardPrivate: "非公開ホームの設定はこのページを離れると消えます。",
   boardLocal:
     "このブラウザーに保存します。最近と頻度は端末の履歴を使用します。",

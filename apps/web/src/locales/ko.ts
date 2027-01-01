@@ -4,6 +4,9 @@ export const ko: Record<MessageKey, string> = {
   widgets: "위젯",
   sortTiles: "서비스 정렬",
   clockWidget: "시계",
+  clearVisits: "방문 기록 삭제",
+  frequentVisits: "자주 사용",
+  recentVisits: "최근 사용",
   boardPrivate: "비공개 홈 설정은 이 페이지에서만 유지됩니다.",
   boardLocal:
     "이 브라우저에 저장됩니다. 최근 및 자주 사용한 서비스는 로컬 방문 기록을 사용합니다.",

@@ -5,6 +5,9 @@ export const ar: Record<MessageKey, string> = {
   widgets: "الأدوات",
   sortTiles: "ترتيب الخدمات",
   clockWidget: "الساعة",
+  clearVisits: "مسح السجل",
+  frequentVisits: "الأكثر زيارة",
+  recentVisits: "فُتحت مؤخرًا",
   boardPrivate: "تبقى التغييرات الخاصة حتى مغادرة الصفحة.",
   boardLocal:
     "يُحفظ في هذا المتصفح. تستخدم الخدمات الأخيرة والمتكررة سجل الزيارات المحلي.",

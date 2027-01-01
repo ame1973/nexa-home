@@ -2,8 +2,12 @@ import { it, expect } from "vitest";
 import { fixtureServices } from "@/test/fixtures";
 import {
   emptyBoard,
+  boardKey,
+  readBoards,
+  saveBoards,
   boardServices,
   moveService,
+  recordVisit,
 } from "./boards";
 
 it("orders only group members and scopes widgets and searches to the board", () => {
@@ -25,4 +29,16 @@ it("orders only group members and scopes widgets and searches to the board", () 
   expect(boardServices(all, { ...board, categories: ["other"] })).toHaveLength(
     2,
   );
+});
+it("records visits only on opt-in and keeps private boards out of local storage", () => {
+  const empty = emptyBoard();
+  expect(recordVisit(empty, "test")).toBe(empty);
+  const next = recordVisit({ ...empty, widgets: ["recentVisits"] }, "test");
+  const state = { active: 1, items: [empty, recordVisit(next, "test")] };
+  saveBoards(state);
+  expect(readBoards(true)).toEqual(state);
+  expect(readBoards(false).items).toEqual([empty]);
+  expect(state.items[1]?.visits).toEqual([{ id: "test", count: 2 }]);
+  localStorage.setItem(boardKey, "{");
+  expect(readBoards(true).items).toEqual([empty]);
 });

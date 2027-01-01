@@ -4,6 +4,9 @@ export const es: Record<MessageKey, string> = {
   widgets: "Widgets",
   sortTiles: "Ordenar servicios",
   clockWidget: "Reloj",
+  clearVisits: "Borrar historial",
+  frequentVisits: "Más visitados",
+  recentVisits: "Recientes",
   boardPrivate: "Los cambios privados duran hasta salir de la página.",
   boardLocal:
     "Se guarda en este navegador. Se usa el historial local para servicios recientes y frecuentes.",

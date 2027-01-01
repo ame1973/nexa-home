@@ -2,6 +2,9 @@ export const en = {
   widgets: "Widgets",
   sortTiles: "Arrange services",
   clockWidget: "Clock",
+  clearVisits: "Clear visit history",
+  frequentVisits: "Most visited",
+  recentVisits: "Recently opened",
   boardPrivate: "Private homepage changes last until you leave this page.",
   boardLocal:
     "Saved in this browser. Recent and frequent services use local visit counts.",

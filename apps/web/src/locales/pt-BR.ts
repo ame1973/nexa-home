@@ -4,6 +4,9 @@ export const ptBR: Record<MessageKey, string> = {
   widgets: "Widgets",
   sortTiles: "Ordenar serviços",
   clockWidget: "Relógio",
+  clearVisits: "Limpar histórico",
+  frequentVisits: "Mais visitados",
+  recentVisits: "Recentes",
   boardPrivate: "Alterações privadas duram até sair da página.",
   boardLocal:
     "Salvo neste navegador. Serviços recentes e frequentes usam o histórico local.",

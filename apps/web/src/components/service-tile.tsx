@@ -50,14 +50,15 @@ export const ServiceTile = memo(function ServiceTile({ service, query = '', prev
     <span id={`${described}-mode`} className="sr-only">{service.openMode === 'new_tab' ? t('newTab') : t('sameTab')}</span>
   </Card>;
   if (preview) return <div className="service-link">{content}</div>;
-  const main = <a className="service-link" href={validURL(primary) ? primary : undefined} target={target} rel={rel} aria-describedby={service.description ? described : undefined}>{content}</a>;
+  const serviceId = 'id' in service && typeof service.id === 'string' ? service.id : undefined;
+  const main = <a data-service-id={serviceId} className="service-link" href={validURL(primary) ? primary : undefined} target={target} rel={rel} aria-describedby={service.description ? described : undefined}>{content}</a>;
   if (alternatives.length === 0) return main;
   return <div className="service-with-alternatives">
     {main}
     <div className="service-alternatives">
       {alternatives.map((link) => {
         const label = t(link.label === 'lan' ? 'lanUrl' : 'wanUrl');
-        return <a key={link.label} href={link.url} target={target} rel={rel} aria-label={`${label}: ${service.name}`} aria-describedby={`${described}-mode`}>{label}</a>;
+        return <a data-service-id={serviceId} key={link.label} href={link.url} target={target} rel={rel} aria-label={`${label}: ${service.name}`} aria-describedby={`${described}-mode`}>{label}</a>;
       })}
     </div>
   </div>;

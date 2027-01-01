@@ -155,6 +155,11 @@ function BoardEditor({
         ))}
       </fieldset>
       <div className="flex flex-wrap gap-2">
+        {board.visits.length > 0 && (
+          <Button variant="outline" onClick={() => update({ visits: [] })}>
+            {t("clearVisits")}
+          </Button>
+        )}
         {board.order.length > 0 && (
           <Button variant="outline" onClick={() => update({ order: [] })}>
             {t("reset")}
@@ -264,14 +269,17 @@ export function BoardWidgets({
   board,
   services,
   statuses,
+  grid,
 }: {
   board: Board;
   services: Service[];
   statuses: Map<string, HealthStatus>;
+  grid: (services: Service[]) => ReactNode;
 }) {
   const { t } = useI18n();
   const has = (w: Board["widgets"][number]) => board.widgets.includes(w);
   if (!board.widgets.some((w) => w !== "favorites")) return null;
+  const byId = new Map(services.map((s) => [s.id, s]));
   const counts = { up: 0, down: 0, unknown: 0 };
   for (const s of services) {
     const check = statuses.get(s.id);
@@ -305,6 +313,20 @@ export function BoardWidgets({
           )}
         </div>
       )}
+      {(["recentVisits", "frequentVisits"] as const).map((key) => {
+        if (!has(key)) return null;
+        const rank =
+          key === "recentVisits"
+            ? board.visits
+            : [...board.visits].sort((a, b) => b.count - a.count);
+        const links = rank.flatMap((v) => byId.get(v.id) ?? []).slice(0, 5);
+        return (
+          <section key={key} className="collection mt-5">
+            <h2 className="mb-3 font-semibold">{t(key)}</h2>
+            {links.length ? grid(links) : <span>—</span>}
+          </section>
+        );
+      })}
     </>
   );
 }

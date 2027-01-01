@@ -4,6 +4,9 @@ export const ru: Record<MessageKey, string> = {
   widgets: "Виджеты",
   sortTiles: "Упорядочить сервисы",
   clockWidget: "Часы",
+  clearVisits: "Очистить историю",
+  frequentVisits: "Частые",
+  recentVisits: "Недавние",
   boardPrivate: "Личные настройки действуют до ухода со страницы.",
   boardLocal:
     "Сохраняется в браузере. Недавние и частые сервисы используют локальную историю.",
