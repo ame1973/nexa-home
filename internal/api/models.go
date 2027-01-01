@@ -1,6 +1,10 @@
 package api
 
-import "encoding/json"
+import (
+	"encoding/json"
+
+	"nexa-home/internal/repository"
+)
 
 // Shared fields keep mutation and response models aligned. Contract tests remain
 // authoritative; response-only IDs, positions, and timestamps are never inputs.
@@ -48,33 +52,12 @@ type Tag struct {
 	CreatedAt string `json:"createdAt"`
 }
 
-type HealthCheck struct {
-	URL             string `json:"url"`
-	IntervalSeconds int    `json:"intervalSeconds"`
-}
+type HealthCheck = repository.HealthCheck
+type ServiceFields = repository.ServiceFields
+type LinkInput = repository.LinkInput
+type Link = repository.Link
+type Service = repository.Service
 
-type ServiceFields struct {
-	Name        string       `json:"name"`
-	Description string       `json:"description"`
-	CategoryID  *string      `json:"categoryId"`
-	IconKind    string       `json:"iconKind"`
-	IconValue   string       `json:"iconValue"`
-	IconAssetID *string      `json:"iconAssetId"`
-	Color       string       `json:"color"`
-	OpenMode    string       `json:"openMode"`
-	IsFavorite  bool         `json:"isFavorite"`
-	IsVisible   bool         `json:"isVisible"`
-	TagIDs      []string     `json:"tagIds"`
-	HealthCheck *HealthCheck `json:"healthCheck,omitempty"`
-}
-type LinkInput struct {
-	Label string `json:"label"`
-	URL   string `json:"url"`
-}
-type Link struct {
-	LinkInput
-	ID string `json:"id"`
-}
 type ServiceInput struct {
 	ServiceFields
 	Links               []LinkInput `json:"links"`
@@ -97,14 +80,6 @@ func (value *ServiceInput) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-type Service struct {
-	ServiceFields
-	ID        string `json:"id"`
-	Position  int    `json:"position"`
-	CreatedAt string `json:"createdAt"`
-	UpdatedAt string `json:"updatedAt"`
-	Links     []Link `json:"links"`
-}
 type ServicePage struct {
 	PreviousID string    `json:"previousId,omitempty"`
 	NextID     string    `json:"nextId,omitempty"`

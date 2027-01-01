@@ -11,6 +11,7 @@ import (
 
 	"nexa-home/internal/auth"
 	"nexa-home/internal/db"
+	"nexa-home/internal/repository"
 )
 
 func populatePaginationFixture(tb testing.TB, database *sql.DB, count int) {
@@ -160,5 +161,39 @@ func TestFilteredServicePageAndOrder(t *testing.T) {
 	}
 	for _, q := range []string{"sort=wrong", "category=bad", "tag=bad", "visibility=yes"} {
 		h.request("GET", path+"?"+q, nil, 400)
+	}
+}
+
+func BenchmarkHomepageServices(b *testing.B) {
+	ctx := context.Background()
+	database, err := db.Open(ctx, b.TempDir())
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer database.Close()
+	populatePaginationFixture(b, database, 5000)
+	s := &Server{database: database}
+	for _, hidden := range []bool{false, true} {
+		if hidden {
+			if _, err := database.ExecContext(ctx, "UPDATE services SET is_visible=0"); err != nil {
+				b.Fatal(err)
+			}
+		}
+		for _, authenticated := range []bool{false, true} {
+			b.Run(fmt.Sprintf("hidden=%t/admin=%t", hidden, authenticated), func(b *testing.B) {
+				b.ReportAllocs()
+				for b.Loop() {
+					if err := s.withTx(ctx, func(tx *sql.Tx) error {
+						items, e := repository.Homepage(ctx, tx, authenticated)
+						if e == nil && (hidden && len(items) != 0 || !hidden && len(items) != 3333) {
+							b.Fatal(len(items))
+						}
+						return e
+					}); err != nil {
+						b.Fatal(err)
+					}
+				}
+			})
+		}
 	}
 }

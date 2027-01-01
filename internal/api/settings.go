@@ -12,6 +12,7 @@ import (
 	"nexa-home/internal/assets"
 	"nexa-home/internal/auth"
 	"nexa-home/internal/db"
+	"nexa-home/internal/repository"
 )
 
 func (s *Server) settingsRoutes() {
@@ -140,7 +141,7 @@ func (s *Server) bootstrap(w http.ResponseWriter, r *http.Request, _ auth.Sessio
 		if err != nil {
 			return err
 		}
-		result.Services, err = readServices(r.Context(), tx, "")
+		result.Services, err = repository.Homepage(r.Context(), tx, authenticated)
 		if err != nil {
 			return err
 		}
