@@ -50,7 +50,7 @@ export const ru: Record<MessageKey, string> = {
   paletteTitle: "Цветовая палитра",
   paletteHint: "Цвета и расположение выбираются независимо.",
   layoutTitle: "Вид главной страницы",
-  layoutHint: "Выберите расположение, не меняя цвета.",
+  layoutHint: "Макет меняет шрифт, узор фона, кнопки и карточки. Цвета сохраняются.",
   layoutGrouped: "Группы карточек",
   layoutIndex: "Компактный список",
   layoutSide: "Боковые заголовки",

@@ -50,7 +50,7 @@ export const de: Record<MessageKey, string> = {
   paletteTitle: "Farbpalette",
   paletteHint: "Farben und Layout werden unabhängig ausgewählt.",
   layoutTitle: "Startseitenlayout",
-  layoutHint: "Wähle ein Layout, ohne die Farben zu ändern.",
+  layoutHint: "Das Layout ändert Schrift, Hintergrundmuster, Schaltflächen und Karten. Die Farben bleiben gleich.",
   layoutGrouped: "Gruppierte Karten",
   layoutIndex: "Kompakte Übersicht",
   layoutSide: "Seitliche Überschriften",

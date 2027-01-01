@@ -50,7 +50,7 @@ export const ptBR: Record<MessageKey, string> = {
   paletteTitle: "Paleta de cores",
   paletteHint: "Cores e layout são escolhidos separadamente.",
   layoutTitle: "Layout da página inicial",
-  layoutHint: "Escolha o layout sem alterar as cores.",
+  layoutHint: "O layout muda a tipografia, o fundo, os botões e os cartões sem alterar as cores.",
   layoutGrouped: "Cartões agrupados",
   layoutIndex: "Índice compacto",
   layoutSide: "Títulos laterais",

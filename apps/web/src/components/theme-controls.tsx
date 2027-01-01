@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Check,
   Download,
@@ -31,6 +31,7 @@ import {
   sharedBackgroundURL,
   useBackgroundDraft,
 } from "@/lib/background";
+import { HomeArt } from "./home-art";
 import { BackgroundPicker } from "./background-picker";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -54,47 +55,70 @@ const layoutNames: Record<BuiltinPreset, MessageKey> = {
   dune: "layoutGallery",
 };
 
-function ThemeSample({
-  value,
-  mode,
-  miniature = false,
-}: {
-  value: Appearance;
-  mode: "light" | "dark";
-  miniature?: boolean;
-}) {
-  const { t } = useI18n();
-  const style = window.NexaTheme.tokens(value, mode) as CSSProperties;
-  if (miniature)
+const ThemeSample = memo(
+  function ThemeSample({
+    value,
+    mode,
+    miniature = false,
+  }: {
+    value: Appearance;
+    mode: "light" | "dark";
+    miniature?: boolean;
+  }) {
+    const { t } = useI18n();
+    const style = window.NexaTheme.tokens(value, mode) as CSSProperties;
+    if (miniature && !value.layoutPreset)
+      return (
+        <span className="palette-swatch" style={style} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+      );
+    if (miniature)
+      return (
+        <span
+          className="theme-miniature"
+          data-layout={value.layoutPreset ?? "future-glass"}
+          style={style}
+          aria-hidden="true"
+        >
+          <HomeArt layout={value.layoutPreset ?? "future-glass"} />
+          <i />
+          <span />
+          <span />
+          <span />
+        </span>
+      );
     return (
-      <span
-        className="theme-miniature"
+      <div
+        className="theme-sample"
         data-layout={value.layoutPreset ?? "future-glass"}
         style={style}
-        aria-hidden="true"
       >
-        <i />
-        <span />
-        <span />
-        <span />
-      </span>
-    );
-  return (
-    <div className="theme-sample" style={style}>
-      <p className="theme-sample-mode">{t(mode)}</p>
-      <strong>Nexa Home</strong>
-      <div className="theme-sample-search">{t("searchPlaceholder")}</div>
-      <div className="theme-sample-card">
-        <Server size={22} aria-hidden="true" />
-        <div>
-          <strong>{t("previewName")}</strong>
-          <p>{t("previewDescription")}</p>
+        <HomeArt layout={value.layoutPreset ?? "future-glass"} />
+        <p className="theme-sample-mode">{t(mode)}</p>
+        <strong>Nexa Home</strong>
+        <div className="theme-sample-search">{t("searchPlaceholder")}</div>
+        <div className="theme-sample-card">
+          <Server size={22} aria-hidden="true" />
+          <div>
+            <strong>{t("previewName")}</strong>
+            <p>{t("previewDescription")}</p>
+          </div>
         </div>
+        <span className="theme-sample-action">{t("manage")}</span>
       </div>
-      <span className="theme-sample-action">{t("manage")}</span>
-    </div>
-  );
-}
+    );
+  },
+  (previous, next) =>
+    previous.mode === next.mode &&
+    previous.miniature === next.miniature &&
+    previous.value.layoutPreset === next.value.layoutPreset &&
+    previous.value.themePreset === next.value.themePreset &&
+    previous.value.accent === next.value.accent &&
+    previous.value.customTheme === next.value.customTheme,
+);
 
 export function ThemeControls({
   value,
@@ -186,7 +210,7 @@ export function ThemeControls({
         <h2>{t("paletteTitle")}</h2>
         <p>{t("paletteHint")}</p>
         <div
-          className="theme-presets"
+          className="theme-presets palette-choices"
           role="group"
           aria-label={t("paletteTitle")}
         >
@@ -209,12 +233,12 @@ export function ThemeControls({
             >
               <span className="theme-miniatures">
                 <ThemeSample
-                  value={{ themePreset: preset }}
+                  value={{ themePreset: preset, accent: appearance.accent }}
                   mode="light"
                   miniature
                 />
                 <ThemeSample
-                  value={{ themePreset: preset }}
+                  value={{ themePreset: preset, accent: appearance.accent }}
                   mode="dark"
                   miniature
                 />
@@ -320,7 +344,7 @@ export function ThemeControls({
         <h2>{t("layoutTitle")}</h2>
         <p>{t("layoutHint")}</p>
         <div
-          className="theme-presets"
+          className="theme-presets layout-choices"
           role="group"
           aria-label={t("layoutTitle")}
         >
@@ -336,7 +360,7 @@ export function ThemeControls({
               }
               onClick={() => change({ ...value, layoutPreset: layout })}
             >
-              <span className="theme-miniatures">
+              <span className="layout-thumbnail">
                 <ThemeSample
                   value={{ ...appearance, ...value, layoutPreset: layout }}
                   mode={mode}
@@ -933,14 +957,6 @@ function PersonalThemeForm({
         }}
       >
         <fieldset disabled={busy} className="form-stack">
-          <BackgroundPicker
-            draft={background}
-            scope="personal"
-            currentURL={currentURL}
-            siteURL={siteURL}
-            currentKind={currentKind}
-            disabled={busy}
-          />
           <ThemeControls
             personal
             value={value}
@@ -953,6 +969,14 @@ function PersonalThemeForm({
               accent: undefined,
               ...previewBackground,
             }}
+          />
+          <BackgroundPicker
+            draft={background}
+            scope="personal"
+            currentURL={currentURL}
+            siteURL={siteURL}
+            currentKind={currentKind}
+            disabled={busy}
           />
         </fieldset>
         {error && (

@@ -50,7 +50,7 @@ export const ko: Record<MessageKey, string> = {
   paletteTitle: "색상 팔레트",
   paletteHint: "색상과 레이아웃을 따로 선택합니다.",
   layoutTitle: "홈 레이아웃",
-  layoutHint: "색상을 바꾸지 않고 레이아웃을 선택합니다.",
+  layoutHint: "색상은 유지하면서 글꼴, 배경 패턴, 버튼과 카드 모양을 바꿉니다.",
   layoutGrouped: "그룹 카드",
   layoutIndex: "간결한 목록",
   layoutSide: "측면 제목",

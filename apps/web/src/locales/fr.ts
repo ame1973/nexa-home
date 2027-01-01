@@ -50,7 +50,7 @@ export const fr: Record<MessageKey, string> = {
   paletteTitle: "Palette de couleurs",
   paletteHint: "Les couleurs et la disposition se choisissent séparément.",
   layoutTitle: "Disposition de l’accueil",
-  layoutHint: "Choisissez la disposition sans changer les couleurs.",
+  layoutHint: "La mise en page change les polices, le motif de fond, les boutons et les cartes sans modifier les couleurs.",
   layoutGrouped: "Cartes regroupées",
   layoutIndex: "Index compact",
   layoutSide: "Titres latéraux",

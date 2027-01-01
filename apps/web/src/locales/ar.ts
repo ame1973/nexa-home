@@ -50,7 +50,7 @@ export const ar: Record<MessageKey, string> = {
   paletteTitle: "لوحة الألوان",
   paletteHint: "يمكن اختيار الألوان والتخطيط كلٌّ على حدة.",
   layoutTitle: "تخطيط الصفحة الرئيسية",
-  layoutHint: "اختر التخطيط دون تغيير الألوان.",
+  layoutHint: "يغيّر التخطيط الخطوط ونقشة الخلفية والأزرار والبطاقات مع الحفاظ على الألوان.",
   layoutGrouped: "بطاقات مجمّعة",
   layoutIndex: "فهرس مضغوط",
   layoutSide: "عناوين جانبية",

@@ -48,7 +48,7 @@ export const en = {
   paletteTitle: "Color palette",
   paletteHint: "Colors and layout are selected independently.",
   layoutTitle: "Homepage layout",
-  layoutHint: "Choose a layout without changing the colors.",
+  layoutHint: "Layout changes the typography, background, buttons and cards. Your colors stay the same.",
   layoutGrouped: "Grouped cards",
   layoutIndex: "Compact index",
   layoutSide: "Side headings",

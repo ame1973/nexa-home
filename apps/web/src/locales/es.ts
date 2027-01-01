@@ -50,7 +50,7 @@ export const es: Record<MessageKey, string> = {
   paletteTitle: "Paleta de colores",
   paletteHint: "El color y la distribución se eligen por separado.",
   layoutTitle: "Distribución de inicio",
-  layoutHint: "Elige la distribución sin cambiar los colores.",
+  layoutHint: "La distribución cambia la tipografía, el fondo, los botones y las tarjetas sin cambiar los colores.",
   layoutGrouped: "Tarjetas agrupadas",
   layoutIndex: "Índice compacto",
   layoutSide: "Títulos laterales",

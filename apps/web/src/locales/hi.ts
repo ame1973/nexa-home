@@ -50,7 +50,7 @@ export const hi: Record<MessageKey, string> = {
   paletteTitle: "रंग पैलेट",
   paletteHint: "रंग और लेआउट अलग-अलग चुने जाते हैं।",
   layoutTitle: "मुखपृष्ठ लेआउट",
-  layoutHint: "रंग बदले बिना लेआउट चुनें।",
+  layoutHint: "लेआउट बदलने से फ़ॉन्ट, पृष्ठभूमि का पैटर्न, बटन और कार्ड बदलते हैं। रंग वही रहते हैं।",
   layoutGrouped: "समूहित कार्ड",
   layoutIndex: "सघन सूची",
   layoutSide: "किनारे के शीर्षक",

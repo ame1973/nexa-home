@@ -50,7 +50,7 @@ export const ja: Record<MessageKey, string> = {
   paletteTitle: "カラーパレット",
   paletteHint: "色とレイアウトは個別に選択できます。",
   layoutTitle: "ホームのレイアウト",
-  layoutHint: "色を変えずにレイアウトを選択します。",
+  layoutHint: "配色を保ったまま、書体、背景の模様、ボタン、カードの形を変更できます。",
   layoutGrouped: "グループカード",
   layoutIndex: "コンパクトな一覧",
   layoutSide: "横の見出し",

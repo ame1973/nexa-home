@@ -47,7 +47,7 @@ export const zhHant: Record<MessageKey, string> = {
   paletteTitle: "主題色彩",
   paletteHint: "色彩與版面可分別選擇。",
   layoutTitle: "首頁版面",
-  layoutHint: "選擇版面，不會改變色彩。",
+  layoutHint: "切換版面會改變字型、背景圖案、按鈕和卡片樣式，保留目前配色。",
   layoutGrouped: "分組卡片",
   layoutIndex: "精簡索引",
   layoutSide: "側邊標題",

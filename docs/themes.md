@@ -24,11 +24,11 @@ Choose a **Color palette** and a **Homepage layout** independently; every palett
 
 | Homepage layout  | Layout ID      | Character                                  |
 | ---------------- | -------------- | ------------------------------------------ |
-| Grouped cards    | `future-glass` | Modular collections with service cards     |
-| Compact index    | `graphite`     | Compact index with horizontal service rows |
-| Side headings    | `tide`         | Headings beside cards on wider screens     |
-| Shelves          | `forest`       | Grouped shelves with compact service rows  |
-| Centered gallery | `dune`         | Centered gallery with large service icons  |
+| Grouped cards    | `future-glass` | Star field, orbital illustration, pill buttons and glass cards |
+| Compact index    | `graphite`     | Grid background, monospaced type, square keys and numbered desktop rows |
+| Side headings    | `tide`         | Wave illustration, asymmetric cards and side headings on wide screens |
+| Shelves          | `forest`       | Ruled paper, botanical illustration, serif headings and compact shelves |
+| Centered gallery | `dune`         | Sunset illustration, centered titles and arched icon tiles |
 
 When glass is enabled, translucent surfaces and backdrop blur reveal the background on every palette and layout. The browser uses solid surfaces when glass is disabled, transparency is reduced, high-contrast forced colors are active, or backdrop blur is unsupported. Built-in palettes adjust text for bright and dark images; custom CSS can still override contrast. Hover, keyboard focus and press states provide feedback, and reduced-motion preferences suppress animation. Layouts adapt to narrow screens and Arabic RTL.
 

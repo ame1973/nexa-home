@@ -47,7 +47,7 @@ export const zhHans: Record<MessageKey, string> = {
   paletteTitle: "主题颜色",
   paletteHint: "颜色与布局可以分别选择。",
   layoutTitle: "首页布局",
-  layoutHint: "选择布局不会改变颜色。",
+  layoutHint: "切换布局会改变字体、背景图案、按钮和卡片样式，保留当前配色。",
   layoutGrouped: "分组卡片",
   layoutIndex: "精简索引",
   layoutSide: "侧边标题",
