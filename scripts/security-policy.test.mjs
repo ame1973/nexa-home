@@ -47,27 +47,47 @@ test("a changed builder cannot reuse stale CA bundle provenance", (t) => {
   );
 });
 
-test("locked cross-spawn and minimatch versions exclude the reported advisories", () => {
+test("locked dependencies exclude the reported npm advisories", () => {
   const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
-  const compare = (left, right) =>
-    left[0] - right[0] || left[1] - right[1] || left[2] - right[2];
+  // Each affected range includes the first version and excludes the fix.
+  const ranges = new Map([
+    [
+      "cross-spawn",
+      [
+        ["0.0.0", "6.0.8"],
+        ["7.0.0", "7.1.1"],
+      ],
+    ],
+    ["minimatch", [["7.4.0", "11.0.25"]]],
+    ["@isaacs/nonrecursive-glob-match", [["1.0.1", "1.1.11"]]],
+    [
+      "js-yaml",
+      [
+        ["3.0.0", "3.15.3"],
+        ["4.0.0", "4.3.3"],
+      ],
+    ],
+    ["parse5", [["7.0.0", "8.1.1"]]],
+  ]);
+  const compare = (left, right) => {
+    const a = left.split(".").map(Number);
+    const b = right.split(".").map(Number);
+    return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+  };
   for (const [path, entry] of Object.entries(lock.packages)) {
-    if (!path.endsWith("/cross-spawn") && !path.endsWith("/minimatch"))
-      continue;
+    const affected = ranges.get(path.split("node_modules/").at(-1));
+    if (!affected) continue;
     assert.match(
       entry.version,
       /^\d+\.\d+\.\d+$/,
       `${path} must use a stable version`,
     );
-    const version = entry.version.split(".").map(Number);
-    const vulnerable = path.endsWith("/cross-spawn")
-      ? compare(version, [6, 0, 8]) < 0 ||
-        (compare(version, [7, 0, 0]) >= 0 && compare(version, [7, 1, 1]) < 0)
-      : compare(version, [7, 4, 0]) >= 0 && compare(version, [11, 0, 10]) < 0;
-    assert.ok(
-      !vulnerable,
-      `${path}@${entry.version} is affected by a reported advisory`,
-    );
+    for (const [start, fix] of affected) {
+      assert.ok(
+        compare(entry.version, start) < 0 || compare(entry.version, fix) >= 0,
+        `${path}@${entry.version} is affected by a reported advisory`,
+      );
+    }
   }
 });
 
