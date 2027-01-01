@@ -170,7 +170,7 @@ export function BackupPage() {
   return (
     <>
       <PageHeading title={t("backup")} description={t("backupIntro")} />
-      <div className="form-stack max-w-2xl">
+      <div className="form-stack backup-panels">
         <BackupReminder
           key={reminderVersion}
           writeFailed={reminderWriteFailed}
@@ -203,6 +203,15 @@ export function BackupPage() {
                   )}
                 </p>
               )}
+              <meter
+                className="capacity-meter"
+                aria-label={t("backupCapacityUsed")}
+                min={0}
+                max={capacity.data.limitBytes}
+                high={capacity.data.limitBytes * 0.9}
+                optimum={0}
+                value={capacity.data.usedBytes}
+              />
               <dl className="result-summary">
                 <div className="flex flex-wrap gap-2">
                   <dt>{t("backupCapacityUsed")}:</dt>

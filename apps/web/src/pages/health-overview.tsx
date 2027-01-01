@@ -22,6 +22,7 @@ const statusKeys: Record<Status, MessageKey> = {
   unknown: "healthUnknown",
   disabled: "healthDisabled",
 };
+const statuses = ["up", "down", "unknown", "disabled"] as const;
 const reasonKeys = {
   http: "healthReasonHttp",
   timeout: "healthReasonTimeout",
@@ -43,6 +44,12 @@ export function HealthOverviewPage() {
     retry: false,
   });
   const data = overview.data;
+  const counts = { up: 0, down: 0, unknown: 0, disabled: 0 };
+  for (const service of data?.services ?? []) counts[service.status]++;
+  const changeStatus = (status: Status | "all") => {
+    setFilter(status);
+    setPage(1);
+  };
   const rows =
     data?.services.filter(
       (service) => filter === "all" || service.status === filter,
@@ -64,7 +71,27 @@ export function HealthOverviewPage() {
         />
       )}
       {data && !overview.isError && overview.fetchStatus !== "paused" && (
-        <div className="form-stack">
+        <div className="form-stack health-panels">
+          <div
+            className="health-counts"
+            role="group"
+            aria-label={t("healthFilter")}
+          >
+            {statuses.map((status) => (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={filter === status}
+                onClick={() => changeStatus(filter === status ? "all" : status)}
+              >
+                <span className="health-status" data-status={status}>
+                  <span className="health-dot" aria-hidden="true" />
+                  {t(statusKeys[status])}
+                </span>{" "}
+                <strong>{counts[status].toLocaleString(locale)}</strong>
+              </button>
+            ))}
+          </div>
           <section
             className="form-section health-overview"
             aria-label={t("healthOverview")}
@@ -72,10 +99,7 @@ export function HealthOverviewPage() {
             <div className="table-tools">
               <Select
                 value={filter}
-                onValueChange={(value) => {
-                  setFilter(value as Status | "all");
-                  setPage(1);
-                }}
+                onValueChange={(value) => changeStatus(value as Status | "all")}
               >
                 <SelectTrigger aria-label={t("healthFilter")}>
                   <SelectValue />
@@ -175,7 +199,7 @@ export function HealthOverviewPage() {
             )}
           </section>
           <section
-            className="form-section"
+            className="form-section event-stream"
             aria-labelledby="health-overview-events"
           >
             <h2 id="health-overview-events">{t("healthHistory")}</h2>

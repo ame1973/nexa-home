@@ -26,7 +26,7 @@ export function NotificationsPage() {
         title={t("notifications")}
         description={t("notificationIntro")}
       />
-      <div className="form-stack max-w-2xl">
+      <div className="form-stack notification-panel">
         {!data && status.isPending && <Pending />}
         {status.error && (
           <ErrorState
@@ -39,6 +39,12 @@ export function NotificationsPage() {
         {data && (
           <section className="form-section">
             <h2>
+              <span
+                className="health-status"
+                data-status={data.enabled ? "up" : "disabled"}
+              >
+                <span className="health-dot" aria-hidden="true" />
+              </span>
               {t(data.enabled ? "notificationEnabled" : "notificationDisabled")}
             </h2>
             {!data.enabled && <p>{t("notificationConfigure")}</p>}
@@ -51,7 +57,7 @@ export function NotificationsPage() {
               })}
             </p>
             <p>{t("notificationThresholdHint")}</p>
-            <div className="grid gap-1">
+            <div className="notification-config">
               <code className="break-all" dir="ltr">
                 NEXA_NOTIFICATION_FAILURE_THRESHOLD
               </code>
@@ -69,7 +75,7 @@ export function NotificationsPage() {
                     {t("notificationTest")}
                   </Button>
                 </div>
-                <div aria-live="polite">
+                <div className="notification-state" aria-live="polite">
                   <p>
                     {t("notificationPending", {
                       count: data.pending.toLocaleString(locale),

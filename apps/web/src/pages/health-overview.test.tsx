@@ -80,6 +80,14 @@ it("shows private diagnostics and recent events and filters statuses", async () 
   const history = screen.getByRole("region", { name: "Recent health events" });
   expect(within(history).getByText("Private NAS")).toBeVisible();
   expect(history).toHaveTextContent("not measured uptime");
+  const available = screen.getByRole("button", { name: "Available 1" });
+  await user.click(available);
+  expect(available).toHaveAttribute("aria-pressed", "true");
+  expect(within(services).queryByText("Private NAS")).toBeNull();
+  expect(within(services).getByText("Public service")).toBeVisible();
+  await user.click(available);
+  expect(available).toHaveAttribute("aria-pressed", "false");
+  expect(within(services).getByText("Private NAS")).toBeVisible();
   await user.click(screen.getByRole("combobox", { name: "Filter by status" }));
   await user.click(await screen.findByRole("option", { name: "Unavailable" }));
   expect(within(services).getByText("Private NAS")).toBeVisible();

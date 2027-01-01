@@ -231,8 +231,34 @@ body:has(.admin-shell) [data-slot="sheet-content"] { background: var(--surface);
 .admin-main .appearance-form { gap: 12px; }
 .admin-main input[type="file"] { padding: 12px; min-height: 52px; border-style: dashed; background: var(--bg); cursor: pointer; }
 .admin-main input[type="file"]::file-selector-button { color: var(--accent-ink); margin-inline-end: 12px; cursor: pointer; }
+.admin-main :is(.backup-panels,.security-panels) { align-items: start; }
+.admin-main .notification-panel { max-width: 850px; }
+.notification-config, .notification-state { display: grid; gap: 8px; background: var(--bg); border-radius: 12px; padding: 16px; font-size: .875rem; }
+.notification-config { font-size: .8125rem; }
+.notification-panel .health-status { margin: 0; }
+.admin-main .notification-panel h2::before { display: none; }
+.capacity-meter { width: 100%; height: 16px; }
+.capacity-meter::-webkit-meter-bar { border: none; background: var(--surface-elevated); }
+.capacity-meter::-webkit-meter-optimum-value { background: var(--accent); }
+.capacity-meter::-webkit-meter-suboptimum-value { background: var(--danger); }
+.backup-panels .result-summary { margin: 0; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.backup-panels dt { color: var(--text-secondary); }
+.backup-panels dd { font-weight: 600; }
 .import-panels li, .health-overview li, .event-stream li { min-width: 0; padding: 0 0 12px; }
 .import-panels code, .health-panels code { background: var(--surface-elevated); border-radius: 6px; padding: 4px 8px; width: fit-content; max-width: 100%; }
+.health-counts { grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0; }
+.health-counts button { grid-template-columns: 1fr auto; gap: 10px; padding: 16px; text-align: start; }
+.health-counts button[aria-pressed="true"] { outline: 1px solid var(--accent-ink); }
+.health-counts .health-status { margin: 0; font-size: .9rem; color: var(--text-primary); }
+.health-panels [data-status="unknown"] .health-dot { background: #d39430; }
+.health-overview .health-status { margin-inline-start: auto; background: var(--surface-elevated); border-radius: 24px; padding: 5px 10px; }
+.health-panels :is(ol, ul) a { text-decoration: none; }
+.health-panels :is(ol, ul) a:hover { color: var(--accent-ink); text-decoration: underline; }
+.event-stream ol { border-inline-start: 1px solid var(--panel-line); margin-inline-start: 4px; padding-inline-start: 20px; font-size: .875rem; }
+.event-stream li { position: relative; }
+.event-stream li::before { content: ""; position: absolute; top: 18px; inset-inline-start: -25px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-ink); box-shadow: 0 0 0 4px var(--surface); }
+.event-stream time { color: var(--text-secondary); }
+
 @container workspace (min-width: 830px) {
   .admin-main .appearance-form .form-section:has(> :is(#section-globalSettings,#section-theme)) {
     grid-template-columns: repeat(2,minmax(0,1fr));
@@ -241,11 +267,15 @@ body:has(.admin-shell) [data-slot="sheet-content"] { background: var(--surface);
   .appearance-form :is(#section-globalSettings,#section-theme) { grid-column: 1/-1; }
   .appearance-form .form-section:has(> #section-theme) > div:has(input[type="color"]) { align-items: start; }
   .appearance-form input[type="color"] { margin-top: calc(.875rem + 8px); }
+  .admin-main .health-panels { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; }
+  .health-counts { grid-column: 1/-1; }
   .admin-main :is(.security-panels,.backup-panels) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .backup-panels > :is(.notice, [aria-labelledby="backup-capacity-heading"]) { grid-column: 1/-1; }
 }
 @container workspace (max-width: 960px) {
   .service-table [data-column="host"] { display: none; }
   .service-table th:nth-child(3) { width: 17%; }
+  .health-counts button { grid-template-columns: 1fr; }
 }
 @container workspace (max-width: 799px) {
   .editor-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
@@ -265,6 +295,7 @@ body:has(.admin-shell) [data-slot="sheet-content"] { background: var(--surface);
   .service-filters [data-slot="select-trigger"] { width: 100%; max-width: 100%; }
 }
 @container workspace (max-width: 590px) {
+  .health-counts { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .service-filters { grid-template-columns: minmax(0,1fr) 44px; gap: 8px; }
   .admin-search { grid-column: 1; }
   .admin-main .filter-toggle[data-variant] { display: inline-flex; padding: 0; }
@@ -272,6 +303,7 @@ body:has(.admin-shell) [data-slot="sheet-content"] { background: var(--surface);
   #service-options { display: grid; grid-column: 1/-1; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
   .service-controls[data-expanded="false"] :is(#service-options,.field-hint) { display: none; }
   .service-results { justify-content: space-between; gap: 4px; margin-top: 8px; }
+  .health-counts button { gap: 6px; padding: 12px; }
   .admin-main .form-section, .admin-main .preview-pane { padding: 16px; gap: 14px; }
   .admin-main .page-heading { margin-bottom: 16px; }
   .admin-main .page-heading > div:has([data-variant]) { width: 100%; }
