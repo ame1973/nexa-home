@@ -1,11 +1,4 @@
-import {
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type DragEvent,
-} from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -99,7 +92,11 @@ export function ServicesPage() {
   });
   const tags = useQuery({ queryKey: ["admin", "tags"], queryFn: api.tags });
   const [query, setQuery] = useState("");
-  const deferred = useDeferredValue(query);
+  const [deferred, setDeferred] = useState("");
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDeferred(query), query ? 200 : 0);
+    return () => window.clearTimeout(timer);
+  }, [query]);
   const [category, setCategory] = useState("all");
   const [tag, setTag] = useState("all");
   const [visibility, setVisibility] = useState("all");
@@ -132,6 +129,7 @@ export function ServicesPage() {
   );
   const services = useQuery({
     ...servicePage(filters, page),
+    enabled: query === deferred,
     placeholderData: keepPreviousData,
   });
   const total = services.data?.total ?? 0;
@@ -142,6 +140,7 @@ export function ServicesPage() {
     setPage(pages);
   useEffect(() => {
     if (
+      query !== deferred ||
       !services.data ||
       services.isPlaceholderData ||
       services.isError ||
@@ -153,6 +152,8 @@ export function ServicesPage() {
     }, 250);
     return () => window.clearTimeout(timer);
   }, [
+    query,
+    deferred,
     page,
     pages,
     services.data,

@@ -45,7 +45,7 @@ func (s *Server) serviceOrder(w http.ResponseWriter, r *http.Request, _ auth.Ses
 	return jsonResponse(w, http.StatusOK, ids)
 }
 
-func filteredServices(ctx context.Context, tx *sql.Tx, query url.Values, result *ServicePage) error {
+func (s *Server) filteredServices(ctx context.Context, tx *sql.Tx, query url.Values, result *ServicePage) error {
 	category, tag, visibility := query.Get("category"), query.Get("tag"), query.Get("visibility")
 	if category != "" && category != "none" && !validID(category) {
 		return invalid("category", "Use a category ID or none")
@@ -64,7 +64,7 @@ func filteredServices(ctx context.Context, tx *sql.Tx, query url.Values, result 
 	if query.Get("locale") != "" && err != nil {
 		return invalid("locale", "Use a language tag")
 	}
-	page, err := catalog.Select(ctx, tx, catalog.Filter{
+	page, err := s.searchIndex.Select(ctx, tx, catalog.Filter{
 		Category: category, Tag: tag, Visibility: visibility,
 		Search: query.Get("q"), Sort: order, Locale: locale,
 		Page: result.Page, PageSize: result.PageSize,

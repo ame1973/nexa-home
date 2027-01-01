@@ -197,3 +197,25 @@ func BenchmarkHomepageServices(b *testing.B) {
 		}
 	}
 }
+
+func BenchmarkAdminSearch(b *testing.B) {
+	ctx := context.Background()
+	database, err := db.Open(ctx, b.TempDir())
+	if err != nil {
+		b.Fatal(err)
+	}
+	defer database.Close()
+	populatePaginationFixture(b, database, 5000)
+	s := &Server{database: database}
+	for _, q := range []string{"service+first", "4999"} {
+		b.Run(q, func(b *testing.B) {
+			r := httptest.NewRequest("GET", "/api/v1/admin/services?page=1&pageSize=50&sort=manual&q="+q, nil)
+			b.ReportAllocs()
+			for b.Loop() {
+				if err := s.listServices(httptest.NewRecorder(), r, auth.Session{}); err != nil {
+					b.Fatal(err)
+				}
+			}
+		})
+	}
+}

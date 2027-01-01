@@ -24,11 +24,20 @@ type Page struct {
 	PreviousID, NextID string
 }
 
-type serviceMatch struct{ id, category, name string }
+type serviceMatch struct{ id, category, name, text string }
+
+// Index retains one search scope. Access is serialized by the single SQLite
+// connection, including invalidation inside configuration write transactions.
+type Index struct {
+	scope string
+	rows  []serviceMatch
+}
+
+func (idx *Index) Clear() { *idx = Index{} }
 
 // Select reads lightweight fields for matching and one neighbor on each
 // side when manual reordering can cross a page boundary.
-func Select(ctx context.Context, tx *sql.Tx, filter Filter) (Page, error) {
+func (idx *Index) Select(ctx context.Context, tx *sql.Tx, filter Filter) (Page, error) {
 	var result Page
 	if filter.Page < 1 || filter.PageSize < 1 {
 		return result, errors.New("invalid service page")
@@ -80,32 +89,28 @@ func Select(ctx context.Context, tx *sql.Tx, filter Filter) (Page, error) {
 		statement += " LIMIT ? OFFSET ?"
 		args = append(args, size+start+1, offset-start)
 	}
-	rows, err := tx.QueryContext(ctx, statement, args...)
-	if err != nil {
-		return result, err
+	// Filters are validated IDs or enumerated values, never arbitrary query text.
+	scope := strings.Join([]string{filter.Category, filter.Tag, filter.Visibility, order}, "/")
+	candidates := idx.rows
+	if term == "" || idx.scope != scope || candidates == nil {
+		var err error
+		candidates, err = readCandidates(ctx, tx, statement, args, term != "")
+		if err != nil {
+			return result, err
+		}
+		if term != "" {
+			idx.scope, idx.rows = scope, candidates
+		}
 	}
-	defer rows.Close()
-	var matches []serviceMatch
-	for rows.Next() {
-		var m serviceMatch
-		if term == "" {
-			if err := rows.Scan(&m.id, &m.category, &m.name); err != nil {
-				return result, err
-			}
-		} else {
-			var description, category, tags string
-			if err := rows.Scan(&m.id, &m.category, &m.name, &description, &category, &tags); err != nil {
-				return result, err
-			}
-			text := strings.ToLower(strings.Join([]string{m.name, description, category, tags}, "\n"))
-			if slices.ContainsFunc(terms, func(word string) bool { return !strings.Contains(text, word) }) {
-				continue
+	matches := candidates
+	if term != "" {
+		// Sorting is locale dependent. Never sort the cached slice in place.
+		matches = make([]serviceMatch, 0, min(len(candidates), size))
+		for _, m := range candidates {
+			if !slices.ContainsFunc(terms, func(word string) bool { return !strings.Contains(m.text, word) }) {
+				matches = append(matches, m)
 			}
 		}
-		matches = append(matches, m)
-	}
-	if err := rows.Err(); err != nil {
-		return result, err
 	}
 	if nameOrder {
 		comparator := collate.New(filter.Locale, collate.Loose, collate.Numeric)
@@ -144,4 +149,34 @@ func Select(ctx context.Context, tx *sql.Tx, filter Filter) (Page, error) {
 
 	result.IDs = ids
 	return result, nil
+}
+
+func readCandidates(ctx context.Context, tx *sql.Tx, statement string, args []any, search bool) ([]serviceMatch, error) {
+	rows, err := tx.QueryContext(ctx, statement, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var candidates []serviceMatch
+	for rows.Next() {
+		var m serviceMatch
+		if !search {
+			if err := rows.Scan(&m.id, &m.category, &m.name); err != nil {
+				return nil, err
+			}
+		} else {
+			var description, category, tags string
+			if err := rows.Scan(&m.id, &m.category, &m.name, &description, &category, &tags); err != nil {
+				return nil, err
+			}
+			m.text = strings.ToLower(strings.Join([]string{m.name, description, category, tags}, "\n"))
+
+		}
+		candidates = append(candidates, m)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	return candidates, nil
 }

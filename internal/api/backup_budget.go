@@ -43,6 +43,7 @@ func (s *Server) saveItem(r *http.Request, action, kind, id string, current any,
 				return err
 			}
 		}
+		s.searchIndex.Clear()
 		return db.Audit(ctx, tx, time.Now(), action, kind, id)
 	})
 }

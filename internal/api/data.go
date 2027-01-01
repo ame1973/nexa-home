@@ -40,6 +40,7 @@ func (s *Server) mutate(r *http.Request, action, targetType, targetID string, fn
 				return err
 			}
 		}
+		s.searchIndex.Clear()
 		return db.Audit(r.Context(), tx, time.Now(), action, targetType, targetID)
 	})
 }

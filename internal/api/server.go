@@ -18,6 +18,7 @@ import (
 	contract "nexa-home/api"
 	"nexa-home/internal/assets"
 	"nexa-home/internal/auth"
+	"nexa-home/internal/catalog"
 	"nexa-home/internal/config"
 	"nexa-home/internal/notification"
 	"nexa-home/internal/security"
@@ -29,6 +30,7 @@ import (
 const JSONLimit = 128 << 10
 
 type Server struct {
+	searchIndex   catalog.Index
 	database      *sql.DB
 	config        config.Config
 	auth          *auth.Service

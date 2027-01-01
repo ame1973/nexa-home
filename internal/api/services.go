@@ -120,7 +120,7 @@ func (s *Server) listServices(w http.ResponseWriter, r *http.Request, _ auth.Ses
 			}
 			return nil
 		}
-		return filteredServices(r.Context(), tx, query, &result)
+		return s.filteredServices(r.Context(), tx, query, &result)
 	})
 	if err != nil {
 		return err
