@@ -484,7 +484,9 @@ it("avoids rerendering unchanged services when health polling has failed", async
   const search = await screen.findByRole("searchbox");
   await waitFor(() => {
     expect(queryClient.getQueryState(["health"])?.status).toBe("error");
-    expect(screen.getAllByText("Status unknown")).toHaveLength(102);
+    const rendered = document.querySelectorAll("a.service-link");
+    expect(rendered.length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Status unknown")).toHaveLength(rendered.length);
   });
   const foreground = vi.spyOn(window.NexaTheme, "foreground");
   fireEvent.change(search, { target: { value: "Jellyfin" } });
@@ -845,4 +847,29 @@ it("switches card destinations only for a verified administrator and falls back 
   expect(publicCards).toHaveLength(2);
   for (const card of publicCards)
     expect(card).toHaveAttribute("href", "https://service-1.example.test");
+});
+
+it("searches beyond rendered batches and advances keyboard focus across them", async () => {
+  const services = fixtureServices(150);
+  server.use(
+    http.get(apiURL("/public/bootstrap"), () =>
+      HttpResponse.json({ ...bootstrap, services }),
+    ),
+  );
+  renderRoutes(routes);
+  const input = await screen.findByRole("searchbox");
+  await screen.findByText("150 services");
+  expect(document.querySelectorAll(".service-link").length).toBeLessThan(150);
+  fireEvent.change(input, { target: { value: "Service 150" } });
+  await screen.findByText("1 results");
+  expect(document.querySelector("a.service-link")).toHaveTextContent(
+    "Service 150",
+  );
+  fireEvent.change(input, { target: { value: "Service" } });
+  await screen.findByText("149 results");
+  const links = () => document.querySelectorAll("a.service-link");
+  expect(links()).toHaveLength(24);
+  fireEvent.keyDown(links()[23]!, { key: "ArrowDown" });
+  expect(links()).toHaveLength(48);
+  expect(links()[24]).toHaveFocus();
 });

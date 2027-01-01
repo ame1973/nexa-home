@@ -32,6 +32,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "@/components/common";
+import { ServiceGrid } from "@/components/service-grid";
 import { ServiceTile } from "@/components/service-tile";
 
 type CollectionGroup = {
@@ -284,19 +285,22 @@ export function HomePage() {
         ? "goodAfternoon"
         : "goodEvening";
   const { favorites, groups } = collections;
-  const grid = (services: Service[]) => (
-    <div className="service-grid">
-      {services.map((service) => (
-        <ServiceTile
-          key={service.id}
-          service={service}
-          health={statuses.get(service.id)}
-          query={active ? deferred : ""}
-          showAlternatives={showAlternatives}
-          linkMode={showAlternatives ? linkMode : "primary"}
-        />
-      ))}
-    </div>
+  const renderTile = (service: Service) => (
+    <ServiceTile
+      key={service.id}
+      service={service}
+      health={statuses.get(service.id)}
+      query={active ? deferred : ""}
+      showAlternatives={showAlternatives}
+      linkMode={showAlternatives ? linkMode : "primary"}
+    />
+  );
+  const grid = (group: Service[]) => (
+    <ServiceGrid
+      key={active ? JSON.stringify([selectedTag, deferred]) : "collection"}
+      services={group}
+      render={renderTile}
+    />
   );
   return (
     <main id="main" className="page home-page">
@@ -483,6 +487,13 @@ export function HomePage() {
                   event.preventDefault();
                   if (event.key === "ArrowUp" && position === 0)
                     input.current?.focus();
+                  else if (
+                    event.key === "ArrowDown" &&
+                    position === links.length - 1
+                  )
+                    event.currentTarget
+                      .querySelector<HTMLButtonElement>("[data-more-services]")
+                      ?.click();
                   else
                     links[
                       position + (event.key === "ArrowUp" ? -1 : 1)

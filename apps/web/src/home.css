@@ -202,6 +202,13 @@
   background: var(--surface);
 }
 
+/* The default background is already a soft gradient. Avoid filtering
+   the same pixels for every tile when no wallpaper is in use. */
+:root[data-glass="true"][data-wallpaper="none"][data-layout-preset] .home-page :is(.hero, .service-tile) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 /* Each layout supplies its own responsive feedback, independent of palette. */
 :root[data-layout-preset="graphite"] .home-page .service-link:is(:hover, :focus-visible) .service-tile { transform: translateX(4px); }
 :root[dir="rtl"][data-layout-preset="graphite"] .home-page .service-link:is(:hover, :focus-visible) .service-tile { transform: translateX(-4px); }
