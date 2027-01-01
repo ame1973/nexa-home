@@ -10,7 +10,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, Navigate } from "react-router-dom";
 import { ChevronDown, Search, Star, X } from "lucide-react";
 import { useAppData, useMe } from "@/app/root";
-import { useI18n } from "@/app/preferences";
+import { useI18n, usePreferences } from "@/app/preferences";
+import { legacyLayout } from "@/lib/themes";
+import { HomeArt } from "@/components/home-art";
 import { filterServices, searchIndex } from "@/lib/search";
 import { readCollapsed, writeCollapsed } from "@/lib/collections";
 import { isLinkMode, readLinkMode, writeLinkMode } from "@/lib/link-mode";
@@ -135,6 +137,48 @@ function CollectionGroups({
 export function HomePage() {
   const { bootstrap } = useAppData();
   return <HomeContent key={bootstrap.data?.settings.accessMode ?? "pending"} />;
+}
+
+function Welcome({ subtitle }: { subtitle: string }) {
+  const { t, locale } = useI18n();
+  const { safeMode, preview, personal, sharedAppearance } = usePreferences();
+  const style = preview ?? personal ?? sharedAppearance;
+  const layout = safeMode
+    ? "future-glass"
+    : (style.layoutPreset ?? legacyLayout(style.themePreset));
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const next = new Date(now);
+    next.setHours(now.getHours() + 1, 0, 0, 0);
+    const timer = window.setTimeout(
+      () => setNow(new Date()),
+      Math.max(0, next.getTime() - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [now]);
+  const hour = now.getHours();
+  const greeting =
+    hour >= 5 && hour < 12
+      ? "goodMorning"
+      : hour >= 12 && hour < 18
+        ? "goodAfternoon"
+        : "goodEvening";
+  return (
+    <>
+      <div className="hero-copy">
+        <time className="home-date">
+          {now.toLocaleDateString(locale, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+          })}
+        </time>
+        <h1>{t(greeting)}</h1>
+        {subtitle && <p dir="auto">{subtitle}</p>}
+      </div>
+      <HomeArt layout={layout} />
+    </>
+  );
 }
 
 function HomeContent() {
@@ -311,13 +355,6 @@ function HomeContent() {
     );
   const data = bootstrap.data;
   const active = deferred.trim() !== "" || selectedTag !== "all";
-  const hour = new Date().getHours();
-  const greeting =
-    hour >= 5 && hour < 12
-      ? "goodMorning"
-      : hour >= 12 && hour < 18
-        ? "goodAfternoon"
-        : "goodEvening";
   const { favorites, groups } = collections;
   const visit = (event: React.MouseEvent) => {
     if (event.button > 1 || !(event.target instanceof Element)) return;
@@ -368,12 +405,9 @@ function HomeContent() {
       onAuxClickCapture={visit}
     >
       <section className="hero">
-        <div className="hero-copy">
-          <h1>{t(greeting)}</h1>
-          <p dir="auto">{data.settings.siteSubtitle}</p>
-        </div>
+        <Welcome subtitle={data.settings.siteSubtitle} />
         <div className="hero-search">
-          <div className="search-box glass">
+          <div className="search-box">
             <Search size={21} aria-hidden="true" />
             <input
               ref={input}
@@ -381,6 +415,7 @@ function HomeContent() {
               dir="auto"
               aria-label={t("search")}
               aria-describedby="search-keyboard-hint"
+              title={t("searchKeyboardHint")}
               value={query}
               placeholder={t("searchPlaceholder")}
               onChange={(event) => setQuery(event.target.value)}
@@ -421,85 +456,88 @@ function HomeContent() {
               </Button>
             ) : (
               <kbd className="shortcut" dir="ltr">
-                Ctrl K /
+                Ctrl K
               </kbd>
             )}
           </div>
-          {data.tags.length > 0 && (
-            <div className="home-tag-filter">
-              <span id="home-tag-label">{t("tags")}</span>
-              <Select value={selectedTag} onValueChange={setTag}>
-                <SelectTrigger aria-labelledby="home-tag-label">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">{t("allTags")}</SelectItem>
-                  {data.tags.map((item) => (
-                    <SelectItem key={item.id} value={item.id}>
-                      <bdi>{item.name}</bdi>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          )}
-          {showAlternatives && (
-            <>
+          <div className="search-tools">
+            {data.tags.length > 0 && (
               <div className="home-tag-filter">
-                <span id="home-link-mode-label">{t("linkMode")}</span>
-                <Select
-                  value={linkMode}
-                  onValueChange={(value) => {
-                    if (isLinkMode(value)) {
-                      setLinkMode(value);
-                      writeLinkMode(value);
-                    }
-                  }}
-                >
-                  <SelectTrigger
-                    aria-labelledby="home-link-mode-label"
-                    aria-describedby="home-link-mode-hint"
-                  >
+                <span id="home-tag-label">{t("tags")}</span>
+                <Select value={selectedTag} onValueChange={setTag}>
+                  <SelectTrigger aria-labelledby="home-tag-label">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="primary">
-                      {t("linkModePrimary")}
-                    </SelectItem>
-                    {(session.data?.recommendedLinkMode ||
-                      linkMode === "auto") && (
-                      <SelectItem value="auto">
-                        {t("linkAuto")} ·{" "}
-                        {t(
-                          session.data?.recommendedLinkMode === "lan"
-                            ? "linkModeLan"
-                            : session.data?.recommendedLinkMode === "wan"
-                              ? "linkModeWan"
-                              : "linkModePrimary",
-                        )}
+                    <SelectItem value="all">{t("allTags")}</SelectItem>
+                    {data.tags.map((item) => (
+                      <SelectItem key={item.id} value={item.id}>
+                        <bdi>{item.name}</bdi>
                       </SelectItem>
-                    )}
-                    <SelectItem value="lan">{t("linkModeLan")}</SelectItem>
-                    <SelectItem value="wan">{t("linkModeWan")}</SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
-              <p id="home-link-mode-hint" className="search-keyboard-hint">
-                {t("linkModeHint")}
-              </p>
-            </>
-          )}
-          <p
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            className="search-summary"
-          >
-            {active
-              ? t("searchResults", { count: results.length })
-              : t("totalServices", { count: services.length })}
-          </p>
-          <p id="search-keyboard-hint" className="search-keyboard-hint">
+            )}
+            {showAlternatives && (
+              <>
+                <div className="home-tag-filter">
+                  <span id="home-link-mode-label">{t("linkMode")}</span>
+                  <Select
+                    value={linkMode}
+                    onValueChange={(value) => {
+                      if (isLinkMode(value)) {
+                        setLinkMode(value);
+                        writeLinkMode(value);
+                      }
+                    }}
+                  >
+                    <SelectTrigger
+                      aria-labelledby="home-link-mode-label"
+                      aria-describedby="home-link-mode-hint"
+                      title={t("linkModeHint")}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="primary">
+                        {t("linkModePrimary")}
+                      </SelectItem>
+                      {(session.data?.recommendedLinkMode ||
+                        linkMode === "auto") && (
+                        <SelectItem value="auto">
+                          {t("linkAuto")} ·{" "}
+                          {t(
+                            session.data?.recommendedLinkMode === "lan"
+                              ? "linkModeLan"
+                              : session.data?.recommendedLinkMode === "wan"
+                                ? "linkModeWan"
+                                : "linkModePrimary",
+                          )}
+                        </SelectItem>
+                      )}
+                      <SelectItem value="lan">{t("linkModeLan")}</SelectItem>
+                      <SelectItem value="wan">{t("linkModeWan")}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <p id="home-link-mode-hint" className="sr-only">
+                  {t("linkModeHint")}
+                </p>
+              </>
+            )}
+            <p
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className="search-summary"
+            >
+              {active
+                ? t("searchResults", { count: results.length })
+                : t("totalServices", { count: services.length })}
+            </p>
+          </div>
+          <p id="search-keyboard-hint" className="sr-only">
             {t("searchKeyboardHint")}
           </p>
         </div>

@@ -117,6 +117,9 @@ test("preset layouts and interaction feedback differ without changing service or
   const original = await destinations();
   const geometrySignatures = new Set<string>();
   const miniatures = new Set<string>();
+  const canvases = new Set<string>();
+  const typefaces = new Set<string>();
+  const buttons = new Set<string>();
 
   for (const [preset, name] of layouts) {
     await page
@@ -157,6 +160,19 @@ test("preset layouts and interaction feedback differ without changing service or
       preset,
     );
     expect(await destinations()).toEqual(original);
+    const style = await page.evaluate(() => ({
+      canvas: getComputedStyle(
+        document.querySelector(".app-background")!,
+        "::before",
+      ).backgroundImage,
+      typeface: getComputedStyle(document.querySelector(".hero h1")!)
+        .fontFamily,
+      shape: getComputedStyle(document.querySelector(".board-toolbar button")!)
+        .borderRadius,
+    }));
+    canvases.add(style.canvas);
+    typefaces.add(style.typeface);
+    buttons.add(style.shape);
     geometrySignatures.add(
       await page.evaluate(() => {
         const collections =
@@ -215,12 +231,21 @@ test("preset layouts and interaction feedback differ without changing service or
       page.getByRole("combobox", { name: "Tags", exact: true }),
     ).toBeFocused();
     await page.keyboard.press("Tab");
+    for (const name of ["Customize homepage", "Arrange services"]) {
+      await expect(
+        page.getByRole("button", { name, exact: true }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+    }
     await expect(page.locator(".collection-toggle").first()).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(first).toBeFocused();
   }
   expect(geometrySignatures.size).toBe(layouts.length);
   expect(miniatures.size).toBe(layouts.length);
+  expect(canvases.size).toBe(layouts.length);
+  expect(typefaces.size).toBe(layouts.length);
+  expect(buttons.size).toBe(layouts.length);
 });
 
 test("all presets support RTL, large text and landscape on the built application", async ({

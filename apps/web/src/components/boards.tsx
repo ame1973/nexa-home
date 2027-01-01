@@ -196,7 +196,7 @@ export function BoardControls({ state, save, data, sorting, sort }: Controls) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   return (
-    <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+    <div className="board-toolbar">
       {state.items.length > 1 && (
         <nav aria-label={t("boards")} className="flex flex-wrap gap-2">
           {state.items.map((b, i) => (
@@ -288,7 +288,7 @@ export function BoardWidgets({
   return (
     <>
       {(has("clockWidget") || has("healthOverview")) && (
-        <div className="glass mt-5 flex flex-wrap items-center justify-center gap-5 rounded-xl p-4">
+        <div className="board-widgets glass mt-5 flex flex-wrap items-center justify-center gap-5 rounded-xl p-4">
           {has("clockWidget") && <Clock />}
           {has("healthOverview") && (
             <div
@@ -321,7 +321,7 @@ export function BoardWidgets({
             : [...board.visits].sort((a, b) => b.count - a.count);
         const links = rank.flatMap((v) => byId.get(v.id) ?? []).slice(0, 5);
         return (
-          <section key={key} className="collection mt-5">
+          <section key={key} className="visit-collection mt-5">
             <h2 className="mb-3 font-semibold">{t(key)}</h2>
             {links.length ? grid(links) : <span>—</span>}
           </section>
