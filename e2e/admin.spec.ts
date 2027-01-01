@@ -1,3 +1,4 @@
+import { layoutAndTargets } from "./accessibility";
 import AxeBuilder from "@axe-core/playwright";
 import { test, expect, seed, post, secretFill, password } from "./fixtures";
 import { fixtureId } from "../apps/web/src/test/fixtures";
@@ -229,4 +230,66 @@ test("settings retain revision conflicts and password rotation revokes another r
   } finally {
     await other.close();
   }
+});
+
+test("admin overview links, compact navigation and section shortcuts preserve the draft", async ({
+  page,
+  app,
+}) => {
+  await seed(page, app, 6);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(app.url + "/admin");
+  await page.getByRole("button", { name: "Collapse navigation" }).click();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Expand navigation" }),
+  ).toHaveAttribute("aria-expanded", "false");
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Services 6" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Services", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Add service" }).click();
+  const input = page.getByRole("textbox", { name: "Name", exact: true });
+  await input.fill("NAS");
+  const sections = page.getByRole("navigation", { name: "Jump to section" });
+  await sections.getByRole("button", { name: "Behavior" }).click();
+  await expect(page.getByRole("heading", { name: "Behavior" })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Save changes" }),
+  ).toBeInViewport();
+  await sections.getByRole("button", { name: "Basics" }).click();
+  await expect(input).toHaveValue("NAS");
+  await expect(input).toBeInViewport();
+});
+
+test("narrow service screens keep filtering, reset and keyboard reordering available", async ({
+  page,
+  app,
+}) => {
+  await seed(page, app, 6);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto(app.url + "/admin?view=services");
+  const filters = page.getByRole("button", { name: "Filters", exact: true });
+  await expect(filters).toHaveAttribute("aria-expanded", "false");
+  await filters.click();
+  await page.getByRole("combobox", { name: "Category", exact: true }).click();
+  await page.getByRole("option", { name: "Media", exact: true }).click();
+  await expect(page.getByText("2 services", { exact: true })).toBeVisible();
+  await layoutAndTargets(page);
+  await filters.click();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByText("6 services", { exact: true })).toBeVisible();
+  await page
+    .getByRole("button", { name: "Actions: Home Assistant" })
+    .press("Enter");
+  await page
+    .getByRole("menuitem", { name: "Move up", exact: true })
+    .press("Enter");
+  await expect(page.getByRole("table").getByRole("link").first()).toHaveText(
+    "Home Assistant",
+  );
+  await layoutAndTargets(page);
 });
