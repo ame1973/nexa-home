@@ -213,17 +213,17 @@ export const zhHans: Record<MessageKey, string> = {
     "在 iPhone 或 iPad 上，使用 Safari 打开此页面，点击分享，再选择「添加到主屏幕」。",
   installPrivacy:
     "此快捷方式不会缓存服务数据供离线使用；仍需联网，并按站点设置登录。",
-  notificationIntro: "将服务故障和恢复事件发送到服务器配置的可信 Webhook。",
-  notificationEnabled: "已配置 Webhook",
+  notificationIntro: "将服务故障、恢复和备份失败通知发送到所有已配置的接收端。",
+  notificationEnabled: "通知已开启",
   notificationThresholds:
     "连续失败 {failures} 次确认故障，连续成功 {recoveries} 次确认恢复。",
   notificationThresholdHint:
     "通过以下环境变量设置全站阈值并重启。当前状态和历史仍显示每次检查的结果。",
   notificationDisabled: "通知已关闭",
   notificationConfigure:
-    "在服务器环境中设置 NEXA_NOTIFICATION_WEBHOOK 并重启。除非在可信网络明确允许 HTTP，否则必须使用 HTTPS。",
+    "在服务器环境中设置 NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD 并重启。除非在可信网络明确允许 HTTP，否则必须使用 HTTPS。",
   notificationPrivacy:
-    "接收端会获得受监控服务的名称和 ID，包括隐藏服务；不会收到健康检查地址或浏览器凭据。Webhook 地址中的令牌会传给接收端，且可能出现在其访问日志中。",
+    "接收端可能收到受监控服务的名称和 ID，包括隐藏服务；不会收到健康检查地址或浏览器凭据。Webhook 地址中的令牌会传给接收端，且可能出现在其访问日志中。",
   notificationDelivery:
     "通知尽力发送，不会重试；队列和状态会在重启时清除。接收端成功响应也不保证后续送达。",
   notificationPending: "待发送：{count}",
@@ -233,7 +233,7 @@ export const zhHans: Record<MessageKey, string> = {
   notificationSent: "接收端响应成功",
   notificationFailed: "发送失败",
   notificationTest: "发送测试通知",
-  notificationConfirm: "向配置的接收端发送测试事件吗？测试不包含服务详情。",
+  notificationConfirm: "向所有已配置的接收端发送测试事件吗？测试不含服务详情。",
   notificationQueued: "测试已加入队列；请查看下方发送状态。",
   backupReminderTitle: "备份提醒",
   backupCapacityTitle: "可移植备份容量",

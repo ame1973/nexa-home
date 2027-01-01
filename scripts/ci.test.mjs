@@ -102,6 +102,8 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
     NEXA_TRUSTED_PROXY_CIDRS: "",
     NEXA_ALLOW_HTTP_COOKIE: "true",
     NEXA_NOTIFICATION_WEBHOOK: "",
+    NEXA_NOTIFICATION_NTFY: "",
+    NEXA_NOTIFICATION_DISCORD: "",
     NEXA_BACKUP_KEEP: "7",
     NEXA_BACKUP_DIR: "/data/backups",
     NEXA_NOTIFICATION_ALLOW_HTTP: "false",

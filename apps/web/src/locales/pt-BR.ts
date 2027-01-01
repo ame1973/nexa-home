@@ -236,17 +236,17 @@ export const ptBR: Record<MessageKey, string> = {
   installPrivacy:
     "Este atalho não armazena serviços para uso off-line. Uma conexão e, quando necessário, o acesso à conta continuam sendo exigidos.",
   notificationIntro:
-    "Envie falhas e recuperações dos serviços a um webhook confiável configurado no servidor.",
-  notificationEnabled: "Webhook configurado",
+    "Envie avisos de interrupção, recuperação e falha de backup a todos os destinos configurados.",
+  notificationEnabled: "Notificações ativadas",
   notificationThresholds:
     "Confirme uma falha após {failures} erros consecutivos e a recuperação após {recoveries} sucessos consecutivos.",
   notificationThresholdHint:
     "Defina esses valores globais com as variáveis de ambiente abaixo e reinicie. O estado atual e o histórico continuam exibindo cada verificação.",
   notificationDisabled: "Notificações desativadas",
   notificationConfigure:
-    "Defina NEXA_NOTIFICATION_WEBHOOK no ambiente do servidor e reinicie. HTTPS é obrigatório, a menos que HTTP seja explicitamente permitido em uma rede confiável.",
+    "Defina NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD no ambiente do servidor e reinicie. HTTPS é obrigatório, a menos que HTTP seja explicitamente permitido em uma rede confiável.",
   notificationPrivacy:
-    "O destinatário recebe o nome e o ID dos serviços monitorados, inclusive os ocultos. URLs de verificação e credenciais do navegador não são enviados. Um token na URL do webhook chega ao destinatário e pode aparecer nos registros de acesso.",
+    "O destinatário pode receber o nome e o ID dos serviços monitorados, inclusive os ocultos. URLs de verificação e credenciais do navegador não são enviados. Um token na URL do webhook chega ao destinatário e pode aparecer nos registros de acesso.",
   notificationDelivery:
     "A entrega é de melhor esforço, sem novas tentativas; a fila e o estado são perdidos ao reiniciar. Uma resposta bem-sucedida não garante a entrega posterior.",
   notificationPending: "Pendentes: {count}",
@@ -257,7 +257,7 @@ export const ptBR: Record<MessageKey, string> = {
   notificationFailed: "Falha na entrega",
   notificationTest: "Enviar notificação de teste",
   notificationConfirm:
-    "Enviar um evento de teste ao destinatário configurado? Ele não inclui detalhes de serviços.",
+    "Enviar um teste a todos os destinos configurados? Ele não inclui detalhes do serviço.",
   notificationQueued: "Teste na fila; confira o estado da entrega abaixo.",
   backupReminderTitle: "Lembrete de backup",
   backupCapacityTitle: "Capacidade do backup portátil",

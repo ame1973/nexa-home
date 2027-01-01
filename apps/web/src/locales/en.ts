@@ -231,17 +231,17 @@ export const en = {
   installPrivacy:
     "This shortcut does not cache services for offline use. A connection and any required sign-in are still needed.",
   notificationIntro:
-    "Send service outages and recoveries to a trusted webhook configured on the server.",
-  notificationEnabled: "Webhook configured",
+    "Send outage, recovery and backup failure alerts to all configured destinations.",
+  notificationEnabled: "Notifications enabled",
   notificationThresholds:
     "Confirm an outage after {failures} consecutive failures and recovery after {recoveries} consecutive successes.",
   notificationThresholdHint:
     "Set these server-wide values using the environment variables below and restart. Current status and history still show individual checks.",
   notificationDisabled: "Notifications are off",
   notificationConfigure:
-    "Set NEXA_NOTIFICATION_WEBHOOK in the server environment and restart. HTTPS is required unless HTTP is explicitly allowed on a trusted network.",
+    "Set NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD in the server environment and restart. HTTPS is required unless HTTP is explicitly allowed on a trusted network.",
   notificationPrivacy:
-    "The receiver gets the name and ID of monitored services, including hidden services. Health URLs and browser credentials are not sent. A token in the webhook URL reaches the receiver and may appear in its access logs.",
+    "Destinations can receive the name and ID of monitored services, including hidden services. Health URLs and browser credentials are not sent. A token in the webhook URL reaches the receiver and may appear in its access logs.",
   notificationDelivery:
     "Delivery is best-effort: there are no retries, and queued events and status are lost on restart. A successful response does not guarantee downstream delivery.",
   notificationPending: "Pending: {count}",
@@ -252,7 +252,7 @@ export const en = {
   notificationFailed: "Delivery failed",
   notificationTest: "Send test notification",
   notificationConfirm:
-    "Send a test event to the configured receiver? This does not include service details.",
+    "Send a test event to every configured destination? This does not include service details.",
   notificationQueued: "Test queued; check the delivery status below.",
   backupReminderTitle: "Backup reminder",
   backupCapacityTitle: "Portable backup capacity",

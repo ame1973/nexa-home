@@ -237,17 +237,17 @@ export const fr: Record<MessageKey, string> = {
   installPrivacy:
     "Ce raccourci ne met pas les services en cache pour un usage hors ligne. Une connexion et, si nécessaire, une authentification restent requises.",
   notificationIntro:
-    "Envoyez les pannes et rétablissements des services à un webhook de confiance configuré sur le serveur.",
-  notificationEnabled: "Webhook configuré",
+    "Signaler les pannes, les rétablissements et les échecs de sauvegarde à tous les destinataires configurés.",
+  notificationEnabled: "Notifications activées",
   notificationThresholds:
     "Confirmer une panne après {failures} échecs consécutifs et un rétablissement après {recoveries} réussites consécutives.",
   notificationThresholdHint:
     "Définissez ces valeurs globales avec les variables d’environnement ci-dessous et redémarrez. L’état et l’historique affichent chaque contrôle.",
   notificationDisabled: "Notifications désactivées",
   notificationConfigure:
-    "Définissez NEXA_NOTIFICATION_WEBHOOK dans l’environnement du serveur et redémarrez. HTTPS est requis, sauf autorisation explicite de HTTP sur un réseau de confiance.",
+    "Définissez NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD dans l’environnement du serveur et redémarrez. HTTPS est requis, sauf autorisation explicite de HTTP sur un réseau de confiance.",
   notificationPrivacy:
-    "Le destinataire reçoit le nom et l’ID des services surveillés, y compris masqués. Les URL de santé et les identifiants du navigateur ne sont pas envoyés. Un jeton dans l’URL du webhook est transmis au destinataire et peut figurer dans ses journaux d’accès.",
+    "Le destinataire peut recevoir le nom et l’ID des services surveillés, y compris masqués. Les URL de santé et les identifiants du navigateur ne sont pas envoyés. Un jeton dans l’URL du webhook est transmis au destinataire et peut figurer dans ses journaux d’accès.",
   notificationDelivery:
     "L’envoi est sans garantie et sans nouvelle tentative ; la file et l’état sont perdus au redémarrage. Une réponse réussie ne garantit pas la distribution ultérieure.",
   notificationPending: "En attente : {count}",
@@ -258,7 +258,7 @@ export const fr: Record<MessageKey, string> = {
   notificationFailed: "Échec de l’envoi",
   notificationTest: "Envoyer une notification de test",
   notificationConfirm:
-    "Envoyer un événement de test au destinataire configuré ? Il ne contient aucun détail de service.",
+    "Envoyer un test à tous les destinataires configurés ? Il ne contient aucun détail sur les services.",
   notificationQueued: "Test ajouté à la file ; consultez l’état ci-dessous.",
   backupReminderTitle: "Rappel de sauvegarde",
   backupCapacityTitle: "Capacité de la sauvegarde portable",

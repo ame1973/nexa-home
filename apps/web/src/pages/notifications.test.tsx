@@ -20,7 +20,11 @@ it("explains disabled notifications without offering a test", async () => {
   expect(
     await screen.findByRole("heading", { name: "Notifications are off" }),
   ).toBeVisible();
-  expect(screen.getByText(/NEXA_NOTIFICATION_WEBHOOK/)).toBeVisible();
+  for (const key of ["WEBHOOK", "NTFY", "DISCORD"]) {
+    expect(
+      screen.getByText(new RegExp("NEXA_NOTIFICATION_" + key)),
+    ).toBeVisible();
+  }
   expect(
     screen.queryByRole("button", { name: "Send test notification" }),
   ).not.toBeInTheDocument();
@@ -59,6 +63,7 @@ it("confirms test delivery and refreshes sanitized status", async () => {
   expect(screen.getByText("NEXA_NOTIFICATION_FAILURE_THRESHOLD")).toBeVisible();
   await user.click(testButton);
   let dialog = screen.getByRole("alertdialog");
+  expect(dialog).toHaveTextContent("every configured destination");
   await user.click(within(dialog).getByRole("button", { name: "Cancel" }));
   expect(requests).toBe(0);
   await user.click(testButton);

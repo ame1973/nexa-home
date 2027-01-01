@@ -231,17 +231,17 @@ export const hi: Record<MessageKey, string> = {
   installPrivacy:
     "यह शॉर्टकट ऑफ़लाइन उपयोग के लिए सेवाओं का डेटा संग्रहित नहीं करता। कनेक्शन और आवश्यक होने पर साइन इन करना अब भी ज़रूरी है।",
   notificationIntro:
-    "सेवा की विफलता और बहाली की सूचना सर्वर पर कॉन्फ़िगर किए गए विश्वसनीय Webhook को भेजें।",
-  notificationEnabled: "Webhook कॉन्फ़िगर है",
+    "सेवा बंद होने, फिर से चालू होने और बैकअप विफल होने की सूचना सभी तय गंतव्यों पर भेजें।",
+  notificationEnabled: "सूचनाएँ चालू हैं",
   notificationThresholds:
     "लगातार {failures} विफलताओं पर खराबी और लगातार {recoveries} सफलताओं पर बहाली की पुष्टि करें।",
   notificationThresholdHint:
     "नीचे दिए परिवेश चर से पूरे सर्वर की सीमा तय करें और पुनः आरंभ करें। वर्तमान स्थिति और इतिहास में हर जाँच दिखती है।",
   notificationDisabled: "सूचनाएँ बंद हैं",
   notificationConfigure:
-    "सर्वर परिवेश में NEXA_NOTIFICATION_WEBHOOK सेट करें और पुनः आरंभ करें। विश्वसनीय नेटवर्क पर HTTP को स्पष्ट अनुमति न हो तो HTTPS आवश्यक है।",
+    "सर्वर परिवेश में NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD सेट करें और पुनः आरंभ करें। विश्वसनीय नेटवर्क पर HTTP को स्पष्ट अनुमति न हो तो HTTPS आवश्यक है।",
   notificationPrivacy:
-    "प्राप्तकर्ता को छिपी सेवाओं सहित निगरानी वाली सेवाओं का नाम और ID मिलता है। स्वास्थ्य जाँच URL या ब्राउज़र क्रेडेंशियल नहीं भेजे जाते। Webhook URL में मौजूद टोकन प्राप्तकर्ता तक पहुँचता है और उसके एक्सेस लॉग में दिख सकता है।",
+    "प्राप्तकर्ता को छिपी सेवाओं सहित निगरानी वाली सेवाओं का नाम और ID मिल सकता है। स्वास्थ्य जाँच URL या ब्राउज़र क्रेडेंशियल नहीं भेजे जाते। Webhook URL में मौजूद टोकन प्राप्तकर्ता तक पहुँचता है और उसके एक्सेस लॉग में दिख सकता है।",
   notificationDelivery:
     "डिलीवरी का सर्वोत्तम प्रयास किया जाता है, दोबारा प्रयास नहीं होता; पुनः आरंभ पर कतार और स्थिति मिट जाती है। सफल जवाब आगे की डिलीवरी की गारंटी नहीं है।",
   notificationPending: "प्रतीक्षा में: {count}",
@@ -252,7 +252,7 @@ export const hi: Record<MessageKey, string> = {
   notificationFailed: "डिलीवरी विफल",
   notificationTest: "परीक्षण सूचना भेजें",
   notificationConfirm:
-    "कॉन्फ़िगर प्राप्तकर्ता को परीक्षण घटना भेजें? इसमें सेवा का विवरण शामिल नहीं होगा।",
+    "क्या सभी तय गंतव्यों पर परीक्षण सूचना भेजें? इसमें सेवा का विवरण नहीं होता।",
   notificationQueued: "परीक्षण कतार में है; नीचे डिलीवरी स्थिति देखें।",
   backupReminderTitle: "बैकअप अनुस्मारक",
   backupCapacityTitle: "पोर्टेबल बैकअप क्षमता",
@@ -299,7 +299,8 @@ export const hi: Record<MessageKey, string> = {
   presetDownloadTools: "डाउनलोड प्रबंधन",
   presetBackupRecovery: "बैकअप और पुनर्प्राप्ति",
   presetGeneralSelfHosted: "स्व-होस्ट की गई वेब सेवा",
-  serviceCatalogCommercial: "स्रोत में व्यावसायिक या स्वामित्व वाला बताया गया है",
+  serviceCatalogCommercial:
+    "स्रोत में व्यावसायिक या स्वामित्व वाला बताया गया है",
   serviceCatalogOpenSource: "स्रोत में ओपन-सोर्स लाइसेंस बताया गया है",
   serviceCatalogSearchHint: "कैटलॉग में अन्य ऐप खोजने के लिए खोजें।",
   serviceCatalogUnverified: "लाइसेंस सत्यापित नहीं",

@@ -233,17 +233,17 @@ export const ko: Record<MessageKey, string> = {
   installPrivacy:
     "이 바로가기는 오프라인용 서비스 데이터를 저장하지 않습니다. 연결과 필요한 경우 로그인이 필요합니다.",
   notificationIntro:
-    "서비스 장애와 복구를 서버에 설정한 신뢰할 수 있는 Webhook으로 보냅니다.",
-  notificationEnabled: "Webhook 설정됨",
+    "설정한 모든 수신처에 서비스 장애, 복구 및 백업 실패 알림을 보냅니다.",
+  notificationEnabled: "알림 켜짐",
   notificationThresholds:
     "연속 {failures}회 실패하면 장애, 연속 {recoveries}회 성공하면 복구로 확정합니다.",
   notificationThresholdHint:
     "아래 환경 변수로 전체 기준을 설정하고 다시 시작하세요. 현재 상태와 기록에는 각 확인 결과가 표시됩니다.",
   notificationDisabled: "알림이 꺼져 있습니다",
   notificationConfigure:
-    "서버 환경에 NEXA_NOTIFICATION_WEBHOOK을 설정하고 다시 시작하세요. 신뢰할 수 있는 네트워크에서 HTTP를 명시적으로 허용한 경우가 아니면 HTTPS가 필요합니다.",
+    "서버 환경에 NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD을 설정하고 다시 시작하세요. 신뢰할 수 있는 네트워크에서 HTTP를 명시적으로 허용한 경우가 아니면 HTTPS가 필요합니다.",
   notificationPrivacy:
-    "수신자는 숨겨진 서비스를 포함한 모니터링 서비스의 이름과 ID를 받습니다. 상태 확인 URL이나 브라우저 인증 정보는 전송되지 않습니다. Webhook URL의 토큰은 수신자에게 전달되며 접근 로그에 남을 수 있습니다.",
+    "수신자는 숨겨진 서비스를 포함한 모니터링 서비스의 이름과 ID를 받을 수 있습니다. 상태 확인 URL이나 브라우저 인증 정보는 전송되지 않습니다. Webhook URL의 토큰은 수신자에게 전달되며 접근 로그에 남을 수 있습니다.",
   notificationDelivery:
     "전송은 최선형이며 재시도하지 않습니다. 재시작하면 대기열과 상태가 지워집니다. 수신자의 성공 응답이 이후 전달을 보장하지는 않습니다.",
   notificationPending: "대기 중: {count}",
@@ -254,7 +254,7 @@ export const ko: Record<MessageKey, string> = {
   notificationFailed: "전송 실패",
   notificationTest: "테스트 알림 보내기",
   notificationConfirm:
-    "설정된 수신자에게 테스트 이벤트를 보낼까요? 서비스 세부 정보는 포함되지 않습니다.",
+    "설정한 모든 수신처에 테스트 알림을 보낼까요? 서비스 세부 정보는 포함되지 않습니다.",
   notificationQueued:
     "테스트가 대기열에 추가되었습니다. 아래 전송 상태를 확인하세요.",
   backupReminderTitle: "백업 알림",

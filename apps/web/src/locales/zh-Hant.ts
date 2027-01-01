@@ -214,17 +214,17 @@ export const zhHant: Record<MessageKey, string> = {
     "在 iPhone 或 iPad 上，使用 Safari 開啟此頁，點選分享，再選擇「加入主畫面」。",
   installPrivacy:
     "此捷徑不會為離線使用快取服務資料；仍須連線，並依站台設定登入。",
-  notificationIntro: "將服務故障與復原事件傳送至伺服器設定的可信 Webhook。",
-  notificationEnabled: "已設定 Webhook",
+  notificationIntro: "將服務故障、復原和備份失敗通知傳送至所有已設定的接收端。",
+  notificationEnabled: "通知已開啟",
   notificationThresholds:
     "連續失敗 {failures} 次確認故障，連續成功 {recoveries} 次確認復原。",
   notificationThresholdHint:
     "以以下環境變數設定全站門檻並重新啟動。目前狀態與歷史仍顯示每次檢查的結果。",
   notificationDisabled: "通知已關閉",
   notificationConfigure:
-    "在伺服器環境中設定 NEXA_NOTIFICATION_WEBHOOK 並重新啟動。除非在可信網路明確允許 HTTP，否則必須使用 HTTPS。",
+    "在伺服器環境中設定 NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD 並重新啟動。除非在可信網路明確允許 HTTP，否則必須使用 HTTPS。",
   notificationPrivacy:
-    "接收端會取得受監控服務的名稱與 ID，包括隱藏服務；不會收到健康檢查網址或瀏覽器憑證。Webhook 網址中的權杖會傳給接收端，並可能出現在其存取日誌中。",
+    "接收端可能收到受監控服務的名稱與 ID，包括隱藏服務；不會收到健康檢查網址或瀏覽器憑證。Webhook 網址中的權杖會傳給接收端，並可能出現在其存取日誌中。",
   notificationDelivery:
     "通知採盡力傳送，不會重試；佇列與狀態會在重新啟動時清除。接收端成功回應也不保證後續送達。",
   notificationPending: "待傳送：{count}",
@@ -235,7 +235,7 @@ export const zhHant: Record<MessageKey, string> = {
   notificationFailed: "傳送失敗",
   notificationTest: "傳送測試通知",
   notificationConfirm:
-    "要傳送測試事件至設定的接收端嗎？測試不包含服務詳細資料。",
+    "要向所有已設定的接收端傳送測試事件嗎？測試不含服務詳情。",
   notificationQueued: "測試已加入佇列；請查看下方傳送狀態。",
   backupReminderTitle: "備份提醒",
   backupCapacityTitle: "可攜式備份容量",

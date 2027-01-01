@@ -19,9 +19,11 @@ const (
 )
 
 type Config struct {
-	BackupDir      string
-	BackupSchedule string
-	BackupKeep     int
+	BackupDir           string
+	BackupSchedule      string
+	BackupKeep          int
+	NotificationNtfy    string
+	NotificationDiscord string
 
 	HealthConcurrency             int
 	Listen                        string
@@ -113,6 +115,8 @@ func Load(getenv func(string) string) (Config, error) {
 		}
 		c.BackupKeep = keep
 	}
+	c.NotificationNtfy = getenv("NEXA_NOTIFICATION_NTFY")
+	c.NotificationDiscord = getenv("NEXA_NOTIFICATION_DISCORD")
 	c.NotificationWebhook = getenv("NEXA_NOTIFICATION_WEBHOOK")
 	if value := getenv("NEXA_NOTIFICATION_ALLOW_HTTP"); value != "" {
 		if value != "true" && value != "false" {

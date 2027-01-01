@@ -234,17 +234,17 @@ export const ja: Record<MessageKey, string> = {
   installPrivacy:
     "このショートカットはオフライン用にサービスデータを保存しません。接続と、必要に応じたログインが必要です。",
   notificationIntro:
-    "サービスの障害と復旧を、サーバーに設定した信頼できる Webhook に送信します。",
-  notificationEnabled: "Webhook 設定済み",
+    "サービスの障害や復旧、バックアップの失敗を設定済みのすべての宛先に通知します。",
+  notificationEnabled: "通知はオンです",
   notificationThresholds:
     "{failures} 回連続で失敗すると障害、{recoveries} 回連続で成功すると復旧を確定します。",
   notificationThresholdHint:
     "以下の環境変数で全体のしきい値を設定し、再起動してください。現在の状態と履歴には各チェックの結果を表示します。",
   notificationDisabled: "通知はオフです",
   notificationConfigure:
-    "サーバー環境で NEXA_NOTIFICATION_WEBHOOK を設定し、再起動してください。信頼できるネットワークで明示的に HTTP を許可した場合を除き、HTTPS が必要です。",
+    "サーバー環境で NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD を設定し、再起動してください。信頼できるネットワークで明示的に HTTP を許可した場合を除き、HTTPS が必要です。",
   notificationPrivacy:
-    "受信先には非表示サービスを含む監視対象の名前と ID が送られます。ヘルスチェック URL やブラウザーの認証情報は送られません。Webhook URL のトークンは受信先に送信され、アクセスログに記録される場合があります。",
+    "受信先には非表示サービスを含む監視対象の名前と ID が送られる場合があります。ヘルスチェック URL やブラウザーの認証情報は送られません。Webhook URL のトークンは受信先に送信され、アクセスログに記録される場合があります。",
   notificationDelivery:
     "送信はベストエフォートで、再試行はありません。再起動時にキューと状態は消去されます。受信先の成功応答はその後の配信を保証しません。",
   notificationPending: "送信待ち：{count}",
@@ -255,7 +255,7 @@ export const ja: Record<MessageKey, string> = {
   notificationFailed: "送信に失敗しました",
   notificationTest: "テスト通知を送信",
   notificationConfirm:
-    "設定済みの受信先にテストイベントを送信しますか？サービスの詳細は含まれません。",
+    "設定済みのすべての宛先にテスト通知を送信しますか？サービスの詳細は含まれません。",
   notificationQueued:
     "テストをキューに追加しました。下の送信状態を確認してください。",
   backupReminderTitle: "バックアップのリマインダー",

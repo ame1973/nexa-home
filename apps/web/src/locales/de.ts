@@ -236,17 +236,17 @@ export const de: Record<MessageKey, string> = {
   installPrivacy:
     "Diese Verknüpfung speichert keine Dienste für die Offline-Nutzung. Eine Verbindung und gegebenenfalls eine Anmeldung bleiben erforderlich.",
   notificationIntro:
-    "Sende Ausfälle und Wiederherstellungen an einen vertrauenswürdigen, auf dem Server konfigurierten Webhook.",
-  notificationEnabled: "Webhook konfiguriert",
+    "Ausfälle, Wiederherstellungen und fehlgeschlagene Sicherungen an alle konfigurierten Ziele melden.",
+  notificationEnabled: "Benachrichtigungen sind aktiv",
   notificationThresholds:
     "Ein Ausfall wird nach {failures} aufeinanderfolgenden Fehlschlägen und die Wiederherstellung nach {recoveries} Erfolgen bestätigt.",
   notificationThresholdHint:
     "Setze diese globalen Werte mit den folgenden Umgebungsvariablen und starte neu. Aktueller Zustand und Verlauf zeigen weiterhin jede Prüfung.",
   notificationDisabled: "Benachrichtigungen sind aus",
   notificationConfigure:
-    "Setze NEXA_NOTIFICATION_WEBHOOK in der Serverumgebung und starte neu. HTTPS ist erforderlich, außer HTTP wurde in einem vertrauenswürdigen Netz ausdrücklich erlaubt.",
+    "Setze NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD in der Serverumgebung und starte neu. HTTPS ist erforderlich, außer HTTP wurde in einem vertrauenswürdigen Netz ausdrücklich erlaubt.",
   notificationPrivacy:
-    "Der Empfänger erhält Namen und ID überwachter Dienste, auch versteckter Dienste. Prüf-URLs und Browser-Zugangsdaten werden nicht gesendet. Ein Token in der Webhook-URL gelangt zum Empfänger und kann in dessen Zugriffsprotokollen stehen.",
+    "Empfänger können Namen und IDs überwachter Dienste erhalten, auch bei ausgeblendeten Diensten. Prüf-URLs und Browser-Zugangsdaten werden nicht gesendet. Ein Token in der Webhook-URL gelangt zum Empfänger und kann in dessen Zugriffsprotokollen stehen.",
   notificationDelivery:
     "Die Zustellung erfolgt ohne Garantie und Wiederholung; Warteschlange und Status gehen beim Neustart verloren. Eine erfolgreiche Antwort garantiert keine weitere Zustellung.",
   notificationPending: "Ausstehend: {count}",
@@ -257,7 +257,7 @@ export const de: Record<MessageKey, string> = {
   notificationFailed: "Zustellung fehlgeschlagen",
   notificationTest: "Testbenachrichtigung senden",
   notificationConfirm:
-    "Ein Testereignis an den konfigurierten Empfänger senden? Es enthält keine Dienstdetails.",
+    "Test an alle konfigurierten Ziele senden? Er enthält keine Dienstdetails.",
   notificationQueued: "Test eingereiht; prüfe den Zustellstatus unten.",
   backupReminderTitle: "Sicherungserinnerung",
   backupCapacityTitle: "Kapazität der portablen Sicherung",

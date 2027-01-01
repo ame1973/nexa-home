@@ -194,3 +194,40 @@ func TestQueuedNotificationGuardIsCheckedAtDelivery(t *testing.T) {
 		t.Fatalf("stale queued notification was sent: received=%d", received.Load())
 	}
 }
+
+func TestFanOutIncludesAllChannelsAfterFailure(t *testing.T) {
+	var received atomic.Int32
+	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		switch r.URL.Path {
+		case "/discord":
+			if !strings.Contains(string(body), `"allowed_mentions":{"parse":[]}`) {
+				t.Error("mentions enabled")
+			}
+		case "/ntfy":
+			if !strings.HasPrefix(r.Header.Get("Content-Type"), "text/plain") || !strings.Contains(string(body), "backup_failed") {
+				t.Error("bad ntfy message")
+			}
+		default:
+			w.WriteHeader(503)
+		}
+		received.Add(1)
+	}))
+	defer receiver.Close()
+	c := config.Config{NotificationAllowHTTP: true, NotificationWebhook: receiver.URL, NotificationNtfy: receiver.URL + "/ntfy", NotificationDiscord: receiver.URL + "/discord"}
+	d, err := New(t.Context(), c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer d.Close()
+	d.deliver(Event{Event: "backup_failed"})
+	status := d.Snapshot()
+	if received.Load() != 3 || status.LastResult != "failed" || status.HTTPStatus == nil || *status.HTTPStatus != 503 {
+		t.Fatalf("missing fanout or masked failure: %+v", status)
+	}
+	c.NotificationWebhook = ""
+	c.NotificationAllowHTTP = false
+	if err := ValidateConfig(c); err == nil || strings.Contains(err.Error(), receiver.URL) {
+		t.Fatal("destination validation")
+	}
+}

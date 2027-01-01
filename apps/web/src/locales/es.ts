@@ -235,17 +235,17 @@ export const es: Record<MessageKey, string> = {
   installPrivacy:
     "Este acceso directo no guarda servicios para uso sin conexión. Se necesita conexión y, si corresponde, iniciar sesión.",
   notificationIntro:
-    "Envía las caídas y recuperaciones de servicios a un webhook de confianza configurado en el servidor.",
-  notificationEnabled: "Webhook configurado",
+    "Envía avisos de caídas, recuperaciones y fallos de copia de seguridad a todos los destinos configurados.",
+  notificationEnabled: "Notificaciones activadas",
   notificationThresholds:
     "Confirma una caída tras {failures} fallos consecutivos y la recuperación tras {recoveries} aciertos consecutivos.",
   notificationThresholdHint:
     "Configura estos valores globales con las variables de entorno siguientes y reinicia. El estado actual y el historial muestran cada comprobación.",
   notificationDisabled: "Notificaciones desactivadas",
   notificationConfigure:
-    "Configura NEXA_NOTIFICATION_WEBHOOK en el entorno del servidor y reinicia. Se requiere HTTPS salvo que HTTP se permita explícitamente en una red de confianza.",
+    "Configura NEXA_NOTIFICATION_WEBHOOK / NEXA_NOTIFICATION_NTFY / NEXA_NOTIFICATION_DISCORD en el entorno del servidor y reinicia. Se requiere HTTPS salvo que HTTP se permita explícitamente en una red de confianza.",
   notificationPrivacy:
-    "El receptor recibe el nombre y el ID de los servicios supervisados, incluidos los ocultos. No se envían las URL de comprobación ni las credenciales del navegador. Un token en la URL del webhook llega al receptor y puede aparecer en sus registros de acceso.",
+    "El receptor puede recibir el nombre y el ID de los servicios supervisados, incluidos los ocultos. No se envían las URL de comprobación ni las credenciales del navegador. Un token en la URL del webhook llega al receptor y puede aparecer en sus registros de acceso.",
   notificationDelivery:
     "La entrega es de mejor esfuerzo, sin reintentos; la cola y el estado se pierden al reiniciar. Una respuesta correcta no garantiza la entrega posterior.",
   notificationPending: "Pendientes: {count}",
@@ -256,7 +256,7 @@ export const es: Record<MessageKey, string> = {
   notificationFailed: "Error de entrega",
   notificationTest: "Enviar notificación de prueba",
   notificationConfirm:
-    "¿Enviar un evento de prueba al receptor configurado? No incluye detalles de servicios.",
+    "¿Enviar una prueba a todos los destinos configurados? No incluye datos del servicio.",
   notificationQueued: "Prueba en cola; consulta el estado de entrega abajo.",
   backupReminderTitle: "Recordatorio de copias",
   backupCapacityTitle: "Capacidad de la copia portátil",

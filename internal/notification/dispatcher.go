@@ -56,7 +56,7 @@ type Status struct {
 type Dispatcher struct {
 	ctx               context.Context
 	cancel            context.CancelFunc
-	url               string
+	targets           []destination
 	failureThreshold  int
 	recoveryThreshold int
 	transport         *http.Transport
@@ -68,16 +68,30 @@ type Dispatcher struct {
 	status            Status
 }
 
-func webhookURL(c config.Config) (string, error) {
-	if c.NotificationWebhook == "" {
-		return "", nil
+type destination struct{ channel, url string }
+
+func destinations(c config.Config) ([]destination, error) {
+	var result []destination
+	for _, d := range []destination{{"webhook", c.NotificationWebhook}, {"ntfy", c.NotificationNtfy}, {"discord", c.NotificationDiscord}} {
+		if d.url == "" {
+			continue
+		}
+		value, err := webhookURL(d.url, c.NotificationAllowHTTP)
+		if err != nil {
+			return nil, errors.New(d.channel + ": " + err.Error())
+		}
+		result = append(result, destination{d.channel, value})
 	}
-	value, err := security.URL(c.NotificationWebhook)
-	if err != nil || strings.Contains(c.NotificationWebhook, "#") {
-		return "", errors.New("NEXA_NOTIFICATION_WEBHOOK must be a valid HTTP(S) URL without userinfo or a fragment")
+	return result, nil
+}
+
+func webhookURL(endpoint string, allowHTTP bool) (string, error) {
+	value, err := security.URL(endpoint)
+	if err != nil || strings.Contains(endpoint, "#") {
+		return "", errors.New("notification destination must be a valid HTTP(S) URL without userinfo or a fragment")
 	}
 	parsed, err := url.Parse(value)
-	if err != nil || (parsed.Scheme == "http" && !c.NotificationAllowHTTP) {
+	if err != nil || (parsed.Scheme == "http" && !allowHTTP) {
 		return "", errors.New("HTTP notification webhooks require explicit NEXA_NOTIFICATION_ALLOW_HTTP=true")
 	}
 	return value, nil
@@ -95,7 +109,7 @@ func threshold(value int) (int, error) {
 
 // ValidateConfig never returns the configured endpoint or its contents.
 func ValidateConfig(c config.Config) error {
-	if _, err := webhookURL(c); err != nil {
+	if _, err := destinations(c); err != nil {
 		return err
 	}
 	if _, err := threshold(c.NotificationFailureThreshold); err != nil {
@@ -106,7 +120,7 @@ func ValidateConfig(c config.Config) error {
 }
 
 func New(ctx context.Context, c config.Config) (*Dispatcher, error) {
-	destination, err := webhookURL(c)
+	destination, err := destinations(c)
 	if err != nil {
 		return nil, err
 	}
@@ -120,10 +134,10 @@ func New(ctx context.Context, c config.Config) (*Dispatcher, error) {
 	}
 	workerContext, cancel := context.WithCancel(ctx)
 	n := &Dispatcher{
-		ctx: workerContext, cancel: cancel, url: destination, failureThreshold: failure, recoveryThreshold: recovery,
-		status: Status{Enabled: destination != "", LastResult: "none", FailureThreshold: failure, RecoveryThreshold: recovery},
+		ctx: workerContext, cancel: cancel, targets: destination, failureThreshold: failure, recoveryThreshold: recovery,
+		status: Status{Enabled: len(destination) > 0, LastResult: "none", FailureThreshold: failure, RecoveryThreshold: recovery},
 	}
-	if destination == "" {
+	if len(destination) == 0 {
 		return n, nil
 	}
 	n.queue = make(chan Event, queueSize)
@@ -134,10 +148,10 @@ func New(ctx context.Context, c config.Config) (*Dispatcher, error) {
 	return n, nil
 }
 
-func (n *Dispatcher) Enabled() bool { return n.url != "" }
+func (n *Dispatcher) Enabled() bool { return len(n.targets) > 0 }
 
 func (n *Dispatcher) Enqueue(event Event) bool {
-	if n.url == "" || n.ctx.Err() != nil {
+	if !n.Enabled() || n.ctx.Err() != nil {
 		return false
 	}
 	n.mu.Lock()
@@ -161,7 +175,7 @@ func (n *Dispatcher) Snapshot() Status {
 }
 
 func (n *Dispatcher) Test() error {
-	if n.url == "" {
+	if !n.Enabled() {
 		return ErrDisabled
 	}
 	now := time.Now()
@@ -205,28 +219,17 @@ func (n *Dispatcher) run() {
 }
 
 func (n *Dispatcher) deliver(event Event) {
-	// Queued health events can become stale before delivery; in-flight requests
-	// cannot be recalled once this check has passed.
-	if event.Allow != nil && !event.Allow() {
-		return
-	}
-	body, err := json.Marshal(event)
-	if err != nil {
-		return
-	}
-	request, err := http.NewRequestWithContext(n.ctx, http.MethodPost, n.url, bytes.NewReader(body))
-	if err != nil {
-		return
-	}
-	request.Header.Set("Content-Type", "application/json")
-	request.Header.Set("User-Agent", "Nexa-Home-Notification")
-	response, requestErr := n.client.Do(request)
-	status, result := 0, "failed"
-	if requestErr == nil {
-		status = response.StatusCode
-		response.Body.Close()
-		if status >= 200 && status < 300 {
-			result = "sent"
+	result, status := "sent", 0
+	for _, d := range n.targets {
+		if n.ctx.Err() != nil || (event.Allow != nil && !event.Allow()) {
+			return
+		}
+		code := n.send(d, event)
+		if result != "failed" {
+			status = code
+			if code < 200 || code >= 300 {
+				result = "failed"
+			}
 		}
 	}
 	if n.ctx.Err() != nil {
@@ -248,4 +251,38 @@ func (n *Dispatcher) Close() {
 	if n.transport != nil {
 		n.transport.CloseIdleConnections()
 	}
+}
+
+func (n *Dispatcher) send(d destination, e Event) int {
+	var body []byte
+	contentType := "application/json"
+	message := "Nexa Home · " + e.Event
+	if e.ServiceName != nil {
+		message += " · " + *e.ServiceName
+	}
+	if e.Reason != nil {
+		message += " · " + *e.Reason
+	}
+	message += " · " + e.OccurredAt
+	switch d.channel {
+	case "ntfy":
+		contentType = "text/plain; charset=utf-8"
+		body = []byte(message)
+	case "discord":
+		body, _ = json.Marshal(map[string]any{"content": message, "allowed_mentions": map[string]any{"parse": []string{}}})
+	default:
+		body, _ = json.Marshal(e)
+	}
+	req, err := http.NewRequestWithContext(n.ctx, http.MethodPost, d.url, bytes.NewReader(body))
+	if err != nil {
+		return 0
+	}
+	req.Header.Set("Content-Type", contentType)
+	req.Header.Set("User-Agent", "Nexa-Home-Notification")
+	res, err := n.client.Do(req)
+	if err != nil {
+		return 0
+	}
+	res.Body.Close()
+	return res.StatusCode
 }

@@ -26,10 +26,11 @@ test.describe("configured webhook", () => {
     await loginUI(page, app);
     await page.goto(`${app.url}/admin/notifications`);
     await expect(
-      page.getByRole("heading", { name: "Webhook configured" }),
+      page.getByRole("heading", { name: "Notifications enabled" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "Send test notification" }).click();
     const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText("every configured destination");
     await expect(
       dialog.getByText(/does not include service details/),
     ).toBeVisible();

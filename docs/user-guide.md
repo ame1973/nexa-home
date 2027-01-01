@@ -89,7 +89,7 @@ The overview lists the latest 100 events across the site. Open **Recent health e
 
 A complete stopped archive includes history. A portable export omits it, and restoring a configuration clears it.
 
-The operator can configure a trusted webhook and use **Manage → Notifications** to check status or send a test. The receiver gets service names and IDs, including hidden ones. Delivery is best-effort with no retries; configure it and review its privacy and limits in [deployment](deployment.md#optional-outage-notifications). Older releases may not include this feature.
+Configure a trusted webhook, ntfy topic or Discord webhook in [deployment](deployment.md#optional-outage-notifications). Use **Manage → Notifications** to check delivery or send a test to all configured destinations. Tests omit service details. Outage and recovery alerts include service names, even for hidden services. The generic webhook also receives service IDs. Failed deliveries are not retried.
 
 For a monitored service, use **Pause notifications** in its editor for one hour, four hours, 24 hours, or a selected future time within 30 days. Monitoring and status continue. The pause survives an application restart; at expiry or when ended manually, the server promptly rechecks and applies the configured confirmation thresholds before reporting the current outage or a previously confirmed recovery. A request already in flight cannot be recalled, and delivery remains best-effort. Disabling monitoring or restoring a portable backup clears the pause; portable backups do not contain it, while complete stopped archives do.
 
