@@ -2,6 +2,7 @@ import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
   widgets: "위젯",
+  sortTiles: "서비스 정렬",
   clockWidget: "시계",
   boardPrivate: "비공개 홈 설정은 이 페이지에서만 유지됩니다.",
   boardLocal:

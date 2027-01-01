@@ -3,9 +3,10 @@ import { fixtureServices } from "@/test/fixtures";
 import {
   emptyBoard,
   boardServices,
+  moveService,
 } from "./boards";
 
-it("scopes widgets and searches to the board", () => {
+it("orders only group members and scopes widgets and searches to the board", () => {
   const all = fixtureServices();
   const board = emptyBoard();
   const group = boardServices(all, {
@@ -16,6 +17,10 @@ it("scopes widgets and searches to the board", () => {
     "Synology Photos",
     "Home Assistant",
   ]);
+  expect(moveService(all, group, all[1]!.id, all[0]!.id)).toBeNull();
+  const order = moveService(all, group, group[0]!.id, group[1]!.id)!;
+  expect(boardServices(all, { ...board, order })[0]).toBe(group[1]);
+  expect(order[1]).toBe(all[1]!.id);
   expect(boardServices(all, { ...board, tag: "missing" })).toEqual([]);
   expect(boardServices(all, { ...board, categories: ["other"] })).toHaveLength(
     2,

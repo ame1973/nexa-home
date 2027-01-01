@@ -73,5 +73,27 @@ export function boardServices(services: Service[], board: Board) {
             (!board.tag || s.tagIds.includes(board.tag)),
         )
       : services;
-  return visible;
+  if (!board.order.length) return visible;
+  const positions = new Map(board.order.map((id, i) => [id, i]));
+  return [...visible].sort(
+    (a, b) =>
+      (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity),
+  );
+}
+
+export function moveService(
+  all: Service[],
+  group: Service[],
+  from: string,
+  to: string,
+) {
+  const ids = group.map((s) => s.id);
+  const a = ids.indexOf(from),
+    b = ids.indexOf(to);
+  if (a < 0 || b < 0 || a === b) return null;
+  const slots = new Set(ids);
+  ids.splice(a, 1);
+  ids.splice(b, 0, from);
+  let i = 0;
+  return all.map((s) => (slots.has(s.id) ? ids[i++]! : s.id));
 }

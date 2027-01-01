@@ -853,7 +853,7 @@ it("switches card destinations only for a verified administrator and falls back 
     expect(card).toHaveAttribute("href", "https://service-1.example.test");
 });
 
-it("keeps dashboard search and widgets independent", async () => {
+it("keeps dashboard search, widgets and ordering independent", async () => {
   const { user } = renderRoutes(routes);
   await user.click(
     await screen.findByRole("button", { name: "Customize homepage" }),
@@ -870,6 +870,15 @@ it("keeps dashboard search and widgets independent", async () => {
     "true",
   );
   expect(screen.queryByText("Jellyfin")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Arrange services" }));
+  await user.click(
+    screen.getByRole("button", { name: "Move down Synology Photos" }),
+  );
+  expect(
+    screen
+      .getAllByRole("link")
+      .filter((a) => a.classList.contains("service-link"))[0],
+  ).toHaveTextContent("Home Assistant");
   await user.click(screen.getByRole("button", { name: "Homepage" }));
   expect(screen.getAllByText("Jellyfin").length).toBeGreaterThan(0);
 });

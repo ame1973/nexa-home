@@ -2,6 +2,7 @@ import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
   widgets: "Widgets",
+  sortTiles: "Ordenar serviços",
   clockWidget: "Relógio",
   boardPrivate: "Alterações privadas duram até sair da página.",
   boardLocal:

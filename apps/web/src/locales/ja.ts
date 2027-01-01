@@ -2,6 +2,7 @@ import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
   widgets: "ウィジェット",
+  sortTiles: "サービスを並べ替え",
   clockWidget: "時計",
   boardPrivate: "非公開ホームの設定はこのページを離れると消えます。",
   boardLocal:

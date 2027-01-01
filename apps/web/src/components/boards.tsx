@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, type ReactNode } from "react";
 import {
+  ArrowUp,
+  ArrowDown,
+  GripVertical,
   SlidersHorizontal,
 } from "lucide-react";
 import { useI18n } from "@/app/preferences";
 import {
   widgets,
   emptyBoard,
+  moveService,
   type Boards,
   type Board,
 } from "@/lib/boards";
@@ -24,6 +28,8 @@ type Controls = {
   state: Boards;
   save: (next: Boards) => void;
   data: Bootstrap;
+  sorting: boolean;
+  sort: (value: boolean) => void;
 };
 function BoardEditor({
   state,
@@ -149,6 +155,11 @@ function BoardEditor({
         ))}
       </fieldset>
       <div className="flex flex-wrap gap-2">
+        {board.order.length > 0 && (
+          <Button variant="outline" onClick={() => update({ order: [] })}>
+            {t("reset")}
+          </Button>
+        )}
         {active > 0 && (
           <Button
             variant="destructive"
@@ -176,7 +187,7 @@ function BoardEditor({
   );
 }
 
-export function BoardControls({ state, save, data }: Controls) {
+export function BoardControls({ state, save, data, sorting, sort }: Controls) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   return (
@@ -222,6 +233,15 @@ export function BoardControls({ state, save, data }: Controls) {
           />
         </DialogContent>
       </Dialog>
+      <Button
+        variant={sorting ? "default" : "ghost"}
+        size="sm"
+        aria-pressed={sorting}
+        onClick={() => sort(!sorting)}
+      >
+        <GripVertical />
+        {t(sorting ? "close" : "sortTiles")}
+      </Button>
     </div>
   );
 }
@@ -286,5 +306,71 @@ export function BoardWidgets({
         </div>
       )}
     </>
+  );
+}
+
+export function SortGrid({
+  group,
+  all,
+  onMove,
+  render,
+}: {
+  group: Service[];
+  all: Service[];
+  onMove: (ids: string[]) => void;
+  render: (s: Service) => ReactNode;
+}) {
+  const { t } = useI18n();
+  const drag = useRef<string | null>(null);
+  function move(from: string, to?: string) {
+    if (!to) return;
+    const order = moveService(all, group, from, to);
+    if (order) onMove(order);
+  }
+  return (
+    <div className="service-grid">
+      {group.map((s, i) => (
+        <div
+          key={s.id}
+          className="grid min-w-0 gap-1 rounded-xl border p-2"
+          onDragOver={(e) => {
+            if (drag.current) e.preventDefault();
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            if (drag.current) move(drag.current, s.id);
+            drag.current = null;
+          }}
+        >
+          <div
+            className="flex items-center justify-between"
+            draggable
+            onDragStart={(e) => {
+              drag.current = s.id;
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", s.id);
+            }}
+            onDragEnd={() => {
+              drag.current = null;
+            }}
+          >
+            <GripVertical className="cursor-grab" aria-hidden />
+            {([-1, 1] as const).map((d) => (
+              <Button
+                key={d}
+                disabled={!group[i + d]}
+                variant="ghost"
+                size="icon"
+                onClick={() => move(s.id, group[i + d]?.id)}
+                aria-label={t(d === -1 ? "moveUp" : "moveDown") + " " + s.name}
+              >
+                {d === -1 ? <ArrowUp /> : <ArrowDown />}
+              </Button>
+            ))}
+          </div>
+          {render(s)}
+        </div>
+      ))}
+    </div>
   );
 }

@@ -32,7 +32,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "@/components/common";
-import { BoardControls, BoardWidgets } from "@/components/boards";
+import { BoardControls, BoardWidgets, SortGrid } from "@/components/boards";
 import {
   boardServices,
   readBoards,
@@ -63,7 +63,7 @@ function CollectionGroups({
   visible: boolean;
   mode: "public" | "private";
   custom: boolean;
-  grid(services: Service[]): ReactNode;
+  grid(services: Service[], sortable?: boolean): ReactNode;
 }) {
   const { t } = useI18n();
   const allowed = new Set([
@@ -124,7 +124,8 @@ function CollectionGroups({
         <span className="collection-count">{group.services.length}</span>
       </div>
       <div id={`collection-${group.id}`} hidden={collapsed.has(group.id)}>
-        {!collapsed.has(group.id) && grid(group.services)}
+        {!collapsed.has(group.id) &&
+          grid(group.services, group.id !== "favorites")}
       </div>
     </section>
   ));
@@ -179,6 +180,7 @@ function HomeContent() {
     );
   const isPublic = bootstrap.data?.settings.accessMode === "public";
   const [boards, setBoards] = useState(() => readBoards(isPublic));
+  const [sorting, setSorting] = useState(false);
   const board = boards.items[boards.active]!;
   const save = (next: Boards) => {
     if (isPublic) saveBoards(next);
@@ -332,13 +334,21 @@ function HomeContent() {
       }
     />
   );
-  const grid = (group: Service[]) => (
-    <ServiceGrid
-      key={active ? JSON.stringify([selectedTag, deferred]) : "collection"}
-      services={group}
-      render={renderTile}
-    />
-  );
+  const grid = (group: Service[], sortable = false) =>
+    sorting && sortable ? (
+      <SortGrid
+        group={group}
+        all={services}
+        render={renderTile}
+        onMove={(order) => update({ ...board, order })}
+      />
+    ) : (
+      <ServiceGrid
+        key={active ? JSON.stringify([selectedTag, deferred]) : "collection"}
+        services={group}
+        render={renderTile}
+      />
+    );
   return (
     <main id="main" className="page home-page">
       <section className="hero">
@@ -485,9 +495,16 @@ function HomeContent() {
           save(next);
           setTag("all");
           setQuery("");
+          setSorting(false);
+        }}
+        sorting={sorting}
+        sort={(value) => {
+          setSorting(value);
+          setQuery("");
+          setTag("all");
         }}
       />
-      {!active && (
+      {!active && !sorting && (
         <BoardWidgets
           services={services}
           statuses={statuses}
@@ -587,7 +604,7 @@ function HomeContent() {
             key={`${boards.active}:${data.settings.accessMode}:${favorites.length > 0}:${groups.map((group) => group.id).join(",")}`}
             mode={data.settings.accessMode}
             favorites={
-              board.widgets.includes("favorites") ? favorites : []
+              board.widgets.includes("favorites") && !sorting ? favorites : []
             }
             groups={groups}
             visible={!active}

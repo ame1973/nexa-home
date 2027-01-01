@@ -3,6 +3,7 @@ import type { MessageKey } from "./en";
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
   widgets: "الأدوات",
+  sortTiles: "ترتيب الخدمات",
   clockWidget: "الساعة",
   boardPrivate: "تبقى التغييرات الخاصة حتى مغادرة الصفحة.",
   boardLocal:

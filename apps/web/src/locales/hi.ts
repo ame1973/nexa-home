@@ -2,6 +2,7 @@ import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
   widgets: "विजेट",
+  sortTiles: "सेवाओं का क्रम बदलें",
   clockWidget: "घड़ी",
   boardPrivate: "पृष्ठ छोड़ने पर निजी बदलाव मिट जाते हैं।",
   boardLocal:

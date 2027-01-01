@@ -2,6 +2,7 @@ import type { MessageKey } from "./en";
 
 export const de: Record<MessageKey, string> = {
   widgets: "Widgets",
+  sortTiles: "Dienste anordnen",
   clockWidget: "Uhr",
   boardPrivate: "Private Änderungen gelten bis zum Verlassen der Seite.",
   boardLocal:

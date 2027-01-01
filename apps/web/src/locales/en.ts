@@ -1,5 +1,6 @@
 export const en = {
   widgets: "Widgets",
+  sortTiles: "Arrange services",
   clockWidget: "Clock",
   boardPrivate: "Private homepage changes last until you leave this page.",
   boardLocal:
