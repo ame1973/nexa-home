@@ -1,4 +1,7 @@
 export const en = {
+  lastRecovery: "Last recovery and outage duration",
+  probeTime: "Mean response",
+  probeRate: "Successful checks",
   linkMode: "Open links using",
   linkModePrimary: "Primary URL",
   linkModeLan: "LAN URL",
@@ -135,7 +138,8 @@ export const en = {
     "The newest 100 events across services. Monitoring gaps are unknown, not measured uptime.",
   healthTest: "Test health check",
   healthTesting: "Testing health check…",
-  healthTestHint: "Runs one check from the server without saving settings or enabling monitoring.",
+  healthTestHint:
+    "Runs one check from the server without saving settings or enabling monitoring.",
   healthTestResult: "Test result",
   healthEnable: "Monitor this service",
   healthDescription:

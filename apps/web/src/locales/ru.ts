@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ru: Record<MessageKey, string> = {
+  lastRecovery: "Последнее восстановление и время сбоя",
+  probeTime: "Среднее время ответа",
+  probeRate: "Успешные проверки",
   linkMode: "Открывать ссылки через",
   linkModePrimary: "Основной URL",
   linkModeLan: "URL локальной сети",
@@ -136,7 +139,8 @@ export const ru: Record<MessageKey, string> = {
     "Последние 100 событий всех сервисов. Периоды без мониторинга неизвестны и не являются измеренным временем работы.",
   healthTest: "Проверить работоспособность",
   healthTesting: "Проверка работоспособности…",
-  healthTestHint: "Сервер выполнит одну проверку, не сохраняя настройки и не включая мониторинг.",
+  healthTestHint:
+    "Сервер выполнит одну проверку, не сохраняя настройки и не включая мониторинг.",
   healthTestResult: "Результат проверки",
   healthEnable: "Отслеживать этот сервис",
   healthDescription:

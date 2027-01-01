@@ -209,16 +209,17 @@ For rollback, first stop the target. Use an older executable only with a schema 
 
 ### Database migrations and snapshots
 
-When upgrading an existing database from schema 1–6 to 7, startup writes and syncs a private snapshot before migration. The file name records both versions. Earlier builds used their own target version.
+When upgrading an existing database from schema 1–7 to 8, startup writes and syncs a private snapshot before migration. The file name records both versions. Earlier builds used their own target version.
 
 | Starting schema | First migration | Snapshot for this build |
 | --- | --- | --- |
-| 1 | `002_themes.sql` adds theme columns | `nexa.pre-migration-v1-to-v7.db` |
-| 2 | `003_service_health.sql` adds monitoring | `nexa.pre-migration-v2-to-v7.db` |
-| 3 | `004_appearance.sql` adds layouts and backgrounds | `nexa.pre-migration-v3-to-v7.db` |
-| 4 | `005_health_history.sql` adds health events | `nexa.pre-migration-v4-to-v7.db` |
-| 5 | `006_service_order.sql` indexes global service order | `nexa.pre-migration-v5-to-v7.db` |
-| 6 | `007_notification_maintenance.sql` adds notification pauses and reconciles both schema 6 histories | `nexa.pre-migration-v6-to-v7.db` |
+| 1 | `002_themes.sql` adds theme columns | `nexa.pre-migration-v1-to-v8.db` |
+| 2 | `003_service_health.sql` adds monitoring | `nexa.pre-migration-v2-to-v8.db` |
+| 3 | `004_appearance.sql` adds layouts and backgrounds | `nexa.pre-migration-v3-to-v8.db` |
+| 4 | `005_health_history.sql` adds health events | `nexa.pre-migration-v4-to-v8.db` |
+| 5 | `006_service_order.sql` indexes global service order | `nexa.pre-migration-v5-to-v8.db` |
+| 6 | `007_notification_maintenance.sql` adds notification pauses and reconciles both schema 6 histories | `nexa.pre-migration-v6-to-v8.db` |
+| 7 | `008_health_metrics.sql` adds hourly probe metrics | `nexa.pre-migration-v7-to-v8.db` |
 
 - **Storage.** The snapshot includes committed WAL data and sensitive authentication state. Keep the complete pre-upgrade archive off the volume for rollback, including matching icons.
 - **Blocked startup.** A pending migration stops if the snapshot already exists. Stop the service, investigate the failure and move that exact snapshot to private backup storage before retrying. Preserve the only recovery copy.

@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
+  lastRecovery: "अंतिम बहाली और रुकावट की अवधि",
+  probeTime: "औसत प्रतिक्रिया",
+  probeRate: "सफल जाँच",
   linkMode: "लिंक खोलने के लिए",
   linkModePrimary: "मुख्य URL",
   linkModeLan: "LAN URL",
@@ -134,7 +137,8 @@ export const hi: Record<MessageKey, string> = {
     "सभी सेवाओं के नवीनतम 100 इवेंट। निगरानी के बिना अवधि अज्ञात है और मापा गया अपटाइम नहीं है।",
   healthTest: "स्वास्थ्य जाँच का परीक्षण करें",
   healthTesting: "स्वास्थ्य जाँच का परीक्षण हो रहा है…",
-  healthTestHint: "सर्वर एक बार जाँच करेगा; सेटिंग सहेजी नहीं जाएगी और निगरानी चालू नहीं होगी।",
+  healthTestHint:
+    "सर्वर एक बार जाँच करेगा; सेटिंग सहेजी नहीं जाएगी और निगरानी चालू नहीं होगी।",
   healthTestResult: "परीक्षण का परिणाम",
   healthEnable: "इस सेवा की निगरानी करें",
   healthDescription:

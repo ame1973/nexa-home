@@ -40,6 +40,7 @@ import { IconPicker } from "@/components/icon-picker";
 import { ServicePresetPicker } from "@/components/service-preset-picker";
 import { type ServicePreset, serviceDescription } from "@/lib/service-presets";
 import { ServiceTile } from "@/components/service-tile";
+import { HealthTrend } from "@/components/health-trend";
 import { MaintenanceControl } from "@/components/maintenance-control";
 
 const healthReasons = {
@@ -589,6 +590,20 @@ function ServiceForm({
                     )}
                 </div>
               )}
+              {original?.healthCheck &&
+                diagnostic.data &&
+                !diagnostic.isError &&
+                diagnostic.fetchStatus !== "paused" && (
+                  <HealthTrend
+                    hours={diagnostic.data.hours ?? []}
+                    events={
+                      !history.isError && history.fetchStatus !== "paused"
+                        ? (history.data ?? [])
+                        : []
+                    }
+                    now={diagnostic.dataUpdatedAt}
+                  />
+                )}
               {original?.healthCheck && (
                 <MaintenanceControl serviceId={original.id} />
               )}

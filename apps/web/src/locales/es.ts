@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const es: Record<MessageKey, string> = {
+  lastRecovery: "Última recuperación y duración del fallo",
+  probeTime: "Respuesta media",
+  probeRate: "Éxito de comprobaciones",
   linkMode: "Abrir enlaces con",
   linkModePrimary: "URL principal",
   linkModeLan: "URL LAN",
@@ -138,7 +141,8 @@ export const es: Record<MessageKey, string> = {
     "Los 100 eventos más recientes de todos los servicios. Los períodos sin supervisión son desconocidos y no son tiempo de actividad medido.",
   healthTest: "Probar comprobación de salud",
   healthTesting: "Probando comprobación de salud…",
-  healthTestHint: "El servidor realiza una comprobación sin guardar ajustes ni activar la monitorización.",
+  healthTestHint:
+    "El servidor realiza una comprobación sin guardar ajustes ni activar la monitorización.",
   healthTestResult: "Resultado de la prueba",
   healthEnable: "Supervisar este servicio",
   healthDescription:

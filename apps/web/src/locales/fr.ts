@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const fr: Record<MessageKey, string> = {
+  lastRecovery: "Dernier rétablissement et durée de panne",
+  probeTime: "Réponse moyenne",
+  probeRate: "Contrôles réussis",
   linkMode: "Ouvrir les liens avec",
   linkModePrimary: "URL principale",
   linkModeLan: "URL LAN",
@@ -138,7 +141,8 @@ export const fr: Record<MessageKey, string> = {
     "Les 100 derniers événements de tous les services. Les périodes sans surveillance sont inconnues et ne constituent pas une disponibilité mesurée.",
   healthTest: "Tester la vérification de santé",
   healthTesting: "Test de la vérification en cours…",
-  healthTestHint: "Le serveur effectue une vérification sans enregistrer les paramètres ni activer la surveillance.",
+  healthTestHint:
+    "Le serveur effectue une vérification sans enregistrer les paramètres ni activer la surveillance.",
   healthTestResult: "Résultat du test",
   healthEnable: "Surveiller ce service",
   healthDescription:

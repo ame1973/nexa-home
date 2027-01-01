@@ -758,6 +758,14 @@ export interface components {
         };
         /** @description Administrator-only latest result. Stale results retain their timestamp but have unknown status and no reason or HTTP code. Target URLs, raw errors and response bodies are not included. */
         HealthDiagnostic: {
+            /** @description UTC hours with scheduled samples. Missing hours represent unknown coverage. */
+            hours?: {
+                /** @description Hours since Unix epoch */
+                hour: number;
+                checks: number;
+                successes: number;
+                elapsedUs: number;
+            }[];
             serviceId: components["schemas"]["UUID"];
             /** @enum {string} */
             status: "disabled" | "unknown" | "up" | "down";

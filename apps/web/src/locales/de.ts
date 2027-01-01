@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const de: Record<MessageKey, string> = {
+  lastRecovery: "Letzte Erholung und Ausfallzeit",
+  probeTime: "Mittlere Antwortzeit",
+  probeRate: "Erfolgreiche Prüfungen",
   linkMode: "Links öffnen mit",
   linkModePrimary: "Primäre URL",
   linkModeLan: "LAN-URL",
@@ -138,7 +141,8 @@ export const de: Record<MessageKey, string> = {
     "Die neuesten 100 Ereignisse aller Dienste. Überwachungslücken sind unbekannt und keine gemessene Betriebszeit.",
   healthTest: "Gesundheitsprüfung testen",
   healthTesting: "Gesundheitsprüfung wird getestet…",
-  healthTestHint: "Der Server führt eine Prüfung aus, ohne Einstellungen zu speichern oder die Überwachung zu aktivieren.",
+  healthTestHint:
+    "Der Server führt eine Prüfung aus, ohne Einstellungen zu speichern oder die Überwachung zu aktivieren.",
   healthTestResult: "Testergebnis",
   healthEnable: "Diesen Dienst überwachen",
   healthDescription:

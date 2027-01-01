@@ -123,6 +123,6 @@ CSS は応答ごとの nonce を持つ `style` 要素にテキストで挿入し
 
 [OpenAPI](../../api/openapi.yaml) の `theme` は `dark | light | system`、`themePreset` と `layoutPreset` は独立し、`customTheme` と `customCSS` は null を許可します。`expectedRevision` を使い、旧拡張やレイアウトの省略時は現在値を維持します。`backgroundUpload` の省略は維持、`null` は削除、標準 base64 は置換です。`backgroundImage` は応答専用のハッシュです。エスケープと画像展開を含め 16 MiB を超えると `409 LIMIT_EXCEEDED` で変更全体が取り消されます。
 
-テーマ JSON は 1、バックアップは 4、DB スキーマは 7 です。形式 4 は共通外観、背景、CSS と監視設定を含みます。1～3 も取り込めます。1 と 2 では監視は無効、1 に拡張がなければ Future Glass と CSS なしになります。旧レイアウトは維持されます。形式番号の書き換えは避けます。
+テーマ JSON は 1、バックアップは 4、DB スキーマは 8 です。形式 4 は共通外観、背景、CSS と監視設定を含みます。1～3 も取り込めます。1 と 2 では監視は無効、1 に拡張がなければ Future Glass と CSS なしになります。旧レイアウトは維持されます。形式番号の書き換えは避けます。
 
 更新前に[停止時の完全保存](backup-and-recovery.md#停止中の-docker-データを保存)を行い、[移行とスナップショット](backup-and-recovery.md#移行とスナップショット)を確認します。[ロールバック](backup-and-recovery.md#ロールバック)には対応する旧データと実行ファイルが必要です。

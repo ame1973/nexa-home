@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
+  lastRecovery: "前回の復旧と停止時間",
+  probeTime: "平均応答時間",
+  probeRate: "チェック成功率",
   linkMode: "リンクの接続先",
   linkModePrimary: "主要 URL",
   linkModeLan: "LAN URL",
@@ -137,7 +140,8 @@ export const ja: Record<MessageKey, string> = {
     "全サービスの最新 100 件を表示します。監視していない期間は不明であり、稼働時間には含まれません。",
   healthTest: "ヘルスチェックをテスト",
   healthTesting: "ヘルスチェックをテスト中…",
-  healthTestHint: "サーバーから一度だけ確認します。設定は保存されず、監視も有効になりません。",
+  healthTestHint:
+    "サーバーから一度だけ確認します。設定は保存されず、監視も有効になりません。",
   healthTestResult: "テスト結果",
   healthEnable: "このサービスを監視",
   healthDescription:

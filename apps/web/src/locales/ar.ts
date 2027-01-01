@@ -2,6 +2,9 @@ import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
+  lastRecovery: "آخر تعافٍ ومدة الانقطاع",
+  probeTime: "متوسط الاستجابة",
+  probeRate: "الفحوص الناجحة",
   linkMode: "فتح الروابط باستخدام",
   linkModePrimary: "الرابط الأساسي",
   linkModeLan: "رابط الشبكة المحلية",
@@ -135,7 +138,8 @@ export const ar: Record<MessageKey, string> = {
     "أحدث \u{2066}100\u{2069} حدث لجميع الخدمات. فترات انقطاع المراقبة مجهولة وليست وقت تشغيل مقاساً.",
   healthTest: "اختبار فحص الحالة",
   healthTesting: "جارٍ اختبار فحص الحالة…",
-  healthTestHint: "يُجري الخادم فحصًا واحدًا دون حفظ الإعدادات أو تفعيل المراقبة.",
+  healthTestHint:
+    "يُجري الخادم فحصًا واحدًا دون حفظ الإعدادات أو تفعيل المراقبة.",
   healthTestResult: "نتيجة الاختبار",
   healthEnable: "مراقبة هذه الخدمة",
   healthDescription:

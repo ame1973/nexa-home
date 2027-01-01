@@ -91,6 +91,18 @@ test("health history records real outages and recovery without exposing hidden t
     );
     expect(await publicResponse.text()).not.toContain(id);
     await page.goto(`${app.url}/admin/services/${id}`);
+    const rate = page.getByRole("img", { name: "Successful checks" });
+    const responseTime = page.getByRole("img", { name: "Mean response" });
+    await expect(rate.locator("rect")).toHaveCount(24);
+    await expect(responseTime.locator("rect")).toHaveCount(24);
+    await expect(page.getByText("66.67%", { exact: true })).toBeVisible();
+    for (const days of [7, 30]) {
+      await page
+        .getByRole("button", { name: new RegExp("^" + days + " ") })
+        .click();
+      await expect(rate.locator("rect")).toHaveCount(days);
+      await expect(responseTime.locator("rect")).toHaveCount(days);
+    }
     const details = page
       .locator("details")
       .filter({ hasText: "Recent health events" });

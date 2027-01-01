@@ -211,16 +211,17 @@ volumes:
 
 ### 移行とスナップショット
 
-スキーマ 1～6 から 7 に更新する前に非公開のスナップショットをディスクに同期します。旧版では移行先の番号も異なります。
+スキーマ 1～7 から 8 に更新する前に非公開のスナップショットをディスクに同期します。旧版では移行先の番号も異なります。
 
 | 元の版 | 最初の移行 | ファイル |
 | --- | --- | --- |
-| 1 | `002_themes.sql` テーマ | `nexa.pre-migration-v1-to-v7.db` |
-| 2 | `003_service_health.sql` 監視 | `nexa.pre-migration-v2-to-v7.db` |
-| 3 | `004_appearance.sql` 外観 | `nexa.pre-migration-v3-to-v7.db` |
-| 4 | `005_health_history.sql` 履歴 | `nexa.pre-migration-v4-to-v7.db` |
-| 5 | `006_service_order.sql` 並び順の索引 | `nexa.pre-migration-v5-to-v7.db` |
-| 6 | `007_notification_maintenance.sql` 通知の一時停止を追加し、安定版と開発版のスキーマ 6 を統合 | `nexa.pre-migration-v6-to-v7.db` |
+| 1 | `002_themes.sql` テーマ | `nexa.pre-migration-v1-to-v8.db` |
+| 2 | `003_service_health.sql` 監視 | `nexa.pre-migration-v2-to-v8.db` |
+| 3 | `004_appearance.sql` 外観 | `nexa.pre-migration-v3-to-v8.db` |
+| 4 | `005_health_history.sql` 履歴 | `nexa.pre-migration-v4-to-v8.db` |
+| 5 | `006_service_order.sql` 並び順の索引 | `nexa.pre-migration-v5-to-v8.db` |
+| 6 | `007_notification_maintenance.sql` 通知の一時停止を追加し、安定版と開発版のスキーマ 6 を統合 | `nexa.pre-migration-v6-to-v8.db` |
+| 7 | `008_health_metrics.sql` 時間別の監視集計を追加 | `nexa.pre-migration-v7-to-v8.db` |
 
 スナップショットにはコミット済み WAL と認証状態を含みます。画像を含む完全アーカイブも別途保管します。移行前に同名のファイルがあると起動が止まります。停止して原因を確認し、該当ファイルを安全な場所へ移してから再試行します。唯一の復旧用コピーは残してください。新規導入時と移行後の再起動時には作成されません。`doctor` は読み取り専用です。起動時には不正または新しすぎるスキーマをジャーナル変更前に拒否します。
 

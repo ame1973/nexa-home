@@ -66,6 +66,8 @@ Preview is a snapshot, not a reservation. If configuration changes before confir
 
 ## Monitor services
 
+**Health trends** in the service editor show the success ratio of scheduled probes and mean response time for 24 hours, 7 days or 30 days. Missing samples are unknown. The last completed outage comes from recent transitions since monitoring started. Hourly totals are flushed every minute, retained for 720 hours and excluded from portable backups. Changing the target or interval resets the series.
+
 1. Edit a service, turn on **Monitor this service** and enter a separate trusted HTTP(S) health-check URL. Monitoring is off by default. Before saving, use **Test health check** to run one check from the server without saving the draft, recording history or sending notifications.
 2. Set the interval and save. The server checks the saved endpoint. Reopen the service to see the last check time, HTTP status or sanitized failure reason, including for hidden services.
 3. Open **Manage → Health overview** to filter by status or inspect a service. This view includes hidden services and disabled monitors.

@@ -3,6 +3,7 @@ package api
 import (
 	"encoding/json"
 
+	"nexa-home/internal/health"
 	"nexa-home/internal/repository"
 )
 
@@ -94,6 +95,7 @@ type HealthStatus struct {
 	CheckedAt *string `json:"checkedAt"`
 }
 type HealthDiagnostic struct {
+	Hours []health.Hour `json:"hours,omitempty"`
 	HealthStatus
 	Reason            *string `json:"reason"`
 	HTTPStatus        *int    `json:"httpStatus"`

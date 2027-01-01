@@ -2282,6 +2282,19 @@ components:
       additionalProperties: false
       required: [serviceId, status, checkedAt, reason, httpStatus, notificationState]
       properties:
+        hours:
+          description: UTC hours with scheduled samples. Missing hours represent unknown coverage.
+          type: array
+          maxItems: 720
+          items:
+            type: object
+            additionalProperties: false
+            required: [hour, checks, successes, elapsedUs]
+            properties:
+              hour: { type: integer, description: Hours since Unix epoch }
+              checks: { type: integer, minimum: 1 }
+              successes: { type: integer, minimum: 0 }
+              elapsedUs: { type: integer, minimum: 0 }
         serviceId:
           $ref: '#/components/schemas/UUID'
         status:

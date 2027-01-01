@@ -127,7 +127,7 @@ func TestMaintenanceMigrationReconcilesBothVersionSixHistories(t *testing.T) {
 				t.Fatal(err)
 			}
 			database.Close()
-			uri := url.URL{Scheme: "file", Path: filepath.Join(directory, "nexa.pre-migration-v6-to-v7.db"), RawQuery: "mode=ro"}
+			uri := url.URL{Scheme: "file", Path: filepath.Join(directory, fmt.Sprintf("nexa.pre-migration-v6-to-v%d.db", Version)), RawQuery: "mode=ro"}
 			snapshot, err := sql.Open("sqlite", uri.String())
 			if err != nil {
 				t.Fatal(err)

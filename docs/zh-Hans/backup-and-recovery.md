@@ -209,16 +209,17 @@ volumes:
 
 ### 数据库迁移与快照
 
-既有数据库从结构版本 1–6 升至 7 时，启动进程会先创建私有快照并同步写入磁盘。文件名包含起始与目标版本，较早构建会使用各自的目标版本。
+既有数据库从结构版本 1–7 升至 8 时，启动进程会先创建私有快照并同步写入磁盘。文件名包含起始与目标版本，较早构建会使用各自的目标版本。
 
 | 起始版本 | 第一个迁移步骤 | 此构建的快照 |
 | --- | --- | --- |
-| 1 | `002_themes.sql` 添加主题字段 | `nexa.pre-migration-v1-to-v7.db` |
-| 2 | `003_service_health.sql` 添加监控 | `nexa.pre-migration-v2-to-v7.db` |
-| 3 | `004_appearance.sql` 添加布局与背景 | `nexa.pre-migration-v3-to-v7.db` |
-| 4 | `005_health_history.sql` 添加健康事件 | `nexa.pre-migration-v4-to-v7.db` |
-| 5 | `006_service_order.sql` 添加全局服务排序索引 | `nexa.pre-migration-v5-to-v7.db` |
-| 6 | `007_notification_maintenance.sql` 新增通知暂停，兼容稳定版与开发版的结构版本 6 | `nexa.pre-migration-v6-to-v7.db` |
+| 1 | `002_themes.sql` 添加主题字段 | `nexa.pre-migration-v1-to-v8.db` |
+| 2 | `003_service_health.sql` 添加监控 | `nexa.pre-migration-v2-to-v8.db` |
+| 3 | `004_appearance.sql` 添加布局与背景 | `nexa.pre-migration-v3-to-v8.db` |
+| 4 | `005_health_history.sql` 添加健康事件 | `nexa.pre-migration-v4-to-v8.db` |
+| 5 | `006_service_order.sql` 添加全局服务排序索引 | `nexa.pre-migration-v5-to-v8.db` |
+| 6 | `007_notification_maintenance.sql` 新增通知暂停，兼容稳定版与开发版的结构版本 6 | `nexa.pre-migration-v6-to-v8.db` |
+| 7 | `008_health_metrics.sql` 添加按小时汇总的健康检查记录 | `nexa.pre-migration-v7-to-v8.db` |
 
 - **保存与保护**。快照含有已提交的 WAL 数据及敏感的验证状态。回滚到旧版需要匹配图标，请在数据卷外保留升级前的完整归档。
 - **启动受阻**。若迁移尚未完成且快照已存在，启动会中止。请停止服务、查明原因，将该快照移至私有备份空间，解决问题后再重试。请保留唯一的恢复副本。

@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
+  lastRecovery: "마지막 복구 및 중단 시간",
+  probeTime: "평균 응답 시간",
+  probeRate: "점검 성공률",
   linkMode: "링크 열기 방식",
   linkModePrimary: "기본 URL",
   linkModeLan: "LAN URL",
@@ -136,7 +139,8 @@ export const ko: Record<MessageKey, string> = {
     "전체 서비스의 최신 이벤트 100개를 표시합니다. 모니터링하지 않은 기간은 알 수 없으며 가동 시간이 아닙니다.",
   healthTest: "상태 확인 테스트",
   healthTesting: "상태 확인 테스트 중…",
-  healthTestHint: "서버에서 한 번 확인하며 설정을 저장하거나 모니터링을 활성화하지 않습니다.",
+  healthTestHint:
+    "서버에서 한 번 확인하며 설정을 저장하거나 모니터링을 활성화하지 않습니다.",
   healthTestResult: "테스트 결과",
   healthEnable: "이 서비스 모니터링",
   healthDescription:

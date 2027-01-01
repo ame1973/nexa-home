@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const zhHans: Record<MessageKey, string> = {
+  lastRecovery: "上次恢复与故障时长",
+  probeTime: "平均响应时间",
+  probeRate: "检查成功率",
   linkMode: "打开链接时使用",
   linkModePrimary: "主要网址",
   linkModeLan: "LAN 网址",

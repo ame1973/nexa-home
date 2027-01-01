@@ -26,6 +26,7 @@ const (
 )
 
 type monitoredService struct {
+	pending        health.Pending
 	config         HealthCheck
 	cancel         context.CancelFunc
 	status         string
@@ -162,11 +163,13 @@ func newHealthMonitor(ctx context.Context, database *sql.DB, gate *sync.Mutex, l
 	}
 	monitor.mu.Unlock()
 	gate.Unlock()
+	monitor.workers.Add(1)
+	go monitor.flushLoop()
 	return monitor, nil
 }
 
 func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
-	entry := &monitoredService{config: check, status: "unknown", tracker: m.notifications.NewTracker()}
+	entry := &monitoredService{pending: make(health.Pending), config: check, status: "unknown", tracker: m.notifications.NewTracker()}
 	var delay time.Duration
 	if bulk {
 		// Starts were recorded together. Spread the first probes over up to
@@ -189,8 +192,9 @@ func (m *healthMonitor) startLocked(id string, check HealthCheck, bulk bool) {
 		if ctx.Err() != nil {
 			return
 		}
-		m.observeWithProbeGeneration(ctx, id, entry, status, reason, httpStatus, false, &probeGeneration)
-		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", time.Since(started).Milliseconds())
+		elapsed := time.Since(started)
+		m.recordProbe(ctx, id, entry, status, reason, httpStatus, false, &probeGeneration, elapsed)
+		m.logger.DebugContext(ctx, "health check completed", "queueDelayMs", lag.Milliseconds(), "durationMs", elapsed.Milliseconds())
 	})
 }
 
@@ -237,6 +241,10 @@ func (m *healthMonitor) observe(ctx context.Context, id string, entry *monitored
 }
 
 func (m *healthMonitor) observeWithProbeGeneration(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool, probeGeneration *uint64) {
+	m.recordProbe(ctx, id, entry, status, reason, httpStatus, started, probeGeneration, 0)
+}
+
+func (m *healthMonitor) recordProbe(ctx context.Context, id string, entry *monitoredService, status, reason string, httpStatus int, started bool, probeGeneration *uint64, elapsed time.Duration) {
 	m.gate.Lock()
 	defer m.gate.Unlock()
 	if ctx.Err() != nil {
@@ -270,6 +278,9 @@ func (m *healthMonitor) observeWithProbeGeneration(ctx context.Context, id strin
 	if !started {
 		if !entry.checkedAt.IsZero() && now.Sub(entry.checkedAt) > max(2*time.Duration(entry.config.IntervalSeconds)*time.Second, 2*time.Minute) {
 			entry.tracker.ResetStreaks()
+		}
+		if elapsed > 0 {
+			entry.pending.Record(now, status == "up", elapsed)
 		}
 		entry.status, entry.checkedAt, entry.reason, entry.httpStatus = status, now, reason, httpStatus
 		transition = entry.tracker.Observe(status)
@@ -370,24 +381,48 @@ func (m *healthMonitor) close() {
 	m.cancel()
 	m.workers.Wait()
 	m.scheduler.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	m.flushMetrics(ctx)
 	m.client.CloseIdleConnections()
 }
 
 func (s *Server) adminServiceHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
+	result, err := s.serviceDiagnostic(r)
+	if err != nil {
+		return err
+	}
+	return jsonResponse(w, http.StatusOK, result)
+}
+
+func (s *Server) serviceDiagnostic(r *http.Request) (HealthDiagnostic, error) {
 	id := r.PathValue("id")
+	s.healthMu.Lock()
+	defer s.healthMu.Unlock()
 	var url sql.NullString
 	var interval sql.NullInt64
 	err := s.database.QueryRowContext(r.Context(), `SELECT h.url,h.interval_seconds FROM services s LEFT JOIN service_health_checks h ON h.service_id=s.id WHERE s.id=?`, id).Scan(&url, &interval)
 	if err != nil {
-		return err
+		return HealthDiagnostic{}, err
 	}
 	if !url.Valid && !interval.Valid {
-		return jsonResponse(w, http.StatusOK, HealthDiagnostic{HealthStatus: HealthStatus{ServiceID: id, Status: "disabled"}})
+		return HealthDiagnostic{HealthStatus: HealthStatus{ServiceID: id, Status: "disabled"}}, nil
 	}
 	if !url.Valid || !interval.Valid {
-		return errors.New("stored health check configuration is incomplete")
+		return HealthDiagnostic{}, errors.New("stored health check configuration is incomplete")
 	}
-	return jsonResponse(w, http.StatusOK, s.health.diagnostic(id, HealthCheck{URL: url.String, IntervalSeconds: int(interval.Int64)}))
+	result := s.health.diagnostic(id, HealthCheck{URL: url.String, IntervalSeconds: int(interval.Int64)})
+	s.health.mu.RLock()
+	var pending health.Pending
+	if entry := s.health.services[id]; entry != nil {
+		pending = entry.pending
+	}
+	s.health.mu.RUnlock()
+	result.Hours, err = health.History(r.Context(), s.database, id, time.Now(), pending)
+	if err != nil {
+		return HealthDiagnostic{}, err
+	}
+	return result, nil
 }
 
 type publicCheck struct {
@@ -462,4 +497,40 @@ func (s *Server) publicHealth(w http.ResponseWriter, r *http.Request, _ auth.Ses
 	w.Header().Set("Content-Type", "application/json")
 	_, err = w.Write(body)
 	return err
+}
+
+func (m *healthMonitor) flushLoop() {
+	defer m.workers.Done()
+	ticker := time.NewTicker(time.Minute)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		case <-ticker.C:
+			m.flushMetrics(m.ctx)
+		}
+	}
+}
+
+func (m *healthMonitor) flushMetrics(ctx context.Context) {
+	m.gate.Lock()
+	defer m.gate.Unlock()
+	pending := map[string]health.Pending{}
+	m.mu.RLock()
+	for id, entry := range m.services {
+		if len(entry.pending) > 0 {
+			pending[id] = entry.pending
+		}
+	}
+	m.mu.RUnlock()
+	if err := health.Flush(ctx, m.database, time.Now(), pending); err != nil {
+		if ctx.Err() == nil {
+			m.logger.Warn("health metrics flush failed")
+		}
+		return
+	}
+	for _, samples := range pending {
+		clear(samples)
+	}
 }

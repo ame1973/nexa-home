@@ -209,16 +209,17 @@ volumes:
 
 ### 資料庫遷移與快照
 
-既有資料庫從結構版本 1–6 升至 7 時，啟動程序會先建立私有快照並同步寫入磁碟。檔名包含起始與目標版本，較早建置會使用各自的目標版本。
+既有資料庫從結構版本 1–7 升至 8 時，啟動程序會先建立私有快照並同步寫入磁碟。檔名包含起始與目標版本，較早建置會使用各自的目標版本。
 
 | 起始版本 | 第一個遷移步驟 | 此建置的快照 |
 | --- | --- | --- |
-| 1 | `002_themes.sql` 新增主題欄位 | `nexa.pre-migration-v1-to-v7.db` |
-| 2 | `003_service_health.sql` 新增監控 | `nexa.pre-migration-v2-to-v7.db` |
-| 3 | `004_appearance.sql` 新增版面與背景 | `nexa.pre-migration-v3-to-v7.db` |
-| 4 | `005_health_history.sql` 新增健康事件 | `nexa.pre-migration-v4-to-v7.db` |
-| 5 | `006_service_order.sql` 新增全域服務排序索引 | `nexa.pre-migration-v5-to-v7.db` |
-| 6 | `007_notification_maintenance.sql` 新增通知暫停，整合穩定版與開發版的結構版本 6 | `nexa.pre-migration-v6-to-v7.db` |
+| 1 | `002_themes.sql` 新增主題欄位 | `nexa.pre-migration-v1-to-v8.db` |
+| 2 | `003_service_health.sql` 新增監控 | `nexa.pre-migration-v2-to-v8.db` |
+| 3 | `004_appearance.sql` 新增版面與背景 | `nexa.pre-migration-v3-to-v8.db` |
+| 4 | `005_health_history.sql` 新增健康事件 | `nexa.pre-migration-v4-to-v8.db` |
+| 5 | `006_service_order.sql` 新增全域服務排序索引 | `nexa.pre-migration-v5-to-v8.db` |
+| 6 | `007_notification_maintenance.sql` 新增通知暫停，整合穩定版與開發版的結構版本 6 | `nexa.pre-migration-v6-to-v8.db` |
+| 7 | `008_health_metrics.sql` 新增每小時彙總的健康檢查記錄 | `nexa.pre-migration-v7-to-v8.db` |
 
 - **儲存與保護**。快照含有已提交的 WAL 資料及敏感的驗證狀態。回復舊版需要相符圖示，請在資料卷外保留升級前的完整封存。
 - **啟動受阻**。若遷移尚未完成且快照已存在，啟動會中止。請停止服務、查明原因，將該快照移至私有備份空間，解決問題後再重試。請保留唯一的復原副本。

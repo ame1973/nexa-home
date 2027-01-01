@@ -5,9 +5,12 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
+
+	"nexa-home/internal/health"
 )
 
-func TestHealthConditionalVisibility(t *testing.T) {
+func TestHealthConditionalVisibilityAndSamples(t *testing.T) {
 	h := adminHarness(t)
 	receiver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(204) }))
 	defer receiver.Close()
@@ -16,6 +19,16 @@ func TestHealthConditionalVisibility(t *testing.T) {
 	svc := h.service(input)
 	waitHealth(t, h, svc.ID, "up")
 	path := "/api/v1/admin/services/" + svc.ID
+	check := func() {
+		t.Helper()
+		result := readResponse[HealthDiagnostic](t, h.request("GET", path+"/health", nil, 200))
+		if len(result.Hours) != 1 || result.Hours[0].Checks != 1 || result.Hours[0].Successes != 1 {
+			t.Fatalf("unexpected scheduled metrics: %+v", result.Hours)
+		}
+	}
+	check()
+	h.server.health.flushMetrics(t.Context())
+	check()
 	const url = "/api/v1/public/health"
 	tag := h.request("GET", url, nil, 200).Header().Get("ETag")
 	conditional := func(want int) {
@@ -37,6 +50,20 @@ func TestHealthConditionalVisibility(t *testing.T) {
 	settings.AccessMode = "private"
 	h.request("PUT", "/api/v1/admin/settings", SettingsInput{SettingsFields: settings.SettingsFields, ExpectedRevision: settings.Revision}, 200)
 	conditional(401)
+	now := time.Now()
+	samples := health.Pending{}
+	samples.Record(now.Add(-721*time.Hour), false, time.Second)
+	if err := health.Flush(t.Context(), h.database, now, map[string]health.Pending{svc.ID: samples}); err != nil {
+		t.Fatal(err)
+	}
+	var count int
+	if err := h.database.QueryRow("SELECT count(*) FROM service_health_hours").Scan(&count); err != nil || count != 1 {
+		t.Fatal("expiry", err, count)
+	}
+	h.request("DELETE", path, nil, 204)
+	if err := h.database.QueryRow("SELECT count(*) FROM service_health_hours").Scan(&count); err != nil || count != 0 {
+		t.Fatal("cascade", err, count)
+	}
 }
 
 func TestSearchRefresh(t *testing.T) {

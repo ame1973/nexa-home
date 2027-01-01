@@ -1,6 +1,9 @@
 import type { MessageKey } from "./en";
 
 export const ptBR: Record<MessageKey, string> = {
+  lastRecovery: "Última recuperação e duração da falha",
+  probeTime: "Resposta média",
+  probeRate: "Verificações bem-sucedidas",
   linkMode: "Abrir links usando",
   linkModePrimary: "URL principal",
   linkModeLan: "URL LAN",
@@ -138,7 +141,8 @@ export const ptBR: Record<MessageKey, string> = {
     "Os 100 eventos mais recentes de todos os serviços. Períodos sem monitoramento são desconhecidos e não são tempo de atividade medido.",
   healthTest: "Testar verificação de saúde",
   healthTesting: "Testando verificação de saúde…",
-  healthTestHint: "O servidor faz uma verificação sem salvar as configurações nem ativar o monitoramento.",
+  healthTestHint:
+    "O servidor faz uma verificação sem salvar as configurações nem ativar o monitoramento.",
   healthTestResult: "Resultado do teste",
   healthEnable: "Monitorar este serviço",
   healthDescription:
