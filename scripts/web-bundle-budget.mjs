@@ -46,6 +46,30 @@ export function webBundleBudget() {
       order: "post",
       handler(_options, bundle) {
         checkInitialJavaScriptBudget(bundle);
+        for (const chunk of Object.values(bundle)) {
+          if (
+            chunk.type !== "chunk" ||
+            !chunk.facadeModuleId?.endsWith("/pages/service-editor.tsx")
+          )
+            continue;
+          if (Buffer.byteLength(chunk.code) > 180_000)
+            throw new Error("Service editor exceeds 180 KB");
+          const pending = [chunk.fileName];
+          const visited = new Set();
+          while (pending.length) {
+            const name = pending.pop();
+            if (visited.has(name)) continue;
+            visited.add(name);
+            const part = bundle[name];
+            if (
+              Object.keys(part.modules).some((id) =>
+                /[\\/](catalog-data[\\/]|service-catalog\.json)/.test(id),
+              )
+            )
+              throw new Error("Catalog data must load on demand");
+            pending.push(...part.imports);
+          }
+        }
       },
     },
   };

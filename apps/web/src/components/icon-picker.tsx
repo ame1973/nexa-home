@@ -11,7 +11,7 @@ import {
 } from "@/lib/api/client";
 import { Icon, iconNames } from "@/lib/icons";
 import { isCatalogIcon } from "@/lib/catalog-logos";
-import { serviceDescription, sortServicePresets } from "@/lib/service-presets";
+import { serviceDescription, usePresets } from "@/lib/service-presets";
 import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -27,7 +27,8 @@ import {
 } from "./common";
 import { ServiceIcon } from "./service-tile";
 
-const iconTabClass = "h-auto min-h-11 min-w-0 whitespace-normal break-words text-center";
+const iconTabClass =
+  "h-auto min-h-11 min-w-0 whitespace-normal break-words text-center";
 
 type Choice = Pick<ServiceInput, "iconKind" | "iconValue" | "iconAssetId">;
 export function IconPicker({
@@ -68,7 +69,8 @@ export function IconPicker({
   const matches = iconNames.filter((name) =>
     name.includes(search.trim().toLowerCase()),
   );
-  const catalogMatches = sortServicePresets(locale)
+  const catalog = usePresets(locale, open && tab === "catalog");
+  const catalogMatches = (catalog.data ?? [])
     .filter((preset) =>
       `${preset.name} ${serviceDescription(preset, locale, (key) => t(key))} ${preset.license}`
         .toLocaleLowerCase(locale)
@@ -313,7 +315,13 @@ export function IconPicker({
                 className="mb-2"
               />
               <p className="field-hint mb-3">{t("serviceCatalogSearchHint")}</p>
-              {catalogMatches.length === 0 ? (
+              {catalog.isError ? (
+                <Button type="button" onClick={() => void catalog.refetch()}>
+                  {t("retry")}
+                </Button>
+              ) : catalog.isPending ? (
+                <p role="status">{t("loading")}</p>
+              ) : catalogMatches.length === 0 ? (
                 <p role="status" className="muted">
                   {t("noIcons")}
                 </p>
@@ -343,7 +351,9 @@ export function IconPicker({
                             {preset.name}
                           </span>
                           <span className="truncate text-xs text-muted-foreground">
-                            {serviceDescription(preset, locale, (key) => t(key))}
+                            {serviceDescription(preset, locale, (key) =>
+                              t(key),
+                            )}
                           </span>
                         </span>
                       </Button>

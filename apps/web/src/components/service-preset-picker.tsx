@@ -1,6 +1,11 @@
 import { useMemo, useState } from "react";
 import { useI18n } from "@/app/preferences";
-import { serviceDescription, sortServicePresets, type ServiceCategoryDescriptionKey, type ServicePreset } from "@/lib/service-presets";
+import {
+  serviceDescription,
+  usePresets,
+  type ServiceCategoryDescriptionKey,
+  type ServicePreset,
+} from "@/lib/service-presets";
 import { ServiceCatalogLogo } from "@/components/service-catalog-logo";
 import { ModalContent } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
@@ -18,8 +23,9 @@ export function ServicePresetPicker({
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const ordered = useMemo(() => sortServicePresets(locale), [locale]);
+  const catalog = usePresets(locale, open);
   const filtered = useMemo(() => {
+    const ordered = catalog.data ?? [];
     const term = query.trim().toLocaleLowerCase(locale);
     if (!term) return ordered;
     return ordered.filter((preset) =>
@@ -36,7 +42,7 @@ export function ServicePresetPicker({
         .toLocaleLowerCase(locale)
         .includes(term),
     );
-  }, [locale, ordered, query, t]);
+  }, [locale, catalog.data, query, t]);
   const matches = filtered.slice(0, maxShown);
   const licenseLabel = (preset: ServicePreset) =>
     preset.licenseKind === "open-source"
@@ -81,7 +87,13 @@ export function ServicePresetPicker({
           {!query.trim() && (
             <p className="field-hint">{t("serviceCatalogSearchHint")}</p>
           )}
-          {matches.length === 0 ? (
+          {catalog.isError ? (
+            <Button type="button" onClick={() => void catalog.refetch()}>
+              {t("retry")}
+            </Button>
+          ) : catalog.isPending ? (
+            <p role="status">{t("loading")}</p>
+          ) : matches.length === 0 ? (
             <p className="muted py-4 text-center">{t("noResults")}</p>
           ) : (
             <div className="grid max-h-[55dvh] gap-2 overflow-y-auto pe-1">

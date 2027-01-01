@@ -1,6 +1,9 @@
 import { expect, it } from "vitest";
 import { catalogIcon, isCatalogIcon } from "./catalog-logos";
-import { servicePresets } from "./service-presets";
+import catalogEntries from "./service-catalog.json";
+import { type ServicePreset } from "./service-presets";
+
+const servicePresets = catalogEntries.apps as readonly ServicePreset[];
 
 it("matches every catalog logo in the full catalog", () => {
   for (const preset of servicePresets) {

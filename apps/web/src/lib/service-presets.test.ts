@@ -4,11 +4,21 @@ import { resolve } from "node:path";
 import { expect, it } from "vitest";
 import catalogEntries from "./service-catalog.json";
 import { localeRegistry, type Locale } from "@/test/locales";
-import { servicePresets, type ServiceCategoryDescriptionKey } from "./service-presets";
+import {
+  loadPresets,
+  type ServicePreset,
+  type ServiceCategoryDescriptionKey,
+} from "./service-presets";
+
+const servicePresets = catalogEntries.apps as readonly ServicePreset[];
 
 it("keeps the full catalog searchable with unique IDs and bundled logo records", () => {
   expect(servicePresets.length).toBeGreaterThan(650);
-  expect(servicePresets.filter((preset) => preset.description.startsWith("serviceDesc"))).toHaveLength(22);
+  expect(
+    servicePresets.filter((preset) =>
+      preset.description.startsWith("serviceDesc"),
+    ),
+  ).toHaveLength(22);
   expect(new Set(servicePresets.map((preset) => preset.id)).size).toBe(
     servicePresets.length,
   );
@@ -23,20 +33,37 @@ it("keeps the full catalog searchable with unique IDs and bundled logo records",
     expect(preset.iconFile, preset.id).not.toBeNull();
   }
   for (const preset of servicePresets) {
-    const iconPath = resolve("public", "service-catalog", preset.id, preset.iconFile ?? "");
+    const iconPath = resolve(
+      "public",
+      "service-catalog",
+      preset.id,
+      preset.iconFile ?? "",
+    );
     expect(existsSync(iconPath), preset.id).toBe(true);
   }
 });
 
 it.each(Object.entries(localeRegistry))(
   "%s provides localized descriptions for all catalog entries",
-  (locale, definition) => {
+  async (locale, definition) => {
+    const localized = await loadPresets(locale as Locale);
+    expect(localized.length).toBe(
+      servicePresets.filter((p) => !p.deprecated).length,
+    );
+    const byId = new Map(localized.map((p) => [p.id, p]));
+
     for (const preset of servicePresets) {
       const description =
         preset.descriptions[locale as Locale] ??
         (preset.description.startsWith("preset")
-          ? definition.messages[preset.description as ServiceCategoryDescriptionKey]
+          ? definition.messages[
+              preset.description as ServiceCategoryDescriptionKey
+            ]
           : undefined);
+      if (!preset.deprecated)
+        expect(byId.get(preset.id)?.descriptions[locale as Locale]).toEqual(
+          preset.descriptions[locale as Locale] ?? preset.descriptions.en,
+        );
       expect(description, preset.id).toBeTruthy();
       expect(description, preset.id).not.toMatch(/serviceDesc[A-Z]/);
     }

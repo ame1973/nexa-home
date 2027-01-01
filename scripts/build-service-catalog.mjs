@@ -138,6 +138,14 @@ export async function buildServiceCatalog(projectRoot = root, { minimumEntries =
   await mkdir(dirname(catalogOutput), { recursive: true });
   await mkdir(dirname(iconOutput), { recursive: true });
   await writeFile(catalogOutput, `${JSON.stringify({ apps: records }, null, 2)}\n`);
+  // Keep shared metadata and each language independently lazy in the browser.
+  const split = join(dirname(catalogOutput), "catalog-data");
+  await mkdir(split, { recursive: true });
+  await writeFile(join(split, "presets.json"), JSON.stringify(records.map(({ descriptions, ...preset }) => preset)));
+  for (const locale of locales) {
+    const translations = Object.fromEntries(records.map(({ id, descriptions }) => [id, descriptions[locale] ?? descriptions.en]));
+    await writeFile(join(split, locale + ".json"), JSON.stringify(translations));
+  }
   await writeFile(logoOutput, `${JSON.stringify(Object.fromEntries(records.map(({ id, iconFile }) => [id, iconFile])), null, 2)}\n`);
   await writeFile(iconOutput, `${JSON.stringify(logoIDs, null, 2)}\n`);
   return { count: records.length, appSpecific: records.filter((record) => curatedDescriptions.has(record.description)).length };

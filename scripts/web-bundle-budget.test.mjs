@@ -54,3 +54,25 @@ test("runs the budget check after other build plugins", () => {
     /No JavaScript entry/,
   );
 });
+
+test("the editor can load catalogs only through dynamic imports", () => {
+  const bundle = {
+    "main.js": chunk("main.js", "main", [], true),
+    "editor.js": {
+      ...chunk("editor.js", "editor"),
+      facadeModuleId: "/src/pages/service-editor.tsx",
+      modules: {},
+      dynamicImports: ["catalog.js"],
+    },
+    "catalog.js": {
+      ...chunk("catalog.js", "data"),
+      modules: { "/src/lib/catalog-data/en.json": {} },
+    },
+  };
+  const check = () => webBundleBudget().generateBundle.handler({}, bundle);
+  assert.doesNotThrow(check);
+  bundle["editor.js"].imports.push("catalog.js");
+  assert.throws(check, /on demand/);
+  bundle["editor.js"].code = "x".repeat(180001);
+  assert.throws(check, /180 KB/);
+});

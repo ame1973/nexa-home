@@ -269,7 +269,8 @@ export const fr: Record<MessageKey, string> = {
     "Ce navigateur ne conserve que l’heure de début du téléchargement. Il ne peut pas vérifier que le fichier est enregistré ou conservé hors site.",
   backupReminderAction: "Ouvrir les sauvegardes",
   commonServicePresets: "Parcourir les applications auto-hébergées",
-  commonServicePresetsHint: "Recherchez dans tout le catalogue et choisissez une application pour renseigner son nom, sa description localisée et son logo intégré. Saisissez votre adresse locale ; le site de l’application n’est pas contacté.",
+  commonServicePresetsHint:
+    "Recherchez dans tout le catalogue et choisissez une application pour renseigner son nom, sa description localisée et son logo intégré. Saisissez votre adresse locale ; le site de l’application n’est pas contacté.",
   presetHomeAutomation: "Domotique",
   presetMediaServer: "Serveur multimédia auto-hébergé",
   presetPhotoLibrary: "Bibliothèque de photos et vidéos",
@@ -295,7 +296,8 @@ export const fr: Record<MessageKey, string> = {
   presetGeneralSelfHosted: "Service web auto-hébergé",
   serviceCatalogCommercial: "Indiquée comme commerciale ou propriétaire",
   serviceCatalogOpenSource: "Licence indiquée comme open source",
-  serviceCatalogSearchHint: "Recherchez pour trouver d’autres applications du catalogue.",
+  serviceCatalogSearchHint:
+    "Recherchez pour trouver d’autres applications du catalogue.",
   serviceCatalogUnverified: "Licence à vérifier",
   serviceCatalogTab: "Logos d’apps",
   subtitleHint: "160 caractères maximum.",

@@ -243,7 +243,8 @@ export const zhHant: Record<MessageKey, string> = {
     "此瀏覽器只記錄開始下載的時間，無法確認檔案已儲存或已有異地副本。",
   backupReminderAction: "前往備份",
   commonServicePresets: "瀏覽自架服務目錄",
-  commonServicePresetsHint: "搜尋完整目錄並選擇服務，自動填入名稱、本地化描述與內建標誌。請自行輸入你的本機服務網址；系統不會連線至服務網站。",
+  commonServicePresetsHint:
+    "搜尋完整目錄並選擇服務，自動填入名稱、本地化描述與內建標誌。請自行輸入你的本機服務網址；系統不會連線至服務網站。",
   presetHomeAutomation: "智慧家庭自動化",
   presetMediaServer: "自架媒體伺服器",
   presetPhotoLibrary: "相片與影片資料庫",

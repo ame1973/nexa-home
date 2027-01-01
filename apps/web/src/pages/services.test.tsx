@@ -81,7 +81,9 @@ it("applies a common-service preset and leaves the service URL for the administr
     within(dialog).getByRole("searchbox", { name: "Search" }),
     "jelly",
   );
-  await user.click(within(dialog).getByRole("button", { name: /^Jellyfin/ }));
+  await user.click(
+    await within(dialog).findByRole("button", { name: /^Jellyfin/ }),
+  );
 
   expect(screen.getByRole("textbox", { name: "Name" })).toHaveValue("Jellyfin");
   expect(screen.getByRole("textbox", { name: "Description" })).toHaveValue(

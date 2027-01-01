@@ -268,7 +268,8 @@ export const ptBR: Record<MessageKey, string> = {
     "Este navegador armazena apenas o início do download. Ele não pode verificar se o arquivo foi salvo ou mantido fora do local.",
   backupReminderAction: "Abrir backup",
   commonServicePresets: "Explorar aplicativos auto-hospedados",
-  commonServicePresetsHint: "Pesquise em todo o catálogo e escolha um aplicativo para preencher o nome, a descrição localizada e o logotipo incluído. Informe seu endereço local; o site do aplicativo não é acessado.",
+  commonServicePresetsHint:
+    "Pesquise em todo o catálogo e escolha um aplicativo para preencher o nome, a descrição localizada e o logotipo incluído. Informe seu endereço local; o site do aplicativo não é acessado.",
   presetHomeAutomation: "Automação residencial",
   presetMediaServer: "Servidor de mídia auto-hospedado",
   presetPhotoLibrary: "Biblioteca de fotos e vídeos",
@@ -294,7 +295,8 @@ export const ptBR: Record<MessageKey, string> = {
   presetGeneralSelfHosted: "Serviço web auto-hospedado",
   serviceCatalogCommercial: "Indicada como comercial ou proprietária",
   serviceCatalogOpenSource: "Licença indicada como código aberto",
-  serviceCatalogSearchHint: "Pesquise para encontrar outros aplicativos no catálogo.",
+  serviceCatalogSearchHint:
+    "Pesquise para encontrar outros aplicativos no catálogo.",
   serviceCatalogUnverified: "Licença não verificada",
   serviceCatalogTab: "Logos de apps",
   subtitleHint: "Até 160 caracteres.",

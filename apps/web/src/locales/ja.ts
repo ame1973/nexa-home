@@ -266,7 +266,8 @@ export const ja: Record<MessageKey, string> = {
     "このブラウザーにはダウンロード開始時刻のみを保存します。ファイルの保存や遠隔地での保管は確認できません。",
   backupReminderAction: "バックアップを開く",
   commonServicePresets: "セルフホスト型アプリを検索",
-  commonServicePresetsHint: "カタログ全体を検索してアプリを選ぶと、名前・ローカライズされた説明・同梱ロゴが入力されます。ローカルのアドレスはご自身で入力してください。アプリのウェブサイトには接続しません。",
+  commonServicePresetsHint:
+    "カタログ全体を検索してアプリを選ぶと、名前・ローカライズされた説明・同梱ロゴが入力されます。ローカルのアドレスはご自身で入力してください。アプリのウェブサイトには接続しません。",
   presetHomeAutomation: "スマートホーム自動化",
   presetMediaServer: "セルフホスト型メディアサーバー",
   presetPhotoLibrary: "写真・動画ライブラリ",

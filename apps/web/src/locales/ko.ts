@@ -264,7 +264,8 @@ export const ko: Record<MessageKey, string> = {
     "이 브라우저에는 다운로드 시작 시간만 저장됩니다. 파일 저장이나 외부 보관 여부는 확인할 수 없습니다.",
   backupReminderAction: "백업 열기",
   commonServicePresets: "셀프 호스팅 앱 둘러보기",
-  commonServicePresetsHint: "전체 카탈로그에서 앱을 검색하고 선택하면 이름, 현지화된 설명, 포함된 로고가 입력됩니다. 로컬 주소는 직접 입력하세요. 앱 웹사이트에 연결하지 않습니다.",
+  commonServicePresetsHint:
+    "전체 카탈로그에서 앱을 검색하고 선택하면 이름, 현지화된 설명, 포함된 로고가 입력됩니다. 로컬 주소는 직접 입력하세요. 앱 웹사이트에 연결하지 않습니다.",
   presetHomeAutomation: "스마트 홈 자동화",
   presetMediaServer: "셀프 호스팅 미디어 서버",
   presetPhotoLibrary: "사진 및 동영상 라이브러리",

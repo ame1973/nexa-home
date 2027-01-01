@@ -241,7 +241,8 @@ export const zhHans: Record<MessageKey, string> = {
     "此浏览器仅记录开始下载的时间，无法确认文件已保存或已有异地副本。",
   backupReminderAction: "前往备份",
   commonServicePresets: "浏览自托管服务目录",
-  commonServicePresetsHint: "搜索完整目录并选择服务，自动填入名称、本地化描述和内置标志。请自行输入本地服务地址；系统不会连接服务网站。",
+  commonServicePresetsHint:
+    "搜索完整目录并选择服务，自动填入名称、本地化描述和内置标志。请自行输入本地服务地址；系统不会连接服务网站。",
   presetHomeAutomation: "智能家居自动化",
   presetMediaServer: "自托管媒体服务器",
   presetPhotoLibrary: "照片和视频库",

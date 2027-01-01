@@ -262,7 +262,8 @@ export const en = {
     "Only the download start time is stored in this browser. It cannot verify that a file was saved or kept off-site.",
   backupReminderAction: "Open backup",
   commonServicePresets: "Browse self-hosted apps",
-  commonServicePresetsHint: "Search the full catalog and choose an app to prefill its name, localized description and bundled logo. Enter your own local address; nothing is fetched from the app website.",
+  commonServicePresetsHint:
+    "Search the full catalog and choose an app to prefill its name, localized description and bundled logo. Enter your own local address; nothing is fetched from the app website.",
   presetHomeAutomation: "Smart home automation",
   presetMediaServer: "Self-hosted media server",
   presetPhotoLibrary: "Photo and video library",

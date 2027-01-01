@@ -268,7 +268,8 @@ export const de: Record<MessageKey, string> = {
     "Dieser Browser speichert nur den Downloadstart. Er kann nicht prüfen, ob die Datei gespeichert oder extern aufbewahrt wurde.",
   backupReminderAction: "Sicherung öffnen",
   commonServicePresets: "Selbst gehostete Apps durchsuchen",
-  commonServicePresetsHint: "Durchsuche den gesamten Katalog und wähle eine App aus, um Name, lokalisierte Beschreibung und integriertes Logo einzutragen. Gib deine lokale Adresse selbst ein; die App-Website wird nicht kontaktiert.",
+  commonServicePresetsHint:
+    "Durchsuche den gesamten Katalog und wähle eine App aus, um Name, lokalisierte Beschreibung und integriertes Logo einzutragen. Gib deine lokale Adresse selbst ein; die App-Website wird nicht kontaktiert.",
   presetHomeAutomation: "Smart-Home-Automatisierung",
   presetMediaServer: "Selbst gehosteter Medienserver",
   presetPhotoLibrary: "Foto- und Videobibliothek",

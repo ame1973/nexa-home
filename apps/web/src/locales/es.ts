@@ -267,7 +267,8 @@ export const es: Record<MessageKey, string> = {
     "Este navegador solo guarda la hora de inicio de descarga. No puede verificar que el archivo se haya guardado o esté fuera del equipo.",
   backupReminderAction: "Abrir copias",
   commonServicePresets: "Explorar aplicaciones autoalojadas",
-  commonServicePresetsHint: "Busca en todo el catálogo y elige una aplicación para completar su nombre, descripción localizada e icono incluido. Introduce tu dirección local; no se consulta el sitio de la aplicación.",
+  commonServicePresetsHint:
+    "Busca en todo el catálogo y elige una aplicación para completar su nombre, descripción localizada e icono incluido. Introduce tu dirección local; no se consulta el sitio de la aplicación.",
   presetHomeAutomation: "Domótica",
   presetMediaServer: "Servidor multimedia autoalojado",
   presetPhotoLibrary: "Biblioteca de fotos y vídeos",
@@ -293,7 +294,8 @@ export const es: Record<MessageKey, string> = {
   presetGeneralSelfHosted: "Servicio web autoalojado",
   serviceCatalogCommercial: "Indicada como comercial o propietaria",
   serviceCatalogOpenSource: "Licencia indicada como código abierto",
-  serviceCatalogSearchHint: "Busca para encontrar más aplicaciones del catálogo.",
+  serviceCatalogSearchHint:
+    "Busca para encontrar más aplicaciones del catálogo.",
   serviceCatalogUnverified: "Licencia sin verificar",
   serviceCatalogTab: "Logos de apps",
   subtitleHint: "Hasta 160 caracteres.",
