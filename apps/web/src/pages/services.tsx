@@ -3,6 +3,14 @@ import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowDown,
+  ArrowUpRight,
+  Folder,
+  LayoutGrid,
+  Search,
+  Tags,
+  FilterX,
+  SlidersHorizontal,
+  Info,
   ArrowUp,
   Eye,
   EyeOff,
@@ -97,6 +105,7 @@ export function ServicesPage() {
     const timer = window.setTimeout(() => setDeferred(query), query ? 200 : 0);
     return () => window.clearTimeout(timer);
   }, [query]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [category, setCategory] = useState("all");
   const [tag, setTag] = useState("all");
   const [visibility, setVisibility] = useState("all");
@@ -288,6 +297,21 @@ export function ServicesPage() {
     set(value);
     setPage(1);
   };
+  const dashboard = params.get("view") !== "services";
+  const filtered = !!(
+    query.trim() ||
+    filters.category ||
+    filters.visibility ||
+    filters.tag
+  );
+  const clearFilters = () => {
+    setQuery("");
+    setCategory("all");
+    setTag("all");
+    setVisibility("all");
+    setSort("manual");
+    setPage(1);
+  };
   const retry = () => {
     void services.refetch();
     void categories.refetch();
@@ -318,8 +342,8 @@ export function ServicesPage() {
   return (
     <>
       <PageHeading
-        title={t(params.get("view") === "services" ? "services" : "dashboard")}
-        description={t("servicesIntro")}
+        title={t(dashboard ? "dashboard" : "services")}
+        description={t(dashboard ? "dashboardIntro" : "servicesIntro")}
       >
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" asChild>
@@ -336,7 +360,46 @@ export function ServicesPage() {
           </Button>
         </div>
       </PageHeading>
-      {params.get("view") !== "services" && <BackupReminder link />}
+      {dashboard && (
+        <>
+          <div className="dashboard-stats">
+            {[
+              {
+                to: "/admin?view=services",
+                Icon: LayoutGrid,
+                label: filtered ? t("filteredServices") : t("services"),
+                count: total,
+              },
+              {
+                to: "/admin/categories",
+                Icon: Folder,
+                label: t("categories"),
+                count: categories.data.length,
+              },
+              {
+                to: "/admin/tags",
+                Icon: Tags,
+                label: t("tags"),
+                count: tags.data.length,
+              },
+            ].map(({ to, Icon, label, count }) => (
+              <Link key={to} to={to}>
+                <span className="stat-icon">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <span>{label}</span>{" "}
+                <strong>{count.toLocaleString(locale)}</strong>
+                <ArrowUpRight
+                  size={17}
+                  aria-hidden="true"
+                  className="rtl:-scale-x-100"
+                />
+              </Link>
+            ))}
+          </div>
+          <BackupReminder link />
+        </>
+      )}
       {readError && <ErrorState error={readError} retry={retry} />}
       {error && <ErrorState error={error} />}
       {partial && (
@@ -351,80 +414,114 @@ export function ServicesPage() {
           </Button>
         </div>
       )}
-      <div className="table-tools">
-        <Input
-          type="search"
-          aria-label={t("search")}
-          placeholder={t("searchPlaceholder")}
-          maxLength={100}
-          value={query}
-          onChange={(event) => changeFilter(setQuery, event.target.value)}
-        />
-        <Select
-          value={category}
-          onValueChange={(value) => changeFilter(setCategory, value)}
-        >
-          <SelectTrigger aria-label={t("category")}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t("allCategories")}</SelectItem>
-            <SelectItem value="none">{t("uncategorized")}</SelectItem>
-            {categories.data.map((item) => (
-              <SelectItem key={item.id} value={item.id}>
-                {item.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          value={tag}
-          onValueChange={(value) => changeFilter(setTag, value)}
-        >
-          <SelectTrigger aria-label={t("tags")}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t("allTags")}</SelectItem>
-            {tags.data.map((item) => (
-              <SelectItem key={item.id} value={item.id}>
-                {item.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select
-          value={visibility}
-          onValueChange={(value) => changeFilter(setVisibility, value)}
-        >
-          <SelectTrigger aria-label={t("visible")}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">{t("allVisibility")}</SelectItem>
-            <SelectItem value="visible">{t("visible")}</SelectItem>
-            <SelectItem value="hidden">{t("hidden")}</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select
-          value={sort}
-          onValueChange={(value) => changeFilter(setSort, value)}
-        >
-          <SelectTrigger aria-label={t("sort")}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="manual">{t("manualOrder")}</SelectItem>
-            <SelectItem value="asc">{t("nameAscending")}</SelectItem>
-            <SelectItem value="desc">{t("nameDescending")}</SelectItem>
-          </SelectContent>
-        </Select>
+      <div className="service-controls" data-expanded={filtersOpen}>
+        <div className="table-tools service-filters">
+          <div className="admin-search">
+            <Search size={17} aria-hidden="true" />
+            <Input
+              type="search"
+              aria-label={t("search")}
+              placeholder={t("searchPlaceholder")}
+              maxLength={100}
+              value={query}
+              onChange={(event) => changeFilter(setQuery, event.target.value)}
+            />
+          </div>
+          <Button
+            className="filter-toggle"
+            variant="outline"
+            aria-expanded={filtersOpen}
+            aria-controls="service-options"
+            onClick={() => setFiltersOpen(!filtersOpen)}
+            title={t("serviceFilters")}
+            aria-label={t("serviceFilters")}
+          >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+          </Button>
+          <div id="service-options">
+            <Select
+              value={category}
+              onValueChange={(value) => changeFilter(setCategory, value)}
+            >
+              <SelectTrigger aria-label={t("category")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t("allCategories")}</SelectItem>
+                <SelectItem value="none">{t("uncategorized")}</SelectItem>
+                {categories.data.map((item) => (
+                  <SelectItem key={item.id} value={item.id}>
+                    {item.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              value={tag}
+              onValueChange={(value) => changeFilter(setTag, value)}
+            >
+              <SelectTrigger aria-label={t("tags")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t("allTags")}</SelectItem>
+                {tags.data.map((item) => (
+                  <SelectItem key={item.id} value={item.id}>
+                    {item.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select
+              value={visibility}
+              onValueChange={(value) => changeFilter(setVisibility, value)}
+            >
+              <SelectTrigger aria-label={t("visible")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">{t("allVisibility")}</SelectItem>
+                <SelectItem value="visible">{t("visible")}</SelectItem>
+                <SelectItem value="hidden">{t("hidden")}</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select
+              value={sort}
+              onValueChange={(value) => changeFilter(setSort, value)}
+            >
+              <SelectTrigger aria-label={t("sort")}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="manual">{t("manualOrder")}</SelectItem>
+                <SelectItem value="asc">{t("nameAscending")}</SelectItem>
+                <SelectItem value="desc">{t("nameDescending")}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        <div className="service-results">
+          <p role="status" aria-live="polite">
+            {t("totalServices", { count: total })}
+          </p>
+          {(filtered || sort !== "manual") && (
+            <Button variant="ghost" onClick={clearFilters}>
+              <FilterX size={16} aria-hidden="true" />
+              {t("clearFilters")}
+            </Button>
+          )}
+          <p className="field-hint">
+            <Info size={15} aria-hidden="true" />
+            {t("orderHint")}
+          </p>
+        </div>
       </div>
-      <p role="status" aria-live="polite" className="muted mb-3">
-        {t("totalServices", { count: total })}
-      </p>
       {selected.size > 0 && (
-        <div className="table-tools" aria-label={t("batchAction")}>
+        <div
+          className="table-tools batch-actions"
+          role="group"
+          aria-label={t("batchAction")}
+        >
           <span role="status">
             {t("batchSelected", { count: selected.size })}
           </span>
@@ -480,7 +577,6 @@ export function ServicesPage() {
           </Button>
         </div>
       )}
-      <p className="field-hint mb-4">{t("orderHint")}</p>
       {isDragging && (
         <div
           className="drop-scopes"
@@ -517,15 +613,7 @@ export function ServicesPage() {
         </EmptyState>
       ) : total === 0 ? (
         <EmptyState title={t("noResults")} description={t("noResultsHint")}>
-          <Button
-            variant="outline"
-            onClick={() => {
-              setQuery("");
-              setCategory("all");
-              setTag("all");
-              setVisibility("all");
-            }}
-          >
+          <Button variant="outline" onClick={clearFilters}>
             {t("clear")}
           </Button>
         </EmptyState>
@@ -602,14 +690,16 @@ export function ServicesPage() {
                   } catch {
                     /* Invalid legacy links are not made navigable here. */
                   }
-                  const move = (direction: -1 | 1) => {
+                  const move = (direction: -1 | 1, fromMenu = false) => {
                     const anchor = scope[index + direction];
                     if (anchor)
                       order.mutate({
                         id: service.id,
                         target: service.categoryId,
                         anchor,
-                        focus: `move-${direction}-${service.id}`,
+                        focus: fromMenu
+                          ? `service-menu-${service.id}`
+                          : `move-${direction}-${service.id}`,
                       });
                   };
                   const setFlag = (
@@ -619,6 +709,7 @@ export function ServicesPage() {
                   return (
                     <TableRow
                       key={service.id}
+                      data-selected={selected.has(service.id)}
                       className={dragOver === service.id ? "drag-over" : ""}
                       onDragOver={(event) => allowDrop(event, service.id)}
                       onDrop={(event) =>
@@ -683,7 +774,7 @@ export function ServicesPage() {
                       </TableCell>
                       <TableCell className="desktop-column">
                         <span
-                          className="block max-w-28 truncate"
+                          className="category-chip block max-w-28 truncate"
                           title={categoryName}
                         >
                           {categoryName}
@@ -798,6 +889,24 @@ export function ServicesPage() {
                               >
                                 {t("visible")}
                               </DropdownMenuCheckboxItem>
+                              <DropdownMenuItem
+                                className="compact-reorder"
+                                disabled={!canOrder || index <= 0}
+                                onSelect={() => move(-1, true)}
+                              >
+                                <ArrowUp aria-hidden="true" />
+                                {t("moveUp")}
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                className="compact-reorder"
+                                disabled={
+                                  !canOrder || index === scope.length - 1
+                                }
+                                onSelect={() => move(1, true)}
+                              >
+                                <ArrowDown aria-hidden="true" />
+                                {t("moveDown")}
+                              </DropdownMenuItem>
                               <DropdownMenuSeparator />
                               <DropdownMenuItem
                                 variant="destructive"

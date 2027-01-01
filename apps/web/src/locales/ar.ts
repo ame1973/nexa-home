@@ -333,6 +333,11 @@ export const ar: Record<MessageKey, string> = {
   adminContent: "المحتوى",
   adminOperations: "التشغيل",
   adminSettings: "إعدادات الموقع",
+  serviceFilters: "عوامل التصفية",
+  filteredServices: "الخدمات المصفّاة",
+  clearFilters: "مسح عوامل التصفية",
+  dashboardIntro:
+    "إدارة الخدمات والفئات والوسوم ومراجعة تذكيرات النسخ الاحتياطي.",
   dashboard: "لوحة التحكم",
   english: "English",
   traditionalChinese: "繁體中文",

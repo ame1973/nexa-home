@@ -336,6 +336,11 @@ export const ja: Record<MessageKey, string> = {
   adminContent: "コンテンツ",
   adminOperations: "運用",
   adminSettings: "サイト設定",
+  serviceFilters: "絞り込み",
+  filteredServices: "絞り込み結果",
+  clearFilters: "絞り込みを解除",
+  dashboardIntro:
+    "サービス、カテゴリー、タグを管理し、バックアップの通知を確認します。",
   dashboard: "ダッシュボード",
   english: "English",
   traditionalChinese: "繁體中文",

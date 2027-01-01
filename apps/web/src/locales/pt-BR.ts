@@ -340,6 +340,11 @@ export const ptBR: Record<MessageKey, string> = {
   adminContent: "Conteúdo",
   adminOperations: "Operações",
   adminSettings: "Configurações do site",
+  serviceFilters: "Filtros",
+  filteredServices: "Serviços filtrados",
+  clearFilters: "Limpar filtros",
+  dashboardIntro:
+    "Gerencie serviços, categorias e etiquetas e confira os lembretes de backup.",
   dashboard: "Painel",
   english: "English",
   traditionalChinese: "繁體中文",

@@ -334,6 +334,11 @@ export const hi: Record<MessageKey, string> = {
   adminContent: "सामग्री",
   adminOperations: "संचालन",
   adminSettings: "साइट सेटिंग",
+  serviceFilters: "फ़िल्टर",
+  filteredServices: "फ़िल्टर की गई सेवाएँ",
+  clearFilters: "फ़िल्टर हटाएँ",
+  dashboardIntro:
+    "सेवाएँ, श्रेणियाँ और टैग प्रबंधित करें और बैकअप रिमाइंडर देखें।",
   dashboard: "डैशबोर्ड",
   english: "English",
   traditionalChinese: "繁體中文",

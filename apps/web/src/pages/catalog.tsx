@@ -1,6 +1,13 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Pencil,
+  Plus,
+  Tag as TagIcon,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { useI18n } from "@/app/preferences";
 import {
@@ -116,7 +123,11 @@ function CatalogPage({ kind }: { kind: Kind }) {
         />
       ) : (
         <div className="table-frame">
-          <Table className="catalog-table" aria-label={t(kind)}>
+          <Table
+            data-kind={kind}
+            className="catalog-table"
+            aria-label={t(kind)}
+          >
             <TableHeader>
               <TableRow>
                 <TableHead scope="col">{t("name")}</TableHead>
@@ -140,11 +151,13 @@ function CatalogPage({ kind }: { kind: Kind }) {
                 <TableRow key={item.id}>
                   <TableCell>
                     <div className="table-name">
-                      {"icon" in item && (
-                        <span className="desktop-column text-primary">
-                          <Icon name={item.icon} size={22} />
-                        </span>
-                      )}
+                      <span className="catalog-icon" aria-hidden="true">
+                        {"icon" in item ? (
+                          <Icon name={item.icon} size={20} />
+                        ) : (
+                          <TagIcon size={18} />
+                        )}
+                      </span>
                       <div>
                         <span
                           className="block max-w-32 truncate font-medium"
@@ -169,7 +182,12 @@ function CatalogPage({ kind }: { kind: Kind }) {
                         </span>
                       </TableCell>
                       <TableCell className="desktop-column">
-                        {t(item.isVisible ? "visible" : "hidden")}
+                        <span
+                          className="visibility-tag"
+                          data-visible={item.isVisible}
+                        >
+                          {t(item.isVisible ? "visible" : "hidden")}
+                        </span>
                       </TableCell>
                     </>
                   )}

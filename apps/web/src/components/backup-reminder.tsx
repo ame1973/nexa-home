@@ -55,7 +55,7 @@ export function BackupReminder({
   const unavailable = writeFailed || reminder.kind === "unavailable";
   return (
     <aside
-      className={`notice${link ? " mb-5" : ""}`}
+      className={`notice backup-reminder${link ? " mb-5" : ""}`}
       aria-label={t("backupReminderTitle")}
     >
       <strong>{t("backupReminderTitle")}</strong>
@@ -80,7 +80,7 @@ export function BackupReminder({
       )}
       <p className="mt-2">{t("backupReminderHint")}</p>
       {link && (
-        <Button className="mt-3" asChild>
+        <Button variant="outline" asChild>
           <Link to="/admin/backup">{t("backupReminderAction")}</Link>
         </Button>
       )}

@@ -339,6 +339,11 @@ export const de: Record<MessageKey, string> = {
   adminContent: "Inhalte",
   adminOperations: "Betrieb",
   adminSettings: "Website-Einstellungen",
+  serviceFilters: "Filter",
+  filteredServices: "Gefilterte Dienste",
+  clearFilters: "Filter löschen",
+  dashboardIntro:
+    "Dienste, Kategorien und Tags verwalten und Sicherungshinweise prüfen.",
   dashboard: "Übersicht",
   english: "English",
   traditionalChinese: "繁體中文",

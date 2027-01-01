@@ -341,6 +341,11 @@ export const fr: Record<MessageKey, string> = {
   adminContent: "Contenu",
   adminOperations: "Exploitation",
   adminSettings: "Paramètres du site",
+  serviceFilters: "Filtres",
+  filteredServices: "Services filtrés",
+  clearFilters: "Effacer les filtres",
+  dashboardIntro:
+    "Gérez les services, catégories et étiquettes et consultez les rappels de sauvegarde.",
   dashboard: "Tableau de bord",
   english: "English",
   traditionalChinese: "繁體中文",

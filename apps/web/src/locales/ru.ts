@@ -339,6 +339,11 @@ export const ru: Record<MessageKey, string> = {
   adminContent: "Содержимое",
   adminOperations: "Обслуживание",
   adminSettings: "Настройки сайта",
+  serviceFilters: "Фильтры",
+  filteredServices: "Отобранные сервисы",
+  clearFilters: "Сбросить фильтры",
+  dashboardIntro:
+    "Управляйте сервисами, категориями и тегами и проверяйте напоминания о резервных копиях.",
   dashboard: "Обзор",
   english: "English",
   traditionalChinese: "繁體中文",

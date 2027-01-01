@@ -332,6 +332,11 @@ export const en = {
   adminContent: "Content",
   adminOperations: "Operations",
   adminSettings: "Site settings",
+  serviceFilters: "Filters",
+  filteredServices: "Filtered services",
+  clearFilters: "Clear filters",
+  dashboardIntro:
+    "Manage services, categories and tags, and review backup reminders.",
   dashboard: "Dashboard",
   english: "English",
   traditionalChinese: "繁體中文",
