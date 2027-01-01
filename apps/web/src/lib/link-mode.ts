@@ -1,8 +1,13 @@
-export type LinkMode = "primary" | "lan" | "wan";
+export type LinkMode = "primary" | "lan" | "wan" | "auto";
 const key = "nexa.linkMode";
 
 export function isLinkMode(value: string | null): value is LinkMode {
-  return value === "primary" || value === "lan" || value === "wan";
+  return (
+    value === "auto" ||
+    value === "primary" ||
+    value === "lan" ||
+    value === "wan"
+  );
 }
 
 export function readLinkMode(): LinkMode {

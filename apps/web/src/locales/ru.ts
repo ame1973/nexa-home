@@ -11,6 +11,7 @@ export const ru: Record<MessageKey, string> = {
   lastRecovery: "Последнее восстановление и время сбоя",
   probeTime: "Среднее время ответа",
   probeRate: "Успешные проверки",
+  linkAuto: "Авто",
   linkMode: "Открывать ссылки через",
   linkModePrimary: "Основной URL",
   linkModeLan: "URL локальной сети",

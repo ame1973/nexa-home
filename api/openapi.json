@@ -600,6 +600,13 @@
                     "username": {
                       "type": "string"
                     },
+                    "recommendedLinkMode": {
+                      "type": "string",
+                      "enum": [
+                        "lan",
+                        "wan"
+                      ]
+                    },
                     "csrfToken": {
                       "type": "string"
                     }

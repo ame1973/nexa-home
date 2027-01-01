@@ -12,6 +12,7 @@ export const ar: Record<MessageKey, string> = {
   lastRecovery: "آخر تعافٍ ومدة الانقطاع",
   probeTime: "متوسط الاستجابة",
   probeRate: "الفحوص الناجحة",
+  linkAuto: "تلقائي",
   linkMode: "فتح الروابط باستخدام",
   linkModePrimary: "الرابط الأساسي",
   linkModeLan: "رابط الشبكة المحلية",

@@ -28,6 +28,8 @@ func TestLoad(t *testing.T) {
 		{"proxy missing origin", map[string]string{"NEXA_TRUSTED_PROXY_CIDRS": "10.0.0.0/8"}, false},
 		{"proxy invalid", map[string]string{"NEXA_TRUSTED_PROXY_CIDRS": "not-a-cidr"}, false},
 		{"proxy all", map[string]string{"NEXA_TRUSTED_PROXY_CIDRS": "0.0.0.0/0"}, false},
+		{"backup and LAN", map[string]string{"NEXA_LAN_CIDRS": "192.168.0.0/16,fd00::/8", "NEXA_BACKUP_SCHEDULE": "weekly", "NEXA_BACKUP_KEEP": "14"}, true},
+		{"invalid network", map[string]string{"NEXA_LAN_CIDRS": "home"}, false},
 		{"invalid retention", map[string]string{"NEXA_BACKUP_KEEP": "0"}, false},
 		{"invalid backup directory", map[string]string{"NEXA_BACKUP_DIR": "relative"}, false},
 		{"invalid schedule", map[string]string{"NEXA_BACKUP_SCHEDULE": "invalid"}, false},

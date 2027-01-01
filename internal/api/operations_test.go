@@ -3,6 +3,7 @@ package api
 import (
 	"net/http"
 	"net/http/httptest"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strings"
@@ -72,7 +73,7 @@ func TestHealthConditionalVisibilityAndSamples(t *testing.T) {
 	}
 }
 
-func TestSearchRefresh(t *testing.T) {
+func TestSearchRefreshAndNetworkChoice(t *testing.T) {
 	h := adminHarness(t)
 	search := func(want int) {
 		t.Helper()
@@ -86,6 +87,18 @@ func TestSearchRefresh(t *testing.T) {
 	search(1)
 	h.request("PUT", "/api/v1/admin/services/"+service.ID, serviceInput("other"), 200)
 	search(0)
+	h.server.config.LAN = []netip.Prefix{netip.MustParsePrefix("10.0.0.0/8")}
+	for _, test := range []struct{ peer, want string }{{"10.0.0.10:54000", "lan"}, {"192.0.2.5:54000", "wan"}} {
+		r := httptest.NewRequest("GET", origin+"/api/v1/auth/me", nil)
+		r.RemoteAddr = test.peer
+		r.Header.Set("X-Forwarded-For", "10.1.2.3")
+		r.AddCookie(h.cookie)
+		w := httptest.NewRecorder()
+		h.server.ServeHTTP(w, r)
+		if mode := readResponse[map[string]string](t, w)["recommendedLinkMode"]; mode != test.want {
+			t.Fatalf("mode %q, expected %q", mode, test.want)
+		}
+	}
 }
 
 func TestScheduledBackupRestart(t *testing.T) {

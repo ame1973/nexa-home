@@ -100,6 +100,7 @@ test("quick-start environment explicitly opts into isolated loopback HTTP withou
     NEXA_HOST_PORT: "8080",
     NEXA_PUBLIC_ORIGIN: "http://127.0.0.1:8080",
     NEXA_TRUSTED_PROXY_CIDRS: "",
+    NEXA_LAN_CIDRS: "",
     NEXA_ALLOW_HTTP_COOKIE: "true",
     NEXA_NOTIFICATION_WEBHOOK: "",
     NEXA_NOTIFICATION_NTFY: "",

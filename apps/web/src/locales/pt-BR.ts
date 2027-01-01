@@ -11,6 +11,7 @@ export const ptBR: Record<MessageKey, string> = {
   lastRecovery: "Última recuperação e duração da falha",
   probeTime: "Resposta média",
   probeRate: "Verificações bem-sucedidas",
+  linkAuto: "Automático",
   linkMode: "Abrir links usando",
   linkModePrimary: "URL principal",
   linkModeLan: "URL LAN",

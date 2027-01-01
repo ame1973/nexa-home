@@ -380,6 +380,7 @@ HTTP 工作階段 Cookie 僅是隔離可信任 LAN 或回送測試的明確例�
 | `NEXA_NOTIFICATION_WEBHOOK`            | 空白           | 可選的可信任 HTTPS Webhook；網址可能包含機密                                 |
 | `NEXA_NOTIFICATION_ALLOW_HTTP`         | `false`        | 僅在隔離的可信任網路允許 HTTP Webhook                                        |
 | `NEXA_HEALTH_CONCURRENCY`              | `16`           | 同時執行的排程健康檢查數（1–64）；手動測試另外最多同時執行四個。偵錯日誌會記錄排隊與檢查耗時。 |
+| `NEXA_LAN_CIDRS` | — | 已登入使用者自動選擇 LAN 的網段，以逗號分隔 |
 | `NEXA_NOTIFICATION_NTFY` | — | 信任的 ntfy 主題網址 |
 | `NEXA_NOTIFICATION_DISCORD` | — | Discord Webhook 網址 |
 | `NEXA_BACKUP_SCHEDULE` | — | 可攜式備份週期 |
@@ -392,7 +393,7 @@ HTTP 工作階段 Cookie 僅是隔離可信任 LAN 或回送測試的明確例�
 
 定期備份預設關閉。將 `NEXA_BACKUP_SCHEDULE` 設為 `daily`（每天）、`weekly`（週一）或 `monthly`（每月首日）。服務在啟動時及每十分鐘檢查一次，初始化後每個 UTC 週期只建立一份目前的快照。發布前會依匯入規則驗證包含圖片的匯出，並回讀比對檔案內容。請使用支援硬連結的可寫磁碟區和獨立的私人目錄（0700）。檔案未加密，`nexa-auto-<period>-YYYYMMDD.json` 名稱僅供本實例使用。請另存異機副本和停機封存以便完整還原。管理端備份頁顯示排程與狀態。連續失敗僅首次觸發 `backup_failed`。
 
-所有設定的接收端都會收到事件，包括測試和隱藏服務。請使用私人 ntfy 主題並保護 Webhook 網址。任何通道失敗時整體狀態顯示失敗。
+所有設定的接收端都會收到事件，包括測試和隱藏服務。請使用私人 ntfy 主題並保護 Webhook 網址。任何通道失敗時整體狀態顯示失敗。自動選擇連結使用信任代理處理後的用戶端 IP，未符合網段時選 WAN，缺少備用網址時使用主要網址。
 
 公開 Origin 不可包含應用程式路徑或查詢字串。代理部署必須將應用程式發布在 Origin 根路徑。轉送的主機／通訊協定標頭不會改變應用程式信任的 Origin。只有經設定的可信任代理鏈尾段，才可提供轉送的用戶端 IP；信任所有位址的設定會被拒絕。程式不提供寬鬆的 CORS 設定。
 

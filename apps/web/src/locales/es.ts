@@ -11,6 +11,7 @@ export const es: Record<MessageKey, string> = {
   lastRecovery: "Última recuperación y duración del fallo",
   probeTime: "Respuesta media",
   probeRate: "Éxito de comprobaciones",
+  linkAuto: "Automático",
   linkMode: "Abrir enlaces con",
   linkModePrimary: "URL principal",
   linkModeLan: "URL LAN",

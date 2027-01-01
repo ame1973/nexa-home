@@ -2,6 +2,7 @@ package api
 
 import (
 	"net/http"
+	"net/netip"
 	"strings"
 	"time"
 
@@ -56,7 +57,20 @@ func (s *Server) authRoutes() {
 		return jsonResponse(w, 200, map[string]string{"csrfToken": session.CSRFToken})
 	})
 	s.passiveAuthenticatedGet("/api/v1/auth/me", func(w http.ResponseWriter, r *http.Request, session auth.Session) error {
-		return jsonResponse(w, 200, map[string]string{"username": session.Username, "csrfToken": session.CSRFToken})
+		result := map[string]string{"username": session.Username, "csrfToken": session.CSRFToken}
+		if len(s.config.LAN) > 0 {
+			ip, err := netip.ParseAddr(security.ClientIP(r, s.config.TrustedProxies))
+			if err == nil {
+				result["recommendedLinkMode"] = "wan"
+				for _, prefix := range s.config.LAN {
+					if prefix.Contains(ip.Unmap()) {
+						result["recommendedLinkMode"] = "lan"
+						break
+					}
+				}
+			}
+		}
+		return jsonResponse(w, 200, result)
 	})
 	s.route("POST", "/api/v1/auth/logout", true, func(w http.ResponseWriter, r *http.Request, session auth.Session) error {
 		if err := s.auth.Logout(r.Context(), session); err != nil {

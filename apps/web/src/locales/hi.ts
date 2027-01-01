@@ -11,6 +11,7 @@ export const hi: Record<MessageKey, string> = {
   lastRecovery: "अंतिम बहाली और रुकावट की अवधि",
   probeTime: "औसत प्रतिक्रिया",
   probeRate: "सफल जाँच",
+  linkAuto: "स्वचालित",
   linkMode: "लिंक खोलने के लिए",
   linkModePrimary: "मुख्य URL",
   linkModeLan: "LAN URL",

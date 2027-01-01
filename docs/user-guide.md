@@ -15,7 +15,7 @@ This guide covers the features in this source tree. Check the [changelog](../CHA
 
 **Icon uploads** can be up to 1 MiB, with raster images up to 512 × 512 pixels. Supported builds apply EXIF orientation to JPEG uploads and store and back them up as PNG without metadata. Older images may reject JPEGs.
 
-A signed-in administrator can choose a saved LAN or WAN link beneath a visible service card, or use **Open links using** to make cards open their primary, LAN or WAN URLs. A missing alternate falls back to the primary URL. The mode is saved only in this browser, contains no URLs, and only applies while signed in; visitors do not receive LAN/WAN links. Links follow each service's new-tab/same-tab setting. No network autodetection or probing of saved links occurs. Older builds may expose alternatives in their public API.
+A signed-in administrator can choose a saved LAN or WAN link beneath a visible service card, or use **Open links using** to make cards open their primary, LAN or WAN URLs. A missing alternate falls back to the primary URL. The mode is saved only in this browser, contains no URLs, and only applies while signed in; visitors do not receive LAN/WAN links. Links follow each service's new-tab/same-tab setting. Network rules are optional. The server never probes saved links to choose a destination. Older builds may expose alternatives in their public API.
 
 Large collections load in batches of 24 as you scroll. You can also use **Next**. Search includes all matching services, even those still off screen.
 

@@ -9,6 +9,7 @@ export const en = {
   lastRecovery: "Last recovery and outage duration",
   probeTime: "Mean response",
   probeRate: "Successful checks",
+  linkAuto: "Automatic",
   linkMode: "Open links using",
   linkModePrimary: "Primary URL",
   linkModeLan: "LAN URL",

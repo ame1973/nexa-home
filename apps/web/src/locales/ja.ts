@@ -11,6 +11,7 @@ export const ja: Record<MessageKey, string> = {
   lastRecovery: "前回の復旧と停止時間",
   probeTime: "平均応答時間",
   probeRate: "チェック成功率",
+  linkAuto: "自動",
   linkMode: "リンクの接続先",
   linkModePrimary: "主要 URL",
   linkModeLan: "LAN URL",

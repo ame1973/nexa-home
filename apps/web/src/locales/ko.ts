@@ -11,6 +11,7 @@ export const ko: Record<MessageKey, string> = {
   lastRecovery: "마지막 복구 및 중단 시간",
   probeTime: "평균 응답 시간",
   probeRate: "점검 성공률",
+  linkAuto: "자동",
   linkMode: "링크 열기 방식",
   linkModePrimary: "기본 URL",
   linkModeLan: "LAN URL",

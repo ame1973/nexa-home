@@ -1431,6 +1431,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         username: string;
+                        /** @enum {string} */
+                        recommendedLinkMode?: "lan" | "wan";
                         csrfToken: string;
                     };
                 };

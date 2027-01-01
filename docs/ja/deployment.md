@@ -366,6 +366,7 @@ NEXA_ALLOW_HTTP_COOKIE=true \
 | `NEXA_NOTIFICATION_WEBHOOK` | 空 | 信頼する HTTPS URL。秘密情報として扱う |
 | `NEXA_NOTIFICATION_ALLOW_HTTP` | `false` | 隔離ネットワークで HTTP 通知を許可 |
 | `NEXA_HEALTH_CONCURRENCY` | `16` | 定期監視の同時実行数 1～64。手動テストは別枠で同時 4 件まで。デバッグログに待ち時間と所要時間を記録 |
+| `NEXA_LAN_CIDRS` | — | ログイン時に LAN を選ぶ CIDR（カンマ区切り） |
 | `NEXA_NOTIFICATION_NTFY` | — | 信頼できる ntfy トピック URL |
 | `NEXA_NOTIFICATION_DISCORD` | — | Discord Webhook URL |
 | `NEXA_BACKUP_SCHEDULE` | — | ポータブルバックアップの周期 |
@@ -378,7 +379,7 @@ NEXA_ALLOW_HTTP_COOKIE=true \
 
 定期バックアップは初期状態では無効です。`NEXA_BACKUP_SCHEDULE` は `daily`（毎日）、`weekly`（月曜）、`monthly`（月初）から選びます。起動時と 10 分ごとに確認し、初期設定後に UTC の各期間につき 1 件作成します。画像を含むデータのインポート検証と書き込み後の照合を行います。ハードリンクが使える書き込み可能なボリューム内の専用ディレクトリ（0700）を指定してください。ファイルは暗号化されません。`nexa-auto-<period>-YYYYMMDD.json` はこのインスタンス専用です。別ホストにもコピーし、完全復旧用に停止時のアーカイブを残してください。管理画面で周期と状態を確認できます。連続失敗の初回に `backup_failed` を送ります。
 
-設定した全送信先にテストや非表示サービスのイベントも届きます。非公開の ntfy トピックを使い、Webhook URL を保護してください。いずれかの失敗で全体が失敗表示になります。
+設定した全送信先にテストや非表示サービスのイベントも届きます。非公開の ntfy トピックを使い、Webhook URL を保護してください。いずれかの失敗で全体が失敗表示になります。自動リンク選択は信頼済みプロキシ処理後の IP を使い、範囲外では WAN、代替 URL がない場合はメイン URL を開きます。
 
 オリジンにパスやクエリは含めません。転送元 IP は設定した信頼区間のみを採用します。全アドレスの信頼は拒否され、任意の CORS 設定もできません。
 

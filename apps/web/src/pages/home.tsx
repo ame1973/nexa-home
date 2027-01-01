@@ -292,7 +292,13 @@ export function HomePage() {
       health={statuses.get(service.id)}
       query={active ? deferred : ""}
       showAlternatives={showAlternatives}
-      linkMode={showAlternatives ? linkMode : "primary"}
+      linkMode={
+        showAlternatives
+          ? linkMode === "auto"
+            ? (session.data?.recommendedLinkMode ?? "primary")
+            : linkMode
+          : "primary"
+      }
     />
   );
   const grid = (group: Service[]) => (
@@ -403,6 +409,19 @@ export function HomePage() {
                     <SelectItem value="primary">
                       {t("linkModePrimary")}
                     </SelectItem>
+                    {(session.data?.recommendedLinkMode ||
+                      linkMode === "auto") && (
+                      <SelectItem value="auto">
+                        {t("linkAuto")} ·{" "}
+                        {t(
+                          session.data?.recommendedLinkMode === "lan"
+                            ? "linkModeLan"
+                            : session.data?.recommendedLinkMode === "wan"
+                              ? "linkModeWan"
+                              : "linkModePrimary",
+                        )}
+                      </SelectItem>
+                    )}
                     <SelectItem value="lan">{t("linkModeLan")}</SelectItem>
                     <SelectItem value="wan">{t("linkModeWan")}</SelectItem>
                   </SelectContent>

@@ -297,6 +297,9 @@ paths:
                 properties:
                   username:
                     type: string
+                  recommendedLinkMode:
+                    type: string
+                    enum: [lan, wan]
                   csrfToken:
                     type: string
         '400': *id001

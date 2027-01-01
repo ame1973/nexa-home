@@ -11,6 +11,7 @@ export const de: Record<MessageKey, string> = {
   lastRecovery: "Letzte Erholung und Ausfallzeit",
   probeTime: "Mittlere Antwortzeit",
   probeRate: "Erfolgreiche Prüfungen",
+  linkAuto: "Automatisch",
   linkMode: "Links öffnen mit",
   linkModePrimary: "Primäre URL",
   linkModeLan: "LAN-URL",

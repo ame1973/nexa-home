@@ -810,7 +810,11 @@ it("switches card destinations only for a verified administrator and falls back 
     ),
     http.get(apiURL("/auth/me"), () =>
       authorized
-        ? HttpResponse.json({ username: "owner", csrfToken: csrf })
+        ? HttpResponse.json({
+            username: "owner",
+            csrfToken: csrf,
+            recommendedLinkMode: "lan",
+          })
         : denied(500, "INTERNAL_ERROR"),
     ),
   );
@@ -819,14 +823,14 @@ it("switches card destinations only for a verified administrator and falls back 
     name: "Open links using",
   });
   await user.click(mode);
-  await user.click(screen.getByRole("option", { name: "LAN URL" }));
+  await user.click(screen.getByRole("option", { name: /Automatic/ }));
   const cards = screen
     .getAllByRole("link", { name: /Synology Photos/ })
     .filter((item) => item.classList.contains("service-link"));
   expect(cards).toHaveLength(2);
   for (const card of cards)
     expect(card).toHaveAttribute("href", "http://192.0.2.10:8080");
-  expect(localStorage.getItem("nexa.linkMode")).toBe("lan");
+  expect(localStorage.getItem("nexa.linkMode")).toBe("auto");
   expect(JSON.stringify(localStorage)).not.toContain("192.0.2.10");
   await user.click(mode);
   await user.click(screen.getByRole("option", { name: "WAN URL" }));

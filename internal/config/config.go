@@ -30,6 +30,7 @@ type Config struct {
 	DataDir                       string
 	PublicOrigin                  string
 	TrustedProxies                []netip.Prefix
+	LAN                           []netip.Prefix
 	AllowHTTPCookie               bool
 	NotificationWebhook           string
 	NotificationAllowHTTP         bool
@@ -78,6 +79,15 @@ func Load(getenv func(string) string) (Config, error) {
 			return c, errors.New("HTTP origin requires explicit NEXA_ALLOW_HTTP_COOKIE=true on an isolated LAN")
 		}
 		c.PublicOrigin = origin.Scheme + "://" + origin.Host
+	}
+	if value := getenv("NEXA_LAN_CIDRS"); value != "" {
+		for _, part := range strings.Split(value, ",") {
+			prefix, err := netip.ParsePrefix(strings.TrimSpace(part))
+			if err != nil {
+				return c, errors.New("NEXA_LAN_CIDRS contains an invalid CIDR")
+			}
+			c.LAN = append(c.LAN, prefix.Masked())
+		}
 	}
 	if value := getenv("NEXA_TRUSTED_PROXY_CIDRS"); value != "" {
 		for _, cidr := range strings.Split(value, ",") {
