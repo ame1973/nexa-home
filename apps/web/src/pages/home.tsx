@@ -138,6 +138,7 @@ export function HomePage() {
     session.dataUpdatedAt >= bootstrap.dataUpdatedAt;
   const health = useQuery({
     queryKey: ["health"],
+    structuralSharing: false,
     queryFn: ({ signal }) => api.health(signal),
     enabled: (bootstrap.data?.health.length ?? 0) > 0,
     staleTime: 0,

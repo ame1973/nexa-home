@@ -58,6 +58,7 @@ export const queryClient = new QueryClient({
     mutations: { retry: false },
   },
 });
+const healthTags = new WeakMap<HealthStatus[], string>();
 let csrfToken = "";
 let authGeneration = 0;
 const sessionSignal = "nexa.session-ended";
@@ -346,8 +347,24 @@ export const api = {
       throw error;
     }
   },
-  health: (signal?: AbortSignal) =>
-    take(client.GET("/api/v1/public/health", { signal })),
+  async health(signal?: AbortSignal): Promise<HealthStatus[]> {
+    const cached = queryClient.getQueryData<HealthStatus[]>(["health"]);
+    const generation = authGeneration;
+    const healthTag = cached && healthTags.get(cached);
+    const headers =
+      cached && healthTag ? { "If-None-Match": healthTag } : undefined;
+    const result = await client.GET("/api/v1/public/health", {
+      signal,
+      headers,
+    });
+    if (signal?.aborted || generation !== authGeneration)
+      throw new DOMException("Cancelled", "AbortError");
+    if (result.response.status === 304 && cached && headers) return cached;
+    const value = await take<HealthStatus[]>(Promise.resolve(result));
+    const tag = result.response.headers.get("ETag");
+    if (tag) healthTags.set(value, tag);
+    return value;
+  },
   healthOverview: (signal?: AbortSignal) =>
     take(client.GET("/api/v1/admin/health", { signal })),
   testHealthCheck: (body: HealthCheck, signal?: AbortSignal) =>

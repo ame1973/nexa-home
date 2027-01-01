@@ -2,8 +2,11 @@ package api
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"sync"
@@ -14,6 +17,7 @@ import (
 	"nexa-home/internal/db"
 	"nexa-home/internal/health"
 	"nexa-home/internal/notification"
+	"nexa-home/internal/repository"
 )
 
 const (
@@ -386,37 +390,76 @@ func (s *Server) adminServiceHealth(w http.ResponseWriter, r *http.Request, _ au
 	return jsonResponse(w, http.StatusOK, s.health.diagnostic(id, HealthCheck{URL: url.String, IntervalSeconds: int(interval.Int64)}))
 }
 
+type publicCheck struct {
+	id    string
+	check HealthCheck
+}
+
+// Visible check configuration is read and invalidated under the same
+// single-connection transaction as catalog writes. Status remains live.
+func (s *Server) visibleChecks(ctx context.Context, tx *sql.Tx) ([]publicCheck, error) {
+	if s.publicChecks != nil {
+		return s.publicChecks, nil
+	}
+	rows, err := tx.QueryContext(ctx, "SELECT s.id,h.url,h.interval_seconds FROM service_health_checks h JOIN services s ON s.id=h.service_id WHERE "+repository.VisibleService+" ORDER BY s.position,s.id")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	checks := []publicCheck{}
+	for rows.Next() {
+		var c publicCheck
+		if err := rows.Scan(&c.id, &c.check.URL, &c.check.IntervalSeconds); err != nil {
+			return nil, err
+		}
+		checks = append(checks, c)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	s.publicChecks = checks
+	return checks, nil
+}
+
 func (s *Server) publicHealth(w http.ResponseWriter, r *http.Request, _ auth.Session) error {
 	authenticated, err := s.publicSession(r, false)
 	if err != nil {
 		return err
 	}
-	statuses := make([]HealthStatus, 0)
+	var statuses []HealthStatus
 	err = s.withTx(r.Context(), func(tx *sql.Tx) error {
-		settings, err := readSettings(r.Context(), tx)
-		if err != nil {
+		var mode string
+		if err := tx.QueryRowContext(r.Context(), "SELECT access_mode FROM app_settings WHERE id=1").Scan(&mode); err != nil {
 			return err
 		}
-		if settings.AccessMode == "private" && !authenticated {
+		if mode == "private" && !authenticated {
 			return auth.ErrUnauthenticated
 		}
-		rows, err := tx.QueryContext(r.Context(), `SELECT s.id,h.url,h.interval_seconds FROM service_health_checks h JOIN services s ON s.id=h.service_id LEFT JOIN categories c ON c.id=s.category_id WHERE s.is_visible=1 AND (s.category_id IS NULL OR c.is_visible=1) ORDER BY s.position,s.id`)
+		checks, err := s.visibleChecks(r.Context(), tx)
 		if err != nil {
 			return err
 		}
-		defer rows.Close()
-		for rows.Next() {
-			var id string
-			var check HealthCheck
-			if err := rows.Scan(&id, &check.URL, &check.IntervalSeconds); err != nil {
-				return err
-			}
-			statuses = append(statuses, s.health.status(id, check))
+		statuses = make([]HealthStatus, 0, len(checks))
+		for _, c := range checks {
+			statuses = append(statuses, s.health.status(c.id, c.check))
 		}
-		return rows.Err()
+		return nil
 	})
 	if err != nil {
 		return err
 	}
-	return jsonResponse(w, http.StatusOK, statuses)
+	body, err := json.Marshal(statuses)
+	if err != nil {
+		return err
+	}
+	body = append(body, '\n')
+	tag := fmt.Sprintf("\"%x\"", sha256.Sum256(body))
+	w.Header().Set("ETag", tag)
+	if r.Header.Get("If-None-Match") == tag {
+		w.WriteHeader(http.StatusNotModified)
+		return nil
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_, err = w.Write(body)
+	return err
 }

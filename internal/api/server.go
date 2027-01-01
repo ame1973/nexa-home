@@ -31,6 +31,7 @@ const JSONLimit = 128 << 10
 
 type Server struct {
 	searchIndex   catalog.Index
+	publicChecks  []publicCheck
 	database      *sql.DB
 	config        config.Config
 	auth          *auth.Service

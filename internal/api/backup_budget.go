@@ -44,6 +44,7 @@ func (s *Server) saveItem(r *http.Request, action, kind, id string, current any,
 			}
 		}
 		s.searchIndex.Clear()
+		s.publicChecks = nil
 		return db.Audit(ctx, tx, time.Now(), action, kind, id)
 	})
 }

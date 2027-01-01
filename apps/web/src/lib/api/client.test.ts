@@ -170,10 +170,12 @@ it("does not restore a session after logout during login bootstrap refresh", asy
   const pending = new Promise<void>((resolve) => {
     release = resolve;
   });
-  vi.spyOn(queryClient, "invalidateQueries").mockImplementationOnce(async () => {
-    refreshing = true;
-    await pending;
-  });
+  vi.spyOn(queryClient, "invalidateQueries").mockImplementationOnce(
+    async () => {
+      refreshing = true;
+      await pending;
+    },
+  );
   server.use(
     http.post(apiURL("/auth/login"), () =>
       HttpResponse.json({ csrfToken: csrf }),
@@ -181,7 +183,10 @@ it("does not restore a session after logout during login bootstrap refresh", asy
     http.get(apiURL("/auth/me"), () =>
       HttpResponse.json({ username: "admin", csrfToken: csrf }),
     ),
-    http.post(apiURL("/auth/logout"), () => new HttpResponse(null, { status: 204 })),
+    http.post(
+      apiURL("/auth/logout"),
+      () => new HttpResponse(null, { status: 204 }),
+    ),
   );
   const result = api.login("admin", "a strong test password").then(
     () => null,
@@ -581,4 +586,25 @@ it("does not treat explicitly aborted identity requests as network or authentica
     username: "admin",
     csrfToken: csrf,
   });
+});
+
+it("reuses only the health response associated with a matching validator", async () => {
+  const seen: (string | null)[] = [];
+  server.use(
+    http.get(apiURL("/public/health"), ({ request }) => {
+      const tag = request.headers.get("If-None-Match");
+      seen.push(tag);
+      return tag
+        ? new HttpResponse(null, { status: 304 })
+        : HttpResponse.json(bootstrap.health, {
+            headers: { ETag: '"sample"' },
+          });
+    }),
+  );
+  const data = await api.health();
+  queryClient.setQueryData(["health"], data);
+  expect(await api.health()).toBe(data);
+  queryClient.removeQueries({ queryKey: ["health"] });
+  await api.health();
+  expect(seen).toEqual([null, '"sample"', null]);
 });

@@ -467,7 +467,14 @@ paths:
       tags:
       - public
       summary: Latest check results for visible services; 401 in private mode
+      parameters:
+      - in: header
+        name: If-None-Match
+        schema:
+          type: string
       responses:
+        '304':
+          description: Same visible results as the supplied ETag
         '200':
           description: OK
           content:

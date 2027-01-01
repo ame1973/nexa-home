@@ -1757,7 +1757,9 @@ export interface operations {
     getApiV1PublicHealth: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                "If-None-Match"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -1771,6 +1773,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HealthStatus"][];
                 };
+            };
+            /** @description Same visible results as the supplied ETag */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Invalid request */
             400: {

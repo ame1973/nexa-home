@@ -41,6 +41,7 @@ func (s *Server) mutate(r *http.Request, action, targetType, targetID string, fn
 			}
 		}
 		s.searchIndex.Clear()
+		s.publicChecks = nil
 		return db.Audit(r.Context(), tx, time.Now(), action, targetType, targetID)
 	})
 }
