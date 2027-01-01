@@ -1,6 +1,12 @@
 import type { MessageKey } from "./en";
 
 export const zhHant: Record<MessageKey, string> = {
+  widgets: "小工具",
+  clockWidget: "時鐘",
+  boardPrivate: "私人首頁設定只在本頁有效。",
+  boardLocal: "儲存在此瀏覽器。最近和常用服務依本機造訪記錄顯示。",
+  boardEdit: "自訂首頁",
+  boards: "儀表板",
   backupError: "備份失敗",
   backupReady: "已就緒",
   backupKeep: "保留 {count} 份",

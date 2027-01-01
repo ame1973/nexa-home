@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const hi: Record<MessageKey, string> = {
+  widgets: "विजेट",
+  clockWidget: "घड़ी",
+  boardPrivate: "पृष्ठ छोड़ने पर निजी बदलाव मिट जाते हैं।",
+  boardLocal:
+    "इस ब्राउज़र में सहेजा जाता है। हाल की और बार-बार खोली गई सेवाएँ स्थानीय इतिहास पर आधारित हैं।",
+  boardEdit: "होमपेज बदलें",
+  boards: "डैशबोर्ड",
   backupError: "बैकअप विफल",
   backupReady: "तैयार",
   backupKeep: "{count} रखें",

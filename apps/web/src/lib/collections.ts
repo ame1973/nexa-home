@@ -1,3 +1,4 @@
+import { boardKey } from "./boards";
 const publicKey = "nexa.collapsedCollections";
 const privateKey = "nexa.privateCollapsedCollections";
 const collectionID =
@@ -8,6 +9,7 @@ type AccessMode = "public" | "private";
 export function clearPublicCollections() {
   try {
     localStorage.removeItem(publicKey);
+    localStorage.removeItem(boardKey);
   } catch {
     /* Storage may be unavailable. */
   }

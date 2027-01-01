@@ -853,6 +853,27 @@ it("switches card destinations only for a verified administrator and falls back 
     expect(card).toHaveAttribute("href", "https://service-1.example.test");
 });
 
+it("keeps dashboard search and widgets independent", async () => {
+  const { user } = renderRoutes(routes);
+  await user.click(
+    await screen.findByRole("button", { name: "Customize homepage" }),
+  );
+  const dialog = within(screen.getByRole("dialog"));
+  await user.click(dialog.getByRole("button", { name: /Add/ }));
+  await user.clear(dialog.getByLabelText("Name"));
+  await user.type(dialog.getByLabelText("Name"), "Cinema");
+  await user.click(dialog.getByLabelText("Media"));
+  await user.click(dialog.getByLabelText("Clock"));
+  await user.click(dialog.getByRole("button", { name: "Save changes" }));
+  expect(screen.getByRole("button", { name: "Cinema" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(screen.queryByText("Jellyfin")).toBeNull();
+  await user.click(screen.getByRole("button", { name: "Homepage" }));
+  expect(screen.getAllByText("Jellyfin").length).toBeGreaterThan(0);
+});
+
 it("searches beyond rendered batches and advances keyboard focus across them", async () => {
   const services = fixtureServices(150);
   server.use(

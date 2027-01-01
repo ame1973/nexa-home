@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const ja: Record<MessageKey, string> = {
+  widgets: "ウィジェット",
+  clockWidget: "時計",
+  boardPrivate: "非公開ホームの設定はこのページを離れると消えます。",
+  boardLocal:
+    "このブラウザーに保存します。最近と頻度は端末の履歴を使用します。",
+  boardEdit: "ホームをカスタマイズ",
+  boards: "ダッシュボード",
   backupError: "バックアップ失敗",
   backupReady: "準備完了",
   backupKeep: "{count} 件保持",

@@ -1,6 +1,13 @@
 import type { MessageKey } from "./en";
 
 export const ko: Record<MessageKey, string> = {
+  widgets: "위젯",
+  clockWidget: "시계",
+  boardPrivate: "비공개 홈 설정은 이 페이지에서만 유지됩니다.",
+  boardLocal:
+    "이 브라우저에 저장됩니다. 최근 및 자주 사용한 서비스는 로컬 방문 기록을 사용합니다.",
+  boardEdit: "홈 맞춤설정",
+  boards: "대시보드",
   backupError: "백업 실패",
   backupReady: "준비 완료",
   backupKeep: "{count}개 보관",

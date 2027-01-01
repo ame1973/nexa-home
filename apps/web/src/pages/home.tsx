@@ -32,6 +32,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "@/components/common";
+import { BoardControls, BoardWidgets } from "@/components/boards";
+import {
+  boardServices,
+  readBoards,
+  saveBoards,
+  type Boards,
+  type Board,
+} from "@/lib/boards";
 import { ServiceGrid } from "@/components/service-grid";
 import { ServiceTile } from "@/components/service-tile";
 
@@ -47,12 +55,14 @@ function CollectionGroups({
   groups,
   visible,
   mode,
+  custom,
   grid,
 }: {
   favorites: Service[];
   groups: CollectionGroup[];
   visible: boolean;
   mode: "public" | "private";
+  custom: boolean;
   grid(services: Service[]): ReactNode;
 }) {
   const { t } = useI18n();
@@ -61,11 +71,11 @@ function CollectionGroups({
     ...(favorites.length ? ["favorites"] : []),
   ]);
   const [collapsed, setCollapsed] = useState(() =>
-    readCollapsed(mode, allowed),
+    custom ? new Set<string>() : readCollapsed(mode, allowed),
   );
   useEffect(() => {
-    writeCollapsed(mode, collapsed);
-  }, [mode, collapsed]);
+    if (!custom) writeCollapsed(mode, collapsed);
+  }, [mode, collapsed, custom]);
   const toggle = (id: string) => {
     setCollapsed((current) => {
       const next = new Set(current);
@@ -121,6 +131,11 @@ function CollectionGroups({
 }
 
 export function HomePage() {
+  const { bootstrap } = useAppData();
+  return <HomeContent key={bootstrap.data?.settings.accessMode ?? "pending"} />;
+}
+
+function HomeContent() {
   const { setup, bootstrap } = useAppData();
   const hasAlternatives = useMemo(
     () => hasAlternativeLinks(bootstrap.data),
@@ -162,9 +177,25 @@ export function HomePage() {
         "a.service-link[href]",
       ) ?? [],
     );
+  const isPublic = bootstrap.data?.settings.accessMode === "public";
+  const [boards, setBoards] = useState(() => readBoards(isPublic));
+  const board = boards.items[boards.active]!;
+  const save = (next: Boards) => {
+    if (isPublic) saveBoards(next);
+    setBoards(next);
+  };
+  const update = (next: Board) =>
+    save({
+      ...boards,
+      items: boards.items.map((b, i) => (i === boards.active ? next : b)),
+    });
+  const services = useMemo(
+    () => boardServices(bootstrap.data?.services ?? [], board),
+    [bootstrap.data, board],
+  );
   const index = useMemo(
-    () => (bootstrap.data ? searchIndex(bootstrap.data) : []),
-    [bootstrap.data],
+    () => (bootstrap.data ? searchIndex({ ...bootstrap.data, services }) : []),
+    [bootstrap.data, services],
   );
   const results = useMemo(() => {
     const matches = filterServices(index, deferred);
@@ -172,7 +203,7 @@ export function HomePage() {
       ? matches
       : matches.filter((service) => service.tagIds.includes(selectedTag));
   }, [index, deferred, selectedTag]);
-  const services = bootstrap.data?.services;
+
   const categories = bootstrap.data?.categories;
   const collections = useMemo(() => {
     const favorites: Service[] = [];
@@ -440,13 +471,29 @@ export function HomePage() {
           >
             {active
               ? t("searchResults", { count: results.length })
-              : t("totalServices", { count: data.services.length })}
+              : t("totalServices", { count: services.length })}
           </p>
           <p id="search-keyboard-hint" className="search-keyboard-hint">
             {t("searchKeyboardHint")}
           </p>
         </div>
       </section>
+      <BoardControls
+        data={data}
+        state={boards}
+        save={(next) => {
+          save(next);
+          setTag("all");
+          setQuery("");
+        }}
+      />
+      {!active && (
+        <BoardWidgets
+          services={services}
+          statuses={statuses}
+          board={board}
+        />
+      )}
       {hasAlternatives &&
         (session.isError || session.fetchStatus === "paused") && (
           <ErrorState
@@ -460,6 +507,15 @@ export function HomePage() {
         <EmptyState title={t("emptyHome")} description={t("emptyHomeHint")}>
           <Button asChild>
             <Link to="/admin">{t("addService")}</Link>
+          </Button>
+        </EmptyState>
+      ) : !services.length ? (
+        <EmptyState title={t("noResults")} description={t("noResultsHint")}>
+          <Button
+            variant="outline"
+            onClick={() => update({ ...board, categories: [], tag: "" })}
+          >
+            {t("clear")}
           </Button>
         </EmptyState>
       ) : active && results.length === 0 ? (
@@ -525,9 +581,14 @@ export function HomePage() {
             </section>
           )}
           <CollectionGroups
-            key={`${data.settings.accessMode}:${favorites.length > 0}:${groups.map((group) => group.id).join(",")}`}
+            custom={
+              boards.active !== 0 || !!board.categories.length || !!board.tag
+            }
+            key={`${boards.active}:${data.settings.accessMode}:${favorites.length > 0}:${groups.map((group) => group.id).join(",")}`}
             mode={data.settings.accessMode}
-            favorites={favorites}
+            favorites={
+              board.widgets.includes("favorites") ? favorites : []
+            }
             groups={groups}
             visible={!active}
             grid={grid}

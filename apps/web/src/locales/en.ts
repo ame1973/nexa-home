@@ -1,4 +1,11 @@
 export const en = {
+  widgets: "Widgets",
+  clockWidget: "Clock",
+  boardPrivate: "Private homepage changes last until you leave this page.",
+  boardLocal:
+    "Saved in this browser. Recent and frequent services use local visit counts.",
+  boardEdit: "Customize homepage",
+  boards: "Dashboards",
   backupError: "Backup failed",
   backupReady: "Ready",
   backupKeep: "Keep {count}",

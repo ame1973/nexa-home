@@ -2,6 +2,13 @@ import type { MessageKey } from "./en";
 
 // Isolate LTR ranges and technical literals so RTL never reverses their meaning.
 export const ar: Record<MessageKey, string> = {
+  widgets: "الأدوات",
+  clockWidget: "الساعة",
+  boardPrivate: "تبقى التغييرات الخاصة حتى مغادرة الصفحة.",
+  boardLocal:
+    "يُحفظ في هذا المتصفح. تستخدم الخدمات الأخيرة والمتكررة سجل الزيارات المحلي.",
+  boardEdit: "تخصيص الرئيسية",
+  boards: "لوحات المعلومات",
   backupError: "فشل النسخ الاحتياطي",
   backupReady: "جاهز",
   backupKeep: "الاحتفاظ بـ {count}",
