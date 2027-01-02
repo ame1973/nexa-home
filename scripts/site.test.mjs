@@ -483,7 +483,7 @@ test("sitemap rejects inconsistent language alternates", () => {
       'xmlns:xhtml="https://example.invalid/"',
     ],
     [
-      '    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />\n',
+      '    <xhtml:link rel="alternate" hreflang="x-default" href="https://nexa.huanxiang.io/" />',
       "",
     ],
   ]) {
