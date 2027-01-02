@@ -358,7 +358,16 @@ test("Each README displays its own localized app screenshots", () => {
   ]) {
     const source = readFileSync(name, "utf8");
     const images = [...source.matchAll(/!\[([^\]]+)\]\(([^)]+)\)/g)];
-    for (const image of ["home", "management", "home-mobile"]) {
+    for (const image of [
+      "home",
+      "management",
+      "home-mobile",
+      "editor-mobile",
+      "layout-graphite",
+      "layout-tide",
+      "layout-forest",
+      "layout-dune",
+    ]) {
       const path = `site/images/${image}-${locale}.png`;
       assert.ok(
         images.some(([, alt, target]) => alt.trim() && target === path),

@@ -4,8 +4,8 @@
 
 # Nexa Home
 
-**A self-hosted dashboard for your NAS, homelab and everyday links.**<br>
-One Go executable with an embedded web interface and local SQLite storage.
+**A self-hosted homepage for your NAS, homelab and everyday links.**<br>
+Search your services, check their status and open a favorite from any device. One Go executable serves the UI and stores your data in SQLite.
 
 [![Release](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml/badge.svg?branch=master)](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml)
 [![GitHub Release](https://img.shields.io/github/v/release/ame1973/nexa-home)](https://github.com/ame1973/nexa-home/releases)
@@ -13,11 +13,11 @@ One Go executable with an embedded web interface and local SQLite storage.
 
 **English** | [繁體中文](readme.zh-Hant.md) | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[Website](https://nexa.huanxiang.io/) · [Quick start](#quick-start) · [Features](#features) · [Documentation](#documentation) · [Contributing](#contributing) · [Latest release](https://github.com/ame1973/nexa-home/releases/latest)
+[Website](https://nexa.huanxiang.io/) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Features](#features) · [Documentation](#documentation) · [Contributing](#contributing) · [Latest release](https://github.com/ame1973/nexa-home/releases/latest)
 
 </div>
 
-![Nexa Home desktop launcher with example services](site/images/home-en.png)
+![Grouped cards · Future Glass · Desktop homepage with favorites and media services](site/images/home-en.png)
 
 ## Quick start
 
@@ -43,16 +43,35 @@ docker run -d --pull always \
 
 ## Features
 
-- **Organize** favorites, categories and tags. Duplicate services, import CSV files, edit in batches and press <kbd>/</kbd> to search.
-- **Monitor** trusted HTTP(S) endpoints. Review recent events and opt into webhook notifications.
-- **Customize** five layouts, palettes, backgrounds and CSS. Choose a public or private homepage.
-- **Access your dashboard** in 12 languages or add a home-screen shortcut. It requires a connection and respects sign-in settings. Export a portable backup with images to migrate your setup.
+- **Find a service.** Press <kbd>/</kbd> to search across names, descriptions and tags. Pin favorites or make separate dashboards for work and home in your browser.
+- **Set up your homepage.** Pick a layout and palette independently. Choose light or dark mode, add a background or use custom CSS. Save a personal style in your browser or set a shared default as an administrator.
+- **Manage your collection.** Choose from 700+ presets and supply your own URL, or import a CSV file. Filter services, update tags in bulk and preview edits before saving.
+- **Check availability.** Enable checks for trusted HTTP(S) endpoints. Select a status in Health overview to filter services, review recent events or set up webhook alerts.
+- **Control access.** Choose a public or private homepage, switch between 12 languages and export a portable backup with images. Home-screen shortcuts require a connection and follow your sign-in settings.
 
 ## Screenshots
 
-| Manage your services                                                                | On your phone                                                                      |
-| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| ![Nexa Home service management with example entries](site/images/management-en.png) | ![Nexa Home mobile launcher with example services](site/images/home-mobile-en.png) |
+[Compare all five layouts](https://nexa.huanxiang.io/#layouts)
+
+The image at the top pairs Grouped cards with Future Glass. The same sample services appear in every view. Switching layouts changes typography, backgrounds, buttons and cards while preserving the service order.
+
+| Compact index · Graphite | Side headings · Tide |
+| --- | --- |
+| ![Compact index · Graphite](site/images/layout-graphite-en.png) | ![Side headings · Tide](site/images/layout-tide-en.png) |
+
+| Shelves · Forest | Centered gallery · Dune |
+| --- | --- |
+| ![Shelves · Forest](site/images/layout-forest-en.png) | ![Centered gallery · Dune](site/images/layout-dune-en.png) |
+
+### Admin dashboard
+
+Jump from service, category and tag totals to their lists. The sidebar remembers its collapsed state in this browser.
+
+![Admin dashboard with service filters and a backup reminder](site/images/management-en.png)
+
+| Mobile homepage | Mobile service editor |
+| --- | --- |
+| ![Favorites in the Tide palette](site/images/home-mobile-en.png) | ![Jellyfin preview and shortcuts to six editing sections](site/images/editor-mobile-en.png) |
 
 ## Documentation
 

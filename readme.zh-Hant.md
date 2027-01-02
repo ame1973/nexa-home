@@ -5,7 +5,7 @@
 # Nexa Home
 
 **為 NAS、家用伺服器與常用連結打造的自架首頁。**<br>
-單一 Go 執行檔內嵌網頁介面，資料儲存在本機 SQLite。
+從手機或電腦搜尋服務、查看狀態、開啟收藏。單一 Go 執行檔內嵌網頁介面，資料儲存在本機 SQLite。
 
 [![Release](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml/badge.svg?branch=master)](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml)
 [![GitHub Release](https://img.shields.io/github/v/release/ame1973/nexa-home)](https://github.com/ame1973/nexa-home/releases)
@@ -13,11 +13,11 @@
 
 [English](readme.md) | **繁體中文** | [简体中文](readme.zh-Hans.md) | [日本語](readme.ja.md)
 
-[官方網站](https://nexa.huanxiang.io/zh-Hant.html) · [快速開始](#快速開始) · [核心功能](#核心功能) · [文件導覽](#文件導覽) · [參與貢獻](#參與貢獻) · [最新版本](https://github.com/ame1973/nexa-home/releases/latest)
+[官方網站](https://nexa.huanxiang.io/zh-Hant.html) · [介面截圖](#介面截圖) · [快速開始](#快速開始) · [核心功能](#核心功能) · [文件導覽](#文件導覽) · [參與貢獻](#參與貢獻) · [最新版本](https://github.com/ame1973/nexa-home/releases/latest)
 
 </div>
 
-![Nexa Home 桌面啟動器，顯示範例服務](site/images/home-zh-Hant.png)
+![分組卡片 · 未來玻璃 · 桌面首頁的收藏與影音娛樂分類](site/images/home-zh-Hant.png)
 
 ## 快速開始
 
@@ -43,16 +43,35 @@ docker run -d --pull always \
 
 ## 核心功能
 
-- **整理服務**。使用我的最愛、分類與標籤，支援複製服務、CSV 匯入、批次編輯及 <kbd>/</kbd> 快速搜尋。
-- **監控狀態**。檢查可信任的 HTTP(S) 端點、檢視近期事件，也可啟用 Webhook 通知。
-- **自訂首頁**。選擇公開或私人模式，搭配五種版面、色盤、背景及自訂 CSS。
-- **跨裝置使用**。支援含圖片的可攜式備份、12 種介面語言及主畫面捷徑。捷徑需連線並遵循登入設定。
+- **快速找到服務**　按 <kbd>/</kbd> 搜尋名稱、描述與標籤。把常用服務加入收藏，或在瀏覽器中為工作和家庭分別建立儀表板。
+- **搭配版面與配色**　分別挑選首頁版面和色盤，搭配明暗模式、背景圖片與自訂 CSS。個人樣式儲存在瀏覽器，管理員也能設定共用外觀。
+- **管理服務**　從 700 多個範本中選擇並填入自己的網址，或匯入 CSV。使用篩選器找出服務、批次更新標籤，儲存前先預覽卡片。
+- **查看服務狀態**　為可信任的 HTTP(S) 端點啟用檢查。在「健康總覽」點選狀態即可篩選服務，也能查看近期事件或設定 Webhook 通知。
+- **管理存取與備份**　選擇公開或私人首頁，切換 12 種介面語言，匯出含圖片的可攜式備份。主畫面捷徑需要網路連線，並遵循登入設定。
 
 ## 介面截圖
 
-| 管理服務                                                                | 手機畫面                                                                   |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![Nexa Home 管理畫面，顯示範例服務](site/images/management-zh-Hant.png) | ![Nexa Home 手機啟動器，顯示範例服務](site/images/home-mobile-zh-Hant.png) |
+[比較五種首頁版面](https://nexa.huanxiang.io/zh-Hant.html#layouts)
+
+頁首的截圖搭配「分組卡片」與「未來玻璃」。以下畫面使用同一組範例服務。切換版面會改變字型、背景、按鈕與卡片樣式，服務順序保持不變。
+
+| 精簡索引 · 石墨 | 側邊標題 · 潮汐 |
+| --- | --- |
+| ![精簡索引 · 石墨](site/images/layout-graphite-zh-Hant.png) | ![側邊標題 · 潮汐](site/images/layout-tide-zh-Hant.png) |
+
+| 分類書架 · 森序 | 置中圖庫 · 沙丘 |
+| --- | --- |
+| ![分類書架 · 森序](site/images/layout-forest-zh-Hant.png) | ![置中圖庫 · 沙丘](site/images/layout-dune-zh-Hant.png) |
+
+### 管理後台
+
+點選服務、分類或標籤的統計卡片即可進入對應清單。瀏覽器會記住側邊欄的收合狀態。
+
+![管理總覽中的服務篩選器與備份提醒](site/images/management-zh-Hant.png)
+
+| 手機首頁 | 手機服務編輯器 |
+| --- | --- |
+| ![潮汐色盤下的收藏清單](site/images/home-mobile-zh-Hant.png) | ![Jellyfin 即時預覽與六個編輯區段的捷徑](site/images/editor-mobile-zh-Hant.png) |
 
 ## 文件導覽
 

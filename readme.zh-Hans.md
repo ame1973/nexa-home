@@ -4,8 +4,8 @@
 
 # Nexa Home
 
-**把 NAS、家庭服务器和常用链接整理到一个自托管首页。**<br>
-一个 Go 可执行文件内置 Web 界面，数据保存在本地 SQLite 中。
+**为 NAS、家庭服务器和常用链接打造的自托管主页。**<br>
+在手机或电脑上搜索服务、查看状态、打开收藏。单个 Go 可执行文件内嵌网页界面，数据存储在本地 SQLite 中。
 
 [![Release](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml/badge.svg?branch=master)](https://github.com/ame1973/nexa-home/actions/workflows/release.yaml)
 [![GitHub Release](https://img.shields.io/github/v/release/ame1973/nexa-home)](https://github.com/ame1973/nexa-home/releases)
@@ -13,11 +13,11 @@
 
 [English](readme.md) | [繁體中文](readme.zh-Hant.md) | **简体中文** | [日本語](readme.ja.md)
 
-[官方网站](https://nexa.huanxiang.io/zh-Hans.html) · [快速开始](#快速开始) · [核心功能](#核心功能) · [文档导航](#文档导航) · [参与贡献](#参与贡献) · [最新版本](https://github.com/ame1973/nexa-home/releases/latest)
+[官方网站](https://nexa.huanxiang.io/zh-Hans.html) · [界面截图](#界面截图) · [快速开始](#快速开始) · [核心功能](#核心功能) · [文档导航](#文档导航) · [参与贡献](#参与贡献) · [最新版本](https://github.com/ame1973/nexa-home/releases/latest)
 
 </div>
 
-![Nexa Home 桌面启动器，显示示例服务](site/images/home-zh-Hans.png)
+![分组卡片 · 未来玻璃 · 桌面首页的收藏和影音娱乐分类](site/images/home-zh-Hans.png)
 
 ## 快速开始
 
@@ -43,16 +43,35 @@ docker run -d --pull always \
 
 ## 核心功能
 
-- **整理服务**。用收藏、分类和标签管理链接，支持复制服务、CSV 导入、批量编辑和 <kbd>/</kbd> 快速搜索。
-- **监控状态**。检查可信的 HTTP(S) 端点，查看近期事件，按需开启 Webhook 通知。
-- **定制首页**。选择公开或私有模式，搭配五种布局、配色方案、背景和自定义 CSS。
-- **跨设备使用**。支持包含图片的便携式备份、12 种界面语言和主屏幕快捷方式。快捷方式需要联网，并遵循站点的登录设置。
+- **快速查找服务**　按 <kbd>/</kbd> 搜索名称、描述和标签。将常用服务加入收藏，或在浏览器中为工作和家庭分别创建仪表板。
+- **搭配布局与配色**　独立选择首页布局和调色板，搭配明暗模式、背景图片和自定义 CSS。个人样式保存在浏览器中，管理员也可以设置共享外观。
+- **管理服务**　从 700 多个预设中选择并填写自己的网址，或导入 CSV。筛选服务、批量更新标签，保存前先预览卡片。
+- **查看服务状态**　为可信的 HTTP(S) 端点启用检查。在“健康总览”点击状态即可筛选服务，还能查看近期事件或配置 Webhook 通知。
+- **管理访问与备份**　选择公开或私有主页，切换 12 种界面语言，导出包含图片的便携备份。主屏幕快捷方式需要网络连接，并遵循登录设置。
 
 ## 界面截图
 
-| 管理服务                                                                | 手机画面                                                                   |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| ![Nexa Home 管理画面，显示示例服务](site/images/management-zh-Hans.png) | ![Nexa Home 手机启动器，显示示例服务](site/images/home-mobile-zh-Hans.png) |
+[比较五种首页布局](https://nexa.huanxiang.io/zh-Hans.html#layouts)
+
+页首截图搭配了「分组卡片」和「未来玻璃」。以下画面使用同一组示例服务。切换布局会改变字体、背景、按钮和卡片样式，服务顺序保持不变。
+
+| 精简索引 · 石墨 | 侧边标题 · 潮汐 |
+| --- | --- |
+| ![精简索引 · 石墨](site/images/layout-graphite-zh-Hans.png) | ![侧边标题 · 潮汐](site/images/layout-tide-zh-Hans.png) |
+
+| 分类书架 · 森序 | 居中画廊 · 沙丘 |
+| --- | --- |
+| ![分类书架 · 森序](site/images/layout-forest-zh-Hans.png) | ![居中画廊 · 沙丘](site/images/layout-dune-zh-Hans.png) |
+
+### 管理后台
+
+点击服务、分类或标签的统计卡片即可进入对应列表。浏览器会记住侧边栏的折叠状态。
+
+![管理概览中的服务筛选器和备份提醒](site/images/management-zh-Hans.png)
+
+| 手机首页 | 手机服务编辑器 |
+| --- | --- |
+| ![潮汐配色下的收藏列表](site/images/home-mobile-zh-Hans.png) | ![Jellyfin 实时预览和六个编辑区域的快捷入口](site/images/editor-mobile-zh-Hans.png) |
 
 ## 文档导航
 
