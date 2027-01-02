@@ -33,7 +33,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nexa Home · グループカードのダークモード · サンプルデータ"
+      content="Nexa Home · グループカード · フューチャーグラス · ガラス調のカードと惑星の軌道"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://nexa.huanxiang.io/ja.html" />
@@ -70,8 +70,8 @@
         >
         <nav class="header-nav" aria-label="メインナビゲーション">
           <a href="#features">主な機能</a>
-          <a href="#resources">よくある質問</a>
           <a href="#quick-start">はじめ方</a>
+          <a href="#resources">よくある質問</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
         <details class="language">
@@ -99,8 +99,8 @@
         </details>
         <nav class="mobile-nav" aria-label="メインナビゲーション">
           <a href="#features">主な機能</a>
-          <a href="#resources">よくある質問</a>
           <a href="#quick-start">はじめ方</a>
+          <a href="#resources">よくある質問</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
       </header>
@@ -109,126 +109,155 @@
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="hero-kicker">セルフホスト型ダッシュボード</p>
-            <h1 id="hero-title">いつものサービスを<br /><span>ひとつの画面に。</span></h1>
-            <p>Jellyfin で映画を観るときも、Immich で写真を探すときも。NAS やホームラボ、よく使うリンクを同じホームページから検索できます。</p>
+            <p class="hero-kicker">オープンソース · セルフホスト</p>
+            <h1 id="hero-title">いつものサービスを<span>ひとつの画面に</span></h1>
+            <p>NAS、写真ライブラリ、メディアサーバーをまとめて検索。稼働状況を確認したり、スマートフォンからお気に入りを開いたりできます。</p>
             <div class="actions">
-              <a class="button button-primary" href="#quick-start">はじめる</a>
+              <a class="button button-primary" href="#quick-start">はじめる<span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#layouts">レイアウトを比較</a>
             </div>
-            <p class="hero-note">単一の Go 実行ファイルとローカルの SQLite で動作。MIT ライセンスで公開しています。</p>
           </div>
-          <figure class="hero-visual">
-            <a href="images/home-ja.png">
-              <img
-                src="images/home-ja.png"
-                fetchpriority="high"
-                alt="Nexa Home · グループカードのダークモード · サンプルデータ"
-                width="1440"
-                height="1000"
-              />
-            </a>
-            <figcaption>グループカードのダークモード · サンプルデータ</figcaption>
-          </figure>
+          <div id="layouts">
+            <fieldset class="layout-picker">
+              <legend>プレビューするレイアウトを選択</legend>
+              <input type="radio" name="layout" id="layout-glass" checked />
+              <label for="layout-glass">グループカード</label>
+              <figure class="hero-visual">
+                <a href="images/home-ja.png">
+                  <img src="images/home-ja.png" width="1440" height="1000"
+                    fetchpriority="high" alt="グループカード · フューチャーグラス · ガラス調のカードと惑星の軌道" />
+                  <span><strong>フューチャーグラス</strong> · ガラス調のカードと惑星の軌道</span>
+                  <span>原寸で表示 ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-graphite" />
+              <label for="layout-graphite">コンパクトな一覧</label>
+              <figure>
+                <a href="images/layout-graphite-ja.png">
+                  <img src="images/layout-graphite-ja.png" width="1440" height="1000"
+                    loading="lazy" alt="コンパクトな一覧 · グラファイト · 行番号と等幅フォント" />
+                  <span><strong>グラファイト</strong> · 行番号と等幅フォント</span>
+                  <span>原寸で表示 ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-tide" />
+              <label for="layout-tide">横の見出し</label>
+              <figure>
+                <a href="images/layout-tide-ja.png">
+                  <img src="images/layout-tide-ja.png" width="1440" height="1000"
+                    loading="lazy" alt="横の見出し · 潮流 · 波模様と横の見出し" />
+                  <span><strong>潮流</strong> · 波模様と横の見出し</span>
+                  <span>原寸で表示 ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-forest" />
+              <label for="layout-forest">分類棚</label>
+              <figure>
+                <a href="images/layout-forest-ja.png">
+                  <img src="images/layout-forest-ja.png" width="1440" height="1000"
+                    loading="lazy" alt="分類棚 · 森林 · 罫線と明朝体の見出し" />
+                  <span><strong>森林</strong> · 罫線と明朝体の見出し</span>
+                  <span>原寸で表示 ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-dune" />
+              <label for="layout-dune">中央揃えのギャラリー</label>
+              <figure>
+                <a href="images/layout-dune-ja.png">
+                  <img src="images/layout-dune-ja.png" width="1440" height="1000"
+                    loading="lazy" alt="中央揃えのギャラリー · 砂丘 · 夕日とアーチ型のアイコン" />
+                  <span><strong>砂丘</strong> · 夕日とアーチ型のアイコン</span>
+                  <span>原寸で表示 ↗</span>
+                </a>
+              </figure>
+            </fieldset>
+            <p class="layout-note">5 種類のレイアウトと 5 種類の配色を自由に組み合わせ、ブラウザーごとにライト・ダークモードを選べます。</p>
+          </div>
         </section>
       </div>
-      <div class="facts">
-        <ul class="container facts-list">
-          <li><strong>700 以上のプリセット</strong><span>自分の URL を入力</span></li>
-          <li><strong>5 種類のレイアウト</strong><span>配色と自由に組み合わせ</span></li>
-          <li><strong>12 言語</strong><span>アラビア語の右から左の表示に対応</span></li>
-        </ul>
-      </div>
-      <section class="section container" id="layouts" aria-labelledby="layouts-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">ホームページのレイアウト</p>
-            <h2 id="layouts-title">同じサービスを、5 つの形で。</h2>
+      <section class="section container" id="features" aria-labelledby="capabilities-title">
+        <div id="capabilities">
+          <p class="section-label">毎日の使い方</p>
+          <h2 id="capabilities-title">新しいタブから目的のサービスへ</h2>
+          <div class="capability-grid">
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#search"></use>
+              </svg>
+              <h3>キーボードで検索</h3>
+              <p><code>/</code> または <code>Ctrl K</code> を押し、名前やタグを入力して Enter で最初の結果を開きます。</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#appearance"></use>
+              </svg>
+              <h3>仕事とプライベートを分ける</h3>
+              <p>ブラウザーごとに最大 8 つのダッシュボードを作成できます。仕事用のツールと自宅の映画や写真を切り替えて使えます。</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#globe"></use>
+              </svg>
+              <h3>接続先を切り替える</h3>
+              <p>同じサービスに LAN と WAN の URL を登録できます。ログイン後に手動で選ぶか、ネットワークのルールで自動選択できます。</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#monitor"></use>
+              </svg>
+              <h3>稼働状況を確認</h3>
+              <p>信頼する HTTP(S) エンドポイントのチェックを有効にします。概要で状態を選ぶと、対応が必要なサービスを絞り込めます。</p>
+            </article>
+            <article id="security">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#lock"></use>
+              </svg>
+              <h3>公開範囲を選ぶ</h3>
+              <p>公開時は表示対象のカテゴリにある表示対象のサービスだけが見えます。非公開にすると閲覧にはログインが必要です。</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#backup"></use>
+              </svg>
+              <h3>新しいサーバーに移行</h3>
+              <p>サービス、アイコン、共通設定を JSON で書き出します。復元前にファイルを検証し、置き換える内容を確認できます。</p>
+            </article>
           </div>
-          <p>プレビューを切り替えて書体や背景、カードを比較できます。実際の設定では配色とレイアウトを別々に選び、ライト・ダークモードも切り替えられます。</p>
         </div>
-        <fieldset class="layout-picker">
-          <legend>プレビューするレイアウトを選択</legend>
-          <input type="radio" name="layout" id="layout-glass" checked />
-          <label for="layout-glass">
-            <strong>グループカード</strong>
-            <span>フューチャーグラス</span>
-            <small>ガラス調のカードと惑星の軌道</small>
-          </label>
-          <figure>
-            <a href="images/home-ja.png">
-              <img src="images/home-ja.png" width="1440" height="1000"
-                loading="lazy" alt="グループカード · フューチャーグラス · ガラス調のカードと惑星の軌道" />
-              <span>原寸で表示 ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-graphite" />
-          <label for="layout-graphite">
-            <strong>コンパクトな一覧</strong>
-            <span>グラファイト</span>
-            <small>行番号と等幅フォント</small>
-          </label>
-          <figure>
-            <a href="images/layout-graphite-ja.png">
-              <img src="images/layout-graphite-ja.png" width="1440" height="1000"
-                loading="lazy" alt="コンパクトな一覧 · グラファイト · 行番号と等幅フォント" />
-              <span>原寸で表示 ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-tide" />
-          <label for="layout-tide">
-            <strong>横の見出し</strong>
-            <span>潮流</span>
-            <small>波模様と横の見出し</small>
-          </label>
-          <figure>
-            <a href="images/layout-tide-ja.png">
-              <img src="images/layout-tide-ja.png" width="1440" height="1000"
-                loading="lazy" alt="横の見出し · 潮流 · 波模様と横の見出し" />
-              <span>原寸で表示 ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-forest" />
-          <label for="layout-forest">
-            <strong>分類棚</strong>
-            <span>森林</span>
-            <small>罫線と明朝体の見出し</small>
-          </label>
-          <figure>
-            <a href="images/layout-forest-ja.png">
-              <img src="images/layout-forest-ja.png" width="1440" height="1000"
-                loading="lazy" alt="分類棚 · 森林 · 罫線と明朝体の見出し" />
-              <span>原寸で表示 ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-dune" />
-          <label for="layout-dune">
-            <strong>中央揃えのギャラリー</strong>
-            <span>砂丘</span>
-            <small>夕日とアーチ型のアイコン</small>
-          </label>
-          <figure>
-            <a href="images/layout-dune-ja.png">
-              <img src="images/layout-dune-ja.png" width="1440" height="1000"
-                loading="lazy" alt="中央揃えのギャラリー · 砂丘 · 夕日とアーチ型のアイコン" />
-              <span>原寸で表示 ↗</span>
-            </a>
-          </figure>
-        </fieldset>
       </section>
-      <section class="section container" id="features" aria-labelledby="features-title">
-        <div class="section-heading">
-          <div>
+      <section class="section management-section" aria-labelledby="management-title">
+        <div class="container product-row">
+          <div class="source-features">
             <p class="section-label">管理画面</p>
-            <h2 id="features-title">一覧からすぐに編集</h2>
+            <h2 id="management-title">既存のサービスを整理</h2>
+            <p>管理画面の件数を選ぶと、サービス、カテゴリ、タグの一覧へ直接移動できます。</p>
+            <ul>
+              <li class="catalog-feature"><strong>組み込みサービスカタログ</strong><span>700以上のサービスを検索して選ぶと、名前・各言語の説明・ロゴを自動入力できます。URLは自分で設定し、サービスは自動インストールされません。</span></li>
+              <li><strong>一覧を読み込む</strong><span>名前と URL が入った CSV から一度に最大 5,000 件のサービスを追加できます。</span></li>
+              <li><strong>一括編集</strong><span>絞り込んだサービスを選び、カテゴリ、タグ、表示状態をまとめて変更できます。</span></li>
+              <li><strong>障害を追跡</strong><span>最近のイベントを確認したり、信頼できる Webhook に通知したりできます。通知には非表示のサービスを含む名前と ID が記載されます。</span></li>
+            </ul>
+            <a class="guide-link" href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/user-guide.md">使い方を読む ↗</a>
           </div>
-          <p>ダッシュボードの件数からサービス、カテゴリ、タグの一覧に移動できます。サイドバーの開閉状態はブラウザーが記憶します。</p>
+          <div class="desktop-shot">
+            <a href="images/management-ja.png">
+              <img class="management" src="images/management-ja.png"
+                alt="サービス件数、バックアップのリマインダーと絞り込みを表示した管理画面" width="1440" height="1000" loading="lazy" />
+            </a>
+          </div>
         </div>
-        <figure class="showcase">
-          <a href="images/management-ja.png">
-            <img class="management" src="images/management-ja.png"
-              alt="サービス件数、バックアップのリマインダーと絞り込みを表示した管理画面" width="1440" height="1000" loading="lazy" />
-          </a>
+      </section>
+      <section class="section container product-row showcase" aria-labelledby="mobile-title">
+        <div>
+          <p class="section-label">モバイル</p>
+          <h2 id="mobile-title">スマートフォンでリンクを修正</h2>
+          <p>お気に入りの URL が変わったときは、編集画面からリンクの項目に直接移動できます。保存前にカードのプレビューも確認できます。</p>
+          <ul>
+            <li><strong>12 言語に対応</strong><span>日本語や右から左に表示するアラビア語も利用できます。</span></li>
+            <li><strong>ホーム画面に追加</strong><span>ショートカットには通常のログイン設定が適用され、接続が必要です。</span></li>
+          </ul>
+        </div>
+        <div class="phone-pair">
           <a href="images/home-mobile-ja.png">
             <img class="mobile" src="images/home-mobile-ja.png"
               alt="潮流の配色で表示したスマートフォンのお気に入り" width="390" height="844" loading="lazy" />
@@ -237,209 +266,18 @@
             <img class="editor-mobile" src="images/editor-mobile-ja.png"
               alt="スマートフォンの編集画面に表示した Jellyfin と各項目へのショートカット" width="390" height="844" loading="lazy" />
           </a>
-          <figcaption>スマートフォンのホームページと編集画面</figcaption>
-        </figure>
-        <ul class="feature-list">
-          <li>
-            <h3>複数のサービスを一括編集</h3>
-            <p>カテゴリ、タグ、表示状態で絞り込み、選択したサービスのタグやカテゴリをまとめて変更できます。</p>
-          </li>
-          <li>
-            <h3>編集中にプレビュー</h3>
-            <p>入力内容を保持したままリンク、アイコン、ヘルスチェックの各項目に移動し、保存前にカードを確認できます。</p>
-          </li>
-          <li>
-            <h3>障害の状況を確認</h3>
-            <p>「状態の概要」で状態別に絞り込み、最近のイベントを確認できます。バックアップの書き出し前には容量も確認できます。</p>
-          </li>
-        </ul>
-      </section>
-      <section
-        class="section capabilities"
-        id="capabilities"
-        aria-labelledby="capabilities-title"
-      >
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="section-label">毎日のセルフホストのために</p>
-              <h2 id="capabilities-title">リンク集を、もっと便利に。</h2>
-            </div>
-            <p>
-              入口の整理から公開範囲の選択まで。使い慣れたサービスを見つけやすく、自分らしく使えます。
-            </p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability capability-wide">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#search"></use>
-              </svg>
-              <h3>すぐに探して、整理する</h3>
-              <p>
-                カテゴリ、タグ、お気に入りでサービスを整理。名前や説明、タグをブラウザー内で検索でき、ショートカットで検索欄に移動できます。
-              </p>
-              <div class="capability-art" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </article>
-            <article class="capability capability-wide capability-appearance">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#appearance"></use>
-              </svg>
-              <h3>自分専用のダッシュボード</h3>
-              <p>ブラウザーに最大 8 つのダッシュボードを作成し、カテゴリやお気に入り、時計を選べます。最近または頻繁に使うサービスのウィジェットを追加すると、利用回数がブラウザーに記録されます。</p>
-              <div class="capability-art" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#monitor"></use>
-              </svg>
-              <h3>最新の状態を確認</h3>
-              <p>
-                信頼できる HTTP(S)
-                ヘルスチェックを必要なサービスに設定し、最新の状態をホームで確認。既定では無効です。
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#lock"></use>
-              </svg>
-              <h3>公開範囲を選ぶ</h3>
-              <p>
-                ホームを公開・非公開から選択。管理にはサインインが必要で、初回設定にはワンタイムトークンを使います。
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#backup"></use>
-              </svg>
-              <h3>設定を持ち運ぶ</h3>
-              <p>
-                ローカル画像を含められる JSON
-                バックアップを書き出し。復元は検証とプレビューの後、明示的に確認します。ブラウザー内のリマインダーがバックアップを自動作成することはありません。
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#globe"></use>
-              </svg>
-              <h3>使い慣れた言語で</h3>
-              <p>
-                右から左のアラビア語を含む 12
-                言語に対応。デスクトップでもスマートフォンでも使えます。
-              </p>
-            </article>
-          </div>
-          <div class="source-features">
-            <h3>さらに便利な機能</h3>
-            <ul>
-              <li class="catalog-feature">
-                <strong>組み込みサービスカタログ</strong
-                ><span
-                  >700以上のサービスを検索して選ぶと、名前・各言語の説明・ロゴを自動入力できます。URLは自分で設定し、サービスは自動インストールされません。</span
-                >
-              </li>
-              <li>
-                <strong>折りたたみと一括編集</strong
-                ><span
-                  >ホームのカテゴリを折りたたみ、複数サービスのカテゴリ、表示設定、タグをまとめて変更できます。</span
-                >
-              </li>
-              <li>
-                <strong>最近のイベントと通知</strong
-                ><span
-                  >管理者は最近のヘルスイベントを確認でき、運用者は障害通知用の
-                  Webhook を設定できます。</span
-                >
-              </li>
-              <li>
-                <strong>ホーム画面に追加</strong
-                ><span
-                  >ランチャーをショートカットとしてインストール。オフラインアクセスやサインインの省略はできません。</span
-                >
-              </li>
-            </ul>
-            <p>
-              Webhook の受信先には非表示サービスを含む名前と ID が渡されます。
-              利用できる機能はリリースにより異なります。<a
-                href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/user-guide.md"
-                >ユーザーガイド</a
-              >とリリース情報をご確認ください。
-            </p>
-          </div>
         </div>
       </section>
-      <section
-        class="section principles"
-        id="security"
-        aria-labelledby="security-title"
-      >
-        <div class="container principles-layout">
-          <div>
-            <p class="section-label">自分の機器に、自分の選択を</p>
-            <h2 id="security-title">データもアクセスも、<br />自分で管理。</h2>
-            <p class="principles-intro">
-              Nexa Home
-              は自分の機器で動き、サービスへの入口を自分で決めた場所に置きます。共有する前に、安全上の境界を確認しましょう。
-            </p>
-            <a
-              class="principles-link"
-              href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.ja.md"
-              >セキュリティガイドを読む
-              <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="principle-list">
-            <article>
-              <h3>データは自分の環境に</h3>
-              <p>
-                Go の単一プロセスとローカル SQLite
-                を使用。コンテナーでは設定されたボリュームにデータを保存します。
-              </p>
-            </article>
-            <article>
-              <h3>公開・非公開を選択</h3>
-              <p>
-                非公開ホームにはサインインが必要です。公開ホームには表示対象のサービスと関連カテゴリのみを表示します。
-              </p>
-            </article>
-            <article>
-              <h3>リモートアクセスには HTTPS</h3>
-              <p>
-                サンプル設定はローカルのループバック専用です。リモート利用前に
-                HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie
-                を設定してください。
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section
-        class="section start"
-        id="quick-start"
-        aria-labelledby="start-title"
-      >
+      <section class="section start" id="quick-start" aria-labelledby="start-title">
         <div class="container start-layout">
           <div>
-            <h2 id="start-title">自分の機器ではじめましょう。</h2>
-            <p class="section-intro">
-              Docker Engine 28.0 以降と <code>serve-local</code> に対応した
-              イメージを使用します。古いイメージは非対応です。
-            </p>
+            <p class="section-label">Docker · ローカル環境</p>
+            <h2 id="start-title">このパソコンで Nexa Home を起動</h2>
+            <p>単一の Go 実行ファイルに画面が含まれ、データはローカルの SQLite に保存されます。新規導入には Docker Engine 28.0 以降と <code>serve-local</code> 対応のイメージを使用してください。</p>
             <ol class="steps">
-              <li>
-                新規インストールでは、表示されたコマンドを実行します。
-              </li>
-              <li>起動後、<code>docker ps</code> で正常な状態を確認します。</li>
-              <li>
-                そのマシンで
-                <code>http://127.0.0.1:8080/setup</code> を開き、<code
-                  >docker logs nexa-home</code
-                >
-                でワンタイムトークンをローカルで確認して、管理者を作成します。
-              </li>
+              <li>ブラウザーを開いているパソコンでコマンドを実行します。</li>
+              <li><code>docker ps</code> で状態が <code>healthy</code> になるまで待ちます。</li>
+              <li><code>http://127.0.0.1:8080/setup</code> を開き、ホストで <code>docker logs nexa-home</code> を実行して、ワンタイムトークンで管理者を作成します。</li>
             </ol>
             <a
               class="guide-link"
@@ -459,14 +297,8 @@
   ghcr.io/ame1973/nexa-home:latest \
   serve-local</code></pre>
             </div>
-            <p class="security-note">
-              <strong>ローカルアクセス専用：</strong>このモードは HTTP Cookie を
-              有効にします。既定の Docker ネットワーク上の他のコンテナーや
-              Docker 管理者もバックエンドにアクセスできます。リモートアクセスには
-              HTTPS が必要です。HTTP 設定をインターネットに公開したり、トークンを
-              共有したりしないでください。既存の環境を切り替える前にバックアップして
-              停止してください。ボリューム名は異なる場合があります。
-            </p>
+            <p class="security-note"><strong>ローカル接続専用</strong> この設定は HTTP Cookie を使います。別の端末から接続する前に HTTPS を設定してください。既定のブリッジ上のコンテナや Docker 管理者はバックエンドに接続できます。設定トークンは共有しないでください。</p>
+            <p class="security-note">既存の環境を更新する場合は、バックアップを取り、古いサービスを停止し、データボリュームを確認してください。</p>
           </div>
         </div>
       </section>
@@ -572,6 +404,7 @@
           >
         </div>
         <nav class="footer-nav" aria-label="プロジェクトリンク">
+          <a href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.ja.md">セキュリティ</a>
           <a href="https://github.com/ame1973/nexa-home">ソースコード</a>
           <a href="https://github.com/ame1973/nexa-home/releases">リリース</a>
           <a href="https://github.com/ame1973/nexa-home/blob/master/LICENSE"

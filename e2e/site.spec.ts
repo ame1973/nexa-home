@@ -243,7 +243,7 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(page.locator(".source-features .catalog-feature")).toContainText(
       "700",
     );
-    await expect(page.locator(".source-features h3")).not.toBeEmpty();
+    await expect(page.locator(".source-features h2")).not.toBeEmpty();
     await expect(page.locator(".source-features")).not.toContainText(
       /v?\d+\.\d+\.\d+/,
     );

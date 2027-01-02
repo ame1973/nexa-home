@@ -325,7 +325,11 @@ function verifyPage(file, locale, source) {
       assert.equal(link?.getAttribute("href"), path);
       const image = link.querySelector("img");
       assert.equal(image?.getAttribute("src"), path);
-      assert.equal(image.getAttribute("loading"), "lazy");
+      if (index === 0) {
+        assert.equal(image, document.querySelector(".hero-visual img"));
+      } else {
+        assert.equal(image.getAttribute("loading"), "lazy");
+      }
       assert.ok(image.alt.trim());
       const png = readFileSync(resolve(root, path));
       assert.equal(png.readUInt32BE(16), 1440);

@@ -33,7 +33,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nexa Home · Grouped cards in dark mode · Sample services"
+      content="Nexa Home · Grouped cards · Future Glass · Glass cards and orbital artwork"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://nexa.huanxiang.io/" />
@@ -74,8 +74,8 @@
         >
         <nav class="header-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
-          <a href="#resources">FAQ</a>
           <a href="#quick-start">Quick start</a>
+          <a href="#resources">FAQ</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
         <details class="language">
@@ -103,8 +103,8 @@
         </details>
         <nav class="mobile-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
-          <a href="#resources">FAQ</a>
           <a href="#quick-start">Quick start</a>
+          <a href="#resources">FAQ</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
       </header>
@@ -113,126 +113,155 @@
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="hero-kicker">Self-hosted dashboard</p>
-            <h1 id="hero-title">Your services,<br /><span>one click away.</span></h1>
-            <p>Open Jellyfin, find a photo in Immich or check on your home network. Keep your NAS, homelab and everyday links on one searchable page.</p>
+            <p class="hero-kicker">Open source · Self-hosted</p>
+            <h1 id="hero-title">One homepage for <span>all your services</span></h1>
+            <p>Bring your NAS, photo library and media server together. Search by name, check availability and open a favorite from any device.</p>
             <div class="actions">
-              <a class="button button-primary" href="#quick-start">Get started</a>
+              <a class="button button-primary" href="#quick-start">Install with Docker<span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#layouts">Explore layouts</a>
             </div>
-            <p class="hero-note">One Go executable. Local SQLite storage. MIT licensed.</p>
           </div>
-          <figure class="hero-visual">
-            <a href="images/home-en.png">
-              <img
-                src="images/home-en.png"
-                fetchpriority="high"
-                alt="Nexa Home · Grouped cards in dark mode · Sample services"
-                width="1440"
-                height="1000"
-              />
-            </a>
-            <figcaption>Grouped cards in dark mode · Sample services</figcaption>
-          </figure>
+          <div id="layouts">
+            <fieldset class="layout-picker">
+              <legend>Choose a layout to preview</legend>
+              <input type="radio" name="layout" id="layout-glass" checked />
+              <label for="layout-glass">Grouped cards</label>
+              <figure class="hero-visual">
+                <a href="images/home-en.png">
+                  <img src="images/home-en.png" width="1440" height="1000"
+                    fetchpriority="high" alt="Grouped cards · Future Glass · Glass cards and orbital artwork" />
+                  <span><strong>Future Glass</strong> · Glass cards and orbital artwork</span>
+                  <span>Open full-size image ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-graphite" />
+              <label for="layout-graphite">Compact index</label>
+              <figure>
+                <a href="images/layout-graphite-en.png">
+                  <img src="images/layout-graphite-en.png" width="1440" height="1000"
+                    loading="lazy" alt="Compact index · Graphite · Numbered rows and monospaced type" />
+                  <span><strong>Graphite</strong> · Numbered rows and monospaced type</span>
+                  <span>Open full-size image ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-tide" />
+              <label for="layout-tide">Side headings</label>
+              <figure>
+                <a href="images/layout-tide-en.png">
+                  <img src="images/layout-tide-en.png" width="1440" height="1000"
+                    loading="lazy" alt="Side headings · Tide · Waves and offset headings" />
+                  <span><strong>Tide</strong> · Waves and offset headings</span>
+                  <span>Open full-size image ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-forest" />
+              <label for="layout-forest">Shelves</label>
+              <figure>
+                <a href="images/layout-forest-en.png">
+                  <img src="images/layout-forest-en.png" width="1440" height="1000"
+                    loading="lazy" alt="Shelves · Forest · Ruled paper and serif headings" />
+                  <span><strong>Forest</strong> · Ruled paper and serif headings</span>
+                  <span>Open full-size image ↗</span>
+                </a>
+              </figure>
+              <input type="radio" name="layout" id="layout-dune" />
+              <label for="layout-dune">Centered gallery</label>
+              <figure>
+                <a href="images/layout-dune-en.png">
+                  <img src="images/layout-dune-en.png" width="1440" height="1000"
+                    loading="lazy" alt="Centered gallery · Dune · Sunset and arched icons" />
+                  <span><strong>Dune</strong> · Sunset and arched icons</span>
+                  <span>Open full-size image ↗</span>
+                </a>
+              </figure>
+            </fieldset>
+            <p class="layout-note">Five layouts, five palettes. Mix them freely and choose light or dark mode for each browser.</p>
+          </div>
         </section>
       </div>
-      <div class="facts">
-        <ul class="container facts-list">
-          <li><strong>700+ presets</strong><span>Add your own URLs</span></li>
-          <li><strong>5 layouts</strong><span>Mix with any palette</span></li>
-          <li><strong>12 languages</strong><span>Including right-to-left Arabic</span></li>
-        </ul>
-      </div>
-      <section class="section container" id="layouts" aria-labelledby="layouts-title">
-        <div class="section-heading">
-          <div>
-            <p class="section-label">Homepage layouts</p>
-            <h2 id="layouts-title">One collection, five views.</h2>
+      <section class="section container" id="features" aria-labelledby="capabilities-title">
+        <div id="capabilities">
+          <p class="section-label">Everyday use</p>
+          <h2 id="capabilities-title">From a new tab to your next task</h2>
+          <div class="capability-grid">
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#search"></use>
+              </svg>
+              <h3>Search from the keyboard</h3>
+              <p>Press <code>/</code> or <code>Ctrl K</code>, type a service name or tag, then press Enter to open the first match.</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#appearance"></use>
+              </svg>
+              <h3>Separate work and home</h3>
+              <p>Create up to eight dashboards per browser. Give work its own tools and keep movie night a tap away.</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#globe"></use>
+              </svg>
+              <h3>Switch networks</h3>
+              <p>Save LAN and WAN links for one service. When signed in, pick a link or let your network rules choose.</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#monitor"></use>
+              </svg>
+              <h3>Check availability</h3>
+              <p>Enable checks for trusted HTTP(S) endpoints. Select a status to see which services need attention.</p>
+            </article>
+            <article id="security">
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#lock"></use>
+              </svg>
+              <h3>Share selected services</h3>
+              <p>A public homepage shows visible services in visible categories. Switch to private mode to require sign-in.</p>
+            </article>
+            <article>
+              <svg class="capability-icon" aria-hidden="true">
+                <use href="icons.svg#backup"></use>
+              </svg>
+              <h3>Move to a new server</h3>
+              <p>Export services, icons and shared settings as JSON. Validate the backup and review the changes before restoring.</p>
+            </article>
           </div>
-          <p>Choose a preview to compare the same services. In Nexa Home you can pair any layout with any palette, then choose light or dark mode.</p>
         </div>
-        <fieldset class="layout-picker">
-          <legend>Choose a layout to preview</legend>
-          <input type="radio" name="layout" id="layout-glass" checked />
-          <label for="layout-glass">
-            <strong>Grouped cards</strong>
-            <span>Future Glass</span>
-            <small>Glass cards and orbital artwork</small>
-          </label>
-          <figure>
-            <a href="images/home-en.png">
-              <img src="images/home-en.png" width="1440" height="1000"
-                loading="lazy" alt="Grouped cards · Future Glass · Glass cards and orbital artwork" />
-              <span>Open full-size image ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-graphite" />
-          <label for="layout-graphite">
-            <strong>Compact index</strong>
-            <span>Graphite</span>
-            <small>Numbered rows and monospaced type</small>
-          </label>
-          <figure>
-            <a href="images/layout-graphite-en.png">
-              <img src="images/layout-graphite-en.png" width="1440" height="1000"
-                loading="lazy" alt="Compact index · Graphite · Numbered rows and monospaced type" />
-              <span>Open full-size image ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-tide" />
-          <label for="layout-tide">
-            <strong>Side headings</strong>
-            <span>Tide</span>
-            <small>Waves and offset headings</small>
-          </label>
-          <figure>
-            <a href="images/layout-tide-en.png">
-              <img src="images/layout-tide-en.png" width="1440" height="1000"
-                loading="lazy" alt="Side headings · Tide · Waves and offset headings" />
-              <span>Open full-size image ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-forest" />
-          <label for="layout-forest">
-            <strong>Shelves</strong>
-            <span>Forest</span>
-            <small>Ruled paper and serif headings</small>
-          </label>
-          <figure>
-            <a href="images/layout-forest-en.png">
-              <img src="images/layout-forest-en.png" width="1440" height="1000"
-                loading="lazy" alt="Shelves · Forest · Ruled paper and serif headings" />
-              <span>Open full-size image ↗</span>
-            </a>
-          </figure>
-          <input type="radio" name="layout" id="layout-dune" />
-          <label for="layout-dune">
-            <strong>Centered gallery</strong>
-            <span>Dune</span>
-            <small>Sunset and arched icons</small>
-          </label>
-          <figure>
-            <a href="images/layout-dune-en.png">
-              <img src="images/layout-dune-en.png" width="1440" height="1000"
-                loading="lazy" alt="Centered gallery · Dune · Sunset and arched icons" />
-              <span>Open full-size image ↗</span>
-            </a>
-          </figure>
-        </fieldset>
       </section>
-      <section class="section container" id="features" aria-labelledby="features-title">
-        <div class="section-heading">
-          <div>
+      <section class="section management-section" aria-labelledby="management-title">
+        <div class="container product-row">
+          <div class="source-features">
             <p class="section-label">Management</p>
-            <h2 id="features-title">Keep every service in reach.</h2>
+            <h2 id="management-title">Build your directory</h2>
+            <p>Start with the services you already run. Open a dashboard total to jump straight to services, categories or tags.</p>
+            <ul>
+              <li class="catalog-feature"><strong>Built-in service catalog</strong><span>Search 700+ services to prefill a name, localized description and logo. Enter your own URL. Selecting a preset does not install the service.</span></li>
+              <li><strong>Import a list</strong><span>Add up to 5,000 services from a CSV file with names and URLs.</span></li>
+              <li><strong>Edit in batches</strong><span>Filter services, then move them together or update tags and visibility.</span></li>
+              <li><strong>Follow up on outages</strong><span>Review recent events or send alerts to a trusted webhook. Alerts include names and IDs, even for hidden services.</span></li>
+            </ul>
+            <a class="guide-link" href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md">Read the user guide ↗</a>
           </div>
-          <p>Jump from the dashboard totals to your services, categories or tags. The sidebar remembers how you left it.</p>
+          <div class="desktop-shot">
+            <a href="images/management-en.png">
+              <img class="management" src="images/management-en.png"
+                alt="Dashboard with service totals, backup reminder and filters" width="1440" height="1000" loading="lazy" />
+            </a>
+          </div>
         </div>
-        <figure class="showcase">
-          <a href="images/management-en.png">
-            <img class="management" src="images/management-en.png"
-              alt="Dashboard with service totals, backup reminder and filters" width="1440" height="1000" loading="lazy" />
-          </a>
+      </section>
+      <section class="section container product-row showcase" aria-labelledby="mobile-title">
+        <div>
+          <p class="section-label">On your phone</p>
+          <h2 id="mobile-title">Make a change where you spot it</h2>
+          <p>Open a favorite from your home screen. To update a link, jump to the right section in the editor and check the card preview before saving.</p>
+          <ul>
+            <li><strong>12 interface languages</strong><span>Includes right-to-left Arabic.</span></li>
+            <li><strong>Home screen shortcut</strong><span>Uses your normal sign-in settings and needs a connection.</span></li>
+          </ul>
+        </div>
+        <div class="phone-pair">
           <a href="images/home-mobile-en.png">
             <img class="mobile" src="images/home-mobile-en.png"
               alt="Mobile favorites with the Tide palette" width="390" height="844" loading="lazy" />
@@ -241,218 +270,18 @@
             <img class="editor-mobile" src="images/editor-mobile-en.png"
               alt="Jellyfin preview and section shortcuts in the mobile editor" width="390" height="844" loading="lazy" />
           </a>
-          <figcaption>From the homepage to the editor</figcaption>
-        </figure>
-        <ul class="feature-list">
-          <li>
-            <h3>Edit several services together</h3>
-            <p>Filter by category, tag or visibility. Select the rows you need, then update their tags or move them together.</p>
-          </li>
-          <li>
-            <h3>Preview as you edit</h3>
-            <p>Jump to links, icons or health checks without losing your draft. See how the card will look before saving.</p>
-          </li>
-          <li>
-            <h3>Follow up on an outage</h3>
-            <p>Select a status in Health overview to filter services. Review recent events and check backup capacity before exporting.</p>
-          </li>
-        </ul>
-      </section>
-      <section
-        class="section capabilities"
-        id="capabilities"
-        aria-labelledby="capabilities-title"
-      >
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="section-label">Made for everyday self-hosting</p>
-              <h2 id="capabilities-title">More than a collection of links.</h2>
-            </div>
-            <p>
-              From organizing your starting point to choosing who can see it,
-              keep your services easy to find and comfortable to use.
-            </p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability capability-wide">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#search"></use>
-              </svg>
-              <h3>Find and organize</h3>
-              <p>
-                Arrange services with categories, tags and favorites. Search
-                names, descriptions and tags in your browser, with a shortcut to
-                focus search.
-              </p>
-              <div class="capability-art" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </article>
-            <article class="capability capability-wide capability-appearance">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#appearance"></use>
-              </svg>
-              <h3>Personal dashboards</h3>
-              <p>Create up to eight dashboards in your browser. Choose categories, favorites or a clock. Add recent or frequent services to start tracking visits locally.</p>
-              <div class="capability-art" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#monitor"></use>
-              </svg>
-              <h3>See the latest status</h3>
-              <p>
-                Optionally configure a trusted HTTP(S) health check for a
-                service and see its latest status. Checks are off by default.
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#lock"></use>
-              </svg>
-              <h3>Choose who can see it</h3>
-              <p>
-                Choose a public or private homepage. Management requires
-                sign-in, and first-run setup uses a one-time token.
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#backup"></use>
-              </svg>
-              <h3>Take your settings with you</h3>
-              <p>
-                Export a JSON backup with optional local images. Validate and
-                preview a restore before confirming replacement. A browser-local
-                reminder is available; it does not create backups.
-              </p>
-            </article>
-            <article class="capability">
-              <svg class="capability-icon" aria-hidden="true">
-                <use href="icons.svg#globe"></use>
-              </svg>
-              <h3>Use a familiar language</h3>
-              <p>
-                Choose from 12 interface languages, including right-to-left
-                Arabic, on desktop or mobile.
-              </p>
-            </article>
-          </div>
-          <div class="source-features">
-            <h3>More ways to use Nexa Home</h3>
-            <ul>
-              <li class="catalog-feature">
-                <strong>Built-in service catalog</strong
-                ><span
-                  >Search 700+ services to prefill a name, localized description
-                  and logo. Enter your own URL; this does not install the service.</span
-                >
-              </li>
-              <li>
-                <strong>Collapse and batch-edit</strong
-                ><span
-                  >Collapse homepage collections or update the category,
-                  visibility and tags of several services together.</span
-                >
-              </li>
-              <li>
-                <strong>Recent events and notifications</strong
-                ><span
-                  >Administrators can review recent health events; operators can
-                  configure a webhook for outage notifications.</span
-                >
-              </li>
-              <li>
-                <strong>Add to your home screen</strong
-                ><span
-                  >Install the launcher as a shortcut. Installation does not
-                  provide offline access or bypass sign-in.</span
-                >
-              </li>
-            </ul>
-            <p>
-              Webhook receivers receive service names and IDs, including hidden
-              services. Availability varies by release; see the
-              <a
-                href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md"
-                >user guide</a
-              >
-              and release notes.
-            </p>
-          </div>
         </div>
       </section>
-      <section
-        class="section principles"
-        id="security"
-        aria-labelledby="security-title"
-      >
-        <div class="container principles-layout">
-          <div>
-            <p class="section-label">Your device, your choices</p>
-            <h2 id="security-title">Your data.<br />Your boundaries.</h2>
-            <p class="principles-intro">
-              Nexa Home runs on your own device, keeping your starting point
-              where you choose. Know the boundaries before you share it.
-            </p>
-            <a
-              class="principles-link"
-              href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.md"
-              >Read the security guide <span aria-hidden="true">↗</span></a
-            >
-          </div>
-          <div class="principle-list">
-            <article>
-              <h3>Data stays in your environment</h3>
-              <p>
-                One Go process uses local SQLite. When running in a container,
-                data is kept in the configured volume.
-              </p>
-            </article>
-            <article>
-              <h3>Public or private, your choice</h3>
-              <p>
-                A private homepage requires sign-in. A public homepage shows
-                only visible services and their relevant categories.
-              </p>
-            </article>
-            <article>
-              <h3>Use HTTPS for remote access</h3>
-              <p>
-                The example configuration is for local loopback only. Configure
-                an HTTPS reverse proxy, the exact public origin and secure
-                cookies before remote access.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section
-        class="section start"
-        id="quick-start"
-        aria-labelledby="start-title"
-      >
+      <section class="section start" id="quick-start" aria-labelledby="start-title">
         <div class="container start-layout">
           <div>
-            <h2 id="start-title">Make yourself at home.</h2>
-            <p class="section-intro">
-              Use Docker Engine 28.0 or newer and an image that supports
-              <code>serve-local</code>; older images do not support this mode.
-            </p>
+            <p class="section-label">Docker · Local setup</p>
+            <h2 id="start-title">Start on this computer</h2>
+            <p>A single Go executable serves the interface and stores data in SQLite. For a fresh install, use Docker Engine 28.0 or later and an image that supports <code>serve-local</code>.</p>
             <ol class="steps">
-              <li>For a new installation, run the command shown here.</li>
-              <li>
-                Wait for <code>docker ps</code> to show the container as healthy.
-              </li>
-              <li>
-                Open <code>http://127.0.0.1:8080/setup</code> on that machine.
-                Read the one-time token locally with
-                <code>docker logs nexa-home</code> and create your
-                administrator.
-              </li>
+              <li>Run the command on the computer you’re using now.</li>
+              <li>Wait for <code>docker ps</code> to show <code>healthy</code>.</li>
+              <li>Open <code>http://127.0.0.1:8080/setup</code>. Run <code>docker logs nexa-home</code> locally and use the one-time token to create your administrator account.</li>
             </ol>
             <a
               class="guide-link"
@@ -474,14 +303,8 @@
   ghcr.io/ame1973/nexa-home:latest \
   serve-local</code></pre>
             </div>
-            <p class="security-note">
-              <strong>For local access only:</strong> this mode enables HTTP
-              cookies. Other containers on the default Docker network and Docker
-              administrators can still reach the backend. Remote access requires
-              HTTPS; never expose this HTTP preset to the Internet or share setup
-              tokens. Back up and stop an existing installation before switching;
-              its volume may differ.
-            </p>
+            <p class="security-note"><strong>Local access only</strong> Set up HTTPS before connecting from other devices. Keep the setup token private. This mode uses HTTP cookies. Other containers on the default bridge and Docker administrators can still reach the backend.</p>
+            <p class="security-note">Upgrading? Back up your data, stop the old instance and verify the volume before changing containers.</p>
           </div>
         </div>
       </section>
@@ -587,6 +410,7 @@
           >
         </div>
         <nav class="footer-nav" aria-label="Project links">
+          <a href="https://github.com/ame1973/nexa-home/blob/master/SECURITY.md">Security</a>
           <a href="https://github.com/ame1973/nexa-home">Source code</a>
           <a href="https://github.com/ame1973/nexa-home/releases">Releases</a>
           <a href="https://github.com/ame1973/nexa-home/blob/master/LICENSE"
