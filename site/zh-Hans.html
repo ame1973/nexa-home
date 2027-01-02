@@ -67,7 +67,7 @@
         >
         <nav class="header-nav" aria-label="主要导航">
           <a href="#features">功能特色</a>
-          <a href="#resources">使用指南</a>
+          <a href="#resources">常见问题</a>
           <a href="#quick-start">快速开始</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -98,7 +98,7 @@
         </details>
         <nav class="mobile-nav" aria-label="主要导航">
           <a href="#features">功能特色</a>
-          <a href="#resources">使用指南</a>
+          <a href="#resources">常见问题</a>
           <a href="#quick-start">快速开始</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -466,58 +466,47 @@
       >
         <div class="container resources-layout">
           <div>
-            <p class="section-label">开始之前</p>
-            <h2 id="resources-title">常见问题。</h2>
+            <h2 id="resources-title">常见问题</h2>
             <div class="faq-list">
               <details>
-                <summary>
-                  一定要使用 Docker 吗？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  不一定。可以使用 Docker
-                  Compose，也可以自行构建并运行单一程序；两者都使用本地 SQLite。
-                </p>
+                <summary>电脑能打开主页，为什么手机连不上？<span aria-hidden="true"></span></summary>
+                <p>手机上的 <code>127.0.0.1</code> 指向手机本身。快速开始的配置只允许通过主机的本地回环地址连接。要从手机访问，请先配置 HTTPS 反向代理、准确的公开 Origin 和安全 Cookie，再用手机打开对应的 HTTPS 网址。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/deployment.md">部署指南 ↗</a>
               </details>
               <details>
-                <summary>
-                  会自动扫描我的网络吗？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  不会。健康检查默认关闭，启用时只会检查管理员另外设置的可信任端点，不会探测已保存的服务链接。
-                </p>
+                <summary>首次设置的令牌过期了，怎么重新获取？<span aria-hidden="true"></span></summary>
+                <p>如果还没创建管理员，请重启容器，在主机上运行 <code>docker logs nexa-home</code>。请在 30 分钟内使用最新的令牌，并妥善保管令牌和日志。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/deployment.md">部署指南 ↗</a>
               </details>
               <details>
-                <summary>
-                  备份包含管理员密码吗？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  可移植 JSON
-                  不包含管理员凭证或会话。备份可能包含私有网址，请妥善保护，并按需另行备份完整数据卷。
-                </p>
+                <summary>服务已经保存，为什么在主页上找不到？<span aria-hidden="true"></span></summary>
+                <p>先确认服务和所属分类都设为可见，再清除搜索文字和标签筛选。如果使用个人仪表板，请确认已添加该分类。通过「复制服务」创建的项目默认隐藏。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/user-guide.md">使用指南 ↗</a>
               </details>
               <details>
-                <summary>
-                  可以从其他设备连接吗？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  可以，但示例默认只允许本机回环访问。远程使用前，请按部署指南配置
-                  HTTPS、公开 Origin 与安全 Cookie。
-                </p>
+                <summary>在家和外出时，可以用不同网址打开同一个服务吗？<span aria-hidden="true"></span></summary>
+                <p>在服务中分别填写 LAN 和 WAN 网址。登录后可以手动切换，也能配置网段让系统自动选择。缺少对应网址时会打开主要网址，访客也只能获取主要网址。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/user-guide.md">使用指南 ↗</a>
               </details>
               <details>
-                <summary>
-                  这个介绍网站是在线演示吗？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  不是。这里展示使用示例数据的实际画面；你可以在自己的设备上部署
-                  Nexa Home。
-                </p>
+                <summary>改了主页布局，为什么另一台设备没有同步？<span aria-hidden="true"></span></summary>
+                <p>个人外观只保存在当前浏览器。要设置共享的默认布局，请在「管理 → 外观」保存更改。已应用个人外观的设备需要先选择「使用站点外观」。深浅模式可以单独设置。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/themes.md">外观设置 ↗</a>
+              </details>
+              <details>
+                <summary>更新后又出现首次设置页面，原来的数据还在吗？<span aria-hidden="true"></span></summary>
+                <p>先停止新容器，暂时不要创建管理员。检查 <code>/data</code> 挂载的数据卷。快速开始使用 <code>nexa-home-data</code>，随附的 Compose 使用 <code>nexa-home_nexa_data</code>。确认并备份原数据卷后，只让一个实例使用它。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/deployment.md">部署指南 ↗</a>
+              </details>
+              <details>
+                <summary>更换 NAS 前要备份哪些数据？<span aria-hidden="true"></span></summary>
+                <p>在「管理 → 备份」导出包含图片的 JSON，可迁移服务、图标和共享外观。文件不含管理员凭据和会话。要完整恢复，请另外停止服务并归档数据卷，部署和反向代理配置也要单独备份。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/backup-and-recovery.md">备份与恢复 ↗</a>
               </details>
             </div>
           </div>
           <aside class="resource-panel" aria-labelledby="guides-title">
-            <h2 id="guides-title">继续了解。</h2>
-            <p>从安装到备份，找到适合当前步骤的说明。</p>
+            <h2 id="guides-title">使用文档</h2>
             <nav class="resource-links" aria-label="文档与项目信息">
               <a
                 href="https://github.com/ame1973/nexa-home/blob/master/docs/zh-Hans/user-guide.md"
@@ -557,7 +546,6 @@
           <a class="brand" href="zh-Hans.html"
             ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
           >
-          <p>本页介绍 Nexa Home，并非可操作的应用程序；截图使用示例数据。</p>
         </div>
         <nav class="footer-nav" aria-label="项目链接">
           <a href="https://github.com/ame1973/nexa-home">源代码</a>

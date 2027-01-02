@@ -70,7 +70,7 @@
         >
         <nav class="header-nav" aria-label="メインナビゲーション">
           <a href="#features">主な機能</a>
-          <a href="#resources">ガイド</a>
+          <a href="#resources">よくある質問</a>
           <a href="#quick-start">はじめ方</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -99,7 +99,7 @@
         </details>
         <nav class="mobile-nav" aria-label="メインナビゲーション">
           <a href="#features">主な機能</a>
-          <a href="#resources">ガイド</a>
+          <a href="#resources">よくある質問</a>
           <a href="#quick-start">はじめ方</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -477,67 +477,47 @@
       >
         <div class="container resources-layout">
           <div>
-            <p class="section-label">はじめる前に</p>
-            <h2 id="resources-title">よくある質問。</h2>
+            <h2 id="resources-title">よくある質問</h2>
             <div class="faq-list">
               <details>
-                <summary>
-                  Docker は必須ですか？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  必須ではありません。Docker Compose
-                  のほか、単一の実行ファイルを自分でビルドして実行できます。どちらもローカル
-                  SQLite を使います。
-                </p>
+                <summary>パソコンで開けるのにスマートフォンから接続できないのはなぜですか？<span aria-hidden="true"></span></summary>
+                <p>スマートフォンの <code>127.0.0.1</code> はスマートフォン自身を指します。クイックスタートではホストのループバックアドレスだけで待ち受けます。HTTPS リバースプロキシ、正確な公開 Origin、セキュア Cookie を設定し、スマートフォンから HTTPS の URL を開いてください。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/deployment.md">導入ガイド ↗</a>
               </details>
               <details>
-                <summary>
-                  ネットワークを自動でスキャンしますか？<span
-                    aria-hidden="true"
-                  ></span>
-                </summary>
-                <p>
-                  しません。ヘルスチェックは既定で無効です。有効にした場合も、管理者が別途設定した信頼できるエンドポイントのみを確認し、保存したサービスリンクは調べません。
-                </p>
+                <summary>初期設定のトークンが期限切れになったら？<span aria-hidden="true"></span></summary>
+                <p>管理者をまだ作成していない場合は、コンテナを再起動し、ホストで <code>docker logs nexa-home</code> を実行します。最新のトークンを 30 分以内に使い、ログやトークンを他の人と共有しないでください。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/deployment.md">導入ガイド ↗</a>
               </details>
               <details>
-                <summary>
-                  バックアップにパスワードは含まれますか？<span
-                    aria-hidden="true"
-                  ></span>
-                </summary>
-                <p>
-                  ポータブルな JSON
-                  に管理者の認証情報やセッションは含まれません。バックアップには非公開
-                  URL
-                  が含まれる場合があるため保護し、必要に応じてデータボリューム全体も別途バックアップしてください。
-                </p>
+                <summary>保存したサービスがホームページに表示されません<span aria-hidden="true"></span></summary>
+                <p>サービスと所属カテゴリが両方とも表示に設定されているか確認してください。検索とタグの絞り込みを解除し、現在のダッシュボードにそのカテゴリが含まれているか確認します。複製したサービスは初期状態では非表示です。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/user-guide.md">使い方 ↗</a>
               </details>
               <details>
-                <summary>
-                  別の機器から接続できますか？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  できます。ただしサンプルはローカルのループバック専用です。リモート利用前に、デプロイガイドに従って
-                  HTTPS、公開 Origin、セキュア Cookie を設定してください。
-                </p>
+                <summary>自宅と外出先で同じサービスの URL を切り替えられますか？<span aria-hidden="true"></span></summary>
+                <p>サービスに LAN と WAN の URL を登録します。ログイン後に手動で切り替えるか、ネットワークのルールで自動選択できます。該当する URL がない場合はメイン URL を開きます。訪問者にはメイン URL だけが提供されます。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/user-guide.md">使い方 ↗</a>
               </details>
               <details>
-                <summary>
-                  このサイトはライブデモですか？<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  いいえ。サンプルデータを使った実際の画面を紹介しています。Nexa
-                  Home はご自身の機器で実行できます。
-                </p>
+                <summary>別の端末にレイアウトの変更が反映されないのはなぜですか？<span aria-hidden="true"></span></summary>
+                <p>個人の外観は設定したブラウザーに保存されます。共通の初期設定は「管理 → 外観」で保存します。個人設定のある端末ではサイトの外観に戻してください。ライト・ダークモードは端末ごとに選べます。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/themes.md">外観の設定 ↗</a>
+              </details>
+              <details>
+                <summary>更新後にまた初期設定画面が表示されたら？<span aria-hidden="true"></span></summary>
+                <p>新しい管理者を作成せず、まず新しいコンテナを停止し、<code>/data</code> のマウント先を確認します。クイックスタートは <code>nexa-home-data</code>、付属の Compose は <code>nexa-home_nexa_data</code> を使います。元のボリュームを確認してバックアップし、同時に複数のインスタンスから使用しないでください。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/deployment.md">導入ガイド ↗</a>
+              </details>
+              <details>
+                <summary>NAS を移行する前に何をバックアップすればよいですか？<span aria-hidden="true"></span></summary>
+                <p>画像付き JSON でサービス、アイコン、共通の外観を移行できます。管理者の認証情報とセッションは含まれません。完全な復元にはサービスを停止してデータボリュームも保存します。デプロイとリバースプロキシの設定は別途保存してください。</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/ja/backup-and-recovery.md">バックアップと復元 ↗</a>
               </details>
             </div>
           </div>
           <aside class="resource-panel" aria-labelledby="guides-title">
-            <h2 id="guides-title">さらに詳しく。</h2>
-            <p>
-              インストールからバックアップまで、次のステップに合ったガイドをご覧ください。
-            </p>
+            <h2 id="guides-title">ドキュメント</h2>
             <nav
               class="resource-links"
               aria-label="ドキュメントとプロジェクト情報"
@@ -590,10 +570,6 @@
           <a class="brand" href="ja.html"
             ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
           >
-          <p>
-            このページは Nexa Home
-            の紹介であり、操作できるアプリではありません。画像にはサンプルデータを使用しています。
-          </p>
         </div>
         <nav class="footer-nav" aria-label="プロジェクトリンク">
           <a href="https://github.com/ame1973/nexa-home">ソースコード</a>

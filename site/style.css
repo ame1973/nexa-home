@@ -558,11 +558,6 @@ pre {
   justify-content: space-between;
   align-items: center;
 }
-.footer p {
-  max-width: 42rem;
-  margin: 8px 0 0;
-  font-size: 0.9rem;
-}
 .footer .brand {
   color: #f4f6ff;
 }
@@ -829,8 +824,18 @@ pre {
 .faq-list details p {
   max-width: 38rem;
   margin: 0;
-  padding: 0 36px 22px 0;
+  padding-right: 26px;
+  overflow-wrap: anywhere;
   color: #455671;
+}
+.faq-list details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: #33489b;
+  font-weight: 600;
+  text-underline-offset: 4px;
 }
 .resource-panel {
   padding: clamp(24px, 4vw, 44px);

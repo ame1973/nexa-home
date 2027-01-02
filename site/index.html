@@ -74,7 +74,7 @@
         >
         <nav class="header-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
-          <a href="#resources">Guides</a>
+          <a href="#resources">FAQ</a>
           <a href="#quick-start">Quick start</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -103,7 +103,7 @@
         </details>
         <nav class="mobile-nav" aria-label="Main navigation">
           <a href="#features">Features</a>
-          <a href="#resources">Guides</a>
+          <a href="#resources">FAQ</a>
           <a href="#quick-start">Quick start</a>
           <a href="https://github.com/ame1973/nexa-home">GitHub</a>
         </nav>
@@ -492,70 +492,47 @@
       >
         <div class="container resources-layout">
           <div>
-            <p class="section-label">Before you begin</p>
-            <h2 id="resources-title">A few good questions.</h2>
+            <h2 id="resources-title">Frequently asked questions</h2>
             <div class="faq-list">
               <details>
-                <summary>
-                  Do I need Docker?<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  Not necessarily. Use Docker Compose or build and run the
-                  single executable yourself; both use local SQLite.
-                </p>
+                <summary>Why does the setup link work on my computer but not my phone?<span aria-hidden="true"></span></summary>
+                <p>The address <code>127.0.0.1</code> points to the device you’re using. The quick start only listens on the host’s loopback interface. For access from your phone, configure an HTTPS reverse proxy, the exact public origin and secure cookies. Open the HTTPS address on your phone.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md">Deployment guide ↗</a>
               </details>
               <details>
-                <summary>
-                  Does it scan my network automatically?<span
-                    aria-hidden="true"
-                  ></span>
-                </summary>
-                <p>
-                  No. Health checks are off by default. When enabled, they check
-                  only the trusted endpoints separately configured by the
-                  administrator, not saved service links.
-                </p>
+                <summary>My setup token expired. How do I get a new one?<span aria-hidden="true"></span></summary>
+                <p>If you haven’t created an administrator yet, restart the container. Run <code>docker logs nexa-home</code> locally and use the most recent token within 30 minutes. Keep the token and logs private.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md">Deployment guide ↗</a>
               </details>
               <details>
-                <summary>
-                  Does the backup contain my password?<span
-                    aria-hidden="true"
-                  ></span>
-                </summary>
-                <p>
-                  The portable JSON excludes administrator credentials and
-                  sessions. Backups can contain private URLs, so protect them
-                  and separately back up the full data volume when needed.
-                </p>
+                <summary>I saved a service. Why is it missing from the homepage?<span aria-hidden="true"></span></summary>
+                <p>Check that both the service and its category are visible. Clear the search and tag filters, then check whether your current dashboard includes that category. A duplicated service starts hidden.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md">User guide ↗</a>
               </details>
               <details>
-                <summary>
-                  Can I connect from another device?<span
-                    aria-hidden="true"
-                  ></span>
-                </summary>
-                <p>
-                  Yes, but the example defaults to local loopback access. Follow
-                  the deployment guide to configure HTTPS, the public origin and
-                  secure cookies before remote use.
-                </p>
+                <summary>Can I use different URLs at home and away?<span aria-hidden="true"></span></summary>
+                <p>Save LAN and WAN links on the same service. When signed in, select a link manually or configure network rules for automatic selection. If the selected link is missing, the main URL opens. Visitors only get the main URL.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/user-guide.md">User guide ↗</a>
               </details>
               <details>
-                <summary>
-                  Is this website a live demo?<span aria-hidden="true"></span>
-                </summary>
-                <p>
-                  No. It shows real application screens with example data; you
-                  can run Nexa Home on your own device.
-                </p>
+                <summary>Why does the layout look different on another device?<span aria-hidden="true"></span></summary>
+                <p>A personal layout only applies in the browser that saved it. For a shared default, save the layout under Manage → Appearance. Choose “Use site appearance” on devices with a personal override. Light and dark modes are separate.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/themes.md">Appearance settings ↗</a>
+              </details>
+              <details>
+                <summary>Why am I seeing setup again after an upgrade?<span aria-hidden="true"></span></summary>
+                <p>Stop the new container before creating another administrator. Check which volume is mounted at <code>/data</code>. The quick start uses <code>nexa-home-data</code> and the bundled Compose project uses <code>nexa-home_nexa_data</code>. Back up the original volume and attach it to only one running instance.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/deployment.md">Deployment guide ↗</a>
+              </details>
+              <details>
+                <summary>What should I back up before moving to another NAS?<span aria-hidden="true"></span></summary>
+                <p>Export JSON with images to move services, icons and shared appearance. This file excludes login credentials and sessions. For a full recovery, also stop Nexa Home and archive its data volume. Save proxy and deployment settings separately.</p>
+                <a href="https://github.com/ame1973/nexa-home/blob/master/docs/backup-and-recovery.md">Backup and recovery ↗</a>
               </details>
             </div>
           </div>
           <aside class="resource-panel" aria-labelledby="guides-title">
-            <h2 id="guides-title">Go a little further.</h2>
-            <p>
-              From installation to backups, find the guide for your next step.
-            </p>
+            <h2 id="guides-title">Documentation</h2>
             <nav
               class="resource-links"
               aria-label="Documentation and project information"
@@ -608,10 +585,6 @@
           <a class="brand" href="index.html"
             ><img src="icon.svg" alt="" width="38" height="38" />Nexa Home</a
           >
-          <p>
-            This page introduces Nexa Home; it is not a live app. Screenshots
-            use example data.
-          </p>
         </div>
         <nav class="footer-nav" aria-label="Project links">
           <a href="https://github.com/ame1973/nexa-home">Source code</a>

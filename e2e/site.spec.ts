@@ -247,7 +247,9 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(page.locator(".source-features")).not.toContainText(
       /v?\d+\.\d+\.\d+/,
     );
-    await expect(page.locator(".faq-list details")).toHaveCount(5);
+    const answers = page.locator(".faq-list details");
+    await expect(answers).toHaveCount(7);
+    await expect(answers.locator("a")).toHaveCount(7);
     await expect(page.locator(".resource-links a")).toHaveCount(5);
     expect(
       await page
