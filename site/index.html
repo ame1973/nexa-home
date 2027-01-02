@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="An open-source, self-hosted dashboard for your NAS and homelab. Organize services, customize themes, monitor trusted endpoints and manage your own data."
+      content="Nexa Home is an open-source dashboard for your NAS and homelab. Arrange services in five layouts, edit them in batches and check availability from your own server."
     />
     <meta name="theme-color" content="#0b1425" />
     <title>Nexa Home — Self-hosted dashboard for NAS and homelab</title>
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:description"
-      content="An open-source, self-hosted dashboard for your NAS and homelab. Organize services, customize themes, monitor trusted endpoints and manage your own data."
+      content="Nexa Home is an open-source dashboard for your NAS and homelab. Arrange services in five layouts, edit them in batches and check availability from your own server."
     />
     <meta property="og:url" content="https://nexa.huanxiang.io/" />
     <meta
@@ -33,7 +33,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nexa Home desktop launcher with example services"
+      content="Nexa Home · Grouped cards in dark mode · Sample services"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://nexa.huanxiang.io/" />
@@ -113,107 +113,150 @@
       <div class="top hero-background">
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
-            <p class="hero-kicker">A self-hosted dashboard</p>
-            <h1 id="hero-title">A home for<br />everything<br />you host.</h1>
-            <p>
-              Nexa Home brings your NAS, homelab and everyday services together
-              in one quiet, personal launcher.
-            </p>
+            <p class="hero-kicker">Self-hosted dashboard</p>
+            <h1 id="hero-title">Your services,<br /><span>one click away.</span></h1>
+            <p>Open Jellyfin, find a photo in Immich or check on your home network. Keep your NAS, homelab and everyday links on one searchable page.</p>
             <div class="actions">
-              <a class="button button-primary" href="#quick-start"
-                >Get started</a
-              >
-              <a
-                class="button button-secondary"
-                href="https://github.com/ame1973/nexa-home"
-                >View on GitHub</a
-              >
+              <a class="button button-primary" href="#quick-start">Get started</a>
+              <a class="button button-secondary" href="#layouts">Explore layouts</a>
             </div>
-            <p class="hero-note">
-              <strong>Your hardware, your home.</strong> One Go process, local
-              SQLite, no separate database.
-            </p>
+            <p class="hero-note">One Go executable. Local SQLite storage. MIT licensed.</p>
           </div>
           <figure class="hero-visual">
-            <img
-              src="images/home-en.png"
-              fetchpriority="high"
-              alt="Nexa Home desktop launcher showing example services organized into favorites and categories"
-              width="1440"
-              height="1000"
-            />
-            <figcaption>
-              The real application, shown with example data.
-            </figcaption>
+            <a href="images/home-en.png">
+              <img
+                src="images/home-en.png"
+                fetchpriority="high"
+                alt="Nexa Home · Grouped cards in dark mode · Sample services"
+                width="1440"
+                height="1000"
+              />
+            </a>
+            <figcaption>Grouped cards in dark mode · Sample services</figcaption>
           </figure>
         </section>
       </div>
       <div class="facts">
         <ul class="container facts-list">
-          <li><strong>Self-hosted</strong><span>on your own device</span></li>
-          <li>
-            <strong>12 languages</strong
-            ><span>including right-to-left Arabic</span>
-          </li>
-          <li><strong>Open source</strong><span>MIT licensed</span></li>
+          <li><strong>700+ presets</strong><span>Add your own URLs</span></li>
+          <li><strong>5 layouts</strong><span>Mix with any palette</span></li>
+          <li><strong>12 languages</strong><span>Including right-to-left Arabic</span></li>
         </ul>
       </div>
-      <section
-        class="section container features-layout"
-        id="features"
-        aria-labelledby="features-title"
-      >
-        <div>
-          <h2 id="features-title">Everything in its place.</h2>
-          <p class="section-intro">
-            A simple starting point for the services you already use, designed
-            to feel at home on every screen.
-          </p>
-          <ul class="feature-list">
-            <li>
-              <h3>Find what you need</h3>
-              <p>
-                Group services by category, save favorites, add tags and search
-                without leaving your browser.
-              </p>
-            </li>
-            <li>
-              <h3>Make it yours</h3>
-              <p>
-                Choose your layout and palette, add a background, and make your
-                homepage feel familiar.
-              </p>
-            </li>
-            <li>
-              <h3>Share on your terms</h3>
-              <p>
-                Choose a public or private homepage, monitor trusted endpoints
-                and keep a portable backup.
-              </p>
-            </li>
-          </ul>
+      <section class="section container" id="layouts" aria-labelledby="layouts-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Homepage layouts</p>
+            <h2 id="layouts-title">One collection, five views.</h2>
+          </div>
+          <p>Choose a preview to compare the same services. In Nexa Home you can pair any layout with any palette, then choose light or dark mode.</p>
+        </div>
+        <fieldset class="layout-picker">
+          <legend>Choose a layout to preview</legend>
+          <input type="radio" name="layout" id="layout-glass" checked />
+          <label for="layout-glass">
+            <strong>Grouped cards</strong>
+            <span>Future Glass</span>
+            <small>Glass cards and orbital artwork</small>
+          </label>
+          <figure>
+            <a href="images/home-en.png">
+              <img src="images/home-en.png" width="1440" height="1000"
+                loading="lazy" alt="Grouped cards · Future Glass · Glass cards and orbital artwork" />
+              <span>Open full-size image ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-graphite" />
+          <label for="layout-graphite">
+            <strong>Compact index</strong>
+            <span>Graphite</span>
+            <small>Numbered rows and monospaced type</small>
+          </label>
+          <figure>
+            <a href="images/layout-graphite-en.png">
+              <img src="images/layout-graphite-en.png" width="1440" height="1000"
+                loading="lazy" alt="Compact index · Graphite · Numbered rows and monospaced type" />
+              <span>Open full-size image ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-tide" />
+          <label for="layout-tide">
+            <strong>Side headings</strong>
+            <span>Tide</span>
+            <small>Waves and offset headings</small>
+          </label>
+          <figure>
+            <a href="images/layout-tide-en.png">
+              <img src="images/layout-tide-en.png" width="1440" height="1000"
+                loading="lazy" alt="Side headings · Tide · Waves and offset headings" />
+              <span>Open full-size image ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-forest" />
+          <label for="layout-forest">
+            <strong>Shelves</strong>
+            <span>Forest</span>
+            <small>Ruled paper and serif headings</small>
+          </label>
+          <figure>
+            <a href="images/layout-forest-en.png">
+              <img src="images/layout-forest-en.png" width="1440" height="1000"
+                loading="lazy" alt="Shelves · Forest · Ruled paper and serif headings" />
+              <span>Open full-size image ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-dune" />
+          <label for="layout-dune">
+            <strong>Centered gallery</strong>
+            <span>Dune</span>
+            <small>Sunset and arched icons</small>
+          </label>
+          <figure>
+            <a href="images/layout-dune-en.png">
+              <img src="images/layout-dune-en.png" width="1440" height="1000"
+                loading="lazy" alt="Centered gallery · Dune · Sunset and arched icons" />
+              <span>Open full-size image ↗</span>
+            </a>
+          </figure>
+        </fieldset>
+      </section>
+      <section class="section container" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Management</p>
+            <h2 id="features-title">Keep every service in reach.</h2>
+          </div>
+          <p>Jump from the dashboard totals to your services, categories or tags. The sidebar remembers how you left it.</p>
         </div>
         <figure class="showcase">
-          <img
-            class="management"
-            src="images/management-en.png"
-            alt="Service management screen with example entries and ordering controls"
-            width="1440"
-            height="1000"
-            loading="lazy"
-          />
-          <img
-            class="mobile"
-            src="images/home-mobile-en.png"
-            alt="Nexa Home launcher on a phone, with example favorites"
-            width="390"
-            height="844"
-            loading="lazy"
-          />
-          <figcaption>
-            Manage your services and find them on desktop or mobile.
-          </figcaption>
+          <a href="images/management-en.png">
+            <img class="management" src="images/management-en.png"
+              alt="Dashboard with service totals, backup reminder and filters" width="1440" height="1000" loading="lazy" />
+          </a>
+          <a href="images/home-mobile-en.png">
+            <img class="mobile" src="images/home-mobile-en.png"
+              alt="Mobile favorites with the Tide palette" width="390" height="844" loading="lazy" />
+          </a>
+          <a href="images/editor-mobile-en.png">
+            <img class="editor-mobile" src="images/editor-mobile-en.png"
+              alt="Jellyfin preview and section shortcuts in the mobile editor" width="390" height="844" loading="lazy" />
+          </a>
+          <figcaption>From the homepage to the editor</figcaption>
         </figure>
+        <ul class="feature-list">
+          <li>
+            <h3>Edit several services together</h3>
+            <p>Filter by category, tag or visibility. Select the rows you need, then update their tags or move them together.</p>
+          </li>
+          <li>
+            <h3>Preview as you edit</h3>
+            <p>Jump to links, icons or health checks without losing your draft. See how the card will look before saving.</p>
+          </li>
+          <li>
+            <h3>Follow up on an outage</h3>
+            <p>Select a status in Health overview to filter services. Review recent events and check backup capacity before exporting.</p>
+          </li>
+        </ul>
       </section>
       <section
         class="section capabilities"
@@ -250,12 +293,8 @@
               <svg class="capability-icon" aria-hidden="true">
                 <use href="icons.svg#appearance"></use>
               </svg>
-              <h3>Make it feel like home</h3>
-              <p>
-                Mix five palettes and layouts, choose a light or dark mode, add
-                a background and glass effects. Personal appearance stays in
-                your browser.
-              </p>
+              <h3>Personal dashboards</h3>
+              <p>Create up to eight dashboards in your browser. Choose categories, favorites or a clock. Add recent or frequent services to start tracking visits locally.</p>
               <div class="capability-art" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>

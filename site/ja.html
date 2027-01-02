@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nexa Home は NAS や Homelab のサービスをまとめるオープンソースのセルフホスト型ダッシュボード。分類、検索、テーマ、監視、バックアップに対応します。"
+      content="Nexa Home は NAS やホームラボ向けのオープンソースのダッシュボードです。5 種類のレイアウトと配色を組み合わせ、サービスの一括編集や稼働状況の確認ができます。"
     />
     <meta name="theme-color" content="#0b1425" />
     <title>Nexa Home — NAS とセルフホストのダッシュボード</title>
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:description"
-      content="Nexa Home は NAS や Homelab のサービスをまとめるオープンソースのセルフホスト型ダッシュボード。分類、検索、テーマ、監視、バックアップに対応します。"
+      content="Nexa Home は NAS やホームラボ向けのオープンソースのダッシュボードです。5 種類のレイアウトと配色を組み合わせ、サービスの一括編集や稼働状況の確認ができます。"
     />
     <meta property="og:url" content="https://nexa.huanxiang.io/ja.html" />
     <meta
@@ -33,7 +33,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="サンプルサービスを表示した Nexa Home のデスクトップ画面"
+      content="Nexa Home · グループカードのダークモード · サンプルデータ"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://nexa.huanxiang.io/ja.html" />
@@ -110,101 +110,149 @@
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
             <p class="hero-kicker">セルフホスト型ダッシュボード</p>
-            <h1 id="hero-title">サービスに、<br />ひとつの<br />居場所を。</h1>
-            <p>
-              Nexa Home で
-              NAS、Homelab、普段使いのサービスを、自分だけのシンプルなランチャーにまとめましょう。
-            </p>
+            <h1 id="hero-title">いつものサービスを<br /><span>ひとつの画面に。</span></h1>
+            <p>Jellyfin で映画を観るときも、Immich で写真を探すときも。NAS やホームラボ、よく使うリンクを同じホームページから検索できます。</p>
             <div class="actions">
               <a class="button button-primary" href="#quick-start">はじめる</a>
-              <a
-                class="button button-secondary"
-                href="https://github.com/ame1973/nexa-home"
-                >GitHub で見る</a
-              >
+              <a class="button button-secondary" href="#layouts">レイアウトを比較</a>
             </div>
-            <p class="hero-note">
-              <strong>自分の機器に、自分の居場所を。</strong>Go
-              の単一プロセスとローカル SQLite
-              で動作し、別のデータベースは不要です。
-            </p>
+            <p class="hero-note">単一の Go 実行ファイルとローカルの SQLite で動作。MIT ライセンスで公開しています。</p>
           </div>
           <figure class="hero-visual">
-            <img
-              src="images/home-ja.png"
-              fetchpriority="high"
-              alt="サンプルサービスをお気に入りとカテゴリに整理した Nexa Home のデスクトップ画面"
-              width="1440"
-              height="1000"
-            />
-            <figcaption>
-              実際のアプリ画面にサンプルデータを表示しています。
-            </figcaption>
+            <a href="images/home-ja.png">
+              <img
+                src="images/home-ja.png"
+                fetchpriority="high"
+                alt="Nexa Home · グループカードのダークモード · サンプルデータ"
+                width="1440"
+                height="1000"
+              />
+            </a>
+            <figcaption>グループカードのダークモード · サンプルデータ</figcaption>
           </figure>
         </section>
       </div>
       <div class="facts">
         <ul class="container facts-list">
-          <li><strong>セルフホスト</strong><span>自分の機器で動作</span></li>
-          <li>
-            <strong>12 の表示言語</strong
-            ><span>右から左のアラビア語にも対応</span>
-          </li>
-          <li><strong>オープンソース</strong><span>MIT ライセンス</span></li>
+          <li><strong>700 以上のプリセット</strong><span>自分の URL を入力</span></li>
+          <li><strong>5 種類のレイアウト</strong><span>配色と自由に組み合わせ</span></li>
+          <li><strong>12 言語</strong><span>アラビア語の右から左の表示に対応</span></li>
         </ul>
       </div>
-      <section
-        class="section container features-layout"
-        id="features"
-        aria-labelledby="features-title"
-      >
-        <div>
-          <h2 id="features-title">それぞれのサービスに、定位置を。</h2>
-          <p class="section-intro">
-            使い慣れたサービスのためのシンプルな入口。どの画面でも快適に使えます。
-          </p>
-          <ul class="feature-list">
-            <li>
-              <h3>必要なものをすぐに検索</h3>
-              <p>
-                サービスをカテゴリで整理し、お気に入りやタグを付けて、ブラウザー内で検索できます。
-              </p>
-            </li>
-            <li>
-              <h3>自分好みの外観に</h3>
-              <p>
-                レイアウトや配色を選び、背景を追加して、使い慣れたホーム画面に。
-              </p>
-            </li>
-            <li>
-              <h3>公開範囲は自分で決定</h3>
-              <p>
-                ホームの公開・非公開を選び、信頼できるエンドポイントを監視し、ポータブルなバックアップを保存できます。
-              </p>
-            </li>
-          </ul>
+      <section class="section container" id="layouts" aria-labelledby="layouts-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">ホームページのレイアウト</p>
+            <h2 id="layouts-title">同じサービスを、5 つの形で。</h2>
+          </div>
+          <p>プレビューを切り替えて書体や背景、カードを比較できます。実際の設定では配色とレイアウトを別々に選び、ライト・ダークモードも切り替えられます。</p>
+        </div>
+        <fieldset class="layout-picker">
+          <legend>プレビューするレイアウトを選択</legend>
+          <input type="radio" name="layout" id="layout-glass" checked />
+          <label for="layout-glass">
+            <strong>グループカード</strong>
+            <span>フューチャーグラス</span>
+            <small>ガラス調のカードと惑星の軌道</small>
+          </label>
+          <figure>
+            <a href="images/home-ja.png">
+              <img src="images/home-ja.png" width="1440" height="1000"
+                loading="lazy" alt="グループカード · フューチャーグラス · ガラス調のカードと惑星の軌道" />
+              <span>原寸で表示 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-graphite" />
+          <label for="layout-graphite">
+            <strong>コンパクトな一覧</strong>
+            <span>グラファイト</span>
+            <small>行番号と等幅フォント</small>
+          </label>
+          <figure>
+            <a href="images/layout-graphite-ja.png">
+              <img src="images/layout-graphite-ja.png" width="1440" height="1000"
+                loading="lazy" alt="コンパクトな一覧 · グラファイト · 行番号と等幅フォント" />
+              <span>原寸で表示 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-tide" />
+          <label for="layout-tide">
+            <strong>横の見出し</strong>
+            <span>潮流</span>
+            <small>波模様と横の見出し</small>
+          </label>
+          <figure>
+            <a href="images/layout-tide-ja.png">
+              <img src="images/layout-tide-ja.png" width="1440" height="1000"
+                loading="lazy" alt="横の見出し · 潮流 · 波模様と横の見出し" />
+              <span>原寸で表示 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-forest" />
+          <label for="layout-forest">
+            <strong>分類棚</strong>
+            <span>森林</span>
+            <small>罫線と明朝体の見出し</small>
+          </label>
+          <figure>
+            <a href="images/layout-forest-ja.png">
+              <img src="images/layout-forest-ja.png" width="1440" height="1000"
+                loading="lazy" alt="分類棚 · 森林 · 罫線と明朝体の見出し" />
+              <span>原寸で表示 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-dune" />
+          <label for="layout-dune">
+            <strong>中央揃えのギャラリー</strong>
+            <span>砂丘</span>
+            <small>夕日とアーチ型のアイコン</small>
+          </label>
+          <figure>
+            <a href="images/layout-dune-ja.png">
+              <img src="images/layout-dune-ja.png" width="1440" height="1000"
+                loading="lazy" alt="中央揃えのギャラリー · 砂丘 · 夕日とアーチ型のアイコン" />
+              <span>原寸で表示 ↗</span>
+            </a>
+          </figure>
+        </fieldset>
+      </section>
+      <section class="section container" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">管理画面</p>
+            <h2 id="features-title">一覧からすぐに編集</h2>
+          </div>
+          <p>ダッシュボードの件数からサービス、カテゴリ、タグの一覧に移動できます。サイドバーの開閉状態はブラウザーが記憶します。</p>
         </div>
         <figure class="showcase">
-          <img
-            class="management"
-            src="images/management-ja.png"
-            alt="サンプルサービスと並べ替え操作を表示した管理画面"
-            width="1440"
-            height="1000"
-            loading="lazy"
-          />
-          <img
-            class="mobile"
-            src="images/home-mobile-ja.png"
-            alt="サンプルのお気に入りを表示したスマートフォンの Nexa Home 画面"
-            width="390"
-            height="844"
-            loading="lazy"
-          />
-          <figcaption>
-            デスクトップで管理し、スマートフォンからも開けます。
-          </figcaption>
+          <a href="images/management-ja.png">
+            <img class="management" src="images/management-ja.png"
+              alt="サービス件数、バックアップのリマインダーと絞り込みを表示した管理画面" width="1440" height="1000" loading="lazy" />
+          </a>
+          <a href="images/home-mobile-ja.png">
+            <img class="mobile" src="images/home-mobile-ja.png"
+              alt="潮流の配色で表示したスマートフォンのお気に入り" width="390" height="844" loading="lazy" />
+          </a>
+          <a href="images/editor-mobile-ja.png">
+            <img class="editor-mobile" src="images/editor-mobile-ja.png"
+              alt="スマートフォンの編集画面に表示した Jellyfin と各項目へのショートカット" width="390" height="844" loading="lazy" />
+          </a>
+          <figcaption>スマートフォンのホームページと編集画面</figcaption>
         </figure>
+        <ul class="feature-list">
+          <li>
+            <h3>複数のサービスを一括編集</h3>
+            <p>カテゴリ、タグ、表示状態で絞り込み、選択したサービスのタグやカテゴリをまとめて変更できます。</p>
+          </li>
+          <li>
+            <h3>編集中にプレビュー</h3>
+            <p>入力内容を保持したままリンク、アイコン、ヘルスチェックの各項目に移動し、保存前にカードを確認できます。</p>
+          </li>
+          <li>
+            <h3>障害の状況を確認</h3>
+            <p>「状態の概要」で状態別に絞り込み、最近のイベントを確認できます。バックアップの書き出し前には容量も確認できます。</p>
+          </li>
+        </ul>
       </section>
       <section
         class="section capabilities"
@@ -238,11 +286,8 @@
               <svg class="capability-icon" aria-hidden="true">
                 <use href="icons.svg#appearance"></use>
               </svg>
-              <h3>自分らしいホームに</h3>
-              <p>
-                5
-                種類の配色とレイアウトを組み合わせ、明暗モードや背景画像、ガラス効果を選択。個人の外観設定はブラウザーに保存されます。
-              </p>
+              <h3>自分専用のダッシュボード</h3>
+              <p>ブラウザーに最大 8 つのダッシュボードを作成し、カテゴリやお気に入り、時計を選べます。最近または頻繁に使うサービスのウィジェットを追加すると、利用回数がブラウザーに記録されます。</p>
               <div class="capability-art" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>

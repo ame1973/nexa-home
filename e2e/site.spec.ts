@@ -165,7 +165,12 @@ test("localized website works at the custom-domain root", async ({ page }) => {
     const imageData = await share.body();
     expect(imageData.readUInt32BE(16)).toBe(1200);
     expect(imageData.readUInt32BE(20)).toBe(630);
-    for (const selector of [".hero-visual img", ".management", ".mobile"]) {
+    for (const selector of [
+      ".hero-visual img",
+      ".management",
+      ".mobile",
+      ".editor-mobile",
+    ]) {
       const image = page.locator(selector);
       await image.scrollIntoViewIfNeeded();
       await expect
@@ -256,6 +261,18 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
     await expect(
       page.locator(`.hero-visual img[src="images/home-${locale}.png"]`),
     ).toBeVisible();
+    const choices = page.locator("#layouts input");
+    const preview = page.locator("#layouts figure:visible img");
+    await expect(choices.first()).toBeChecked();
+    await choices.first().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(choices.nth(1)).toBeChecked();
+    await expect(preview).toHaveAttribute(
+      "src",
+      "images/layout-graphite-" + locale + ".png",
+    );
+    await page.keyboard.press("ArrowUp");
+    await expect(choices.first()).toBeChecked();
     const quickStart = (await readFile(resolve("readme.md"), "utf8")).match(
       /```sh\n([\s\S]*?)\n```/,
     )?.[1];
@@ -301,6 +318,17 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
           fullPage: true,
         });
       if (width === 390 || width === 1440) {
+        for (const label of await page.locator("#layouts label").all()) {
+          await label.click();
+          await expect(preview).toHaveCount(1);
+          await preview.scrollIntoViewIfNeeded();
+          await expect
+            .poll(() =>
+              preview.evaluate((img: HTMLImageElement) => img.naturalWidth),
+            )
+            .toBe(1440);
+        }
+        await page.locator("#layouts label").first().click();
         await accessibility(page);
         if (locale === "en" || locale === "ja")
           await page.screenshot({
@@ -314,7 +342,12 @@ for (const [file, locale, nextFile, nextLocale] of locales) {
       }
     }
     await page.locator(".management").scrollIntoViewIfNeeded();
-    for (const image of [".hero-visual img", ".management", ".mobile"]) {
+    for (const image of [
+      ".hero-visual img",
+      ".management",
+      ".mobile",
+      ".editor-mobile",
+    ]) {
       await expect
         .poll(() =>
           page
@@ -507,7 +540,16 @@ test.describe("without JavaScript", () => {
     await page.setViewportSize({ width: 320, height: 900 });
     await page.goto(base);
     await expect(page.locator("script")).toHaveCount(1);
-    await expect(page.locator("script")).toHaveAttribute("src", analyticsSource);
+    await expect(page.locator("script")).toHaveAttribute(
+      "src",
+      analyticsSource,
+    );
+    await page.locator('a[href="#layouts"]').click();
+    await page.locator('label[for="layout-dune"]').click();
+    await expect(page.locator("#layouts figure:visible img")).toHaveAttribute(
+      "src",
+      "images/layout-dune-en.png",
+    );
     const question = page.locator(".faq-list details").first();
     await question.locator("summary").click();
     await expect(question.locator("p")).toBeVisible();

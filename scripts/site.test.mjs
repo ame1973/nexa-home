@@ -21,7 +21,7 @@ const quickStart = [
   "  serve-local",
 ].join("\n");
 const tags = new Set(
-  "a article aside body br circle code details div figcaption figure footer h1 h2 h3 head header html img li link main meta nav ol p path pre script section small span strong summary svg title ul use".split(
+  "a article aside body br circle code details div fieldset figcaption figure footer h1 h2 h3 head header html img input label legend li link main meta nav ol p path pre script section small span strong summary svg title ul use".split(
     " ",
   ),
 );
@@ -39,6 +39,8 @@ const attributes = {
   circle: ["cx", "cy", "r"],
   div: ["itemscope", "itemtype"],
   img: ["src", "alt", "width", "height", "loading", "fetchpriority"],
+  input: ["type", "name", "checked"],
+  label: ["for"],
   link: ["href", "hreflang", "rel", "type", "itemprop"],
   meta: ["charset", "content", "name", "http-equiv", "property", "itemprop"],
   path: ["d"],
@@ -286,7 +288,42 @@ function verifyPage(file, locale, source) {
       document.querySelectorAll('.language-menu a[aria-current="page"]').length,
       1,
     );
+    const gallery = document.querySelector("#layouts .layout-picker");
+    assert.ok(gallery?.querySelector("legend")?.textContent.trim());
+    const previews = [
+      "home",
+      "layout-graphite",
+      "layout-tide",
+      "layout-forest",
+      "layout-dune",
+    ];
+    const choices = document.querySelectorAll("input");
+    assert.equal(choices.length, previews.length);
+    assert.equal(document.querySelectorAll("label").length, previews.length);
+    choices.forEach((choice, index) => {
+      assert.equal(choice.parentElement, gallery);
+      assert.equal(choice.type, "radio");
+      assert.equal(choice.name, "layout");
+      assert.equal(choice.defaultChecked, index === 0);
+      const label = choice.nextElementSibling;
+      assert.equal(label?.control, choice);
+      assert.ok(label.textContent.trim());
+      const link = label.nextElementSibling?.querySelector("a");
+      const path = "images/" + previews[index] + "-" + locale + ".png";
+      assert.equal(link?.getAttribute("href"), path);
+      const image = link.querySelector("img");
+      assert.equal(image?.getAttribute("src"), path);
+      assert.equal(image.getAttribute("loading"), "lazy");
+      assert.ok(image.alt.trim());
+      const png = readFileSync(resolve(root, path));
+      assert.equal(png.readUInt32BE(16), 1440);
+      assert.equal(png.readUInt32BE(20), 1000);
+    });
     const heroImage = document.querySelector(".hero-visual img");
+    assert.equal(
+      heroImage?.closest("a")?.getAttribute("href"),
+      heroImage?.getAttribute("src"),
+    );
     assert.equal(heroImage?.getAttribute("fetchpriority"), "high");
     assert.notEqual(heroImage?.getAttribute("loading"), "lazy");
     assert.equal(
@@ -497,8 +534,11 @@ test("static checks reject broken or external resources and active content", () 
   const source = readFileSync(resolve(root, "index.html"), "utf8");
   for (const [original, broken] of [
     ['href="#features"', 'href="#missing-section"'],
-    ["images/home-en.png", "images/missing.png"],
-    ["images/home-en.png", "https://example.invalid/tracking.png"],
+    ['type="radio"', 'type="text"'],
+    ['for="layout-tide"', 'for="layout-dune"'],
+    ['id="layout-glass" checked', 'id="layout-glass"'],
+    ['src="images/home-en.png"', 'src="images/missing.png"'],
+    ['src="images/home-en.png"', 'src="https://example.invalid/tracking.png"'],
     ["icons.svg#search", "icons.svg#missing"],
     ['href="#features"', 'href="javascript:alert(1)"'],
     ['src="images/home-en.png"', 'src="images/home-en.png" onerror="alert(1)"'],

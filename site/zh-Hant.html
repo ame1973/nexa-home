@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nexa Home 是開放原始碼的自架服務儀表板，整合 NAS、Homelab 與日常連結，支援分類、搜尋、主題、服務監控和備份。"
+      content="Nexa Home 是開放原始碼的 NAS 與家用伺服器自架首頁。自由搭配五種版面與色盤，在管理後台批次整理服務、查看健康狀態與備份用量。"
     />
     <meta name="theme-color" content="#0b1425" />
     <title>Nexa Home — 自架服務與 NAS 儀表板</title>
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Nexa Home — 自架服務與 NAS 儀表板" />
     <meta
       property="og:description"
-      content="Nexa Home 是開放原始碼的自架服務儀表板，整合 NAS、Homelab 與日常連結，支援分類、搜尋、主題、服務監控和備份。"
+      content="Nexa Home 是開放原始碼的 NAS 與家用伺服器自架首頁。自由搭配五種版面與色盤，在管理後台批次整理服務、查看健康狀態與備份用量。"
     />
     <meta property="og:url" content="https://nexa.huanxiang.io/zh-Hant.html" />
     <meta
@@ -30,7 +30,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Nexa Home 桌面啟動頁，顯示範例服務"
+      content="Nexa Home · 分組卡片 · 深色模式 · 範例服務"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://nexa.huanxiang.io/zh-Hant.html" />
@@ -109,90 +109,149 @@
         <section class="hero container" aria-labelledby="hero-title">
           <div class="hero-copy">
             <p class="hero-kicker">自架服務儀表板</p>
-            <h1 id="hero-title">自架服務，<br />有個共同的家。</h1>
-            <p>
-              Nexa Home 將 NAS、Homelab 與日常服務整合在簡潔、專屬於你的啟動頁。
-            </p>
+            <h1 id="hero-title">常用服務，<br /><span>一頁就找到。</span></h1>
+            <p>打開 Jellyfin 看電影、到 Immich 找相片，或查看家中網路狀態。把 NAS、家用伺服器和日常連結放在同一個可搜尋的首頁。</p>
             <div class="actions">
-              <a class="button button-primary" href="#quick-start">開始使用</a>
-              <a
-                class="button button-secondary"
-                href="https://github.com/ame1973/nexa-home"
-                >前往 GitHub</a
-              >
+              <a class="button button-primary" href="#quick-start">快速開始</a>
+              <a class="button button-secondary" href="#layouts">比較首頁版面</a>
             </div>
-            <p class="hero-note">
-              <strong>自己的設備，自己的家。</strong>單一 Go 程序、本機
-              SQLite，無須另設資料庫。
-            </p>
+            <p class="hero-note">單一 Go 執行檔，資料儲存在本機 SQLite，採用 MIT 授權。</p>
           </div>
           <figure class="hero-visual">
-            <img
-              src="images/home-zh-Hant.png"
-              fetchpriority="high"
-              alt="Nexa Home 桌面啟動器，將範例服務整理為收藏與分類"
-              width="1440"
-              height="1000"
-            />
-            <figcaption>實際應用程式畫面，使用範例資料。</figcaption>
+            <a href="images/home-zh-Hant.png">
+              <img
+                src="images/home-zh-Hant.png"
+                fetchpriority="high"
+                alt="Nexa Home · 分組卡片 · 深色模式 · 範例服務"
+                width="1440"
+                height="1000"
+              />
+            </a>
+            <figcaption>分組卡片 · 深色模式 · 範例服務</figcaption>
           </figure>
         </section>
       </div>
       <div class="facts">
         <ul class="container facts-list">
-          <li><strong>自行架設</strong><span>在自己的設備上執行</span></li>
-          <li>
-            <strong>12 種語言</strong><span>包含阿拉伯文由右至左排版</span>
-          </li>
-          <li><strong>開放原始碼</strong><span>採用 MIT 授權</span></li>
+          <li><strong>700 多個範本</strong><span>填入自己的服務網址</span></li>
+          <li><strong>5 種版面</strong><span>自由搭配任一色盤</span></li>
+          <li><strong>12 種語言</strong><span>支援阿拉伯文由右至左排版</span></li>
         </ul>
       </div>
-      <section
-        class="section container features-layout"
-        id="features"
-        aria-labelledby="features-title"
-      >
-        <div>
-          <h2 id="features-title">每個服務，<br />都有位置。</h2>
-          <p class="section-intro">
-            為你已經使用的服務建立簡單的入口，在各種螢幕上都得心應手。
-          </p>
-          <ul class="feature-list">
-            <li>
-              <h3>快速找到所需服務</h3>
-              <p>
-                依分類整理服務、收藏常用項目、加入標籤，並直接在瀏覽器內搜尋。
-              </p>
-            </li>
-            <li>
-              <h3>打造喜歡的樣子</h3>
-              <p>選擇版面與色盤、加入背景，讓首頁成為熟悉的空間。</p>
-            </li>
-            <li>
-              <h3>由你決定如何分享</h3>
-              <p>選擇公開或私人首頁、監控可信任的端點，並保留可攜式備份。</p>
-            </li>
-          </ul>
+      <section class="section container" id="layouts" aria-labelledby="layouts-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">首頁版面</p>
+            <h2 id="layouts-title">同一組服務，五種排法。</h2>
+          </div>
+          <p>切換預覽，比較字型、背景與卡片。實際使用時，版面和色盤可以分開選擇，再搭配淺色或深色模式。</p>
+        </div>
+        <fieldset class="layout-picker">
+          <legend>選擇要預覽的首頁版面</legend>
+          <input type="radio" name="layout" id="layout-glass" checked />
+          <label for="layout-glass">
+            <strong>分組卡片</strong>
+            <span>未來玻璃</span>
+            <small>玻璃卡片與星球軌道</small>
+          </label>
+          <figure>
+            <a href="images/home-zh-Hant.png">
+              <img src="images/home-zh-Hant.png" width="1440" height="1000"
+                loading="lazy" alt="分組卡片 · 未來玻璃 · 玻璃卡片與星球軌道" />
+              <span>查看原圖 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-graphite" />
+          <label for="layout-graphite">
+            <strong>精簡索引</strong>
+            <span>石墨</span>
+            <small>編號列表與等寬字型</small>
+          </label>
+          <figure>
+            <a href="images/layout-graphite-zh-Hant.png">
+              <img src="images/layout-graphite-zh-Hant.png" width="1440" height="1000"
+                loading="lazy" alt="精簡索引 · 石墨 · 編號列表與等寬字型" />
+              <span>查看原圖 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-tide" />
+          <label for="layout-tide">
+            <strong>側邊標題</strong>
+            <span>潮汐</span>
+            <small>波浪圖案與側邊標題</small>
+          </label>
+          <figure>
+            <a href="images/layout-tide-zh-Hant.png">
+              <img src="images/layout-tide-zh-Hant.png" width="1440" height="1000"
+                loading="lazy" alt="側邊標題 · 潮汐 · 波浪圖案與側邊標題" />
+              <span>查看原圖 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-forest" />
+          <label for="layout-forest">
+            <strong>分類書架</strong>
+            <span>森序</span>
+            <small>橫線紙紋與襯線標題</small>
+          </label>
+          <figure>
+            <a href="images/layout-forest-zh-Hant.png">
+              <img src="images/layout-forest-zh-Hant.png" width="1440" height="1000"
+                loading="lazy" alt="分類書架 · 森序 · 橫線紙紋與襯線標題" />
+              <span>查看原圖 ↗</span>
+            </a>
+          </figure>
+          <input type="radio" name="layout" id="layout-dune" />
+          <label for="layout-dune">
+            <strong>置中圖庫</strong>
+            <span>沙丘</span>
+            <small>夕陽與拱形圖示</small>
+          </label>
+          <figure>
+            <a href="images/layout-dune-zh-Hant.png">
+              <img src="images/layout-dune-zh-Hant.png" width="1440" height="1000"
+                loading="lazy" alt="置中圖庫 · 沙丘 · 夕陽與拱形圖示" />
+              <span>查看原圖 ↗</span>
+            </a>
+          </figure>
+        </fieldset>
+      </section>
+      <section class="section container" id="features" aria-labelledby="features-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">管理後台</p>
+            <h2 id="features-title">從總覽直接開始整理</h2>
+          </div>
+          <p>點選統計卡片就能前往服務、分類或標籤清單。瀏覽器會記住側邊欄的收合狀態。</p>
         </div>
         <figure class="showcase">
-          <img
-            class="management"
-            src="images/management-zh-Hant.png"
-            alt="管理畫面顯示範例服務及排序控制"
-            width="1440"
-            height="1000"
-            loading="lazy"
-          />
-          <img
-            class="mobile"
-            src="images/home-mobile-zh-Hant.png"
-            alt="手機上的 Nexa Home 啟動器，顯示範例收藏"
-            width="390"
-            height="844"
-            loading="lazy"
-          />
-          <figcaption>在桌面管理服務，也能隨時用手機開啟。</figcaption>
+          <a href="images/management-zh-Hant.png">
+            <img class="management" src="images/management-zh-Hant.png"
+              alt="管理總覽的服務統計、備份提醒與篩選器" width="1440" height="1000" loading="lazy" />
+          </a>
+          <a href="images/home-mobile-zh-Hant.png">
+            <img class="mobile" src="images/home-mobile-zh-Hant.png"
+              alt="手機首頁的潮汐配色與收藏清單" width="390" height="844" loading="lazy" />
+          </a>
+          <a href="images/editor-mobile-zh-Hant.png">
+            <img class="editor-mobile" src="images/editor-mobile-zh-Hant.png"
+              alt="手機編輯器的 Jellyfin 預覽與區段捷徑" width="390" height="844" loading="lazy" />
+          </a>
+          <figcaption>從手機首頁到編輯器</figcaption>
         </figure>
+        <ul class="feature-list">
+          <li>
+            <h3>一次整理多個服務</h3>
+            <p>依分類、標籤或顯示狀態篩選，勾選後就能一起更新標籤或移到其他分類。</p>
+          </li>
+          <li>
+            <h3>編輯時即時預覽</h3>
+            <p>在連結、圖示和健康檢查之間切換，保留尚未儲存的內容，並先看看卡片的樣子。</p>
+          </li>
+          <li>
+            <h3>查看異常與近期事件</h3>
+            <p>在健康總覽點選狀態以篩選服務，再查看近期事件。匯出備份前也能確認容量用量。</p>
+          </li>
+        </ul>
       </section>
       <section
         class="section capabilities"
@@ -226,10 +285,8 @@
               <svg class="capability-icon" aria-hidden="true">
                 <use href="icons.svg#appearance"></use>
               </svg>
-              <h3>讓首頁像自己的家</h3>
-              <p>
-                搭配五種色盤與版面，選擇深淺模式、背景圖片和玻璃效果；個人外觀留在自己的瀏覽器。
-              </p>
+              <h3>個人儀表板</h3>
+              <p>在瀏覽器建立最多八個儀表板，自選分類、收藏或時鐘。加入最近或經常使用的服務小工具後，瀏覽器才會在本機記錄使用次數。</p>
               <div class="capability-art" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
