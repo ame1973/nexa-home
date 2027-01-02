@@ -197,9 +197,22 @@ function verifyPage(file, locale, source) {
     assert.ok(document.querySelector("#quick-start"));
     assert.ok(document.querySelector("#resources"));
     assert.ok(document.querySelectorAll(".capability-grid article").length > 0);
-    assert.ok(
-      document.querySelectorAll(".faq-list details > summary").length > 0,
-    );
+    const questions = document.querySelectorAll("#resources .faq-list details");
+    assert.equal(questions.length, 7);
+    const titles = new Set();
+    const docsPath = locale === "en" ? "docs" : `docs/${locale}`;
+    const guideBase = "https://github.com/ame1973/nexa-home/blob/master/";
+    const guides = ["deployment", "user-guide", "themes", "backup-and-recovery"]
+      .map((guide) => guideBase + docsPath + "/" + guide + ".md");
+    for (const question of questions) {
+      const title = question.querySelector("summary")?.textContent.trim();
+      assert.ok(title && !titles.has(title), file + ": expected a unique question");
+      titles.add(title);
+      assert.ok(question.querySelector("p")?.textContent.trim());
+      const link = question.querySelector("a")?.getAttribute("href");
+      assert.ok(guides.includes(link), file + ": expected a localized guide");
+      assert.ok(statSync(link.slice(guideBase.length)).isFile());
+    }
     for (const element of document.querySelectorAll("*")) {
       assert.ok(
         tags.has(element.localName),
@@ -252,7 +265,6 @@ function verifyPage(file, locale, source) {
       quickStart,
       `${file}: changed installation commands`,
     );
-    const docsPath = locale === "en" ? "docs" : `docs/${locale}`;
     const guide = `${docsPath}/deployment.md`;
     const suffix = locale === "en" ? "" : `.${locale}`;
     for (const path of [
